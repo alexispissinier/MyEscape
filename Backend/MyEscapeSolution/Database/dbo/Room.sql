@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[Room]
+(
+	[Id] INT NOT NULL PRIMARY KEY
+)
