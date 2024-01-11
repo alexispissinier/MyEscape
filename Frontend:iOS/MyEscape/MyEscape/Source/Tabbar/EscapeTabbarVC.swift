@@ -1,0 +1,73 @@
+//
+//  EscapeTabbarVC.swift
+//  MyEscape
+//
+//  Created by Kshitij on 11/01/24.
+//
+
+import UIKit
+
+class EscapeTabbarVC: UITabBarController {
+    private var upperLineView = UIView()
+    private let spacing: CGFloat = 0
+    let homeTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "homeTabNavigation")
+    let searchTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "searchTabNavigation")
+    let statisticsTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "statisticsTabNavigation")
+    let favoriteTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "favoriteTabNavigation")
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        self.viewControllers = [homeTabNavigation, searchTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
+        setApperience()
+        delegate = self
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
+        }
+        
+    }
+    @objc func reloadTabContent(_ notification: Notification) {
+        //TODO: Need to revisit, potentially can make it send the controller type on the notification object and then handle it here.
+        self.viewControllers = [homeTabNavigation, searchTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
+        if let intValue = notification.userInfo?["selectedIndex"] as? Int {
+            if intValue == viewControllers?.count{
+                self.selectedIndex = (viewControllers?.count ?? 1) - 1
+            }else{
+                self.selectedIndex = intValue
+            }
+        }
+    }
+    func addTabbarIndicatorView(index: Int, isFirstTime: Bool = false) {
+        guard let tabView = tabBar.items?[index].value(forKey: "view") as? UIView else {
+            return
+        }
+        if !isFirstTime { upperLineView.removeFromSuperview() }
+        upperLineView = UIView(
+            frame: CGRect(
+                x: tabView.frame.minX,
+                y: tabView.frame.minY,
+                width: tabView.frame.size.width,
+                height: 2
+            )
+        )
+        upperLineView.backgroundColor = .white
+        tabBar.addSubview(upperLineView)
+    }
+    
+    private func setApperience() {
+        if #available(iOS 15, *) {
+            let tabBarAppearance = UITabBarAppearance()
+            tabBarAppearance.backgroundColor = .tabbarBg
+            tabBar.standardAppearance = tabBarAppearance
+            tabBar.scrollEdgeAppearance = tabBarAppearance
+        } else {
+            tabBar.barTintColor = .tabbarBg
+        }
+    }
+}
+
+extension EscapeTabbarVC: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        addTabbarIndicatorView(index: selectedIndex)
+    }
+}

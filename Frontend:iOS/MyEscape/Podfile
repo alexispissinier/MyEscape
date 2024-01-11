@@ -9,6 +9,8 @@ target 'MyEscape' do
 
   pod 'TPKeyboardAvoiding'
   pod 'Kingfisher'
+  pod 'SkeletonView'
+  pod 'SwiftLint'
 
   target 'MyEscapeTests' do
     inherit! :search_paths

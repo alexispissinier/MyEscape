@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Nz9-gJ-L14">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--HomeBaseVC-->
+        <scene sceneID="Si1-Cg-KCR">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Home" referencedIdentifier="HomeBaseVC" id="LXD-kS-lTU" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="aUU-7M-9vL"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="WAo-vs-Jsn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1833" y="-759"/>
+        </scene>
+        <!--SearchEscapeRoomVC-->
+        <scene sceneID="Jxn-fN-a8t">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Search" referencedIdentifier="SearchEscapeRoomVC" id="Etd-Ma-Q3u" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="7Zw-Fx-Qa3"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="oz6-qi-W4R" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2567" y="-285"/>
+        </scene>
+        <!--FavoriteListVC-->
+        <scene sceneID="fqk-Nt-glx">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Favorite" referencedIdentifier="FavoriteListVC" id="OUw-pf-ON6" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="V8Z-8f-OjB"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rg4-pE-QLA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1043" y="858"/>
+        </scene>
+        <!--StatisticVC-->
+        <scene sceneID="4eD-Or-5L8">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Statistics" referencedIdentifier="StatisticVC" id="5dr-Sr-HpB" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="OZo-nC-w6c"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="P5E-35-qme" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2373" y="434"/>
+        </scene>
+        <!--Escape TabbarVC-->
+        <scene sceneID="lWI-5N-9WK">
+            <objects>
+                <tabBarController storyboardIdentifier="EscapeTabbarVC" automaticallyAdjustsScrollViewInsets="NO" id="Nz9-gJ-L14" customClass="EscapeTabbarVC" customModule="MyEscape" customModuleProvider="target" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" translucent="NO" id="5U6-4m-dZ1">
+                        <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="barTintColor" name="TabbarBg"/>
+                        <color key="selectedImageTintColor" name="AppRedColor"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="Red-Mn-kKh" kind="relationship" relationship="viewControllers" id="F6q-Ei-YcQ"/>
+                        <segue destination="CPv-h7-Km3" kind="relationship" relationship="viewControllers" id="wQD-bp-dFe"/>
+                        <segue destination="kAy-Fb-5Gb" kind="relationship" relationship="viewControllers" id="3bw-7p-EUN"/>
+                        <segue destination="qnW-dV-UML" kind="relationship" relationship="viewControllers" id="Qum-re-4X0"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="u1j-fR-YSU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="113.74045801526717" y="24.647887323943664"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="lAN-De-Cw7">
+            <objects>
+                <navigationController storyboardIdentifier="homeTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="Red-Mn-kKh" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="tabHomeIcon" id="Cld-sV-DFr"/>
+                    <toolbarItems/>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="2ms-u0-xrR">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="LXD-kS-lTU" kind="relationship" relationship="rootViewController" id="44d-BK-sGg"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cng-A6-Pwi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1323" y="-759"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="EEO-uK-9rh">
+            <objects>
+                <navigationController storyboardIdentifier="searchTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="CPv-h7-Km3" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="tabSearchIcon" id="Cce-tP-ein"/>
+                    <toolbarItems/>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="5g7-f3-q9F">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Etd-Ma-Q3u" kind="relationship" relationship="rootViewController" id="Owa-XC-kUZ"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="r72-Ad-O5t" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2013" y="-284"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="SYx-gN-RqB">
+            <objects>
+                <navigationController storyboardIdentifier="favoriteTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="kAy-Fb-5Gb" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="tabFavIcon" id="Dt5-fa-yZ8"/>
+                    <toolbarItems/>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="4Ow-eo-bVq">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="OUw-pf-ON6" kind="relationship" relationship="rootViewController" id="ZQM-DT-j5N"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="0nJ-Sf-hIs" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="390" y="904"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="1t7-oB-DIw">
+            <objects>
+                <navigationController storyboardIdentifier="statisticsTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="qnW-dV-UML" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="tabStatIcon" id="U8A-lU-NdV"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="MhV-On-Axw">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="5dr-Sr-HpB" kind="relationship" relationship="rootViewController" id="BHx-nM-MyO"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Hps-X9-WiB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1769" y="454"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="tabFavIcon" width="28" height="28"/>
+        <image name="tabHomeIcon" width="29" height="29"/>
+        <image name="tabSearchIcon" width="29" height="29"/>
+        <image name="tabStatIcon" width="28" height="28"/>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TabbarBg">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
