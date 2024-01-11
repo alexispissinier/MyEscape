@@ -14,21 +14,22 @@ class EscapeTabbarVC: UITabBarController {
     let searchTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "searchTabNavigation")
     let statisticsTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "statisticsTabNavigation")
     let favoriteTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "favoriteTabNavigation")
+    let addTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "addTabNavigation")
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.viewControllers = [homeTabNavigation, searchTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
+        self.viewControllers = [homeTabNavigation, searchTabNavigation, addTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
         setApperience()
         delegate = self
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
-        }
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+//            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
+//        }
         
     }
     @objc func reloadTabContent(_ notification: Notification) {
         //TODO: Need to revisit, potentially can make it send the controller type on the notification object and then handle it here.
-        self.viewControllers = [homeTabNavigation, searchTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
+        self.viewControllers = [homeTabNavigation, searchTabNavigation, addTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
         if let intValue = notification.userInfo?["selectedIndex"] as? Int {
             if intValue == viewControllers?.count{
                 self.selectedIndex = (viewControllers?.count ?? 1) - 1
@@ -68,6 +69,6 @@ class EscapeTabbarVC: UITabBarController {
 
 extension EscapeTabbarVC: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        addTabbarIndicatorView(index: selectedIndex)
+//        addTabbarIndicatorView(index: selectedIndex)
     }
 }
