@@ -12,11 +12,6 @@ extension UIColor {
         .init(named: name) ?? .black
     }
 }
-
-extension UIColor {
-    static let tabbarBg = UIColor(named: "TabbarBg")
-    static let appRed = UIColor(named: "AppRedColor")
-}
 // MARK: - UIColor
 extension UIColor {
     /**

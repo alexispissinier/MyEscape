@@ -11,6 +11,7 @@ target 'MyEscape' do
   pod 'Kingfisher'
   pod 'SkeletonView'
   pod 'SwiftLint'
+  pod 'Auth0', '~> 2.0'
 
   target 'MyEscapeTests' do
     inherit! :search_paths
