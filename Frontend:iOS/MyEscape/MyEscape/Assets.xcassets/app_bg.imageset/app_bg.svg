@@ -1,0 +1,21 @@
+<svg width="428" height="926" viewBox="0 0 428 926" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_101_13)">
+<rect width="428" height="926" fill="#7B0D04"/>
+<mask id="mask0_101_13" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="428" height="926">
+<rect width="428" height="926" fill="#C4C4C4"/>
+</mask>
+<g mask="url(#mask0_101_13)">
+<rect width="428" height="926" fill="url(#paint0_linear_101_13)"/>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="427" height="925" stroke="black"/>
+<defs>
+<linearGradient id="paint0_linear_101_13" x1="214" y1="0" x2="214" y2="926" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7B0D04" stop-opacity="0"/>
+<stop offset="1" stop-color="#09101D"/>
+</linearGradient>
+<clipPath id="clip0_101_13">
+<rect width="428" height="926" fill="white"/>
+</clipPath>
+</defs>
+</svg>
