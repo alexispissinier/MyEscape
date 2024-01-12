@@ -60,8 +60,11 @@ class Router {
     }
     
     static func setInitialController() {
-        self.setTabbar()
-//        self.showLoginController()
+        if UserDefaults.standard.bool(forKey: "isLoggedIn"){
+            self.setTabbar()
+        }else{
+            self.showLoginController()
+        }
        
     }
 }
