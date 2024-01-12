@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="252" id="KGk-i7-Jjw" customClass="RoomCollectionTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="403" height="252"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="403" height="252"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jZl-3v-OHC">
+                        <rect key="frame" x="0.0" y="0.0" width="403" height="252"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="VX6-F6-0G0">
+                                <rect key="frame" x="0.0" y="0.0" width="403" height="252"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZN2-VP-lu3">
+                                        <rect key="frame" x="0.0" y="0.0" width="403" height="63"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Proche de moi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vJc-ND-MAk">
+                                                <rect key="frame" x="24" y="0.0" width="355" height="63"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                <color key="textColor" red="0.25882352941176467" green="0.25882352941176467" blue="0.25882352941176467" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="bottom" secondItem="vJc-ND-MAk" secondAttribute="bottom" id="RW4-06-r1R"/>
+                                            <constraint firstItem="vJc-ND-MAk" firstAttribute="top" secondItem="ZN2-VP-lu3" secondAttribute="top" id="S7W-ZI-RLY"/>
+                                            <constraint firstItem="vJc-ND-MAk" firstAttribute="leading" secondItem="ZN2-VP-lu3" secondAttribute="leading" constant="24" id="W2q-bZ-vMj"/>
+                                            <constraint firstAttribute="trailing" secondItem="vJc-ND-MAk" secondAttribute="trailing" constant="24" id="fHE-3K-JYf"/>
+                                        </constraints>
+                                    </view>
+                                    <view clipsSubviews="YES" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="2R1-iA-lgq">
+                                        <rect key="frame" x="0.0" y="87" width="403" height="165"/>
+                                        <subviews>
+                                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="hMV-Je-UOp">
+                                                <rect key="frame" x="0.0" y="0.0" width="403" height="165"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="24" minimumInteritemSpacing="0.0" id="zR7-Kd-GbM">
+                                                    <size key="itemSize" width="128" height="128"/>
+                                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                                    <inset key="sectionInset" minX="24" minY="0.0" maxX="24" maxY="0.0"/>
+                                                </collectionViewFlowLayout>
+                                                <connections>
+                                                    <outlet property="dataSource" destination="KGk-i7-Jjw" id="khC-xT-yu7"/>
+                                                    <outlet property="delegate" destination="KGk-i7-Jjw" id="KOa-tQ-tNp"/>
+                                                </connections>
+                                            </collectionView>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="165" id="8VF-uU-BUf"/>
+                                            <constraint firstItem="hMV-Je-UOp" firstAttribute="leading" secondItem="2R1-iA-lgq" secondAttribute="leading" id="GdR-tH-rPq"/>
+                                            <constraint firstAttribute="bottom" secondItem="hMV-Je-UOp" secondAttribute="bottom" id="OPb-2H-0Sf"/>
+                                            <constraint firstAttribute="trailing" secondItem="hMV-Je-UOp" secondAttribute="trailing" id="UPS-O2-mE4"/>
+                                            <constraint firstItem="hMV-Je-UOp" firstAttribute="top" secondItem="2R1-iA-lgq" secondAttribute="top" id="wcp-GK-I9M"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="0.1033420692" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="VX6-F6-0G0" firstAttribute="leading" secondItem="jZl-3v-OHC" secondAttribute="leading" id="5ad-QJ-jwN"/>
+                            <constraint firstItem="VX6-F6-0G0" firstAttribute="top" secondItem="jZl-3v-OHC" secondAttribute="top" id="cgQ-Fo-rye"/>
+                            <constraint firstAttribute="trailing" secondItem="VX6-F6-0G0" secondAttribute="trailing" id="jBC-sC-XrA"/>
+                            <constraint firstAttribute="bottom" secondItem="VX6-F6-0G0" secondAttribute="bottom" id="rnN-5M-oWo"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                <real key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="jZl-3v-OHC" secondAttribute="bottom" id="XHm-aO-iGh"/>
+                    <constraint firstAttribute="trailing" secondItem="jZl-3v-OHC" secondAttribute="trailing" id="qAB-d5-nzc"/>
+                    <constraint firstItem="jZl-3v-OHC" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="rxO-Fw-abE"/>
+                    <constraint firstItem="jZl-3v-OHC" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="yf2-Nc-y9J"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="collView" destination="hMV-Je-UOp" id="OG5-Xs-N8S"/>
+                <outlet property="lbltitle" destination="vJc-ND-MAk" id="d0z-V0-81b"/>
+            </connections>
+            <point key="canvasLocation" x="67.938931297709928" y="40.845070422535215"/>
+        </tableViewCell>
+    </objects>
+</document>

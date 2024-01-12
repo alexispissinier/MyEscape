@@ -6,24 +6,68 @@
 //
 
 import UIKit
-
+import Auth0
 class HomeBaseVC: UIViewController {
-
+    @IBOutlet private weak var tableView: CardTableView!
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        loadCards()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnProfileTapped(_ sender: Any) {
+        logout()
     }
-    */
+    func logout() {
+        Auth0
+            .webAuth()
+            .clearSession { result in
+                switch result {
+                case .success:
+                    UserDefaults.standard.removeObject(forKey: "isLoggedIn")
+                    UserDefaults.standard.synchronize()
+                    Router.setInitialController()
+                case .failure(let error):
+                    print("Failed with: \(error)")
+                }
+            }
+    }
+    private func loadCards() {
+        var sections = [CardTableViewSection]()
+        
+        sections.append(CardTableViewSection(
+            RoomCollectionTVC.self,
+            item: RoomCollectionTVC.UiModel(
+                title: "Proche de moi",
+                rooms: ["","","",""],
+                selectRowTapped: { [weak self] in
+                    
+                })
+        ))
+        
+        sections.append(CardTableViewSection(
+            CategoryCollectionTVC.self,
+            item: CategoryCollectionTVC.UiModel(
+                title: "Thème populaires",
+                categories: ["","","","","",""],
+                selectRowTapped: { [weak self] in
+                    
+                })
+        ))
+        
+        sections.append(CardTableViewSection(
+            RoomCollectionTVC.self,
+            item: RoomCollectionTVC.UiModel(
+                title: "Recommandé pour vous",
+                rooms: ["","","",""],
+                selectRowTapped: { [weak self] in
+                    
+                })
+        ))
+        
+        
+        tableView.reloadCards(for: sections)
+    }
 
 }

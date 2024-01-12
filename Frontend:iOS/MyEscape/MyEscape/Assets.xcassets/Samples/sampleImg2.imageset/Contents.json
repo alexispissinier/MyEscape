@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "le-cannibale-de-paris-you-have-sixty-minutes 1.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="CategoryDetailCVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="152" height="197"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="152" height="197"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K9P-3U-KXP">
+                        <rect key="frame" x="0.0" y="0.0" width="152" height="128"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="smiling-baby 1" translatesAutoresizingMaskIntoConstraints="NO" id="x1h-Jx-STL">
+                                <rect key="frame" x="0.0" y="0.0" width="152" height="128"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.93725490196078431" green="0.5725490196078431" blue="0.5725490196078431" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="x1h-Jx-STL" secondAttribute="trailing" id="Etv-D3-lg4"/>
+                            <constraint firstAttribute="bottom" secondItem="x1h-Jx-STL" secondAttribute="bottom" id="Ibu-z0-nbL"/>
+                            <constraint firstItem="x1h-Jx-STL" firstAttribute="leading" secondItem="K9P-3U-KXP" secondAttribute="leading" id="T7k-9n-W62"/>
+                            <constraint firstAttribute="width" secondItem="K9P-3U-KXP" secondAttribute="height" multiplier="19:16" id="dRF-TA-NJ0"/>
+                            <constraint firstItem="x1h-Jx-STL" firstAttribute="top" secondItem="K9P-3U-KXP" secondAttribute="top" id="onC-hD-bj7"/>
+                        </constraints>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enquête" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KXy-iv-vQD">
+                        <rect key="frame" x="3" y="166.66666666666666" width="146" height="20.333333333333343"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="K9P-3U-KXP" secondAttribute="trailing" id="5zE-ib-MiH"/>
+                <constraint firstAttribute="bottom" secondItem="KXy-iv-vQD" secondAttribute="bottom" constant="10" id="6xT-3W-rcb"/>
+                <constraint firstItem="KXy-iv-vQD" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="3" id="J0o-NI-Y0D"/>
+                <constraint firstItem="K9P-3U-KXP" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="PRm-3w-4aG"/>
+                <constraint firstItem="K9P-3U-KXP" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="eBC-s3-txq"/>
+                <constraint firstAttribute="trailing" secondItem="KXy-iv-vQD" secondAttribute="trailing" constant="3" id="vRc-DR-Njg"/>
+            </constraints>
+            <size key="customSize" width="152" height="197"/>
+            <connections>
+                <outlet property="imgCat" destination="x1h-Jx-STL" id="8qe-0K-91p"/>
+                <outlet property="lblName" destination="KXy-iv-vQD" id="dQQ-sj-pO2"/>
+                <outlet property="vwBgColor" destination="K9P-3U-KXP" id="DGk-gz-Mym"/>
+            </connections>
+            <point key="canvasLocation" x="50.381679389312978" y="19.366197183098592"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="smiling-baby 1" width="37" height="37"/>
+    </resources>
+</document>
