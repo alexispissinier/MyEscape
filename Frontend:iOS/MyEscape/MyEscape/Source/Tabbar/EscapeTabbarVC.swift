@@ -25,7 +25,14 @@ class EscapeTabbarVC: UITabBarController {
 //        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
 //            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
 //        }
+        self.updateTabNames()
         
+    }
+    func updateTabNames() {
+        tabBar.items?[0].title = "Home"~
+        tabBar.items?[1].title = "Search"~
+        tabBar.items?[3].title = "Stats"~
+        tabBar.items?[4].title = "Favorite"~
     }
     @objc func reloadTabContent(_ notification: Notification) {
         //TODO: Need to revisit, potentially can make it send the controller type on the notification object and then handle it here.

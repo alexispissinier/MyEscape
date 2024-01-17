@@ -31,3 +31,8 @@ struct AppConstant{
 //    static let kBaseURL             = ""
     static let kBaseURL          = ""
 }
+
+postfix operator ~
+postfix func ~ (string: String) -> String {
+    return NSLocalizedString(string, comment: "")
+}

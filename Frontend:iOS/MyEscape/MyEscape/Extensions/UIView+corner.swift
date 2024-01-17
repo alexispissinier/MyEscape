@@ -37,6 +37,15 @@ extension UIView {
 }
 // MARK: UIView
 extension UIView {
+    @IBInspectable var vwCornerRadius: CGFloat {
+        get {
+            return layer.cornerRadius
+        }
+        set {
+            layer.cornerRadius = newValue
+            layer.masksToBounds = newValue > 0
+        }
+    }
     /**
      Set the corner radius of the view.
      
@@ -44,6 +53,7 @@ extension UIView {
      - Parameter cornerRadius: The radius of the rounded corner.
      - Parameter borderWidth:  The width of the border.
      */
+    
     open func setCornerBorder(color: UIColor? = nil, cornerRadius: CGFloat = 15.0, borderWidth: CGFloat = 1.5) {
         self.layer.borderColor = color != nil ? color!.cgColor : UIColor.clear.cgColor
         self.layer.borderWidth = borderWidth

@@ -2,7 +2,7 @@
 //  CategoryDetailCVC.swift
 //  MyEscape
 //
-//  Created by Sandeep Singh on 12/01/24.
+//  Created by Kshitij on 12/01/24.
 //
 
 import UIKit

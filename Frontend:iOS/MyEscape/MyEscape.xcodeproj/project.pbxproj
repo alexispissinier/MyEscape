@@ -70,6 +70,9 @@
 		8E0593502B4FD999001F8AFA /* SearchEscapeRoomVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E05934F2B4FD999001F8AFA /* SearchEscapeRoomVC.swift */; };
 		8E0593522B4FDCBE001F8AFA /* Router+Tabbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0593512B4FDCBE001F8AFA /* Router+Tabbar.swift */; };
 		8E0593542B4FDD03001F8AFA /* Router+Login.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0593532B4FDD03001F8AFA /* Router+Login.swift */; };
+		8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E0F30B02B566AEA00A3367E /* Localizable.strings */; };
+		8E0F30B32B566B6400A3367E /* LocationPermissionAskVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30B22B566B6400A3367E /* LocationPermissionAskVC.swift */; };
+		8E0F30B62B56908900A3367E /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30B52B56908900A3367E /* LocationService.swift */; };
 		93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31523481FF1B13C150BB017E /* Pods_MyEscape.framework */; };
 /* End PBXBuildFile section */
 
@@ -161,6 +164,11 @@
 		8E05934F2B4FD999001F8AFA /* SearchEscapeRoomVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEscapeRoomVC.swift; sourceTree = "<group>"; };
 		8E0593512B4FDCBE001F8AFA /* Router+Tabbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Router+Tabbar.swift"; sourceTree = "<group>"; };
 		8E0593532B4FDD03001F8AFA /* Router+Login.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Router+Login.swift"; sourceTree = "<group>"; };
+		8E0F30A32B5661FA00A3367E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		8E0F30AF2B566AEA00A3367E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		8E0F30B12B566AED00A3367E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		8E0F30B22B566B6400A3367E /* LocationPermissionAskVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPermissionAskVC.swift; sourceTree = "<group>"; };
+		8E0F30B52B56908900A3367E /* LocationService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		A1C42A1826B7484AFFAE8314 /* Pods_MyEscapeTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscapeTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D80013D48BCCF68CB013840F /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		E8E6461470EEAFD141945E08 /* Pods-MyEscapeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.release.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -256,6 +264,7 @@
 		334AD70A2B4E6E3000C45F64 /* MyEscape */ = {
 			isa = PBXGroup;
 			children = (
+				8E0F30A42B5662BC00A3367E /* Localize */,
 				8E0593552B4FE10C001F8AFA /* Router */,
 				8E0592E72B4EB8F2001F8AFA /* Source */,
 				8E0593122B4EC534001F8AFA /* Models */,
@@ -299,6 +308,7 @@
 		8E0592E62B4EB8DE001F8AFA /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				8E0F30B42B56907D00A3367E /* Location */,
 				33EE26FD2B5002DD00F6FF61 /* Auth0 */,
 				8E0593312B4EC67D001F8AFA /* Constants.swift */,
 				8E0593112B4EC506001F8AFA /* AppDelegate */,
@@ -459,6 +469,7 @@
 		8E05933D2B4FD6DF001F8AFA /* SearchModule */ = {
 			isa = PBXGroup;
 			children = (
+				8E0F30AB2B5669D800A3367E /* AskLocationPermission */,
 				8E05934F2B4FD999001F8AFA /* SearchEscapeRoomVC.swift */,
 			);
 			path = SearchModule;
@@ -495,6 +506,30 @@
 				8E05930F2B4EC4DB001F8AFA /* Router.swift */,
 			);
 			path = Router;
+			sourceTree = "<group>";
+		};
+		8E0F30A42B5662BC00A3367E /* Localize */ = {
+			isa = PBXGroup;
+			children = (
+				8E0F30B02B566AEA00A3367E /* Localizable.strings */,
+			);
+			path = Localize;
+			sourceTree = "<group>";
+		};
+		8E0F30AB2B5669D800A3367E /* AskLocationPermission */ = {
+			isa = PBXGroup;
+			children = (
+				8E0F30B22B566B6400A3367E /* LocationPermissionAskVC.swift */,
+			);
+			path = AskLocationPermission;
+			sourceTree = "<group>";
+		};
+		8E0F30B42B56907D00A3367E /* Location */ = {
+			isa = PBXGroup;
+			children = (
+				8E0F30B52B56908900A3367E /* LocationService.swift */,
+			);
+			path = Location;
 			sourceTree = "<group>";
 		};
 		AFCDFDE0FC3CECD2213B746F /* Frameworks */ = {
@@ -598,6 +633,7 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
 			);
 			mainGroup = 334AD6FF2B4E6E3000C45F64;
 			productRefGroup = 334AD7092B4E6E3000C45F64 /* Products */;
@@ -626,6 +662,7 @@
 				8E0593462B4FD914001F8AFA /* Search.storyboard in Resources */,
 				8E0593482B4FD923001F8AFA /* Statistics.storyboard in Resources */,
 				3331447D2B51428100450AC2 /* RoomCollectionTVC.xib in Resources */,
+				8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */,
 				3331447A2B51428100450AC2 /* CategoryDetailCVC.xib in Resources */,
 				3331447C2B51428100450AC2 /* RoomDetailCVC.xib in Resources */,
 				334AD7152B4E6E3200C45F64 /* Assets.xcassets in Resources */,
@@ -782,6 +819,8 @@
 				8E0593542B4FDD03001F8AFA /* Router+Login.swift in Sources */,
 				8E0593442B4FD829001F8AFA /* EscapeTabbarVC.swift in Sources */,
 				8E05930D2B4EC495001F8AFA /* Bindable.swift in Sources */,
+				8E0F30B32B566B6400A3367E /* LocationPermissionAskVC.swift in Sources */,
+				8E0F30B62B56908900A3367E /* LocationService.swift in Sources */,
 				8E0593302B4EC56D001F8AFA /* PaddedTextField.swift in Sources */,
 				8E0593262B4EC56D001F8AFA /* CardCollectionViewDataSource.swift in Sources */,
 				8E05932D2B4EC56D001F8AFA /* CardTableViewDataSource.swift in Sources */,
@@ -841,8 +880,18 @@
 			isa = PBXVariantGroup;
 			children = (
 				334AD7172B4E6E3200C45F64 /* Base */,
+				8E0F30A32B5661FA00A3367E /* fr */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		8E0F30B02B566AEA00A3367E /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8E0F30AF2B566AEA00A3367E /* en */,
+				8E0F30B12B566AED00A3367E /* fr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -853,6 +902,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -916,6 +966,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
