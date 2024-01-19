@@ -73,6 +73,9 @@
 		8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E0F30B02B566AEA00A3367E /* Localizable.strings */; };
 		8E0F30B32B566B6400A3367E /* LocationPermissionAskVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30B22B566B6400A3367E /* LocationPermissionAskVC.swift */; };
 		8E0F30B62B56908900A3367E /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30B52B56908900A3367E /* LocationService.swift */; };
+		8E0F30B82B57F17000A3367E /* Router+Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30B72B57F17000A3367E /* Router+Search.swift */; };
+		8E0F30BC2B5A60E700A3367E /* CompanyListTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0F30BA2B5A60E700A3367E /* CompanyListTVC.swift */; };
+		8E0F30BD2B5A60E700A3367E /* CompanyListTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8E0F30BB2B5A60E700A3367E /* CompanyListTVC.xib */; };
 		93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31523481FF1B13C150BB017E /* Pods_MyEscape.framework */; };
 /* End PBXBuildFile section */
 
@@ -169,6 +172,9 @@
 		8E0F30B12B566AED00A3367E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8E0F30B22B566B6400A3367E /* LocationPermissionAskVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPermissionAskVC.swift; sourceTree = "<group>"; };
 		8E0F30B52B56908900A3367E /* LocationService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		8E0F30B72B57F17000A3367E /* Router+Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Router+Search.swift"; sourceTree = "<group>"; };
+		8E0F30BA2B5A60E700A3367E /* CompanyListTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyListTVC.swift; sourceTree = "<group>"; };
+		8E0F30BB2B5A60E700A3367E /* CompanyListTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CompanyListTVC.xib; sourceTree = "<group>"; };
 		A1C42A1826B7484AFFAE8314 /* Pods_MyEscapeTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscapeTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D80013D48BCCF68CB013840F /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		E8E6461470EEAFD141945E08 /* Pods-MyEscapeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.release.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -469,8 +475,10 @@
 		8E05933D2B4FD6DF001F8AFA /* SearchModule */ = {
 			isa = PBXGroup;
 			children = (
+				8E0F30B92B5A608D00A3367E /* Cell */,
 				8E0F30AB2B5669D800A3367E /* AskLocationPermission */,
 				8E05934F2B4FD999001F8AFA /* SearchEscapeRoomVC.swift */,
+				8E0F30B72B57F17000A3367E /* Router+Search.swift */,
 			);
 			path = SearchModule;
 			sourceTree = "<group>";
@@ -532,6 +540,15 @@
 			path = Location;
 			sourceTree = "<group>";
 		};
+		8E0F30B92B5A608D00A3367E /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				8E0F30BA2B5A60E700A3367E /* CompanyListTVC.swift */,
+				8E0F30BB2B5A60E700A3367E /* CompanyListTVC.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
 		AFCDFDE0FC3CECD2213B746F /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -554,6 +571,7 @@
 				334AD7052B4E6E3000C45F64 /* Frameworks */,
 				334AD7062B4E6E3000C45F64 /* Resources */,
 				0F1FF6DB8E3676323D51314E /* [CP] Embed Pods Frameworks */,
+				B29C3DD3D89BE46EB62ECA06 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -592,6 +610,7 @@
 				334AD7252B4E6E3200C45F64 /* Frameworks */,
 				334AD7262B4E6E3200C45F64 /* Resources */,
 				17298BD76C2C7ACDDD01130C /* [CP] Embed Pods Frameworks */,
+				0700E3529A35685374095C5A /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -655,6 +674,7 @@
 				8E0593422B4FD773001F8AFA /* EscapeTabbar.storyboard in Resources */,
 				8E0593342B4FD634001F8AFA /* Login.storyboard in Resources */,
 				8E05934A2B4FD932001F8AFA /* Favorite.storyboard in Resources */,
+				8E0F30BD2B5A60E700A3367E /* CompanyListTVC.xib in Resources */,
 				8E0593362B4FD643001F8AFA /* Home.storyboard in Resources */,
 				33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */,
 				33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */,
@@ -687,6 +707,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		0700E3529A35685374095C5A /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		0F1FF6DB8E3676323D51314E /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -765,6 +802,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		B29C3DD3D89BE46EB62ECA06 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		B7612716AFF4BEEB43F599B1 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -824,6 +878,7 @@
 				8E0593302B4EC56D001F8AFA /* PaddedTextField.swift in Sources */,
 				8E0593262B4EC56D001F8AFA /* CardCollectionViewDataSource.swift in Sources */,
 				8E05932D2B4EC56D001F8AFA /* CardTableViewDataSource.swift in Sources */,
+				8E0F30B82B57F17000A3367E /* Router+Search.swift in Sources */,
 				8E0593282B4EC56D001F8AFA /* BottomSheetContainerViewController.swift in Sources */,
 				8E05933A2B4FD6AD001F8AFA /* HomeBaseVC.swift in Sources */,
 				8E0593242B4EC56D001F8AFA /* CardCollectionViewSection.swift in Sources */,
@@ -840,6 +895,7 @@
 				8E0592FF2B4EC44D001F8AFA /* UIViewController+Addition.swift in Sources */,
 				8E0593062B4EC44D001F8AFA /* Common.swift in Sources */,
 				8E0592FE2B4EC44D001F8AFA /* UIImage+Addition.swift in Sources */,
+				8E0F30BC2B5A60E700A3367E /* CompanyListTVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

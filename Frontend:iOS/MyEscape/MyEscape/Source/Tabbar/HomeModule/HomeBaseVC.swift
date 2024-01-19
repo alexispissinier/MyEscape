@@ -9,6 +9,7 @@ import UIKit
 import Auth0
 class HomeBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -16,9 +17,18 @@ class HomeBaseVC: UIViewController {
         loadCards()
     }
     @IBAction func btnSearchPressed(_ sender: Any) {
-        
+        if LocationService.sharedInstance.isAskedForPermission() {
+//            if LocationService.sharedInstance.isPermissionAllowed() {
+//                
+//            }
+            self.tabBarController?.selectedIndex = 1
+        } else {
+            Router.showAskLocationPermissionPopup {
+                self.tabBarController?.selectedIndex = 1
+            }
+        }
     }
-//    let homeTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "homeTabNavigation")
+    
     @IBAction func btnProfileTapped(_ sender: Any) {
         logout()
     }

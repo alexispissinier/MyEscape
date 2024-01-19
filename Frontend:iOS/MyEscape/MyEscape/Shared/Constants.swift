@@ -13,7 +13,11 @@ enum Constants {
         static let endpoint = "search/repositories"
     }
     
+    enum LibraryKeys{
+        static let GoogleAPIKey = "AIzaSyCB78y5kktmDoxwNBcxY38QcXpDnq0CHy4"
+    }
 }
+
 enum UserDefaultsKeys: String {
     case isLoggedIn = "isEscapeLoggedIn"
     case loggedInUserId = "loggedInUserId"

@@ -12,6 +12,7 @@ target 'MyEscape' do
   pod 'SkeletonView'
   pod 'SwiftLint'
   pod 'Auth0', '~> 2.0'
+  pod 'GoogleMaps'
 
   target 'MyEscapeTests' do
     inherit! :search_paths

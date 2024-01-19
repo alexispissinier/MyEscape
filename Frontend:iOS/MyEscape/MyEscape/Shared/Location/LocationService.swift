@@ -12,10 +12,11 @@ import CoreLocation
 protocol LocationServiceDelegate {
     func tracingLocation(currentLocation: CLLocation)
     func tracingLocationDidFailWithError(error: NSError)
+    func updateLocationAuthorizationStatus(status: CLAuthorizationStatus)
 }
 class LocationService: NSObject, CLLocationManagerDelegate {
     
-    static var instance: LocationService = LocationService()
+    static var sharedInstance: LocationService = LocationService()
 
     var locationManager: CLLocationManager?
     var lastLocation: CLLocation?
@@ -29,16 +30,30 @@ class LocationService: NSObject, CLLocationManagerDelegate {
             return
         }
         
+        
+        
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest // The accuracy of the location data
+        locationManager.distanceFilter = 200 // The minimum distance (measured in meters) a device must move horizontally before an update event is generated.
+        locationManager.delegate = self
+    }
+    
+    func askForPermission() {
+        guard let locationManager = self.locationManager else {
+            return
+        }
         if locationManager.authorizationStatus == .notDetermined {
             // you have 2 choice
             // 1. requestAlwaysAuthorization
             // 2. requestWhenInUseAuthorization
             locationManager.requestWhenInUseAuthorization()
         }
-        
-        locationManager.desiredAccuracy = kCLLocationAccuracyBest // The accuracy of the location data
-        locationManager.distanceFilter = 200 // The minimum distance (measured in meters) a device must move horizontally before an update event is generated.
-        locationManager.delegate = self
+    }
+    
+    func isAskedForPermission() -> Bool {
+        return !(self.locationManager?.authorizationStatus == .notDetermined)
+    }
+    func isPermissionAllowed() -> Bool {
+        return (self.locationManager?.authorizationStatus == .authorizedAlways || self.locationManager?.authorizationStatus == .authorizedWhenInUse)
     }
     
     func startUpdatingLocation() {
@@ -88,5 +103,9 @@ class LocationService: NSObject, CLLocationManagerDelegate {
         }
         
         delegate.tracingLocationDidFailWithError(error: error)
+    }
+    
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        delegate?.updateLocationAuthorizationStatus(status: manager.authorizationStatus)
     }
 }
