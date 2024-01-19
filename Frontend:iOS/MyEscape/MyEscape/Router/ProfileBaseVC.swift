@@ -8,14 +8,14 @@
 import UIKit
 import Auth0
 import JWTDecode
-
+import CommonData
 class ProfileBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         loadCards()
-
+        getProfileData()
         // Do any additional setup after loading the view.
     }
     
@@ -59,11 +59,12 @@ class ProfileBaseVC: UIViewController {
         tableView.reloadCards(for: sections)
     }
     private func getProfileData(){
-        if let credentials = UserDefaults.standard.object(forKey: "AuthCreds") as? Credentials{
+        if let credentials = LocalStorage.cred{
             guard let jwt = try? decode(jwt: credentials.idToken),
                   let name = jwt["name"].string,
                   let picture = jwt["picture"].string else { return }
             print("Name: \(name)")
+            print(jwt)
             print("Picture URL: \(picture)")
         }
     }

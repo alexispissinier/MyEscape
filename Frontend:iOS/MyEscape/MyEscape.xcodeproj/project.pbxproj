@@ -40,6 +40,9 @@
 		3375BA602B5A5464009EEC04 /* SourceSansPro-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA542B5A5464009EEC04 /* SourceSansPro-Black.otf */; };
 		3375BA642B5A5943009EEC04 /* ProfileTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3375BA622B5A5943009EEC04 /* ProfileTVC.swift */; };
 		3375BA652B5A5943009EEC04 /* ProfileTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA632B5A5943009EEC04 /* ProfileTVC.xib */; };
+		3375BA6C2B5A7A2A009EEC04 /* CommonData in Frameworks */ = {isa = PBXBuildFile; productRef = 3375BA6B2B5A7A2A009EEC04 /* CommonData */; };
+		3375BA6F2B5A7AD2009EEC04 /* CommonData in Frameworks */ = {isa = PBXBuildFile; productRef = 3375BA6E2B5A7AD2009EEC04 /* CommonData */; };
+		3375BA722B5A7B05009EEC04 /* CommonData in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA712B5A7B05009EEC04 /* CommonData */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
 		33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33EE27002B50196400F6FF61 /* AddRoom.storyboard */; };
 		86520D0E642F31CBDB11B6AF /* Pods_MyEscape_MyEscapeUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7685A50C836B99F1F3BEE1CE /* Pods_MyEscape_MyEscapeUITests.framework */; };
@@ -152,6 +155,7 @@
 		3375BA542B5A5464009EEC04 /* SourceSansPro-Black.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-Black.otf"; sourceTree = "<group>"; };
 		3375BA622B5A5943009EEC04 /* ProfileTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTVC.swift; sourceTree = "<group>"; };
 		3375BA632B5A5943009EEC04 /* ProfileTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileTVC.xib; sourceTree = "<group>"; };
+		3375BA712B5A7B05009EEC04 /* CommonData */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = CommonData; sourceTree = "<group>"; };
 		33EE26FE2B50031500F6FF61 /* Auth0.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auth0.plist; sourceTree = "<group>"; };
 		33EE27002B50196400F6FF61 /* AddRoom.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = AddRoom.storyboard; sourceTree = "<group>"; };
 		602E04586898D313351DC9D7 /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -220,7 +224,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3375BA6F2B5A7AD2009EEC04 /* CommonData in Frameworks */,
 				93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */,
+				3375BA6C2B5A7A2A009EEC04 /* CommonData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,6 +310,7 @@
 		334AD70A2B4E6E3000C45F64 /* MyEscape */ = {
 			isa = PBXGroup;
 			children = (
+				3375BA702B5A7B05009EEC04 /* Packages */,
 				3375BA482B5A543D009EEC04 /* Font */,
 				8E0F30A42B5662BC00A3367E /* Localize */,
 				8E0593552B4FE10C001F8AFA /* Router */,
@@ -365,6 +372,14 @@
 			);
 			path = Cells;
 			sourceTree = "<group>";
+		};
+		3375BA702B5A7B05009EEC04 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3375BA712B5A7B05009EEC04 /* CommonData */,
+			);
+			path = Packages;
+			sourceTree = SOURCE_ROOT;
 		};
 		33EE26FD2B5002DD00F6FF61 /* Auth0 */ = {
 			isa = PBXGroup;
@@ -645,6 +660,10 @@
 			dependencies = (
 			);
 			name = MyEscape;
+			packageProductDependencies = (
+				3375BA6B2B5A7A2A009EEC04 /* CommonData */,
+				3375BA6E2B5A7AD2009EEC04 /* CommonData */,
+			);
 			productName = MyEscape;
 			productReference = 334AD7082B4E6E3000C45F64 /* MyEscape.app */;
 			productType = "com.apple.product-type.application";
@@ -722,6 +741,8 @@
 				fr,
 			);
 			mainGroup = 334AD6FF2B4E6E3000C45F64;
+			packageReferences = (
+			);
 			productRefGroup = 334AD7092B4E6E3000C45F64 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -765,6 +786,7 @@
 				3375BA582B5A5464009EEC04 /* SourceSansPro-ExtraLight.otf in Resources */,
 				3375BA5B2B5A5464009EEC04 /* SourceSansPro-Bold.otf in Resources */,
 				3331447A2B51428100450AC2 /* CategoryDetailCVC.xib in Resources */,
+				3375BA722B5A7B05009EEC04 /* CommonData in Resources */,
 				3331447C2B51428100450AC2 /* RoomDetailCVC.xib in Resources */,
 				334AD7152B4E6E3200C45F64 /* Assets.xcassets in Resources */,
 				3331447F2B51428100450AC2 /* CategoryCollectionTVC.xib in Resources */,
@@ -1332,6 +1354,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3375BA6B2B5A7A2A009EEC04 /* CommonData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CommonData;
+		};
+		3375BA6E2B5A7AD2009EEC04 /* CommonData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CommonData;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 334AD7002B4E6E3000C45F64 /* Project object */;
 }

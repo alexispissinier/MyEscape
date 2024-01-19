@@ -7,6 +7,7 @@
 
 import UIKit
 import Auth0
+import CommonData
 class LoginBaseVC: UIViewController {
 
     override func viewDidLoad() {
@@ -27,6 +28,8 @@ extension LoginBaseVC{
                     switch result {
                     case .success(let credentials):
                         UserDefaults.standard.setValue(true, forKey: "isLoggedIn")
+                        let userCred = UserCred.init(accessToken: credentials.accessToken, tokenType: credentials.tokenType, idToken: credentials.idToken,  refreshToken: credentials.refreshToken, expiresIn: credentials.expiresIn,  scope: credentials.scope, recoveryCode: credentials.recoveryCode)
+                        LocalStorage.updateUserCred(userCred)
                         Router.setInitialController()
                     case .failure(let error):
                         print("Failed with: \(error)")
