@@ -9,31 +9,21 @@ import UIKit
 
 extension UIFont {
     
-//    class func LarsseitRegular(ofSize size: CGFloat) -> UIFont {
-//        return UIFont(name: FontNames.LarsseitRegular, size: size)!
-//    }
-//    
-//    class func LarsseitMedium(ofSize size: CGFloat) -> UIFont {
-//        return UIFont(name: FontNames.LarsseitMedium, size: size)!
-//    }
-//    
-//    class func LarsseitBold(ofSize size: CGFloat) -> UIFont {
-//        return UIFont(name: FontNames.LarsseitBold, size: size)!
-//    }
+    class func SourceSansProRegular(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: FontNames.SourceSansProRegular, size: size)!
+    }
+    
+    class func SourceSansProMedium(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: FontNames.SourceSansProMedium, size: size)!
+    }
+    
+    class func SourceSansProBold(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: FontNames.SourceSansProBold, size: size)!
+    }
 }
 
 struct FontNames {
-//    static let helveticaBoldFont = "Larsseit-Bold"
-//    static let robotoRegularFont = "Larsseit"
-//    static let robotoMediumFont = "Larsseit-Medium"
-//    static let robotoSemiBold = "Larsseit-Bold"
-//    static let robotoMedium = "Larsseit-Medium"
-//    static let robotoBold = "Larsseit-Bold"
-//    static let helveticaRegular = "Larsseit"
-//    static let helveticaNeueMedium = "Larsseit-Medium"
-//    static let helveticaNeueBold = "Larsseit-ExtraBold"
-//    static let LarsseitRegular = "Larsseit"
-//    static let LarsseitMedium = "Larsseit-Medium"
-//    static let LarsseitBold = "Larsseit-Bold"
-//    static let LarsseitItalic = "Larsseit-Italic"
+    static let SourceSansProRegular = "SourceSansPro-Regular"
+    static let SourceSansProMedium = "SourceSansPro-Semibold"
+    static let SourceSansProBold = "SourceSansPro-Bold"
 }
