@@ -20,22 +20,9 @@ class HomeBaseVC: UIViewController {
     }
 //    let homeTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "homeTabNavigation")
     @IBAction func btnProfileTapped(_ sender: Any) {
-        logout()
+        Router.showProfileController()
     }
-    func logout() {
-        Auth0
-            .webAuth()
-            .clearSession { result in
-                switch result {
-                case .success:
-                    UserDefaults.standard.removeObject(forKey: "isLoggedIn")
-                    UserDefaults.standard.synchronize()
-                    Router.setInitialController()
-                case .failure(let error):
-                    print("Failed with: \(error)")
-                }
-            }
-    }
+    
     private func loadCards() {
         var sections = [CardTableViewSection]()
         
