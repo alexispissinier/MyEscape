@@ -35,6 +35,11 @@
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sampleProfilePic" translatesAutoresizingMaskIntoConstraints="NO" id="frg-dJ-h2o">
                                                     <rect key="frame" x="0.0" y="0.0" width="42" height="42"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                            <real key="value" value="21"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
                                                 </imageView>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="drf-eb-nvX">
                                                     <rect key="frame" x="0.0" y="0.0" width="42" height="42"/>
@@ -117,6 +122,8 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="imgSelf" destination="frg-dJ-h2o" id="V1B-s9-G1p"/>
+                        <outlet property="lblHeader" destination="cvq-ZL-ksJ" id="AQO-X3-UNv"/>
                         <outlet property="tableView" destination="PGW-mB-Clc" id="8cY-me-DCn"/>
                     </connections>
                 </viewController>
@@ -126,7 +133,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="sampleProfilePic" width="41" height="42"/>
+        <image name="sampleProfilePic" width="288" height="288"/>
         <namedColor name="Text2C3A4BColor">
             <color red="0.17254901960784313" green="0.22745098039215686" blue="0.29411764705882354" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

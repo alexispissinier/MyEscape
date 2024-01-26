@@ -7,16 +7,37 @@
 
 import UIKit
 import Auth0
-import JWTDecode
-import CommonData
+import Kingfisher
 class HomeBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
-    
+    @IBOutlet private weak var lblHeader: UILabel!
+    @IBOutlet private weak var imgSelf: UIImageView!
+    private var viewModel: HomeBaseViewModelProtocol!
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
         loadCards()
+        self.setDependency()
+        self.viewModel.getProfileData()
+        self.bind()
+    }
+    func setDependency() {
+        self.viewModel = HomeBaseViewModel.init()
+    }
+    func bind() {
+        viewModel.profileFetchSuccess.bind { [weak self] status in
+            guard status else { return }
+            self?.setData()
+        }
+    }
+    private func setData(){
+        var strHeader = "Greeting"~
+        strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "John")!")
+        self.lblHeader.text = strHeader
+        self.imgSelf.kf.setImage(with: URL(string: self.viewModel.userProfile?.image ?? ""))
+
     }
     @IBAction func btnSearchPressed(_ sender: Any) {
         if LocationService.sharedInstance.isAskedForPermission() {
@@ -32,15 +53,9 @@ class HomeBaseVC: UIViewController {
     }
     
     @IBAction func btnProfileTapped(_ sender: Any) {
-        Router.showProfileController()
+        Router.showProfileController(user: UserProfile(fullName: self.viewModel.userProfile?.fullName ?? "Kshitij Gautam", email: self.viewModel.userProfile?.email ?? "kshitij.encode@gmail.com", image: self.viewModel.userProfile?.image ?? ""))
     }
-    private func getProfileData(){
-        if let credentials = LocalStorage.cred{
-            guard let jwt = try? decode(jwt: credentials.idToken),
-                  let name = jwt["name"].string,
-                  let picture = jwt["picture"].string else { return }
-        }
-    }
+   
     private func loadCards() {
         var sections = [CardTableViewSection]()
         

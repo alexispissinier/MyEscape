@@ -7,8 +7,9 @@
 
 import Foundation
 extension Router {
-    static func showProfileController() {
+    static func showProfileController(user: UserProfile?) {
         let controller: ProfileBaseVC = .create(with: .profile)
+        controller.setDependency(viewModel: ProfileViewModel(userImage: user?.image, name: user?.fullName, email: user?.email))
         pushController(controller)
     }
 }

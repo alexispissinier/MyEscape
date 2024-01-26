@@ -26,6 +26,8 @@
 		334AD7232B4E6E3200C45F64 /* MyEscapeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD7222B4E6E3200C45F64 /* MyEscapeTests.swift */; };
 		334AD72D2B4E6E3200C45F64 /* MyEscapeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD72C2B4E6E3200C45F64 /* MyEscapeUITests.swift */; };
 		334AD72F2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD72E2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift */; };
+		33533F672B63AFDD00C05DAC /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */; };
+		33533F692B63B4B400C05DAC /* HomeBaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */; };
 		336F9A3B2B60E6E800188D03 /* UserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336F9A3A2B60E6E800188D03 /* UserModel.swift */; };
 		3375BA552B5A5464009EEC04 /* SourceSansPro-BoldIt.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA492B5A5463009EEC04 /* SourceSansPro-BoldIt.otf */; };
 		3375BA562B5A5464009EEC04 /* SourceSansPro-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA4A2B5A5463009EEC04 /* SourceSansPro-Regular.otf */; };
@@ -171,6 +173,8 @@
 		334AD7282B4E6E3200C45F64 /* MyEscapeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyEscapeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		334AD72C2B4E6E3200C45F64 /* MyEscapeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyEscapeUITests.swift; sourceTree = "<group>"; };
 		334AD72E2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyEscapeUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeBaseViewModel.swift; sourceTree = "<group>"; };
 		336F9A3A2B60E6E800188D03 /* UserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserModel.swift; path = Packages/UserModel.swift; sourceTree = SOURCE_ROOT; };
 		3375BA492B5A5463009EEC04 /* SourceSansPro-BoldIt.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-BoldIt.otf"; sourceTree = "<group>"; };
 		3375BA4A2B5A5463009EEC04 /* SourceSansPro-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-Regular.otf"; sourceTree = "<group>"; };
@@ -611,6 +615,7 @@
 			children = (
 				3331446E2B51428100450AC2 /* Cell */,
 				8E0593392B4FD6AD001F8AFA /* HomeBaseVC.swift */,
+				33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */,
 			);
 			path = HomeModule;
 			sourceTree = "<group>";
@@ -647,6 +652,7 @@
 			children = (
 				3375BA612B5A5896009EEC04 /* Cells */,
 				330698192B5902AC0083E353 /* ProfileBaseVC.swift */,
+				33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */,
 			);
 			path = ProfileModule;
 			sourceTree = "<group>";
@@ -1094,6 +1100,7 @@
 				8E0592FC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift in Sources */,
 				8E05934E2B4FD97D001F8AFA /* StatisticVC.swift in Sources */,
 				8E05932B2B4EC56D001F8AFA /* PlaceholderTextView.swift in Sources */,
+				33533F692B63B4B400C05DAC /* HomeBaseViewModel.swift in Sources */,
 				8E0593252B4EC56D001F8AFA /* CardCollectionView.swift in Sources */,
 				8E0593002B4EC44D001F8AFA /* Utility.swift in Sources */,
 				8E05930A2B4EC44D001F8AFA /* UIButton+addition.swift in Sources */,
@@ -1101,6 +1108,7 @@
 				8E0593052B4EC44D001F8AFA /* UITextView+Addition.swift in Sources */,
 				8EFDA97A2B62644100C2159C /* RoomProgressTVC.swift in Sources */,
 				8E0592FD2B4EC44D001F8AFA /* UICollectionView+Additions.swift in Sources */,
+				33533F672B63AFDD00C05DAC /* ProfileViewModel.swift in Sources */,
 				8E0592FB2B4EC44D001F8AFA /* UITableView.swift in Sources */,
 				8E05932E2B4EC56D001F8AFA /* CardTableView.swift in Sources */,
 				8E0593272B4EC56D001F8AFA /* EventNavigationView.swift in Sources */,

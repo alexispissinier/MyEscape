@@ -7,15 +7,20 @@
 
 import UIKit
 import Auth0
-
+import Kingfisher
 class ProfileBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     @IBOutlet private weak var imgUser: UIImageView!
     @IBOutlet private weak var lblName: UILabel!
     @IBOutlet private weak var lblEmail: UILabel!
-
+    private var viewModel: ProfileViewModelProtocol!
+    
+    func setDependency(viewModel: ProfileViewModelProtocol) {
+        self.viewModel = viewModel
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
+        setData()
         loadCards()
         // Do any additional setup after loading the view.
     }
@@ -58,6 +63,21 @@ class ProfileBaseVC: UIViewController {
         
         
         tableView.reloadCards(for: sections)
+    }
+    private func setData(){
+        let attrString1 = NSMutableAttributedString()
+        let attrsReg = [NSAttributedString.Key.font: UIFont.SourceSansProRegular(ofSize: 16.0), NSAttributedString.Key.foregroundColor: UIColor.lightGray]
+        let attrsBold = [NSAttributedString.Key.font: UIFont.SourceSansProBold(ofSize: 16.0), NSAttributedString.Key.foregroundColor: UIColor.darkGray]
+        attrString1.append(NSMutableAttributedString(string: "Name: ", attributes:attrsReg as [NSAttributedString.Key : Any]))
+        attrString1.append(NSMutableAttributedString(string: self.viewModel.userName, attributes:attrsBold as [NSAttributedString.Key : Any]))
+        self.lblName.attributedText = attrString1
+        
+        let attrString2 = NSMutableAttributedString()
+        attrString2.append(NSMutableAttributedString(string: "Email: ", attributes:attrsReg as [NSAttributedString.Key : Any]))
+        attrString2.append(NSMutableAttributedString(string: viewModel.email, attributes:attrsBold as [NSAttributedString.Key : Any]))
+        self.lblEmail.attributedText = attrString2
+        
+        self.imgUser.kf.setImage(with: URL(string: self.viewModel.image))
     }
 }
 extension ProfileBaseVC{
