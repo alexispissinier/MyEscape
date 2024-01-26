@@ -7,6 +7,8 @@
 
 import UIKit
 import Auth0
+import JWTDecode
+import CommonData
 class HomeBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     
@@ -32,7 +34,13 @@ class HomeBaseVC: UIViewController {
     @IBAction func btnProfileTapped(_ sender: Any) {
         Router.showProfileController()
     }
-    
+    private func getProfileData(){
+        if let credentials = LocalStorage.cred{
+            guard let jwt = try? decode(jwt: credentials.idToken),
+                  let name = jwt["name"].string,
+                  let picture = jwt["picture"].string else { return }
+        }
+    }
     private func loadCards() {
         var sections = [CardTableViewSection]()
         

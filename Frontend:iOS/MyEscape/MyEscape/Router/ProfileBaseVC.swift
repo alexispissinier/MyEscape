@@ -7,15 +7,16 @@
 
 import UIKit
 import Auth0
-import JWTDecode
-import CommonData
+
 class ProfileBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
+    @IBOutlet private weak var imgUser: UIImageView!
+    @IBOutlet private weak var lblName: UILabel!
+    @IBOutlet private weak var lblEmail: UILabel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         loadCards()
-        getProfileData()
         // Do any additional setup after loading the view.
     }
     
@@ -41,7 +42,7 @@ class ProfileBaseVC: UIViewController {
                 title: "Terms"~,
                 img: "legal",
                 selectRowTapped: { [weak self] in
-                    
+                    self?.openTerms()
                 })
         ))
         
@@ -51,26 +52,16 @@ class ProfileBaseVC: UIViewController {
                 title: "ContactUs"~,
                 img: "contact",
                 selectRowTapped: { [weak self] in
-                    
+                    self?.openContactUs()
                 })
         ))
         
         
         tableView.reloadCards(for: sections)
     }
-    private func getProfileData(){
-        if let credentials = LocalStorage.cred{
-            guard let jwt = try? decode(jwt: credentials.idToken),
-                  let name = jwt["name"].string,
-                  let picture = jwt["picture"].string else { return }
-            print("Name: \(name)")
-            print(jwt)
-            print("Picture URL: \(picture)")
-        }
-    }
 }
 extension ProfileBaseVC{
-    func logout() {
+    private func logout() {
         Auth0
             .webAuth()
             .clearSession { result in
@@ -83,5 +74,22 @@ extension ProfileBaseVC{
                     print("Failed with: \(error)")
                 }
             }
+    }
+    private func openTerms(){
+        if let url = URL(string: "https://www.myescapegame.fr") {
+            if UIApplication.shared.canOpenURL(url) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+        }
+    }
+    private func openContactUs(){
+        let email = "foo@bar.com"
+        if let url = URL(string: "mailto:\(email)") {
+          if #available(iOS 10.0, *) {
+            UIApplication.shared.open(url)
+          } else {
+            UIApplication.shared.openURL(url)
+          }
+        }
     }
 }
