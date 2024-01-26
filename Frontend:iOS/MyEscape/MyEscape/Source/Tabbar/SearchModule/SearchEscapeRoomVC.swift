@@ -85,7 +85,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -93,7 +93,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -101,7 +101,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -109,7 +109,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -117,7 +117,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -125,7 +125,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -133,7 +133,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         sections.append(CardTableViewSection(
@@ -141,7 +141,7 @@ extension SearchEscapeRoomVC{
             item: CompanyListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    
+                    Router.showCompanyDetail()
                 })
         ))
         

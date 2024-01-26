@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="RoomTagsCVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="94" height="27"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="94" height="27"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sUa-w0-qaG">
+                        <rect key="frame" x="0.0" y="0.0" width="94" height="27"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Difficile" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CAf-N7-bsJ">
+                                <rect key="frame" x="10" y="5" width="74" height="17"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" name="AppRedColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="CAf-N7-bsJ" secondAttribute="bottom" constant="5" id="EhU-jm-Njz"/>
+                            <constraint firstItem="CAf-N7-bsJ" firstAttribute="leading" secondItem="sUa-w0-qaG" secondAttribute="leading" constant="10" id="O8C-vd-FJ0"/>
+                            <constraint firstItem="CAf-N7-bsJ" firstAttribute="top" secondItem="sUa-w0-qaG" secondAttribute="top" constant="5" id="PA5-E2-rG3"/>
+                            <constraint firstAttribute="trailing" secondItem="CAf-N7-bsJ" secondAttribute="trailing" constant="10" id="pog-1W-F08"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                <real key="value" value="6"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="sUa-w0-qaG" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="0Cz-mI-pRg"/>
+                <constraint firstItem="sUa-w0-qaG" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="E5y-EF-taP"/>
+                <constraint firstItem="sUa-w0-qaG" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="IEQ-Xx-6UX"/>
+                <constraint firstAttribute="bottom" secondItem="sUa-w0-qaG" secondAttribute="bottom" id="bK9-Ce-HvA"/>
+                <constraint firstAttribute="trailing" secondItem="sUa-w0-qaG" secondAttribute="trailing" id="jhL-g2-mdy"/>
+                <constraint firstItem="sUa-w0-qaG" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="qHx-sJ-D70"/>
+            </constraints>
+            <size key="customSize" width="167" height="55"/>
+            <connections>
+                <outlet property="lblTag" destination="CAf-N7-bsJ" id="XU7-9l-YRO"/>
+                <outlet property="vwBg" destination="sUa-w0-qaG" id="HUE-Wa-S67"/>
+            </connections>
+            <point key="canvasLocation" x="135.1145038167939" y="-30.633802816901412"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

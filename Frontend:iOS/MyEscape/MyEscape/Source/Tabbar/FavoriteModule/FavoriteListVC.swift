@@ -8,11 +8,13 @@
 import UIKit
 
 class FavoriteListVC: UIViewController {
-
+    @IBOutlet private weak var tableView: CardTableView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        self.loadCards()
     }
     
 
@@ -26,4 +28,76 @@ class FavoriteListVC: UIViewController {
     }
     */
 
+}
+extension FavoriteListVC{
+    private func loadCards() {
+        var sections = [CardTableViewSection]()
+        
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        sections.append(CardTableViewSection(
+            CompanyListTVC.self,
+            item: CompanyListTVC.UiModel(
+                title: "Proche de moi",
+                selectRowTapped: { [weak self] in
+                    Router.showCompanyDetail()
+                })
+        ))
+        
+        tableView.reloadCards(for: sections)
+    }
 }

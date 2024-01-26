@@ -16,6 +16,8 @@ enum Storyboard: String {
     case statistics = "Statistics"
     case favorite = "Favorite"
     case profile = "Profile"
+    case company = "Company"
+//    case profile = "Profile"
     
     var storyboard: UIStoryboard {
         UIStoryboard(name: self.rawValue, bundle: nil)

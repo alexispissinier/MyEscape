@@ -8,7 +8,14 @@
 import UIKit
 
 class CompanyListTVC: UITableViewCell, CardTableViewCell {
-
+    @IBOutlet weak var imgMain: UIImageView!
+    @IBOutlet weak var lblTitle: UILabel!
+    @IBOutlet weak var lblCompany: UILabel!
+    @IBOutlet weak var lblTheme: UILabel!
+    @IBOutlet weak var lblDifficult: UILabel!
+    @IBOutlet weak var lblDistance: UILabel!
+    var selectRowTapped: (() -> Void)?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -23,7 +30,10 @@ class CompanyListTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? CompanyListTVC.UiModel else { return }
         
-        
+        self.selectRowTapped = uiModel.selectRowTapped
+    }
+    @IBAction func rowSelected(_ sender: UIButton) {
+        self.selectRowTapped?()
     }
 }
 extension CompanyListTVC {
