@@ -2,13 +2,14 @@
 //  RoomReserveTVC.swift
 //  MyEscape
 //
-//  Created by Sandeep Singh on 25/01/24.
+//  Created by Kshitij on 25/01/24.
 //
 
 import UIKit
 
-class RoomReserveTVC: UITableViewCell {
-
+class RoomReserveTVC: UITableViewCell, CardTableViewCell {
+    var tappedOnReserve: (() -> Void)?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -20,4 +21,15 @@ class RoomReserveTVC: UITableViewCell {
         // Configure the view for the selected state
     }
     
+    func setup(with model: Any?) {
+        guard let uiModel = model as? RoomReserveTVC.UiModel else { return }
+        self.tappedOnReserve = uiModel.tappedOnReserve
+    }
+    
 }
+extension RoomReserveTVC {
+    struct UiModel {
+        var tappedOnReserve: (() -> Void)?
+    }
+}
+

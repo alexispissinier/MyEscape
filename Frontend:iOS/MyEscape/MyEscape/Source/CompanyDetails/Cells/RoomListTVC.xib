@@ -1,21 +1,180 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13142" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12042"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Regular.otf">
+            <string>SourceSansPro-Regular</string>
+        </array>
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="RoomListTVC" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="RoomListTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="486" height="108"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                <rect key="frame" x="0.0" y="0.0" width="486" height="108"/>
                 <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MT4-em-hIS">
+                        <rect key="frame" x="0.0" y="0.0" width="486" height="108"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Dtv-F0-4Jj">
+                                <rect key="frame" x="122" y="10" width="244" height="88"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Pandore &amp; Associés" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="muE-Cv-33I">
+                                        <rect key="frame" x="0.0" y="0.0" width="244" height="48"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Theme" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RXj-Rt-ads">
+                                        <rect key="frame" x="0.0" y="54" width="244" height="14"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
+                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Difficulté" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a3c-0n-Dyb">
+                                        <rect key="frame" x="0.0" y="74" width="244" height="14"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
+                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="prC-8J-S3Q">
+                                <rect key="frame" x="24" y="10" width="88" height="88"/>
+                                <color key="backgroundColor" red="0.91764705879999997" green="0.32156862749999998" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="prC-8J-S3Q" secondAttribute="height" id="HPR-MJ-bTg"/>
+                                    <constraint firstAttribute="height" constant="88" id="aIe-Wl-oza"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                        <real key="value" value="8"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0.4 km" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t52-Rw-Vi4">
+                                <rect key="frame" x="372" y="52" width="90" height="14"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
+                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aHw-vj-BT4">
+                                <rect key="frame" x="372" y="30" width="90" height="24"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JDP-yb-7qQ" customClass="CosmosView" customModule="Cosmos">
+                                        <rect key="frame" x="0.0" y="4" width="90" height="20"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="90" id="Aid-yZ-rsn"/>
+                                            <constraint firstAttribute="height" constant="20" id="KjJ-FB-PjY"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="filledColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="emptyColor">
+                                                <color key="value" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="filledBorderColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="emptyBorderColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="starMargin">
+                                                <real key="value" value="2"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="fillMode">
+                                                <integer key="value" value="2"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="starSize">
+                                                <real key="value" value="16"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="JDP-yb-7qQ" firstAttribute="leading" secondItem="aHw-vj-BT4" secondAttribute="leading" id="6XI-hm-e86"/>
+                                    <constraint firstAttribute="trailing" secondItem="JDP-yb-7qQ" secondAttribute="trailing" id="DYU-db-6s2"/>
+                                    <constraint firstAttribute="height" constant="24" id="Ij8-lU-3u7"/>
+                                    <constraint firstAttribute="width" constant="90" id="a21-bH-MVP"/>
+                                    <constraint firstItem="JDP-yb-7qQ" firstAttribute="centerY" secondItem="aHw-vj-BT4" secondAttribute="centerY" constant="2" id="svw-Mt-mL6"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="U1l-ff-DnT">
+                                <rect key="frame" x="0.0" y="0.0" width="486" height="108"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <connections>
+                                    <action selector="selectRowTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="svm-Bd-ebW"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="0.10000000000000001" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="Dtv-F0-4Jj" secondAttribute="bottom" priority="999" constant="10" id="5Pt-kb-mjZ"/>
+                            <constraint firstAttribute="trailing" secondItem="Dtv-F0-4Jj" secondAttribute="trailing" constant="120" id="AhU-UU-clf"/>
+                            <constraint firstItem="t52-Rw-Vi4" firstAttribute="centerX" secondItem="aHw-vj-BT4" secondAttribute="centerX" id="CDb-Pd-tvO"/>
+                            <constraint firstItem="U1l-ff-DnT" firstAttribute="leading" secondItem="MT4-em-hIS" secondAttribute="leading" id="Co2-uP-axd"/>
+                            <constraint firstItem="Dtv-F0-4Jj" firstAttribute="leading" secondItem="prC-8J-S3Q" secondAttribute="trailing" constant="10" id="H9S-T2-ZhD"/>
+                            <constraint firstItem="t52-Rw-Vi4" firstAttribute="trailing" secondItem="aHw-vj-BT4" secondAttribute="trailing" id="Hhe-8t-aTk"/>
+                            <constraint firstItem="prC-8J-S3Q" firstAttribute="leading" secondItem="MT4-em-hIS" secondAttribute="leading" constant="24" id="KED-ab-aD5"/>
+                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="prC-8J-S3Q" secondAttribute="bottom" constant="10" id="KuE-Ce-ito"/>
+                            <constraint firstAttribute="trailing" secondItem="U1l-ff-DnT" secondAttribute="trailing" id="Pab-M6-5Uu"/>
+                            <constraint firstItem="U1l-ff-DnT" firstAttribute="top" secondItem="MT4-em-hIS" secondAttribute="top" id="Qkl-Mo-FcP"/>
+                            <constraint firstItem="Dtv-F0-4Jj" firstAttribute="top" secondItem="MT4-em-hIS" secondAttribute="top" constant="10" id="Une-Cq-ocQ"/>
+                            <constraint firstItem="aHw-vj-BT4" firstAttribute="top" secondItem="MT4-em-hIS" secondAttribute="top" constant="30" id="WZd-Id-LTJ"/>
+                            <constraint firstItem="t52-Rw-Vi4" firstAttribute="top" secondItem="aHw-vj-BT4" secondAttribute="bottom" constant="-2" id="YvR-E6-d5p"/>
+                            <constraint firstItem="t52-Rw-Vi4" firstAttribute="leading" secondItem="aHw-vj-BT4" secondAttribute="leading" id="ilt-wr-MnW"/>
+                            <constraint firstAttribute="bottom" secondItem="U1l-ff-DnT" secondAttribute="bottom" id="isU-8W-M7S"/>
+                            <constraint firstItem="prC-8J-S3Q" firstAttribute="top" secondItem="MT4-em-hIS" secondAttribute="top" constant="10" id="qWF-I6-Plb"/>
+                            <constraint firstAttribute="trailing" secondItem="aHw-vj-BT4" secondAttribute="trailing" constant="24" id="wc2-OB-g7q"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="MT4-em-hIS" secondAttribute="trailing" id="0XV-nG-V0H"/>
+                    <constraint firstAttribute="bottom" secondItem="MT4-em-hIS" secondAttribute="bottom" id="BW3-1x-hdQ"/>
+                    <constraint firstItem="MT4-em-hIS" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="RFc-aa-NX2"/>
+                    <constraint firstItem="MT4-em-hIS" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="c0F-gZ-pPx"/>
+                </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="imgMain" destination="prC-8J-S3Q" id="gku-xR-9Vo"/>
+                <outlet property="lblDifficult" destination="a3c-0n-Dyb" id="RKe-qw-iQe"/>
+                <outlet property="lblDistance" destination="t52-Rw-Vi4" id="YH9-rJ-Hvp"/>
+                <outlet property="lblTheme" destination="RXj-Rt-ads" id="kne-T6-p7f"/>
+                <outlet property="lblTitle" destination="muE-Cv-33I" id="hH7-2i-ciS"/>
+            </connections>
+            <point key="canvasLocation" x="-50" y="-32"/>
         </tableViewCell>
     </objects>
+    <designables>
+        <designable name="JDP-yb-7qQ">
+            <size key="intrinsicContentSize" width="88" height="16"/>
+        </designable>
+    </designables>
+    <resources>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

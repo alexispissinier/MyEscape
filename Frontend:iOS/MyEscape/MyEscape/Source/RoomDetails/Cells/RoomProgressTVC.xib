@@ -1,21 +1,85 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13142" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12042"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="RoomProgressTVC" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="42" id="KGk-i7-Jjw" customClass="RoomProgressTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="42"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                <rect key="frame" x="0.0" y="0.0" width="320" height="42"/>
                 <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="B8D-dZ-jpR">
+                        <rect key="frame" x="24" y="0.0" width="272" height="42"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fouille" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="46n-2v-jn6">
+                                <rect key="frame" x="0.0" y="5" width="272" height="17.666666666666668"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
+                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="maQ-T7-3zr">
+                                <rect key="frame" x="0.0" y="33" width="222" height="4"/>
+                                <color key="tintColor" name="AppRedColor"/>
+                            </progressView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lhy-62-2HN">
+                                <rect key="frame" x="253" y="26.333333333333329" width="19" height="17.666666666666671"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
+                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="maQ-T7-3zr" firstAttribute="leading" secondItem="B8D-dZ-jpR" secondAttribute="leading" id="Dzu-uX-gwi"/>
+                            <constraint firstItem="46n-2v-jn6" firstAttribute="top" secondItem="B8D-dZ-jpR" secondAttribute="top" constant="5" id="Ll6-df-M3U"/>
+                            <constraint firstAttribute="trailing" secondItem="maQ-T7-3zr" secondAttribute="trailing" constant="50" id="NiK-oz-nWd"/>
+                            <constraint firstItem="maQ-T7-3zr" firstAttribute="top" secondItem="46n-2v-jn6" secondAttribute="bottom" constant="10.33" id="a5L-X4-wKL"/>
+                            <constraint firstAttribute="bottom" secondItem="maQ-T7-3zr" secondAttribute="bottom" constant="5" id="bph-ac-xUc"/>
+                            <constraint firstAttribute="trailing" secondItem="lhy-62-2HN" secondAttribute="trailing" id="eNH-mF-2hF"/>
+                            <constraint firstAttribute="trailing" secondItem="46n-2v-jn6" secondAttribute="trailing" id="eTr-5y-Fxs"/>
+                            <constraint firstItem="46n-2v-jn6" firstAttribute="leading" secondItem="B8D-dZ-jpR" secondAttribute="leading" id="igx-oN-pKV"/>
+                            <constraint firstItem="lhy-62-2HN" firstAttribute="centerY" secondItem="maQ-T7-3zr" secondAttribute="centerY" id="qCa-tQ-Mz4"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="B8D-dZ-jpR" secondAttribute="bottom" id="2ch-sm-DNc"/>
+                    <constraint firstAttribute="trailing" secondItem="B8D-dZ-jpR" secondAttribute="trailing" constant="24" id="KjL-iR-2zr"/>
+                    <constraint firstItem="B8D-dZ-jpR" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="MOt-TM-eu0"/>
+                    <constraint firstItem="B8D-dZ-jpR" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="i3f-Lt-xSv"/>
+                </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="lblProgressTitle" destination="46n-2v-jn6" id="weS-0X-8jV"/>
+                <outlet property="lblProgressValue" destination="lhy-62-2HN" id="AZ9-xX-crm"/>
+                <outlet property="progressVw" destination="maQ-T7-3zr" id="cRc-Dm-utP"/>
+            </connections>
+            <point key="canvasLocation" x="-166.41221374045801" y="-33.098591549295776"/>
         </tableViewCell>
     </objects>
+    <resources>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

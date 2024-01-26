@@ -2,7 +2,7 @@
 //  CompanyDetailTopTVC.swift
 //  MyEscape
 //
-//  Created by Sandeep Singh on 24/01/24.
+//  Created by Kshitij on 24/01/24.
 //
 
 import UIKit
@@ -20,4 +20,16 @@ class CompanyDetailTopTVC: UITableViewCell {
         // Configure the view for the selected state
     }
     
+    func setup(with model: Any?) {
+        guard let uiModel = model as? CompanyDetailTopTVC.UiModel else { return }
+        
+        
+    }
 }
+extension CompanyDetailTopTVC {
+    struct UiModel {
+        let title: String?
+        var selectRowTapped: (() -> Void)?
+    }
+}
+

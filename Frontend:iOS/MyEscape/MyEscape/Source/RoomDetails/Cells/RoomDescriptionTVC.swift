@@ -2,13 +2,15 @@
 //  RoomDescriptionTVC.swift
 //  MyEscape
 //
-//  Created by Sandeep Singh on 25/01/24.
+//  Created by Kshitij on 25/01/24.
 //
 
 import UIKit
 
-class RoomDescriptionTVC: UITableViewCell {
-
+class RoomDescriptionTVC: UITableViewCell, CardTableViewCell {
+    @IBOutlet weak var lblCaption: UILabel!
+    @IBOutlet weak var lblTitle: UILabel!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -20,4 +22,17 @@ class RoomDescriptionTVC: UITableViewCell {
         // Configure the view for the selected state
     }
     
+    func setup(with model: Any?) {
+        guard let uiModel = model as? RoomDescriptionTVC.UiModel else { return }
+        self.lblTitle.text = uiModel.title ?? ""
+        self.lblCaption.text = uiModel.detail ?? ""
+    }
+    
+}
+extension RoomDescriptionTVC {
+    struct UiModel {
+        var title: String?
+        var detail: String?
+        var onExpandTapped: (() -> Void)?
+    }
 }

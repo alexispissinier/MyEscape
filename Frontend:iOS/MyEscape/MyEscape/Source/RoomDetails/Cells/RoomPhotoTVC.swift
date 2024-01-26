@@ -2,13 +2,16 @@
 //  RoomPhotoTVC.swift
 //  MyEscape
 //
-//  Created by Sandeep Singh on 25/01/24.
+//  Created by Kshitij on 25/01/24.
 //
 
 import UIKit
 
-class RoomPhotoTVC: UITableViewCell {
-
+class RoomPhotoTVC: UITableViewCell, CardTableViewCell {
+    @IBOutlet weak var lblTheme: UILabel!
+    @IBOutlet weak var lblDifficulty: UILabel!
+    @IBOutlet weak var imgMain: UIImageView!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -20,4 +23,18 @@ class RoomPhotoTVC: UITableViewCell {
         // Configure the view for the selected state
     }
     
+    func setup(with model: Any?) {
+        guard let uiModel = model as? RoomPhotoTVC.UiModel else { return }
+        self.lblTheme.text = uiModel.arrTheme?.joined(separator: " | ")
+        self.lblDifficulty.text = uiModel.difficulty ?? ""
+        self.imgMain.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
+    }
+    
+}
+extension RoomPhotoTVC {
+    struct UiModel {
+        let arrTheme: [String]?
+        let difficulty: String?
+        let imgUrl: String?
+    }
 }
