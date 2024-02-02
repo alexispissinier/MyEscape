@@ -75,6 +75,14 @@ class EscapeTabbarVC: UITabBarController {
 }
 
 extension EscapeTabbarVC: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        if viewController.restorationIdentifier == "addRoom" {
+            Router.addEscapeRoom()
+            return false
+        } else {
+            return true
+        }
+    }
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
 //        addTabbarIndicatorView(index: selectedIndex)
     }
