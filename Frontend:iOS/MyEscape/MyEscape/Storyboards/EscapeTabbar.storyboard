@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Nz9-gJ-L14">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Nz9-gJ-L14">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -161,7 +161,7 @@
         <!-- -->
         <scene sceneID="K1p-tf-Ks0">
             <objects>
-                <navigationController storyboardIdentifier="addTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="t9L-xg-Vu9" sceneMemberID="viewController">
+                <navigationController restorationIdentifier="addRoom" storyboardIdentifier="addTabNavigation" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="t9L-xg-Vu9" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title=" " image="tabAddIcon" id="Whx-J7-f1q"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="91q-O6-f8V">
@@ -178,7 +178,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="tabAddIcon" width="74" height="75"/>
+        <image name="tabAddIcon" width="90" height="90"/>
         <image name="tabFavIcon" width="28" height="28"/>
         <image name="tabHomeIcon" width="29" height="29"/>
         <image name="tabSearchIcon" width="29" height="29"/>

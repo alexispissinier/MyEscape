@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Regular.otf">
+            <string>SourceSansPro-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="MailTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="24"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="24"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6yZ-ID-Szl">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="24"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="top" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="msgIcon" translatesAutoresizingMaskIntoConstraints="NO" id="vXu-ic-5j9">
+                                <rect key="frame" x="24" y="5" width="14" height="11"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="14" id="tab-LS-iw0"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="39 Rue de Palestro, 75002 Paris" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pio-55-pYU">
+                                <rect key="frame" x="43" y="5" width="253" height="14"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
+                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bfU-CB-V94">
+                                <rect key="frame" x="0.0" y="0.0" width="320" height="24"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <connections>
+                                    <action selector="btnMailClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="Bf7-v7-iEH"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="bfU-CB-V94" firstAttribute="top" secondItem="6yZ-ID-Szl" secondAttribute="top" id="9Ph-89-hhp"/>
+                            <constraint firstAttribute="height" constant="24" id="Bym-r8-Jdf"/>
+                            <constraint firstAttribute="trailing" secondItem="Pio-55-pYU" secondAttribute="trailing" constant="24" id="C5d-Cv-gAk"/>
+                            <constraint firstAttribute="bottom" secondItem="Pio-55-pYU" secondAttribute="bottom" constant="5" id="Vgk-J9-hA1"/>
+                            <constraint firstItem="bfU-CB-V94" firstAttribute="leading" secondItem="6yZ-ID-Szl" secondAttribute="leading" id="XWJ-d3-jO7"/>
+                            <constraint firstItem="vXu-ic-5j9" firstAttribute="leading" secondItem="6yZ-ID-Szl" secondAttribute="leading" constant="24" id="do3-t5-NUu"/>
+                            <constraint firstItem="vXu-ic-5j9" firstAttribute="top" secondItem="Pio-55-pYU" secondAttribute="top" id="kIy-7b-gUI"/>
+                            <constraint firstAttribute="trailing" secondItem="bfU-CB-V94" secondAttribute="trailing" id="qkg-lE-7ZE"/>
+                            <constraint firstItem="Pio-55-pYU" firstAttribute="top" secondItem="6yZ-ID-Szl" secondAttribute="top" constant="5" id="tZA-pO-CrT"/>
+                            <constraint firstItem="Pio-55-pYU" firstAttribute="leading" secondItem="vXu-ic-5j9" secondAttribute="trailing" constant="5" id="wtu-Hj-Lj5"/>
+                            <constraint firstAttribute="bottom" secondItem="bfU-CB-V94" secondAttribute="bottom" id="yfp-Z1-yL6"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="6yZ-ID-Szl" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="7kl-Zb-hYL"/>
+                    <constraint firstAttribute="trailing" secondItem="6yZ-ID-Szl" secondAttribute="trailing" id="8XE-HS-3xh"/>
+                    <constraint firstAttribute="bottom" secondItem="6yZ-ID-Szl" secondAttribute="bottom" id="HlG-PZ-OVr"/>
+                    <constraint firstItem="6yZ-ID-Szl" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="J8P-7b-nQm"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="lblMail" destination="Pio-55-pYU" id="uyn-Jg-Rt9"/>
+            </connections>
+            <point key="canvasLocation" x="132" y="-32"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="msgIcon" width="14" height="11"/>
+    </resources>
+</document>

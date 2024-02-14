@@ -35,6 +35,11 @@ struct AppConstant{
 //    static let kBaseURL             = ""
     static let kBaseURL          = ""
 }
+enum WinLooseEnum: String {
+    case win = "win"
+    case lose = "lose"
+    
+}
 
 postfix operator ~
 postfix func ~ (string: String) -> String {

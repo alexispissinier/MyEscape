@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="111" id="KGk-i7-Jjw" customClass="RoomAddRateTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="459" height="111"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="459" height="111"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Zk8-7G-GND">
+                        <rect key="frame" x="24" y="0.0" width="411" height="111"/>
+                        <subviews>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qzd-Kn-p9u">
+                                <rect key="frame" x="0.0" y="24.333333333333329" width="411" height="86.666666666666671"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="53I-Yk-7qe" customClass="CosmosView" customModule="Cosmos">
+                                        <rect key="frame" x="108" y="20.999999999999993" width="195" height="40"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="d2G-E7-rXf"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="filledColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="emptyColor">
+                                                <color key="value" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="filledBorderColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="emptyBorderColor">
+                                                <color key="value" name="AppRedColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="starMargin">
+                                                <real key="value" value="5"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="starSize">
+                                                <real key="value" value="35"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="53I-Yk-7qe" firstAttribute="centerX" secondItem="qzd-Kn-p9u" secondAttribute="centerX" id="0lG-KW-Orx"/>
+                                    <constraint firstAttribute="bottom" secondItem="53I-Yk-7qe" secondAttribute="bottom" constant="25.670000000000002" id="9Sz-cS-Ay5"/>
+                                    <constraint firstItem="53I-Yk-7qe" firstAttribute="top" secondItem="qzd-Kn-p9u" secondAttribute="top" constant="21" id="iVu-Zd-wgU"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                        <real key="value" value="8"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your opinion" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iig-wr-paK">
+                                <rect key="frame" x="0.0" y="0.0" width="87" height="20.333333333333332"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                                <color key="textColor" name="AppRedColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="qzd-Kn-p9u" firstAttribute="leading" secondItem="Zk8-7G-GND" secondAttribute="leading" id="7E8-6s-pxk"/>
+                            <constraint firstAttribute="trailing" secondItem="qzd-Kn-p9u" secondAttribute="trailing" id="HeD-G3-S9J"/>
+                            <constraint firstItem="iig-wr-paK" firstAttribute="top" secondItem="Zk8-7G-GND" secondAttribute="top" id="Xyk-Ek-PPL"/>
+                            <constraint firstItem="qzd-Kn-p9u" firstAttribute="top" secondItem="iig-wr-paK" secondAttribute="bottom" constant="9" id="dwV-An-cCm"/>
+                            <constraint firstItem="iig-wr-paK" firstAttribute="leading" secondItem="Zk8-7G-GND" secondAttribute="leading" id="krW-qq-hdJ"/>
+                            <constraint firstAttribute="bottom" secondItem="qzd-Kn-p9u" secondAttribute="bottom" id="tQ9-mc-nru"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Zk8-7G-GND" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="4YN-Mw-x4R"/>
+                    <constraint firstAttribute="trailing" secondItem="Zk8-7G-GND" secondAttribute="trailing" constant="24" id="Lb0-Xg-ceF"/>
+                    <constraint firstAttribute="bottom" secondItem="Zk8-7G-GND" secondAttribute="bottom" id="gVl-hk-nwc"/>
+                    <constraint firstItem="Zk8-7G-GND" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="oKF-zc-KEz"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="starView" destination="53I-Yk-7qe" id="SjH-Ep-DOj"/>
+            </connections>
+            <point key="canvasLocation" x="235.87786259541983" y="-8.8028169014084519"/>
+        </tableViewCell>
+    </objects>
+    <designables>
+        <designable name="53I-Yk-7qe">
+            <size key="intrinsicContentSize" width="195" height="35"/>
+        </designable>
+    </designables>
+    <resources>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

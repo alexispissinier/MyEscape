@@ -30,7 +30,7 @@
                                     <action selector="btnBackPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="MOi-a7-ETH"/>
                                 </connections>
                             </button>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="IGc-gg-z6I" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="IGc-gg-z6I" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="102" width="393" height="750"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>

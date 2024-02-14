@@ -10,9 +10,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="SourceSansPro-Bold.otf">
-            <string>SourceSansPro-Bold</string>
-        </array>
         <array key="SourceSansPro-Regular.otf">
             <string>SourceSansPro-Regular</string>
         </array>
@@ -26,15 +23,15 @@
         <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="CompanyDetailTopTVC" customModule="MyEscape" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
                 <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1Ww-pq-tNe">
+                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1Ww-pq-tNe">
                         <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="zeW-Mf-vB3">
-                                <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="zeW-Mf-vB3">
+                                <rect key="frame" x="0.0" y="0.0" width="443" height="235"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D4m-ej-2MD">
                                         <rect key="frame" x="0.0" y="0.0" width="443" height="134"/>
@@ -233,7 +230,7 @@
                                             <constraint firstItem="Lzi-is-Qzt" firstAttribute="leading" secondItem="D4m-ej-2MD" secondAttribute="leading" constant="24" id="rhX-24-Ejb"/>
                                         </constraints>
                                     </view>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ekD-9D-n7M">
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ekD-9D-n7M">
                                         <rect key="frame" x="0.0" y="134" width="443" height="101"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ykm-hW-OM8" customClass="GMSMapView">
@@ -250,154 +247,6 @@
                                             <constraint firstAttribute="trailing" secondItem="ykm-hW-OM8" secondAttribute="trailing" constant="24" id="A6A-N8-aDC"/>
                                             <constraint firstItem="ykm-hW-OM8" firstAttribute="top" secondItem="ekD-9D-n7M" secondAttribute="top" constant="10" id="C7W-kz-Lmk"/>
                                             <constraint firstAttribute="bottom" secondItem="ykm-hW-OM8" secondAttribute="bottom" constant="10" id="Try-V0-nJ0"/>
-                                        </constraints>
-                                    </view>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="amx-3r-kmD">
-                                        <rect key="frame" x="0.0" y="235" width="443" height="256"/>
-                                        <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LocationGrayIcon" translatesAutoresizingMaskIntoConstraints="NO" id="zzl-qU-hKa">
-                                                <rect key="frame" x="24" y="10" width="12" height="14"/>
-                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                            </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="39 Rue de Palestro, 75002 Paris" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zZ8-t3-g7N">
-                                                <rect key="frame" x="46" y="10" width="141" height="236"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tvf-wz-Hpf">
-                                                <rect key="frame" x="0.0" y="0.0" width="443" height="256"/>
-                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                            </button>
-                                        </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstItem="zzl-qU-hKa" firstAttribute="top" secondItem="amx-3r-kmD" secondAttribute="top" constant="10" id="3Zi-ln-v8Y"/>
-                                            <constraint firstItem="zZ8-t3-g7N" firstAttribute="leading" secondItem="zzl-qU-hKa" secondAttribute="trailing" constant="10" id="Ia4-SN-Ouk"/>
-                                            <constraint firstAttribute="trailing" secondItem="tvf-wz-Hpf" secondAttribute="trailing" id="Ksn-CV-0fM"/>
-                                            <constraint firstItem="zzl-qU-hKa" firstAttribute="leading" secondItem="amx-3r-kmD" secondAttribute="leading" constant="24" id="UJv-jS-BVu"/>
-                                            <constraint firstItem="tvf-wz-Hpf" firstAttribute="leading" secondItem="amx-3r-kmD" secondAttribute="leading" id="XIe-MX-42D"/>
-                                            <constraint firstAttribute="bottom" secondItem="zZ8-t3-g7N" secondAttribute="bottom" constant="10" id="hed-Cs-67g"/>
-                                            <constraint firstItem="tvf-wz-Hpf" firstAttribute="top" secondItem="amx-3r-kmD" secondAttribute="top" id="rGE-E9-VcO"/>
-                                            <constraint firstAttribute="bottom" secondItem="tvf-wz-Hpf" secondAttribute="bottom" id="rPY-LO-Mkv"/>
-                                            <constraint firstItem="zZ8-t3-g7N" firstAttribute="top" secondItem="amx-3r-kmD" secondAttribute="top" constant="10" id="v52-V4-Nuu"/>
-                                        </constraints>
-                                    </view>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rif-Hb-5j8">
-                                        <rect key="frame" x="0.0" y="491" width="443" height="256"/>
-                                        <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="phoneIcon" translatesAutoresizingMaskIntoConstraints="NO" id="M1y-C2-ebY">
-                                                <rect key="frame" x="24" y="10" width="12" height="12"/>
-                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="12" id="Z2h-z7-Sv9"/>
-                                                </constraints>
-                                            </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="04 61 76 94 32" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ge1-Ys-b3Q">
-                                                <rect key="frame" x="46" y="10" width="373" height="236"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1EG-Vb-u5G">
-                                                <rect key="frame" x="0.0" y="0.0" width="443" height="256"/>
-                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                            </button>
-                                        </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstItem="M1y-C2-ebY" firstAttribute="leading" secondItem="Rif-Hb-5j8" secondAttribute="leading" constant="24" id="LdB-Ud-UjX"/>
-                                            <constraint firstItem="1EG-Vb-u5G" firstAttribute="leading" secondItem="Rif-Hb-5j8" secondAttribute="leading" id="Mym-k9-6zA"/>
-                                            <constraint firstAttribute="bottom" secondItem="1EG-Vb-u5G" secondAttribute="bottom" id="gMp-P7-fIo"/>
-                                            <constraint firstAttribute="trailing" secondItem="1EG-Vb-u5G" secondAttribute="trailing" id="hpE-VR-Em1"/>
-                                            <constraint firstAttribute="trailing" secondItem="ge1-Ys-b3Q" secondAttribute="trailing" constant="24" id="lDt-14-0xy"/>
-                                            <constraint firstItem="ge1-Ys-b3Q" firstAttribute="top" secondItem="Rif-Hb-5j8" secondAttribute="top" constant="10" id="mFS-L2-1JU"/>
-                                            <constraint firstItem="M1y-C2-ebY" firstAttribute="top" secondItem="Rif-Hb-5j8" secondAttribute="top" constant="10" id="pZk-WJ-cmE"/>
-                                            <constraint firstAttribute="bottom" secondItem="ge1-Ys-b3Q" secondAttribute="bottom" constant="10" id="q3A-rV-pKg"/>
-                                            <constraint firstItem="ge1-Ys-b3Q" firstAttribute="leading" secondItem="M1y-C2-ebY" secondAttribute="trailing" constant="10" id="x7l-jA-bz2"/>
-                                            <constraint firstItem="1EG-Vb-u5G" firstAttribute="top" secondItem="Rif-Hb-5j8" secondAttribute="top" id="zLQ-r4-qfz"/>
-                                        </constraints>
-                                    </view>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wt8-Zh-wEl">
-                                        <rect key="frame" x="0.0" y="747" width="443" height="256"/>
-                                        <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="msgIcon" translatesAutoresizingMaskIntoConstraints="NO" id="YgG-PZ-Gj4">
-                                                <rect key="frame" x="24" y="10" width="14" height="11"/>
-                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="14" id="OZI-Hc-7nX"/>
-                                                </constraints>
-                                            </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="escape@escape.com" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Eth-8A-YS9">
-                                                <rect key="frame" x="46" y="8" width="373" height="238"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="omK-bB-nAM">
-                                                <rect key="frame" x="0.0" y="0.0" width="443" height="256"/>
-                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                            </button>
-                                        </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstItem="YgG-PZ-Gj4" firstAttribute="leading" secondItem="Wt8-Zh-wEl" secondAttribute="leading" constant="24" id="1sZ-TY-DlM"/>
-                                            <constraint firstAttribute="bottom" secondItem="omK-bB-nAM" secondAttribute="bottom" id="IbT-vm-qyZ"/>
-                                            <constraint firstItem="omK-bB-nAM" firstAttribute="leading" secondItem="Wt8-Zh-wEl" secondAttribute="leading" id="MyX-Ac-V5Y"/>
-                                            <constraint firstItem="Eth-8A-YS9" firstAttribute="leading" secondItem="YgG-PZ-Gj4" secondAttribute="trailing" constant="8" id="Xnn-LS-acV"/>
-                                            <constraint firstItem="omK-bB-nAM" firstAttribute="top" secondItem="Wt8-Zh-wEl" secondAttribute="top" id="bif-It-YZd"/>
-                                            <constraint firstItem="YgG-PZ-Gj4" firstAttribute="top" secondItem="Wt8-Zh-wEl" secondAttribute="top" constant="10" id="dZt-az-XxZ"/>
-                                            <constraint firstAttribute="bottom" secondItem="Eth-8A-YS9" secondAttribute="bottom" constant="10" id="e18-tz-Hv0"/>
-                                            <constraint firstItem="Eth-8A-YS9" firstAttribute="top" secondItem="Wt8-Zh-wEl" secondAttribute="top" constant="8" id="mTR-Mq-Bev"/>
-                                            <constraint firstAttribute="trailing" secondItem="omK-bB-nAM" secondAttribute="trailing" id="tSf-4m-yBj"/>
-                                            <constraint firstAttribute="trailing" secondItem="Eth-8A-YS9" secondAttribute="trailing" constant="24" id="v09-TJ-qbO"/>
-                                        </constraints>
-                                    </view>
-                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WQc-15-kwV">
-                                        <rect key="frame" x="0.0" y="1003" width="443" height="289"/>
-                                        <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="A propos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Hv-Wl-cWE">
-                                                <rect key="frame" x="24" y="10" width="395" height="27.666666666666671"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="22"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xz8-QJ-oC7">
-                                                <rect key="frame" x="24" y="42.666666666666742" width="395" height="75.333333333333314"/>
-                                                <string key="text">Hiver 1934. 23h42.
-Le mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le luxe et le calme.</string>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="18"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstAttribute="bottom" secondItem="Xz8-QJ-oC7" secondAttribute="bottom" constant="10" id="7JP-WM-TiV"/>
-                                            <constraint firstItem="5Hv-Wl-cWE" firstAttribute="leading" secondItem="WQc-15-kwV" secondAttribute="leading" constant="24" id="Oh7-p0-pWu"/>
-                                            <constraint firstAttribute="trailing" secondItem="5Hv-Wl-cWE" secondAttribute="trailing" constant="24" id="RdQ-0e-Rux"/>
-                                            <constraint firstItem="Xz8-QJ-oC7" firstAttribute="top" secondItem="5Hv-Wl-cWE" secondAttribute="bottom" constant="5" id="aLX-Uq-wfY"/>
-                                            <constraint firstItem="5Hv-Wl-cWE" firstAttribute="top" secondItem="WQc-15-kwV" secondAttribute="top" constant="10" id="igX-km-zQD"/>
-                                            <constraint firstItem="Xz8-QJ-oC7" firstAttribute="leading" secondItem="WQc-15-kwV" secondAttribute="leading" constant="24" id="x3b-In-QKi"/>
-                                            <constraint firstAttribute="trailing" secondItem="Xz8-QJ-oC7" secondAttribute="trailing" constant="24" id="yNx-H5-I5K"/>
-                                        </constraints>
-                                    </view>
-                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4Fm-NK-sog">
-                                        <rect key="frame" x="0.0" y="1292" width="443" height="58"/>
-                                        <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Toutes les salles " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9Mr-UE-dtr">
-                                                <rect key="frame" x="24" y="10" width="395" height="38"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="22"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstItem="9Mr-UE-dtr" firstAttribute="top" secondItem="4Fm-NK-sog" secondAttribute="top" constant="10" id="6Rz-bs-O7n"/>
-                                            <constraint firstAttribute="trailing" secondItem="9Mr-UE-dtr" secondAttribute="trailing" constant="24" id="cki-4c-wbE"/>
-                                            <constraint firstItem="9Mr-UE-dtr" firstAttribute="leading" secondItem="4Fm-NK-sog" secondAttribute="leading" constant="24" id="d4d-a6-zlm"/>
-                                            <constraint firstAttribute="bottom" secondItem="9Mr-UE-dtr" secondAttribute="bottom" constant="10" id="dkU-1s-QMY"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -420,6 +269,17 @@ Le mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="imgCompany" destination="trj-fq-KRa" id="TMt-Vs-lKk"/>
+                <outlet property="lblCompanyName" destination="2Th-2e-VCZ" id="xgJ-ch-FSF"/>
+                <outlet property="mapVw" destination="ykm-hW-OM8" id="irV-9h-HAn"/>
+                <outlet property="vwFacebook" destination="Nfs-Pe-qPZ" id="mui-pa-OEc"/>
+                <outlet property="vwInstagram" destination="gpp-aa-WA9" id="DA1-by-Jjw"/>
+                <outlet property="vwStars" destination="ICS-Cn-EBI" id="pdy-Up-GMu"/>
+                <outlet property="vwTripAdvisor" destination="39L-Pn-2rM" id="zeQ-0x-lu9"/>
+                <outlet property="vwTwitter" destination="wv0-QT-6d8" id="HJX-xA-zkD"/>
+                <outlet property="vwYoutube" destination="3qh-iO-V8A" id="aHW-UQ-7IY"/>
+            </connections>
             <point key="canvasLocation" x="-50" y="-32"/>
         </tableViewCell>
     </objects>
@@ -431,12 +291,9 @@ Le mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le
     <resources>
         <image name="FacebookIcon" width="20" height="20"/>
         <image name="InstagramIcon" width="20" height="20"/>
-        <image name="LocationGrayIcon" width="12" height="14"/>
         <image name="TripAdviser" width="20" height="14"/>
         <image name="Twitter" width="19" height="18"/>
         <image name="Youtube" width="20" height="15"/>
-        <image name="msgIcon" width="14" height="11"/>
-        <image name="phoneIcon" width="12" height="12"/>
         <namedColor name="AppRedColor">
             <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

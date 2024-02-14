@@ -1,0 +1,44 @@
+//
+//  RoomAddTimeTVC.swift
+//  MyEscape
+//
+//  Created by Kshitij on 29/01/24.
+//
+
+import UIKit
+
+class RoomAddTimeTVC: UITableViewCell, CardTableViewCell {
+    @IBOutlet weak var txtTime: UITextField!
+    private var timeInMinsUpdated:((_ str: String?)->())?
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        // Initialization code
+    }
+
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+
+        // Configure the view for the selected state
+    }
+    
+    
+    @IBAction func timeUpdated(_ sender: UITextField) {
+        timeInMinsUpdated?(sender.text)
+    }
+    func setup(with model: Any?) {
+        guard let uiModel = model as? RoomAddTimeTVC.UiModel else { return }
+        self.timeInMinsUpdated = uiModel.timeInMinsUpdated
+        
+        if let timeInMins = uiModel.timeInMins{
+            self.txtTime.text = timeInMins
+        }
+    }
+}
+extension RoomAddTimeTVC{
+    struct UiModel {
+        let timeInMins: String?
+        var timeInMinsUpdated:((_ str: String?)->())?
+    }
+}
+
