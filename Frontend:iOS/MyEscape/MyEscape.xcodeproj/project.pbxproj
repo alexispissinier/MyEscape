@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -109,6 +109,11 @@
 		8E9771EC2B5FA7FA0056E825 /* CompanyDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */; };
 		8E9771EE2B5FA82A0056E825 /* RoomDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */; };
 		8E9771F02B5FA8CD0056E825 /* Company.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E9771EF2B5FA8CD0056E825 /* Company.storyboard */; };
+		8EAFED632B79FF8C00F10237 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 8EAFED622B79FF8C00F10237 /* Apollo */; };
+		8EAFED662B7A012800F10237 /* schema.graphqls in Resources */ = {isa = PBXBuildFile; fileRef = 8EAFED652B7A012800F10237 /* schema.graphqls */; };
+		8EAFED682B7A08D200F10237 /* HomeData.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EAFED672B7A08D200F10237 /* HomeData.graphql */; };
+		8EAFED6B2B7A2BD200F10237 /* MyEscapeAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */; };
+		8EAFED6D2B7A2C4200F10237 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAFED6C2B7A2C4200F10237 /* NetworkService.swift */; };
 		8EFDA9692B625D5800C2159C /* RoomNameRateTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */; };
 		8EFDA96A2B625D5800C2159C /* RoomNameRateTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8EFDA9682B625D5800C2159C /* RoomNameRateTVC.xib */; };
 		8EFDA96E2B625D9400C2159C /* AddressTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFDA96C2B625D9400C2159C /* AddressTVC.swift */; };
@@ -259,6 +264,9 @@
 		8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDetailVC.swift; sourceTree = "<group>"; };
 		8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDetailVC.swift; sourceTree = "<group>"; };
 		8E9771EF2B5FA8CD0056E825 /* Company.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Company.storyboard; sourceTree = "<group>"; };
+		8EAFED652B7A012800F10237 /* schema.graphqls */ = {isa = PBXFileReference; lastKnownFileType = text; path = schema.graphqls; sourceTree = "<group>"; };
+		8EAFED672B7A08D200F10237 /* HomeData.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = HomeData.graphql; sourceTree = "<group>"; };
+		8EAFED6C2B7A2C4200F10237 /* NetworkService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomNameRateTVC.swift; sourceTree = "<group>"; };
 		8EFDA9682B625D5800C2159C /* RoomNameRateTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RoomNameRateTVC.xib; sourceTree = "<group>"; };
 		8EFDA96C2B625D9400C2159C /* AddressTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressTVC.swift; sourceTree = "<group>"; };
@@ -291,6 +299,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				3375BA6F2B5A7AD2009EEC04 /* CommonData in Frameworks */,
+				8EAFED632B79FF8C00F10237 /* Apollo in Frameworks */,
+				8EAFED6B2B7A2BD200F10237 /* MyEscapeAPI in Frameworks */,
 				93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */,
 				3375BA6C2B5A7A2A009EEC04 /* CommonData in Frameworks */,
 			);
@@ -376,6 +386,7 @@
 		334AD70A2B4E6E3000C45F64 /* MyEscape */ = {
 			isa = PBXGroup;
 			children = (
+				8EAFED642B7A00C500F10237 /* GraphQL */,
 				3375BA702B5A7B05009EEC04 /* Packages */,
 				3375BA482B5A543D009EEC04 /* Font */,
 				8E0F30A42B5662BC00A3367E /* Localize */,
@@ -735,6 +746,16 @@
 			path = Cells;
 			sourceTree = "<group>";
 		};
+		8EAFED642B7A00C500F10237 /* GraphQL */ = {
+			isa = PBXGroup;
+			children = (
+				8EAFED6C2B7A2C4200F10237 /* NetworkService.swift */,
+				8EAFED652B7A012800F10237 /* schema.graphqls */,
+				8EAFED672B7A08D200F10237 /* HomeData.graphql */,
+			);
+			path = GraphQL;
+			sourceTree = "<group>";
+		};
 		8EFDA96B2B625D5E00C2159C /* Cells */ = {
 			isa = PBXGroup;
 			children = (
@@ -794,6 +815,8 @@
 			packageProductDependencies = (
 				3375BA6B2B5A7A2A009EEC04 /* CommonData */,
 				3375BA6E2B5A7AD2009EEC04 /* CommonData */,
+				8EAFED622B79FF8C00F10237 /* Apollo */,
+				8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */,
 			);
 			productName = MyEscape;
 			productReference = 334AD7082B4E6E3000C45F64 /* MyEscape.app */;
@@ -873,6 +896,8 @@
 			);
 			mainGroup = 334AD6FF2B4E6E3000C45F64;
 			packageReferences = (
+				8EAFED612B79FF8C00F10237 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				8EAFED692B7A2BD200F10237 /* XCLocalSwiftPackageReference "MyEscapeAPI" */,
 			);
 			productRefGroup = 334AD7092B4E6E3000C45F64 /* Products */;
 			projectDirPath = "";
@@ -921,8 +946,10 @@
 				8E761AD62B6117AF003B5D52 /* CompanyDetailTopTVC.xib in Resources */,
 				8E0593482B4FD923001F8AFA /* Statistics.storyboard in Resources */,
 				3331447D2B51428100450AC2 /* RoomCollectionTVC.xib in Resources */,
+				8EAFED662B7A012800F10237 /* schema.graphqls in Resources */,
 				8EFDA98B2B629C2800C2159C /* FlagCVC.xib in Resources */,
 				3375BA5A2B5A5464009EEC04 /* SourceSansPro-LightIt.otf in Resources */,
+				8EAFED682B7A08D200F10237 /* HomeData.graphql in Resources */,
 				3375BA572B5A5464009EEC04 /* SourceSansPro-ExtraLightIt.otf in Resources */,
 				3310F9322B5A44D200DBBC18 /* Profile.storyboard in Resources */,
 				8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */,
@@ -1153,6 +1180,7 @@
 				8E0593322B4EC67D001F8AFA /* Constants.swift in Sources */,
 				8E05932C2B4EC56D001F8AFA /* CardTableViewSection.swift in Sources */,
 				8E0593012B4EC44D001F8AFA /* Notification+addition.swift in Sources */,
+				8EAFED6D2B7A2C4200F10237 /* NetworkService.swift in Sources */,
 				8E0593522B4FDCBE001F8AFA /* Router+Tabbar.swift in Sources */,
 				8E761AD52B6117AF003B5D52 /* CompanyDetailTopTVC.swift in Sources */,
 				334AD70E2B4E6E3000C45F64 /* SceneDelegate.swift in Sources */,
@@ -1519,6 +1547,24 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		8EAFED692B7A2BD200F10237 /* XCLocalSwiftPackageReference "MyEscapeAPI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = MyEscapeAPI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8EAFED612B79FF8C00F10237 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		3375BA6B2B5A7A2A009EEC04 /* CommonData */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1527,6 +1573,15 @@
 		3375BA6E2B5A7AD2009EEC04 /* CommonData */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CommonData;
+		};
+		8EAFED622B79FF8C00F10237 /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8EAFED612B79FF8C00F10237 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+		8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MyEscapeAPI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

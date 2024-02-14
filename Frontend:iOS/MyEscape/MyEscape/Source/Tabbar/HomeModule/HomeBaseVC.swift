@@ -21,6 +21,7 @@ class HomeBaseVC: UIViewController {
         loadCards()
         self.setDependency()
         self.viewModel.getProfileData()
+        self.viewModel.getHomeData()
         self.bind()
     }
     func setDependency() {
@@ -30,6 +31,7 @@ class HomeBaseVC: UIViewController {
         viewModel.profileFetchSuccess.bind { [weak self] status in
             guard status else { return }
             self?.setData()
+            
         }
     }
     private func setData(){

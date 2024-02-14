@@ -1,0 +1,35 @@
+query HomeQuery {
+    rooms(first: 10) {
+        items {
+            ID
+            CompanyID
+            RoomName
+            Price
+            MinPlayers
+            MaxPlayers
+            Satisfaction
+            Description
+            rowNumber
+            versionRow
+            Status
+            Difficulty
+            isAdaptableDifficulty
+            Duration
+            MinAge
+            SuccessRate
+            Fouille
+            Manipulation
+            isPregrantFriendly
+            isImpairedFriendly
+            isHandicapFriendly
+        }
+    }
+    themes(first: 5) {
+        items {
+            ID
+            Theme
+            rowNumber
+            versionRow
+        }
+    }
+}
