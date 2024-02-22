@@ -9,12 +9,20 @@ import UIKit
 
 class CompanyDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
+    private var viewModel: CompanyDetailVCViewModelProtocol?
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
         self.loadCards()
+        self.viewModel?.getCompanyDetail()
+    }
+    
+    func setDependancy(
+        viewModel: CompanyDetailVCViewModelProtocol
+    ) {
+        self.viewModel = viewModel
     }
     
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -28,30 +36,50 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             CompanyDetailTopTVC.self,
             item: CompanyDetailTopTVC.UiModel(
-                imgUrl: "https://questroom.com/_next/image?url=https%3A%2F%2Fd1m0ythknd9tj.cloudfront.net%2Fmost_popular_escape_room_themes_and_objectives_600x3382x_result_001e038c5d.webp&w=1920&q=75", companyName: "The One Escape", starCount: 3.0, instagramUrl: "", facebookUrl: "", youtubeUrl: "", tripAdvisorUrl: "", twitterUrl: "", latitude: 48.854985, longitude: 2.292787, selectRowTapped: {
+                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), starCount: self.viewModel?.getRateValue(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, selectVisitSiteTapped: {
+                    guard let url = URL(string: self.viewModel?.getCompanySiteUrl() ?? "") else {
+                      return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
                     
+                }, instagramTapped: {
+                    guard let url = URL(string: self.viewModel?.getInstagramLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, facebookTapped: {
+                    guard let url = URL(string: self.viewModel?.getFacebookLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, tripAdvisorTapped: {
+                    guard let url = URL(string: self.viewModel?.getTripAdvisorLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, twitterTapped: {
+                    guard let url = URL(string: self.viewModel?.getTwitterLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 })
         ))
-        sections.append(CardTableViewSection(
-            AddressTVC.self,
-            item: AddressTVC.UiModel(
-                address: "39 Rue de Palestro, 75002 Paris", tappedOnAddress: {
+        
+        let arrAddress = self.viewModel?.getAddresses()
+        var arrAddressItems = [AddressTVC.UiModel]()
+        
+        for obj in (arrAddress ?? []) {
+            arrAddressItems.append(AddressTVC.UiModel(
+                address: obj, tappedOnAddress: {
                     
                 }
-                )
-        ))
+            ))
+        }
+        
         sections.append(CardTableViewSection(
-            AddressTVC.self,
-            item: AddressTVC.UiModel(
-                address: "39 Rue de Palestro, 75002 Paris", tappedOnAddress: {
-                    
-                }
-                )
-        ))
-        sections.append(CardTableViewSection(
-            AddressTVC.self,
-            item: AddressTVC.UiModel(
-                address: "39 Rue de Palestro, 75002 Paris", tappedOnAddress: {
+            PhoneNumberTVC.self,
+            item: PhoneNumberTVC.UiModel(
+                address: self.viewModel?.getCompanyPhoneNumber(), tappedOnPhoneNumber: {
                     
                 }
                 )
@@ -59,15 +87,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             PhoneNumberTVC.self,
             item: PhoneNumberTVC.UiModel(
-                address: "04 61 76 94 32", tappedOnPhoneNumber: {
-                    
-                }
-                )
-        ))
-        sections.append(CardTableViewSection(
-            PhoneNumberTVC.self,
-            item: PhoneNumberTVC.UiModel(
-                address: "escape@escape.com", tappedOnPhoneNumber: {
+                address: self.viewModel?.getCompanyEmail(), tappedOnPhoneNumber: {
                     
                 }
                 )
@@ -75,7 +95,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             CompanyDescriptionTVC.self,
             item: CompanyDescriptionTVC.UiModel(
-                title: "A propos", detail: "Hiver 1934. 23h42.\nLe mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le luxe et le calme.", onExpandTapped: {
+                title: "A propos", detail: self.viewModel?.getCompanyDescription(), onExpandTapped: {
                     
                 }
                 )

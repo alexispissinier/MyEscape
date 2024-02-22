@@ -15,13 +15,22 @@ protocol HomeBaseViewModelProtocol {
     var profileFetchSuccess: Bindable<Bool> { get }
     func getProfileData()
     func getHomeData()
+    
+    var isLoading: Bindable<Bool> { get }
+    var shouldShowSkeleton: Bindable<Bool> { get }
+    
+    
+    var roomList: [HomeQuery.Data.Rooms.Item] { get }
+    var themeList: [HomeQuery.Data.Themes.Item] { get }
 }
 
 class HomeBaseViewModel: HomeBaseViewModelProtocol {
     var userProfile: UserProfile? = nil
     var profileFetchSuccess: Bindable<Bool> = .init(false)
+    let isLoading: Bindable<Bool> = Bindable(false)
+    let shouldShowSkeleton: Bindable<Bool> = Bindable(false)
     
-    var roomList: [HomeQuery.Data.Rooms] = []
+    var roomList: [HomeQuery.Data.Rooms.Item] = []
     var themeList: [HomeQuery.Data.Themes.Item] = []
     
     func getProfileData(){
@@ -40,13 +49,19 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     }
     
     func getHomeData() {
+        self.isLoading.update(with: true)
+        self.shouldShowSkeleton.update(with: true)
         let query = HomeQuery()
         NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
+            self?.shouldShowSkeleton.update(with: false)
+            self?.isLoading.update(with: false)
             switch result {
             case .success(let value):
                 if let themes = value.data?.themes {
-                    self?.themeList.append(contentsOf: themes.items.compactMap({ $0 }))//(contentsOf: themes.items)
-                    print(self?.themeList.first?.theme)
+                    self?.themeList.append(contentsOf: themes.items.compactMap({ $0 }))
+                }
+                if let rooms = value.data?.rooms {
+                    self?.roomList.append(contentsOf: rooms.items.compactMap({ $0 }))
                 }
             case .failure(let error):
                 debugPrint(error.localizedDescription)

@@ -18,21 +18,40 @@ class HomeBaseVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        loadCards()
+        
         self.setDependency()
         self.viewModel.getProfileData()
         self.viewModel.getHomeData()
         self.bind()
+        
     }
     func setDependency() {
         self.viewModel = HomeBaseViewModel.init()
     }
     func bind() {
+        viewModel.isLoading.bind {[weak self]  loading in
+            if loading{
+//                self?.btnContinue.showLoader(userInteraction: false)
+            }else{
+                self?.loadCards()
+            }
+        }
+        viewModel.shouldShowSkeleton.bind {[weak self] showSkeleton in
+            showSkeleton ? self?.addSkeletonView() : self?.hideSkeletonView()
+        }
         viewModel.profileFetchSuccess.bind { [weak self] status in
             guard status else { return }
             self?.setData()
             
         }
+    }
+    private func addSkeletonView() {
+        let screenWidth = UIScreen.main.bounds.width
+        showSkeletonView(configurations: [
+            .skeleton(frame: .init(x: 0, y: 0, width: screenWidth, height: 100), cornerRadius: 0),
+            .skeleton(frame: .init(x: 10, y: 108, width: 100, height: 70), cornerRadius: 4),
+            .skeleton(frame: .init(x: 10, y: 188, width: 320, height: 70), cornerRadius: 4),
+            .skeleton(frame: .init(x: 10, y: 268, width: screenWidth-20, height: 100), cornerRadius: 4)])
     }
     private func setData(){
         var strHeader = "Greeting"~
@@ -75,7 +94,7 @@ class HomeBaseVC: UIViewController {
             CategoryCollectionTVC.self,
             item: CategoryCollectionTVC.UiModel(
                 title: "Thème populaires",
-                categories: ["","","","","",""],
+                categories: viewModel.themeList,
                 selectRowTapped: { [weak self] in
                     
                 })

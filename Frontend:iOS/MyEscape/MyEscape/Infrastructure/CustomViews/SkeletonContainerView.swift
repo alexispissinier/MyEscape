@@ -11,7 +11,7 @@ import SkeletonView
 public class SkeletonContainerView: UIView {
     public init(
         frame: CGRect,
-        backgroundColor: UIColor = .init(red: 0.12, green: 0.07, blue: 0.24, alpha: 1),
+        backgroundColor: UIColor = .init(red: 0.92, green: 0.97, blue: 0.94, alpha: 1),
         configurations: [Configuration]
     ) {
         super.init(frame: frame)
@@ -21,8 +21,8 @@ public class SkeletonContainerView: UIView {
     }
 
     public func startAnimation() {
-        let start = UIColor.white.withAlphaComponent(0.1)
-        let end = UIColor.white.withAlphaComponent(0.2)
+        let start = UIColor.white.withAlphaComponent(0.75)
+        let end = UIColor.white.withAlphaComponent(0.95)
         for view in subviews where view.isSkeletonable {
             view.showAnimatedGradientSkeleton(
                 usingGradient: .init(

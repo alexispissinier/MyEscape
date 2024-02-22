@@ -20,6 +20,12 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var vwYoutube: UIView!
     @IBOutlet weak var vwTwitter: UIView!
     @IBOutlet weak var mapVw: GMSMapView!
+    var selectVisitSiteTapped: (() -> Void)?
+    var instagramTapped: (() -> Void)?
+    var facebookTapped: (() -> Void)?
+    var tripAdvisorTapped: (() -> Void)?
+    var youtubeTapped: (() -> Void)?
+    var twitterTapped: (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -47,7 +53,34 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
         mapVw.camera = camera
         showMarker(position: camera.target)
         mapVw.isMyLocationEnabled = true
+        
+        self.selectVisitSiteTapped = uiModel.selectVisitSiteTapped
+        self.instagramTapped = uiModel.instagramTapped
+        self.facebookTapped = uiModel.facebookTapped
+        self.tripAdvisorTapped = uiModel.tripAdvisorTapped
+        self.youtubeTapped = uiModel.youtubeTapped
+        self.twitterTapped = uiModel.twitterTapped
     }
+    
+    @IBAction func btnVisitSiteClicked(_ sender: UIButton) {
+        self.selectVisitSiteTapped?()
+    }
+    @IBAction func btnInstagramClicked(_ sender: UIButton) {
+        self.instagramTapped?()
+    }
+    @IBAction func btnFacebookClicked(_ sender: UIButton) {
+        self.facebookTapped?()
+    }
+    @IBAction func btnTripAdvisorClicked(_ sender: UIButton) {
+        self.tripAdvisorTapped?()
+    }
+    @IBAction func btnYoutubeClicked(_ sender: UIButton) {
+        self.youtubeTapped?()
+    }
+    @IBAction func btnTwitterClicked(_ sender: UIButton) {
+        self.twitterTapped?()
+    }
+    
     
     func showMarker(position: CLLocationCoordinate2D){
             let marker = GMSMarker()
@@ -70,7 +103,12 @@ extension CompanyDetailTopTVC {
         let twitterUrl: String?
         let latitude: Double?
         let longitude: Double?
-        var selectRowTapped: (() -> Void)?
+        var selectVisitSiteTapped: (() -> Void)?
+        var instagramTapped: (() -> Void)?
+        var facebookTapped: (() -> Void)?
+        var tripAdvisorTapped: (() -> Void)?
+        var youtubeTapped: (() -> Void)?
+        var twitterTapped: (() -> Void)?
     }
 }
 

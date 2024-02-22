@@ -120,6 +120,13 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="818"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qW8-Ha-fcr">
+                                <rect key="frame" x="0.0" y="852" width="393" height="0.0"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" id="KeO-yY-ACc"/>
+                                </constraints>
+                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T1O-YM-N7f">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="200"/>
                                 <subviews>
@@ -238,15 +245,20 @@
                             <constraint firstItem="nW2-bD-RVv" firstAttribute="top" secondItem="T1O-YM-N7f" secondAttribute="bottom" id="UX9-pY-Fm6"/>
                             <constraint firstItem="j2P-W7-6Ti" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="XrU-r8-NJU"/>
                             <constraint firstItem="nW2-bD-RVv" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="ZQC-sY-R75"/>
+                            <constraint firstItem="qW8-Ha-fcr" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="aUX-f4-iab"/>
+                            <constraint firstItem="qW8-Ha-fcr" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="cRF-BL-Emn"/>
                             <constraint firstItem="T1O-YM-N7f" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="gpn-vO-fVg"/>
                             <constraint firstItem="T1O-YM-N7f" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="o1w-Ys-wfb"/>
                             <constraint firstAttribute="bottom" secondItem="nW2-bD-RVv" secondAttribute="bottom" id="rKI-0n-15q"/>
+                            <constraint firstAttribute="bottom" secondItem="qW8-Ha-fcr" secondAttribute="bottom" id="s1K-Kc-8Av"/>
                             <constraint firstAttribute="trailing" secondItem="nW2-bD-RVv" secondAttribute="trailing" id="wHA-XB-bml"/>
                             <constraint firstItem="j2P-W7-6Ti" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="waW-Ht-sBW"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="consRoomListTableHeight" destination="KeO-yY-ACc" id="Kgs-Q0-air"/>
                         <outlet property="mpView" destination="j2P-W7-6Ti" id="3yu-zE-Hj1"/>
+                        <outlet property="roomListTableBG" destination="qW8-Ha-fcr" id="4PW-ff-sy2"/>
                         <outlet property="segmentVW" destination="xzE-GQ-DCH" id="XEG-gS-ivW"/>
                         <outlet property="tableView" destination="42c-kz-M78" id="r35-dY-XL0"/>
                         <outlet property="tfSearch" destination="85K-GW-SaM" id="ktv-if-Qob"/>

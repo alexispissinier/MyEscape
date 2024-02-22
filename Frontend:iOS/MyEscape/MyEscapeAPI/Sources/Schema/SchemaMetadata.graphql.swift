@@ -23,8 +23,12 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
   public static func objectType(forTypename typename: String) -> ApolloAPI.Object? {
     switch typename {
     case "Query": return MyEscapeAPI.Objects.Query
+    case "company": return MyEscapeAPI.Objects.Company
+    case "locationConnection": return MyEscapeAPI.Objects.LocationConnection
+    case "location": return MyEscapeAPI.Objects.Location
     case "roomConnection": return MyEscapeAPI.Objects.RoomConnection
     case "room": return MyEscapeAPI.Objects.Room
+    case "companyConnection": return MyEscapeAPI.Objects.CompanyConnection
     case "themeConnection": return MyEscapeAPI.Objects.ThemeConnection
     case "theme": return MyEscapeAPI.Objects.Theme
     default: return nil

@@ -31,6 +31,12 @@ class CompanyListTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? CompanyListTVC.UiModel else { return }
         
         self.selectRowTapped = uiModel.selectRowTapped
+        self.lblTitle.text = uiModel.title
+        self.lblCompany.text = uiModel.distance
+        self.imgMain.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
+        self.lblTheme.text = uiModel.theme
+        self.lblDifficult.text = uiModel.difficult
+        self.lblDistance.text = uiModel.distance
     }
     @IBAction func rowSelected(_ sender: UIButton) {
         self.selectRowTapped?()
@@ -39,6 +45,11 @@ class CompanyListTVC: UITableViewCell, CardTableViewCell {
 extension CompanyListTVC {
     struct UiModel {
         let title: String?
+        let companyName: String?
+        let theme: String?
+        let difficult: String?
+        let distance: String?
+        let imgUrl: String?
         var selectRowTapped: (() -> Void)?
     }
 }

@@ -7,10 +7,14 @@
 
 import Foundation
 import UIKit
+import MyEscapeAPI
 
 extension Router {
-    static func showCompanyDetail() {
+    static func showCompanyDetail(comp:  CompaniesQuery.Data.Companies.Item?) {
         let controller: CompanyDetailVC = .create(with: .company)
+        controller.setDependancy(
+            viewModel: CompanyDetailVCViewModel(comp: comp)
+        )
         pushController(controller)
     }
 }

@@ -6,13 +6,14 @@
 //
 
 import UIKit
+import MyEscapeAPI
 
 class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var lbltitle: UILabel!
     @IBOutlet weak var collView: UICollectionView!
     
     var selectRowTapped: (() -> Void)?
-    private var category: [String] = []
+    private var category: [HomeQuery.Data.Themes.Item] = []
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -31,10 +32,8 @@ class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? CategoryCollectionTVC.UiModel else { return }
-        if let images = uiModel.categories {
-            self.category = images
-            collView.reloadData()
-        }
+        self.category = uiModel.categories
+        collView.reloadData()
         self.selectRowTapped = uiModel.selectRowTapped
         
         self.lbltitle.text = uiModel.title
@@ -53,7 +52,7 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueCell(withType: CategoryDetailCVC.self, for: indexPath)
         let obj = category[indexPath.item]
-        
+        cell.lblName.text = obj.theme ?? ""
         return cell
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -68,7 +67,7 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
 extension CategoryCollectionTVC {
     struct UiModel {
         let title: String?
-        let categories: [String]?
+        var categories: [HomeQuery.Data.Themes.Item] = []
         var selectRowTapped: (() -> Void)?
     }
 }

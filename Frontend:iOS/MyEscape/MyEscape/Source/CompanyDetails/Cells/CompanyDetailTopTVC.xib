@@ -56,9 +56,9 @@
                                                 </userDefinedRuntimeAttributes>
                                             </imageView>
                                             <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Lzi-is-Qzt">
-                                                <rect key="frame" x="24" y="105" width="293" height="24"/>
+                                                <rect key="frame" x="24" y="105" width="393" height="24"/>
                                                 <subviews>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
+                                                    <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
                                                         <rect key="frame" x="0.0" y="0.0" width="90" height="24"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ICS-Cn-EBI" customClass="CosmosView" customModule="Cosmos">
@@ -100,14 +100,37 @@
                                                             <constraint firstAttribute="trailing" secondItem="ICS-Cn-EBI" secondAttribute="trailing" id="cOn-Of-LxH"/>
                                                         </constraints>
                                                     </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Voir le site" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J6V-Kb-J0X">
-                                                        <rect key="frame" x="96" y="0.0" width="47" height="24"/>
-                                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
-                                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g5K-hQ-J8w">
+                                                        <rect key="frame" x="96" y="0.0" width="147" height="24"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Voir le site" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J6V-Kb-J0X">
+                                                                <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
+                                                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
+                                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="acV-Rw-oKx">
+                                                                <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
+                                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                                <connections>
+                                                                    <action selector="btnVisitSiteClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="Eor-Sa-wMx"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="acV-Rw-oKx" firstAttribute="top" secondItem="J6V-Kb-J0X" secondAttribute="top" id="9ka-KX-lND"/>
+                                                            <constraint firstItem="J6V-Kb-J0X" firstAttribute="leading" secondItem="g5K-hQ-J8w" secondAttribute="leading" id="PFI-E7-I4X"/>
+                                                            <constraint firstItem="acV-Rw-oKx" firstAttribute="bottom" secondItem="J6V-Kb-J0X" secondAttribute="bottom" id="V2i-gn-3y2"/>
+                                                            <constraint firstAttribute="bottom" secondItem="J6V-Kb-J0X" secondAttribute="bottom" id="Vhe-PW-FVc"/>
+                                                            <constraint firstItem="J6V-Kb-J0X" firstAttribute="top" secondItem="g5K-hQ-J8w" secondAttribute="top" id="any-wr-vs2"/>
+                                                            <constraint firstItem="acV-Rw-oKx" firstAttribute="leading" secondItem="J6V-Kb-J0X" secondAttribute="leading" id="gIx-5S-6JJ"/>
+                                                            <constraint firstAttribute="trailing" secondItem="J6V-Kb-J0X" secondAttribute="trailing" id="leg-V7-6V9"/>
+                                                            <constraint firstItem="acV-Rw-oKx" firstAttribute="trailing" secondItem="J6V-Kb-J0X" secondAttribute="trailing" id="mHy-zJ-6Mi"/>
+                                                        </constraints>
+                                                    </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gpp-aa-WA9">
-                                                        <rect key="frame" x="149" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="249" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zPL-4e-y1D">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -117,6 +140,9 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="InstagramIcon"/>
+                                                                <connections>
+                                                                    <action selector="btnInstagramClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="6bI-fG-Wwz"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -128,7 +154,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nfs-Pe-qPZ">
-                                                        <rect key="frame" x="179" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="279" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6vI-7Q-zaD">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -138,6 +164,9 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="FacebookIcon"/>
+                                                                <connections>
+                                                                    <action selector="btnFacebookClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="dHy-uN-kXT"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -149,7 +178,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="39L-Pn-2rM">
-                                                        <rect key="frame" x="209" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="309" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6d3-Uh-ruz">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -159,6 +188,9 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="TripAdviser"/>
+                                                                <connections>
+                                                                    <action selector="btnTripAdvisorClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="HmS-fY-IfT"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -170,7 +202,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3qh-iO-V8A">
-                                                        <rect key="frame" x="239" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="339" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wfm-gB-ckm">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -180,6 +212,9 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="Youtube"/>
+                                                                <connections>
+                                                                    <action selector="btnYoutubeClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="Pek-vc-7Pq"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -191,7 +226,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wv0-QT-6d8">
-                                                        <rect key="frame" x="269" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="369" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CYy-fD-af7">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -201,6 +236,9 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="Twitter"/>
+                                                                <connections>
+                                                                    <action selector="btnTwitterClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="YOP-4F-kuI"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -280,7 +318,7 @@
                 <outlet property="vwTwitter" destination="wv0-QT-6d8" id="HJX-xA-zkD"/>
                 <outlet property="vwYoutube" destination="3qh-iO-V8A" id="aHW-UQ-7IY"/>
             </connections>
-            <point key="canvasLocation" x="-50" y="-32"/>
+            <point key="canvasLocation" x="-51.145038167938928" y="-32.394366197183103"/>
         </tableViewCell>
     </objects>
     <designables>
@@ -301,7 +339,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray6Color">
-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
