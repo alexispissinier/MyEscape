@@ -113,7 +113,7 @@ extension CompanyDetailVC{
             item: RoomListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    Router.showRoomDetail()
+                    Router.showRoomDetail(comp: nil)
                 })
         ))
         sections.append(CardTableViewSection(
@@ -121,7 +121,7 @@ extension CompanyDetailVC{
             item: RoomListTVC.UiModel(
                 title: "Proche de moi",
                 selectRowTapped: { [weak self] in
-                    Router.showRoomDetail()
+                    Router.showRoomDetail(comp: nil)
                 })
         ))
         

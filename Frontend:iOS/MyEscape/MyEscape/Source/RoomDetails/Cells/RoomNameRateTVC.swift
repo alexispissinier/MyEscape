@@ -10,10 +10,21 @@ import Cosmos
 
 class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
 
-    @IBOutlet weak var starVw: CosmosView!
     @IBOutlet weak var lblRoomName: UILabel!
     @IBOutlet weak var lblCompanyName: UILabel!
     var selectCompanyTapped: (() -> Void)?
+    var gotoSiteTapped: (() -> Void)?
+    
+    @IBOutlet weak var vwInstagram: UIView!
+    @IBOutlet weak var vwFacebook: UIView!
+    @IBOutlet weak var vwTripAdvisor: UIView!
+    @IBOutlet weak var vwYoutube: UIView!
+    @IBOutlet weak var vwTwitter: UIView!
+    var instagramTapped: (() -> Void)?
+    var facebookTapped: (() -> Void)?
+    var tripAdvisorTapped: (() -> Void)?
+    var youtubeTapped: (() -> Void)?
+    var twitterTapped: (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -31,20 +42,62 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
         
         self.lblRoomName.text = uiModel.roomName
         
+        self.vwInstagram.isHidden = uiModel.instagramUrl == nil
+        self.vwTwitter.isHidden = uiModel.twitterUrl == nil
+        self.vwYoutube.isHidden = uiModel.youtubeUrl == nil
+        self.vwTripAdvisor.isHidden = uiModel.tripAdvisorUrl == nil
+        self.vwFacebook.isHidden = uiModel.facebookUrl == nil
+        
         self.lblCompanyName.attributedText = NSAttributedString(string: uiModel.companyName ?? "", attributes:
                                                                     [.underlineStyle: NSUnderlineStyle.single.rawValue, .font: UIFont.SourceSansProBold(ofSize: 16)])
-        self.starVw.rating = Double(uiModel.rateValue ?? 0.0)
         self.selectCompanyTapped = uiModel.selectCompanyTapped
+        
+        self.instagramTapped = uiModel.instagramTapped
+        self.facebookTapped = uiModel.facebookTapped
+        self.tripAdvisorTapped = uiModel.tripAdvisorTapped
+        self.youtubeTapped = uiModel.youtubeTapped
+        self.twitterTapped = uiModel.twitterTapped
     }
     @IBAction func rowSelected(_ sender: UIButton) {
         self.selectCompanyTapped?()
     }
+    
+    @IBAction func btnVisitSiteClicked(_ sender: UIButton) {
+        self.gotoSiteTapped?()
+    }
+    @IBAction func btnInstagramClicked(_ sender: UIButton) {
+        self.instagramTapped?()
+    }
+    @IBAction func btnFacebookClicked(_ sender: UIButton) {
+        self.facebookTapped?()
+    }
+    @IBAction func btnTripAdvisorClicked(_ sender: UIButton) {
+        self.tripAdvisorTapped?()
+    }
+    @IBAction func btnYoutubeClicked(_ sender: UIButton) {
+        self.youtubeTapped?()
+    }
+    @IBAction func btnTwitterClicked(_ sender: UIButton) {
+        self.twitterTapped?()
+    }
+    
 }
 extension RoomNameRateTVC {
     struct UiModel {
         let roomName: String?
         let companyName: String?
         let rateValue: Float?
+        let instagramUrl: String?
+        let facebookUrl: String?
+        let youtubeUrl: String?
+        let tripAdvisorUrl: String?
+        let twitterUrl: String?
         var selectCompanyTapped: (() -> Void)?
+        var gotoSiteTapped: (() -> Void)?
+        var instagramTapped: (() -> Void)?
+        var facebookTapped: (() -> Void)?
+        var tripAdvisorTapped: (() -> Void)?
+        var youtubeTapped: (() -> Void)?
+        var twitterTapped: (() -> Void)?
     }
 }

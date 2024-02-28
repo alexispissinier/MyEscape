@@ -9,6 +9,7 @@ import UIKit
 
 class RoomDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
+    private var viewModel: RoomDetailVCViewModelProtocol?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,6 +21,12 @@ class RoomDetailVC: UIViewController {
     @IBAction func btnBackPressed(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
+    func setDependancy(
+        viewModel: RoomDetailVCViewModelProtocol
+    ) {
+        self.viewModel = viewModel
+    }
+    
 }
 extension RoomDetailVC{
     private func loadCards() {
@@ -28,23 +35,45 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomNameRateTVC.self,
             item: RoomNameRateTVC.UiModel(
-                roomName: "Le crime de l’Orient - Express", companyName: "The One Escape ", rateValue: 3.0, selectCompanyTapped: {
+                roomName: self.viewModel?.getRoomName(), companyName: self.viewModel?.getCompanyName(), rateValue: self.viewModel?.getRateValue(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), selectCompanyTapped: {
                     //open company url
-                    guard let url = URL(string: "http://www.google.com") else {
-                      return //be safe
+                    
+                }, gotoSiteTapped: {
+                    guard let url = URL(string: self.viewModel?.getRoomSiteUrl() ?? "") else {
+                        return //be safe
                     }
-
+                    
                     if #available(iOS 10.0, *) {
                         UIApplication.shared.open(url, options: [:], completionHandler: nil)
                     } else {
                         UIApplication.shared.openURL(url)
                     }
+                }, instagramTapped: {
+                    guard let url = URL(string: self.viewModel?.getInstagramLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, facebookTapped: {
+                    guard let url = URL(string: self.viewModel?.getFacebookLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, tripAdvisorTapped: {
+                    guard let url = URL(string: self.viewModel?.getTripAdvisorLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }, twitterTapped: {
+                    guard let url = URL(string: self.viewModel?.getTwitterLink() ?? "") else {
+                        return //be safe
+                    }
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 })
         ))
         sections.append(CardTableViewSection(
             AddressTVC.self,
             item: AddressTVC.UiModel(
-                address: "39 Rue de Palestro, 75002 Paris", tappedOnAddress: {
+                address: self.viewModel?.getAddress(), tappedOnAddress: {
                     
                 }
                 )
@@ -52,14 +81,16 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomPhotoTVC.self,
             item: RoomPhotoTVC.UiModel(
-                arrTheme: ["Science-Fiction", "Fantastique"], difficulty: "Difficile", imgUrl: "https://ca-times.brightspotcdn.com/dims4/default/e8faef4/2147483647/strip/true/crop/5955x3969+115+0/resize/2000x1333!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F7e%2F5b%2Fdff4405d4a94af3b208cfadcd533%2Fla-photos-1staff-866901-et-maze-rooms-02-mjc.JPG"
+                arrTheme: self.viewModel?.getThemes(), difficulty: self.viewModel?.getRoomDifficulty(), imgUrl: self.viewModel?.getRoomImage(), isFavourite: self.viewModel?.isFavorite() ?? false, tappedOnFavourite: {
+                    
+                }
                 )
         ))
         
         sections.append(CardTableViewSection(
             RoomDetailTagsTVC.self,
             item: RoomDetailTagsTVC.UiModel(
-                arrTags: ["60min", "2-6 joueurs", "17€ - 28€", "10ans min"],
+                arrTags: ["\((self.viewModel?.getDurationInSec() ?? 0)/60) min", self.viewModel?.getNumberOfPlayers() ?? "", self.viewModel?.getPrice() ?? "", self.viewModel?.getAgeRequirement() ?? ""],
                 arrColorCode: ["980722", "A33E51", "EF9292", "FF8BA1"]
                 )
         ))
@@ -86,7 +117,25 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomLanguageTVC.self,
             item: RoomLanguageTVC.UiModel(
-                arrFlagImages: [""]
+                arrFlagImages: self.viewModel?.getLanguages()
+                )
+        ))
+        
+        sections.append(CardTableViewSection(
+            RoomDifficultyInfo.self,
+            item: RoomDifficultyInfo.UiModel(
+                strDifficulty: "Difficulté modulable", tappedOnInfo: {
+                    
+                }
+                )
+        ))
+        
+        sections.append(CardTableViewSection(
+            RoomRatingTVC.self,
+            item: RoomRatingTVC.UiModel(
+                strReviews: "10 avis de joueurs", tappedOnReview: {
+                    
+                }
                 )
         ))
         
@@ -100,7 +149,7 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomDescriptionTVC.self,
             item: RoomDescriptionTVC.UiModel(
-                title: "Description", detail: "Hiver 1934. 23h42.\nLe mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le luxe et le calme Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse libero augue, vestibulum et ex tempor, rutrum blandit risus. Maecenas blandit lorem id risus luctus finibus. Vivamus vestibulum interdum nisi. Donec cursus odio . ...voir plus", onExpandTapped: {
+                title: "Description"~, detail: self.viewModel?.getRoomDescription(), onExpandTapped: {
                     
                 }
                 )

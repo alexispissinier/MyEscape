@@ -42,7 +42,7 @@ extension RoomLanguageTVC: UICollectionViewDelegate, UICollectionViewDataSource,
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueCell(withType: FlagCVC.self, for: indexPath)
         let obj = images[indexPath.item]
-      //  cell.imgFlag
+        cell.imgFlag.kf.setImage(with: URL(string: obj ))
         return cell
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="34" id="KGk-i7-Jjw" customClass="RoomDifficultyInfo" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="34"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="34"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="jPy-ga-78b">
+                        <rect key="frame" x="21" y="5" width="177" height="24"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qjj-nB-oNU">
+                                <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Difficulté modulable" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="COt-sC-H3M">
+                                        <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
+                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SDZ-Pa-X3Q">
+                                        <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="COt-sC-H3M" secondAttribute="trailing" id="Fcc-A3-fYc"/>
+                                    <constraint firstItem="COt-sC-H3M" firstAttribute="top" secondItem="Qjj-nB-oNU" secondAttribute="top" id="bmH-Dx-73N"/>
+                                    <constraint firstAttribute="bottom" secondItem="COt-sC-H3M" secondAttribute="bottom" id="buy-Dz-ErH"/>
+                                    <constraint firstItem="SDZ-Pa-X3Q" firstAttribute="trailing" secondItem="COt-sC-H3M" secondAttribute="trailing" id="hDb-OH-Ueh"/>
+                                    <constraint firstItem="COt-sC-H3M" firstAttribute="leading" secondItem="Qjj-nB-oNU" secondAttribute="leading" id="hai-ma-7rR"/>
+                                    <constraint firstItem="SDZ-Pa-X3Q" firstAttribute="leading" secondItem="COt-sC-H3M" secondAttribute="leading" id="kEc-tL-zH2"/>
+                                    <constraint firstItem="SDZ-Pa-X3Q" firstAttribute="bottom" secondItem="COt-sC-H3M" secondAttribute="bottom" id="xa3-Qb-mpJ"/>
+                                    <constraint firstItem="SDZ-Pa-X3Q" firstAttribute="top" secondItem="COt-sC-H3M" secondAttribute="top" id="zmn-5W-ydR"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TNJ-fB-VDT">
+                                <rect key="frame" x="153" y="0.0" width="24" height="24"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1F6-pw-fwC">
+                                        <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="24" id="VBj-Oi-Dsw"/>
+                                            <constraint firstAttribute="width" constant="24" id="oqh-2K-GI2"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="infoDifficulty"/>
+                                        <connections>
+                                            <action selector="btnInfoClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="Zmd-Hk-OK5"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="1F6-pw-fwC" firstAttribute="leading" secondItem="TNJ-fB-VDT" secondAttribute="leading" id="7fr-UE-f4T"/>
+                                    <constraint firstAttribute="trailing" secondItem="1F6-pw-fwC" secondAttribute="trailing" id="GMn-Uw-ylE"/>
+                                    <constraint firstAttribute="bottom" secondItem="1F6-pw-fwC" secondAttribute="bottom" id="cJq-HG-Mzf"/>
+                                    <constraint firstItem="1F6-pw-fwC" firstAttribute="top" secondItem="TNJ-fB-VDT" secondAttribute="top" id="ecc-Hk-oBz"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="24" id="EQY-VR-5yR"/>
+                        </constraints>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="jPy-ga-78b" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="9dq-hJ-sbu"/>
+                    <constraint firstAttribute="bottom" secondItem="jPy-ga-78b" secondAttribute="bottom" constant="5" id="ldI-de-7fG"/>
+                    <constraint firstItem="jPy-ga-78b" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="21" id="lw4-96-6p1"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="lblDifficulty" destination="COt-sC-H3M" id="ZHy-bL-Rnd"/>
+            </connections>
+            <point key="canvasLocation" x="111.45038167938931" y="-34.507042253521128"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="infoDifficulty" width="25" height="25"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

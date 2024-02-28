@@ -17,7 +17,8 @@ protocol RoomDetailVCViewModelProtocol {
     
 //    var companyDetail: Bindable<CompanyByPKQuery.Data.Company_by_pk?> { get }
     
-    func getCompanyImage()->String
+    func getRoomImage()->String
+    func getRoomName()->String
     func getCompanyName()->String
     func getRateValue()->Float
     func getInstagramLink()->String?
@@ -25,14 +26,22 @@ protocol RoomDetailVCViewModelProtocol {
     func getTripAdvisorLink()->String?
     func getYoutubeLink()->String?
     func getTwitterLink()->String?
-    func getAddresses()->[String]
-    func getCompanyPhoneNumber()->String
-    func getCompanyEmail()->String
-    func getCompanyDescription()->String
-    func getCompanySiteUrl()->String
+    func getAddress()->String?
+    func getRoomDifficulty()->String?
+    func getThemes()->[String]
+    func getRoomDescription()->String?
+    func getRoomSiteUrl()->String?
+    func getReserveSiteUrl()->String?
+    func getDurationInSec()->Int?
+    func getAgeRequirement()->String?
+    func getNumberOfPlayers()->String?
+    func getPrice()->String?
+    func getLanguages()->[String]
+    func isFavorite()->Bool
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
+    
     var companyDetail: Bindable<MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk?> = Bindable(nil)
     
     let isLoading: Bindable<Bool> = Bindable(false)
@@ -61,12 +70,12 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
         }
     }
     
-    func getCompanyImage()->String {
+    func getRoomImage()->String {
         return "https://questroom.com/_next/image?url=https%3A%2F%2Fd1m0ythknd9tj.cloudfront.net%2Fmost_popular_escape_room_themes_and_objectives_600x3382x_result_001e038c5d.webp&w=1920&q=75"
 //        companyDetail == nil ? companyFromPreviousScreen.
     }
     
-    func getCompanyName()->String{
+    func getRoomName()->String{
         return companyDetail.value == nil ? (companyFromPreviousScreen?.companyName ?? "") : (companyDetail.value?.companyName ?? "")
     }
     
@@ -95,25 +104,59 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
         return companyDetail.value == nil ? (companyFromPreviousScreen?.twitterURL) : (companyDetail.value?.twitterURL)
     }
     
-    func getAddresses()->[String]{
-        return companyDetail.value == nil ? companyFromPreviousScreen?.location.items.compactMap({ ob in ob.address }) ?? [] : (companyDetail.value?.location.items.compactMap({ ob in ob.address })) ?? []
+    func getAddress()->String?{
+        return companyDetail.value == nil ? companyFromPreviousScreen?.location.items.first?.address : companyDetail.value?.location.items.first?.address
     }
     
-    func getCompanyPhoneNumber()->String{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.phone ?? "") : (companyDetail.value?.phone ?? "")
-    }
-    
-    func getCompanyEmail()->String{
-        return "test@test.com"
-//        return companyDetail.value == nil ? (companyFromPreviousScreen?. ?? "") : (companyDetail.value?.phone ?? "")
-    }
-    
-    func getCompanyDescription()->String{
+    func getRoomDescription()->String?{
         return companyDetail.value == nil ? (companyFromPreviousScreen?.description ?? "") : (companyDetail.value?.description ?? "")
     }
     
-    func getCompanySiteUrl()->String {
+    func getCompanySiteUrl()->String? {
         return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+    }
+    
+    func getCompanyName() -> String {
+        return companyDetail.value == nil ? (companyFromPreviousScreen?.companyName ?? "") : (companyDetail.value?.companyName ?? "")
+    }
+    
+    func getRoomDifficulty() -> String? {
+        return "Difficile"
+    }
+    
+    func getThemes() -> [String] {
+        return ["Science-Fiction", "Fantastique" ]
+    }
+    
+    func getRoomSiteUrl() -> String? {
+        return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+    }
+    
+    func getReserveSiteUrl() -> String?  {
+        return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+    }
+    
+    func getDurationInSec() -> Int? {
+        return 60
+    }
+    
+    func getAgeRequirement() -> String? {
+        return "min 10 year"
+    }
+    
+    func getLanguages() -> [String] {
+        return ["https://cdn.britannica.com/82/682-004-F0B47FCB/Flag-France.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXaKoxDqi5no-zMwoogpVG1ps1W03zK9P79g&usqp=CAU"]
+    }
+    func getNumberOfPlayers() -> String? {
+        return "10ans min"
+    }
+    
+    func getPrice() -> String? {
+        return "17€ - 28€"
+    }
+    
+    func isFavorite()->Bool {
+        return true
     }
     
 }

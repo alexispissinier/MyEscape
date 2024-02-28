@@ -174,6 +174,7 @@ extension SearchEscapeRoomVC{
         for obj in viewModel.locationList {
             arrLocList.append(CompanyListTVC.UiModel(title: "TBD", companyName: obj.company?.companyName, theme: "TBD", difficult: "TBD", distance: "TBD", imgUrl: "TBD") {
                 print("Tapped on room")
+                Router.showRoomDetail(comp: nil)
             } )
         }
         
