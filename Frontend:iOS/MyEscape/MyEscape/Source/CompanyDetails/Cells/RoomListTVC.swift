@@ -28,6 +28,11 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomListTVC.UiModel else { return }
         
+        self.lblTheme.text = uiModel.theme
+        self.imgMain.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
+        self.lblTitle.text = uiModel.title
+//        self.lblDistance.text = uiModel.theme
+        
         self.selectRowTapped = uiModel.selectRowTapped
     }
     @IBAction func selectRowTapped(_ sender: UIButton) {
@@ -37,6 +42,9 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
 extension RoomListTVC {
     struct UiModel {
         let title: String?
+        let theme: String?
+        let difficulty: String?
+        let imgUrl: String?
         var selectRowTapped: (() -> Void)?
     }
 }

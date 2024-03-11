@@ -17,11 +17,13 @@ class AddRoomVC: UIViewController {
     
     var timeMins: String?
     
-    var date: Date?
+    var datePicked: Date?
     
     private var imagePicker: ImagePicker?
     
     var ratingValue: Double = 5.0
+    var datePicker: UIDatePicker?
+    var datePickerConstraints = [NSLayoutConstraint]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -30,6 +32,55 @@ class AddRoomVC: UIViewController {
         self.loadCards()
         self.setup()
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+//        showDatePicker()
+    }
+    func showDatePicker() {
+        datePicker = UIDatePicker()
+        datePicker?.datePickerMode = .date
+        datePicker?.date = Date()
+        datePicker?.locale = .current
+        datePicker?.preferredDatePickerStyle = .inline
+        datePicker?.addTarget(self, action: #selector(handleDateSelection), for: .valueChanged)
+        addDatePickerAsSubview()
+    }
+    func addDatePickerAsSubview() {
+        guard let datePicker = datePicker else { return }
+        self.view.addSubview(datePicker)
+        datePicker.translatesAutoresizingMaskIntoConstraints = false
+        updateDatePickerConstraints()
+    }
+    
+    
+    func updateDatePickerConstraints() {
+        guard let datePicker = datePicker else { return }
+        
+        // Remove any previously set constraints.
+        self.view.removeConstraints(datePickerConstraints)
+        datePickerConstraints.removeAll()
+        
+        // Set new constraints depending on the date picker style.
+        datePickerConstraints.append(datePicker.centerYAnchor.constraint(equalTo: self.view.centerYAnchor))
+        
+        if datePicker.preferredDatePickerStyle != .inline {
+            datePickerConstraints.append(datePicker.centerXAnchor.constraint(equalTo: self.view.centerXAnchor))
+        } else {
+            datePickerConstraints.append(datePicker.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 8))
+            datePickerConstraints.append(datePicker.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -8))
+        }
+        
+        // Activate all constraints.
+        NSLayoutConstraint.activate(datePickerConstraints)
+    }
+    
+    
+    @objc func handleDateSelection() {
+        guard let picker = datePicker else { return }
+        print("Selected date/time:", picker.date)
+    }
+    
     private func setup() {
         
         imagePicker = .init(onController: self, completion: { [weak self] image in
@@ -37,7 +88,12 @@ class AddRoomVC: UIViewController {
              self?.loadCards()
         })
     }
-
+    private func removeDaylightSavingsAdjustmentFrom(date: Date) -> Date {
+        return DateFormatter().timeZone.isDaylightSavingTime(for: date)
+        ? date.addingTimeInterval(60.0 * 60.0)
+        : date
+    }
+ 
     @IBAction func btnBackPressed(_ sender: UIButton) {
         self.dismiss(animated: true) {
             
@@ -63,7 +119,7 @@ extension AddRoomVC{
         sections.append(CardTableViewSection(
             RoomWinLoseTVC.self,
             item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
-                
+                self.winStatus = winStatus
             })
         ))
         sections.append(CardTableViewSection(
@@ -74,8 +130,15 @@ extension AddRoomVC{
         ))
         sections.append(CardTableViewSection(
             RoomAddDateTVC.self,
-            item: RoomAddDateTVC.UiModel(dateStr: "", pickDateTapped: {
-                
+            item: RoomAddDateTVC.UiModel(dateStr: self.datePicked?.convertToString(dateformat: "dd MMM, yyyy"), pickDateTapped: {
+                var dp = DatePickerViewController()
+                dp.onDateSelected = { dateSelected in
+                    self.datePicked = dateSelected
+                    self.loadCards()
+                }
+                dp.modalPresentationStyle = .overCurrentContext
+                dp.modalTransitionStyle = .crossDissolve
+                self.present(dp, animated: true)
             })
         ))
         sections.append(CardTableViewSection(
@@ -95,7 +158,7 @@ extension AddRoomVC{
             item: RoomAddCancelTVC.UiModel(isValid: true, submitTapped: {
                 
             }, cancelTapped: {
-                
+                self.dismiss(animated: true)
             })
         ))
         
@@ -103,3 +166,19 @@ extension AddRoomVC{
     }
 }
 
+extension Date {
+    // Creates a date exactly the same as the input string, with no adjustments for the user's local timezone
+    // If no time stamp is provided, and a time component is required, the date returned is in UTC 00:00
+    static func createPassiveFormatter(locale: String = "en_US_POSIX", format: String? = nil) -> DateFormatter {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: locale)
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        if let format = format {
+            formatter.dateFormat = format
+        }
+        return formatter
+    }
+}
+enum DateFormat {
+    static let utc = "yyyy-MM-dd'T'HH:mm:ss'Z'"
+}

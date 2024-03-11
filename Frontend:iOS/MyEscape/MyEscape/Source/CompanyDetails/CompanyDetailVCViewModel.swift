@@ -32,9 +32,14 @@ protocol CompanyDetailVCViewModelProtocol {
     func getCompanyEmail()->String
     func getCompanyDescription()->String
     func getCompanySiteUrl()->String
+    func getCompanyRooms()->[CompanyByPKQuery.Data.Company_by_pk.Room.Item]
 }
 
 class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
+    func getCompanyRooms() -> [MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item] {
+        return self.companyDetail.value?.room.items ?? [] 
+    }
+    
     var companyDetail: Bindable<MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk?> = Bindable(nil)
     
     let isLoading: Bindable<Bool> = Bindable(false)
@@ -54,7 +59,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
             switch result {
             case .success(let value):
                 if let company = value.data?.company_by_pk {
-                    self?.companyDetail = Bindable(company)
+                    self?.companyDetail.update(with: company)
                 }
                 
             case .failure(let error):
@@ -64,8 +69,8 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getCompanyImage()->String {
-        return "https://questroom.com/_next/image?url=https%3A%2F%2Fd1m0ythknd9tj.cloudfront.net%2Fmost_popular_escape_room_themes_and_objectives_600x3382x_result_001e038c5d.webp&w=1920&q=75"
-//        companyDetail == nil ? companyFromPreviousScreen.
+        return companyDetail.value?.companyMedia.items.first?.uRLmedia ?? ""
+       // companyDetail == nil ? companyFromPreviousScreen.
     }
     
     func getCompanyName()->String{
@@ -98,7 +103,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getAddresses()->[String]{
-        return companyDetail.value == nil ? companyFromPreviousScreen?.location.items.compactMap({ ob in ob.address }) ?? [] : (companyDetail.value?.location.items.compactMap({ ob in ob.address })) ?? []
+        return companyDetail.value == nil ? companyFromPreviousScreen?.room.items.compactMap({ ob in ob.location?.address }) ?? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location?.address })) ?? []
     }
     
     func getCompanyPhoneNumber()->String{

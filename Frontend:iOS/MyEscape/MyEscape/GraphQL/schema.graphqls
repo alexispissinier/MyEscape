@@ -119,21 +119,8 @@ type company {
   YoutubeURL: String
   TwitterURL: String
   theEscapers_URL: String
-  location(
-    """The number of items to return from the page start point"""
-    first: Int
-
-    """
-    A pagination token from a previous query to continue through a paginated list
-    """
-    after: String
-
-    """Filter options for query"""
-    filter: locationFilterInput
-
-    """Ordering options for query"""
-    orderBy: locationOrderByInput
-  ): locationConnection!
+  locationID: UUID
+  location: location
   room(
     """The number of items to return from the page start point"""
     first: Int
@@ -149,6 +136,21 @@ type company {
     """Ordering options for query"""
     orderBy: roomOrderByInput
   ): roomConnection!
+  companyMedia(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: companyMediaFilterInput
+
+    """Ordering options for query"""
+    orderBy: companyMediaOrderByInput
+  ): companyMediaConnection!
 }
 
 type language {
@@ -165,7 +167,6 @@ type room {
   Price: String
   MinPlayers: Int
   MaxPlayers: Int
-  Satisfaction: Decimal
   Description: String
   rowNumber: Long!
   versionRow: ByteArray
@@ -175,27 +176,15 @@ type room {
   Duration: Int
   MinAge: Int
   SuccessRate: Decimal
-  Fouille: Decimal
-  Manipulation: Decimal
-  Reflexion: Decimal
-  isPregrantFriendly: Boolean
+  Fouille: Int
+  Manipulation: Int
+  Reflexion: Int
+  isPregnantFriendly: Boolean
   isImpairedFriendly: Boolean
   isHandicapFriendly: Boolean
-  location(
-    """The number of items to return from the page start point"""
-    first: Int
-
-    """
-    A pagination token from a previous query to continue through a paginated list
-    """
-    after: String
-
-    """Filter options for query"""
-    filter: locationFilterInput
-
-    """Ordering options for query"""
-    orderBy: locationOrderByInput
-  ): locationConnection!
+  locationID: UUID
+  theEscapers_URL: String
+  location: location
   category(
     """The number of items to return from the page start point"""
     first: Int
@@ -257,6 +246,36 @@ type room {
     orderBy: tagOrderByInput
   ): tagConnection!
   company: company
+  roomUser(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: roomUserFilterInput
+
+    """Ordering options for query"""
+    orderBy: roomUserOrderByInput
+  ): roomUserConnection!
+  roomMedia(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: roomMediaFilterInput
+
+    """Ordering options for query"""
+    orderBy: roomMediaOrderByInput
+  ): roomMediaConnection!
 }
 
 type category {
@@ -291,6 +310,71 @@ type tag {
   tag: String
   rowNumber: Long!
   versionRow: ByteArray
+}
+
+type user {
+  ID: UUID!
+  auth0ID: String
+  rowNumber: Long!
+  versionRow: ByteArray
+  roomUser(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: roomUserFilterInput
+
+    """Ordering options for query"""
+    orderBy: roomUserOrderByInput
+  ): roomUserConnection!
+}
+
+type roomUser {
+  ID: UUID!
+  roomID: UUID!
+  userID: UUID!
+  isFavourite: Boolean
+  isPlayed: Boolean
+  rowNumber: Long!
+  versionRow: ByteArray
+  gameResult: String
+  gameDate: DateTime
+  gameDuration: Int
+  gameRating: Int
+  gameImage: String
+  user: user!
+  room: room!
+}
+
+type companyMedia {
+  companyID: UUID!
+  URLmedia: String
+  displayOrder: Int!
+  rowNumber: Long!
+  versionRow: ByteArray
+}
+
+type roomMedia {
+  roomID: UUID!
+  URLmedia: String
+  displayOrder: Int!
+  rowNumber: Long!
+  versionRow: ByteArray
+}
+
+type upsertFavouriteRoom {
+  """Contains output of stored-procedure execution"""
+  result: String
+}
+
+type upsertRoomPlayed {
+  """Contains output of stored-procedure execution"""
+  result: String
 }
 
 """Order by input for company GraphQL type"""
@@ -337,11 +421,17 @@ input companyOrderByInput {
   """Order by options for theEscapers_URL"""
   theEscapers_URL: OrderBy
 
+  """Order by options for locationID"""
+  locationID: OrderBy
+
   """Order by options for location"""
   location: locationOrderByInput
 
   """Order by options for room"""
   room: roomOrderByInput
+
+  """Order by options for companyMedia"""
+  companyMedia: companyMediaOrderByInput
 
   """Conditions to be treated as AND operations"""
   and: [companyOrderByInput]
@@ -478,11 +568,17 @@ input companyFilterInput {
   """Filter options for theEscapers_URL"""
   theEscapers_URL: StringFilterInput
 
+  """Filter options for locationID"""
+  locationID: UuidFilterInput
+
   """Filter options for location"""
   location: locationFilterInput
 
   """Filter options for room"""
   room: roomFilterInput
+
+  """Filter options for companyMedia"""
+  companyMedia: companyMediaFilterInput
 
   """Conditions to be treated as AND operations"""
   and: [companyFilterInput]
@@ -553,9 +649,6 @@ input roomOrderByInput {
   """Order by options for MaxPlayers"""
   MaxPlayers: OrderBy
 
-  """Order by options for Satisfaction"""
-  Satisfaction: OrderBy
-
   """Order by options for Description"""
   Description: OrderBy
 
@@ -592,14 +685,20 @@ input roomOrderByInput {
   """Order by options for Reflexion"""
   Reflexion: OrderBy
 
-  """Order by options for isPregrantFriendly"""
-  isPregrantFriendly: OrderBy
+  """Order by options for isPregnantFriendly"""
+  isPregnantFriendly: OrderBy
 
   """Order by options for isImpairedFriendly"""
   isImpairedFriendly: OrderBy
 
   """Order by options for isHandicapFriendly"""
   isHandicapFriendly: OrderBy
+
+  """Order by options for locationID"""
+  locationID: OrderBy
+
+  """Order by options for theEscapers_URL"""
+  theEscapers_URL: OrderBy
 
   """Order by options for location"""
   location: locationOrderByInput
@@ -618,6 +717,12 @@ input roomOrderByInput {
 
   """Order by options for company"""
   company: companyOrderByInput
+
+  """Order by options for roomUser"""
+  roomUser: roomUserOrderByInput
+
+  """Order by options for roomMedia"""
+  roomMedia: roomMediaOrderByInput
 
   """Conditions to be treated as AND operations"""
   and: [roomOrderByInput]
@@ -650,6 +755,18 @@ input IntFilterInput {
   isNull: Boolean
 }
 
+"""Input type for adding Boolean filters"""
+input BooleanFilterInput {
+  """Equals"""
+  eq: Boolean
+
+  """Not Equals"""
+  neq: Boolean
+
+  """Not null test"""
+  isNull: Boolean
+}
+
 """Input type for adding Decimal filters"""
 input DecimalFilterInput {
   """Equals"""
@@ -674,18 +791,6 @@ input DecimalFilterInput {
   isNull: Boolean
 }
 
-"""Input type for adding Boolean filters"""
-input BooleanFilterInput {
-  """Equals"""
-  eq: Boolean
-
-  """Not Equals"""
-  neq: Boolean
-
-  """Not null test"""
-  isNull: Boolean
-}
-
 """Filter input for room GraphQL type"""
 input roomFilterInput {
   """Filter options for ID"""
@@ -705,9 +810,6 @@ input roomFilterInput {
 
   """Filter options for MaxPlayers"""
   MaxPlayers: IntFilterInput
-
-  """Filter options for Satisfaction"""
-  Satisfaction: DecimalFilterInput
 
   """Filter options for Description"""
   Description: StringFilterInput
@@ -737,22 +839,28 @@ input roomFilterInput {
   SuccessRate: DecimalFilterInput
 
   """Filter options for Fouille"""
-  Fouille: DecimalFilterInput
+  Fouille: IntFilterInput
 
   """Filter options for Manipulation"""
-  Manipulation: DecimalFilterInput
+  Manipulation: IntFilterInput
 
   """Filter options for Reflexion"""
-  Reflexion: DecimalFilterInput
+  Reflexion: IntFilterInput
 
-  """Filter options for isPregrantFriendly"""
-  isPregrantFriendly: BooleanFilterInput
+  """Filter options for isPregnantFriendly"""
+  isPregnantFriendly: BooleanFilterInput
 
   """Filter options for isImpairedFriendly"""
   isImpairedFriendly: BooleanFilterInput
 
   """Filter options for isHandicapFriendly"""
   isHandicapFriendly: BooleanFilterInput
+
+  """Filter options for locationID"""
+  locationID: UuidFilterInput
+
+  """Filter options for theEscapers_URL"""
+  theEscapers_URL: StringFilterInput
 
   """Filter options for location"""
   location: locationFilterInput
@@ -771,6 +879,12 @@ input roomFilterInput {
 
   """Filter options for company"""
   company: companyFilterInput
+
+  """Filter options for roomUser"""
+  roomUser: roomUserFilterInput
+
+  """Filter options for roomMedia"""
+  roomMedia: roomMediaFilterInput
 
   """Conditions to be treated as AND operations"""
   and: [roomFilterInput]
@@ -983,6 +1097,276 @@ input tagFilterInput {
   or: [tagFilterInput]
 }
 
+"""Order by input for user GraphQL type"""
+input userOrderByInput {
+  """Order by options for ID"""
+  ID: OrderBy
+
+  """Order by options for auth0ID"""
+  auth0ID: OrderBy
+
+  """Order by options for rowNumber"""
+  rowNumber: OrderBy
+
+  """Order by options for versionRow"""
+  versionRow: OrderBy
+
+  """Order by options for roomUser"""
+  roomUser: roomUserOrderByInput
+
+  """Conditions to be treated as AND operations"""
+  and: [userOrderByInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [userOrderByInput]
+}
+
+"""Filter input for user GraphQL type"""
+input userFilterInput {
+  """Filter options for ID"""
+  ID: UuidFilterInput
+
+  """Filter options for auth0ID"""
+  auth0ID: StringFilterInput
+
+  """Filter options for rowNumber"""
+  rowNumber: LongFilterInput
+
+  """Filter options for versionRow"""
+  versionRow: ByteArrayFilterInput
+
+  """Filter options for roomUser"""
+  roomUser: roomUserFilterInput
+
+  """Conditions to be treated as AND operations"""
+  and: [userFilterInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [userFilterInput]
+}
+
+"""Order by input for roomUser GraphQL type"""
+input roomUserOrderByInput {
+  """Order by options for ID"""
+  ID: OrderBy
+
+  """Order by options for roomID"""
+  roomID: OrderBy
+
+  """Order by options for userID"""
+  userID: OrderBy
+
+  """Order by options for isFavourite"""
+  isFavourite: OrderBy
+
+  """Order by options for isPlayed"""
+  isPlayed: OrderBy
+
+  """Order by options for rowNumber"""
+  rowNumber: OrderBy
+
+  """Order by options for versionRow"""
+  versionRow: OrderBy
+
+  """Order by options for gameResult"""
+  gameResult: OrderBy
+
+  """Order by options for gameDate"""
+  gameDate: OrderBy
+
+  """Order by options for gameDuration"""
+  gameDuration: OrderBy
+
+  """Order by options for gameRating"""
+  gameRating: OrderBy
+
+  """Order by options for gameImage"""
+  gameImage: OrderBy
+
+  """Order by options for user"""
+  user: userOrderByInput
+
+  """Order by options for room"""
+  room: roomOrderByInput
+
+  """Conditions to be treated as AND operations"""
+  and: [roomUserOrderByInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [roomUserOrderByInput]
+}
+
+"""Input type for adding DateTime filters"""
+input DateTimeFilterInput {
+  """Equals"""
+  eq: DateTime
+
+  """Greater Than"""
+  gt: DateTime
+
+  """Greater Than or Equal To"""
+  gte: DateTime
+
+  """Less Than"""
+  lt: DateTime
+
+  """Less Than or Equal To"""
+  lte: DateTime
+
+  """Not Equals"""
+  neq: DateTime
+
+  """Not null test"""
+  isNull: Boolean
+}
+
+"""Filter input for roomUser GraphQL type"""
+input roomUserFilterInput {
+  """Filter options for ID"""
+  ID: UuidFilterInput
+
+  """Filter options for roomID"""
+  roomID: UuidFilterInput
+
+  """Filter options for userID"""
+  userID: UuidFilterInput
+
+  """Filter options for isFavourite"""
+  isFavourite: BooleanFilterInput
+
+  """Filter options for isPlayed"""
+  isPlayed: BooleanFilterInput
+
+  """Filter options for rowNumber"""
+  rowNumber: LongFilterInput
+
+  """Filter options for versionRow"""
+  versionRow: ByteArrayFilterInput
+
+  """Filter options for gameResult"""
+  gameResult: StringFilterInput
+
+  """Filter options for gameDate"""
+  gameDate: DateTimeFilterInput
+
+  """Filter options for gameDuration"""
+  gameDuration: IntFilterInput
+
+  """Filter options for gameRating"""
+  gameRating: IntFilterInput
+
+  """Filter options for gameImage"""
+  gameImage: StringFilterInput
+
+  """Filter options for user"""
+  user: userFilterInput
+
+  """Filter options for room"""
+  room: roomFilterInput
+
+  """Conditions to be treated as AND operations"""
+  and: [roomUserFilterInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [roomUserFilterInput]
+}
+
+"""Order by input for companyMedia GraphQL type"""
+input companyMediaOrderByInput {
+  """Order by options for companyID"""
+  companyID: OrderBy
+
+  """Order by options for URLmedia"""
+  URLmedia: OrderBy
+
+  """Order by options for displayOrder"""
+  displayOrder: OrderBy
+
+  """Order by options for rowNumber"""
+  rowNumber: OrderBy
+
+  """Order by options for versionRow"""
+  versionRow: OrderBy
+
+  """Conditions to be treated as AND operations"""
+  and: [companyMediaOrderByInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [companyMediaOrderByInput]
+}
+
+"""Filter input for companyMedia GraphQL type"""
+input companyMediaFilterInput {
+  """Filter options for companyID"""
+  companyID: UuidFilterInput
+
+  """Filter options for URLmedia"""
+  URLmedia: StringFilterInput
+
+  """Filter options for displayOrder"""
+  displayOrder: IntFilterInput
+
+  """Filter options for rowNumber"""
+  rowNumber: LongFilterInput
+
+  """Filter options for versionRow"""
+  versionRow: ByteArrayFilterInput
+
+  """Conditions to be treated as AND operations"""
+  and: [companyMediaFilterInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [companyMediaFilterInput]
+}
+
+"""Order by input for roomMedia GraphQL type"""
+input roomMediaOrderByInput {
+  """Order by options for roomID"""
+  roomID: OrderBy
+
+  """Order by options for URLmedia"""
+  URLmedia: OrderBy
+
+  """Order by options for displayOrder"""
+  displayOrder: OrderBy
+
+  """Order by options for rowNumber"""
+  rowNumber: OrderBy
+
+  """Order by options for versionRow"""
+  versionRow: OrderBy
+
+  """Conditions to be treated as AND operations"""
+  and: [roomMediaOrderByInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [roomMediaOrderByInput]
+}
+
+"""Filter input for roomMedia GraphQL type"""
+input roomMediaFilterInput {
+  """Filter options for roomID"""
+  roomID: UuidFilterInput
+
+  """Filter options for URLmedia"""
+  URLmedia: StringFilterInput
+
+  """Filter options for displayOrder"""
+  displayOrder: IntFilterInput
+
+  """Filter options for rowNumber"""
+  rowNumber: LongFilterInput
+
+  """Filter options for versionRow"""
+  versionRow: ByteArrayFilterInput
+
+  """Conditions to be treated as AND operations"""
+  and: [roomMediaFilterInput]
+
+  """Conditions to be treated as OR operations"""
+  or: [roomMediaFilterInput]
+}
+
 type Query {
   """Get a list of all the company items from the database"""
   companies(
@@ -1123,6 +1507,86 @@ type Query {
 
   """Get a tag from the database by its ID/primary key"""
   tag_by_pk(ID: UUID!): tag
+
+  """Get a list of all the user items from the database"""
+  users(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: userFilterInput
+
+    """Ordering options for query"""
+    orderBy: userOrderByInput
+  ): userConnection!
+
+  """Get a user from the database by its ID/primary key"""
+  user_by_pk(ID: UUID!): user
+
+  """Get a list of all the roomUser items from the database"""
+  roomUsers(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: roomUserFilterInput
+
+    """Ordering options for query"""
+    orderBy: roomUserOrderByInput
+  ): roomUserConnection!
+
+  """Get a roomUser from the database by its ID/primary key"""
+  roomUser_by_pk(ID: UUID!): roomUser
+
+  """Get a list of all the companyMedia items from the database"""
+  companyMedias(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: companyMediaFilterInput
+
+    """Ordering options for query"""
+    orderBy: companyMediaOrderByInput
+  ): companyMediaConnection!
+
+  """Get a companyMedia from the database by its ID/primary key"""
+  companyMedia_by_pk(companyID: UUID!, displayOrder: Int!): companyMedia
+
+  """Get a list of all the roomMedia items from the database"""
+  roomMedias(
+    """The number of items to return from the page start point"""
+    first: Int
+
+    """
+    A pagination token from a previous query to continue through a paginated list
+    """
+    after: String
+
+    """Filter options for query"""
+    filter: roomMediaFilterInput
+
+    """Ordering options for query"""
+    orderBy: roomMediaOrderByInput
+  ): roomMediaConnection!
+
+  """Get a roomMedia from the database by its ID/primary key"""
+  roomMedia_by_pk(roomID: UUID!, displayOrder: Int!): roomMedia
 }
 
 """
@@ -1215,6 +1679,62 @@ The return object from a filter query that supports a pagination token for pagin
 type tagConnection {
   """The list of items that matched the filter"""
   items: [tag!]!
+
+  """A pagination token to provide to subsequent pages of a query"""
+  endCursor: String
+
+  """Indicates if there are more pages of items to return"""
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type userConnection {
+  """The list of items that matched the filter"""
+  items: [user!]!
+
+  """A pagination token to provide to subsequent pages of a query"""
+  endCursor: String
+
+  """Indicates if there are more pages of items to return"""
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type roomUserConnection {
+  """The list of items that matched the filter"""
+  items: [roomUser!]!
+
+  """A pagination token to provide to subsequent pages of a query"""
+  endCursor: String
+
+  """Indicates if there are more pages of items to return"""
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type companyMediaConnection {
+  """The list of items that matched the filter"""
+  items: [companyMedia!]!
+
+  """A pagination token to provide to subsequent pages of a query"""
+  endCursor: String
+
+  """Indicates if there are more pages of items to return"""
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type roomMediaConnection {
+  """The list of items that matched the filter"""
+  items: [roomMedia!]!
 
   """A pagination token to provide to subsequent pages of a query"""
   endCursor: String
@@ -1370,6 +1890,145 @@ type Mutation {
     """The ID of the item being deleted."""
     ID: UUID!
   ): tag
+
+  """Creates a new user"""
+  createuser(
+    """Input representing all the fields for creating user"""
+    item: CreateuserInput!
+  ): user
+
+  """Updates a user"""
+  updateuser(
+    """The ID of the item being updated."""
+    ID: UUID!
+
+    """Input representing all the fields for updating user"""
+    item: UpdateuserInput!
+  ): user
+
+  """Delete a user"""
+  deleteuser(
+    """The ID of the item being deleted."""
+    ID: UUID!
+  ): user
+
+  """Creates a new roomUser"""
+  createroomUser(
+    """Input representing all the fields for creating roomUser"""
+    item: CreateroomUserInput!
+  ): roomUser
+
+  """Updates a roomUser"""
+  updateroomUser(
+    """The ID of the item being updated."""
+    ID: UUID!
+
+    """Input representing all the fields for updating roomUser"""
+    item: UpdateroomUserInput!
+  ): roomUser
+
+  """Delete a roomUser"""
+  deleteroomUser(
+    """The ID of the item being deleted."""
+    ID: UUID!
+  ): roomUser
+
+  """Creates a new companyMedia"""
+  createcompanyMedia(
+    """Input representing all the fields for creating companyMedia"""
+    item: CreatecompanyMediaInput!
+  ): companyMedia
+
+  """Updates a companyMedia"""
+  updatecompanyMedia(
+    """One of the ids of the item being updated."""
+    companyID: UUID!
+
+    """One of the ids of the item being updated."""
+    displayOrder: Int!
+
+    """Input representing all the fields for updating companyMedia"""
+    item: UpdatecompanyMediaInput!
+  ): companyMedia
+
+  """Delete a companyMedia"""
+  deletecompanyMedia(
+    """One of the ids of the item being deleted."""
+    companyID: UUID!
+
+    """One of the ids of the item being deleted."""
+    displayOrder: Int!
+  ): companyMedia
+
+  """Creates a new roomMedia"""
+  createroomMedia(
+    """Input representing all the fields for creating roomMedia"""
+    item: CreateroomMediaInput!
+  ): roomMedia
+
+  """Updates a roomMedia"""
+  updateroomMedia(
+    """One of the ids of the item being updated."""
+    roomID: UUID!
+
+    """One of the ids of the item being updated."""
+    displayOrder: Int!
+
+    """Input representing all the fields for updating roomMedia"""
+    item: UpdateroomMediaInput!
+  ): roomMedia
+
+  """Delete a roomMedia"""
+  deleteroomMedia(
+    """One of the ids of the item being deleted."""
+    roomID: UUID!
+
+    """One of the ids of the item being deleted."""
+    displayOrder: Int!
+  ): roomMedia
+
+  """
+  Execute Stored-Procedure upsertFavouriteRoom and get results from the database
+  """
+  executeupsertFavouriteRoom(
+    """parameters for upsertFavouriteRoom stored-procedure"""
+    auth0ID: String = "string"
+
+    """parameters for upsertFavouriteRoom stored-procedure"""
+    roomID: String = "string"
+
+    """parameters for upsertFavouriteRoom stored-procedure"""
+    isFavourite: Int = 0
+  ): [upsertFavouriteRoom!]!
+
+  """
+  Execute Stored-Procedure upsertRoomPlayed and get results from the database
+  """
+  executeupsertRoomPlayed(
+    """parameters for upsertRoomPlayed stored-procedure"""
+    auth0ID: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    roomID: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    isPlayed: Int = 0
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    gameResult: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    gameDate: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    gameDuration: Int = 60
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    gameRating: Int = 3
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    gameImage: String = "string"
+  ): [upsertRoomPlayed!]!
 }
 
 """Input type for creating company"""
@@ -1409,6 +2068,9 @@ input CreatecompanyInput {
 
   """Input for field theEscapers_URL on type CreatecompanyInput"""
   theEscapers_URL: String
+
+  """Input for field locationID on type CreatecompanyInput"""
+  locationID: UUID
 }
 
 """Input type for updating company"""
@@ -1448,6 +2110,9 @@ input UpdatecompanyInput {
 
   """Input for field theEscapers_URL on type UpdatecompanyInput"""
   theEscapers_URL: String
+
+  """Input for field locationID on type UpdatecompanyInput"""
+  locationID: UUID
 }
 
 """Input type for creating language"""
@@ -1488,9 +2153,6 @@ input CreateroomInput {
   """Input for field MaxPlayers on type CreateroomInput"""
   MaxPlayers: Int
 
-  """Input for field Satisfaction on type CreateroomInput"""
-  Satisfaction: Decimal
-
   """Input for field Description on type CreateroomInput"""
   Description: String
 
@@ -1513,22 +2175,28 @@ input CreateroomInput {
   SuccessRate: Decimal
 
   """Input for field Fouille on type CreateroomInput"""
-  Fouille: Decimal
+  Fouille: Int
 
   """Input for field Manipulation on type CreateroomInput"""
-  Manipulation: Decimal
+  Manipulation: Int
 
   """Input for field Reflexion on type CreateroomInput"""
-  Reflexion: Decimal
+  Reflexion: Int
 
-  """Input for field isPregrantFriendly on type CreateroomInput"""
-  isPregrantFriendly: Boolean
+  """Input for field isPregnantFriendly on type CreateroomInput"""
+  isPregnantFriendly: Boolean
 
   """Input for field isImpairedFriendly on type CreateroomInput"""
   isImpairedFriendly: Boolean
 
   """Input for field isHandicapFriendly on type CreateroomInput"""
   isHandicapFriendly: Boolean
+
+  """Input for field locationID on type CreateroomInput"""
+  locationID: UUID
+
+  """Input for field theEscapers_URL on type CreateroomInput"""
+  theEscapers_URL: String
 }
 
 """Input type for updating room"""
@@ -1550,9 +2218,6 @@ input UpdateroomInput {
 
   """Input for field MaxPlayers on type UpdateroomInput"""
   MaxPlayers: Int
-
-  """Input for field Satisfaction on type UpdateroomInput"""
-  Satisfaction: Decimal
 
   """Input for field Description on type UpdateroomInput"""
   Description: String
@@ -1576,22 +2241,28 @@ input UpdateroomInput {
   SuccessRate: Decimal
 
   """Input for field Fouille on type UpdateroomInput"""
-  Fouille: Decimal
+  Fouille: Int
 
   """Input for field Manipulation on type UpdateroomInput"""
-  Manipulation: Decimal
+  Manipulation: Int
 
   """Input for field Reflexion on type UpdateroomInput"""
-  Reflexion: Decimal
+  Reflexion: Int
 
-  """Input for field isPregrantFriendly on type UpdateroomInput"""
-  isPregrantFriendly: Boolean
+  """Input for field isPregnantFriendly on type UpdateroomInput"""
+  isPregnantFriendly: Boolean
 
   """Input for field isImpairedFriendly on type UpdateroomInput"""
   isImpairedFriendly: Boolean
 
   """Input for field isHandicapFriendly on type UpdateroomInput"""
   isHandicapFriendly: Boolean
+
+  """Input for field locationID on type UpdateroomInput"""
+  locationID: UUID
+
+  """Input for field theEscapers_URL on type UpdateroomInput"""
+  theEscapers_URL: String
 }
 
 """Input type for creating category"""
@@ -1682,6 +2353,138 @@ input UpdatetagInput {
 
   """Input for field tag on type UpdatetagInput"""
   tag: String
+}
+
+"""Input type for creating user"""
+input CreateuserInput {
+  """Input for field ID on type CreateuserInput"""
+  ID: UUID = "(newsequentialid())"
+
+  """Input for field auth0ID on type CreateuserInput"""
+  auth0ID: String
+}
+
+"""Input type for updating user"""
+input UpdateuserInput {
+  """Input for field ID on type UpdateuserInput"""
+  ID: UUID
+
+  """Input for field auth0ID on type UpdateuserInput"""
+  auth0ID: String
+}
+
+"""Input type for creating roomUser"""
+input CreateroomUserInput {
+  """Input for field ID on type CreateroomUserInput"""
+  ID: UUID = "(newsequentialid())"
+
+  """Input for field roomID on type CreateroomUserInput"""
+  roomID: UUID!
+
+  """Input for field userID on type CreateroomUserInput"""
+  userID: UUID!
+
+  """Input for field isFavourite on type CreateroomUserInput"""
+  isFavourite: Boolean
+
+  """Input for field isPlayed on type CreateroomUserInput"""
+  isPlayed: Boolean
+
+  """Input for field gameResult on type CreateroomUserInput"""
+  gameResult: String
+
+  """Input for field gameDate on type CreateroomUserInput"""
+  gameDate: DateTime
+
+  """Input for field gameDuration on type CreateroomUserInput"""
+  gameDuration: Int
+
+  """Input for field gameRating on type CreateroomUserInput"""
+  gameRating: Int
+
+  """Input for field gameImage on type CreateroomUserInput"""
+  gameImage: String
+}
+
+"""Input type for updating roomUser"""
+input UpdateroomUserInput {
+  """Input for field ID on type UpdateroomUserInput"""
+  ID: UUID
+
+  """Input for field roomID on type UpdateroomUserInput"""
+  roomID: UUID
+
+  """Input for field userID on type UpdateroomUserInput"""
+  userID: UUID
+
+  """Input for field isFavourite on type UpdateroomUserInput"""
+  isFavourite: Boolean
+
+  """Input for field isPlayed on type UpdateroomUserInput"""
+  isPlayed: Boolean
+
+  """Input for field gameResult on type UpdateroomUserInput"""
+  gameResult: String
+
+  """Input for field gameDate on type UpdateroomUserInput"""
+  gameDate: DateTime
+
+  """Input for field gameDuration on type UpdateroomUserInput"""
+  gameDuration: Int
+
+  """Input for field gameRating on type UpdateroomUserInput"""
+  gameRating: Int
+
+  """Input for field gameImage on type UpdateroomUserInput"""
+  gameImage: String
+}
+
+"""Input type for creating companyMedia"""
+input CreatecompanyMediaInput {
+  """Input for field companyID on type CreatecompanyMediaInput"""
+  companyID: UUID!
+
+  """Input for field URLmedia on type CreatecompanyMediaInput"""
+  URLmedia: String
+
+  """Input for field displayOrder on type CreatecompanyMediaInput"""
+  displayOrder: Int!
+}
+
+"""Input type for updating companyMedia"""
+input UpdatecompanyMediaInput {
+  """Input for field companyID on type UpdatecompanyMediaInput"""
+  companyID: UUID
+
+  """Input for field URLmedia on type UpdatecompanyMediaInput"""
+  URLmedia: String
+
+  """Input for field displayOrder on type UpdatecompanyMediaInput"""
+  displayOrder: Int
+}
+
+"""Input type for creating roomMedia"""
+input CreateroomMediaInput {
+  """Input for field roomID on type CreateroomMediaInput"""
+  roomID: UUID!
+
+  """Input for field URLmedia on type CreateroomMediaInput"""
+  URLmedia: String
+
+  """Input for field displayOrder on type CreateroomMediaInput"""
+  displayOrder: Int!
+}
+
+"""Input type for updating roomMedia"""
+input UpdateroomMediaInput {
+  """Input for field roomID on type UpdateroomMediaInput"""
+  roomID: UUID
+
+  """Input for field URLmedia on type UpdateroomMediaInput"""
+  URLmedia: String
+
+  """Input for field displayOrder on type UpdateroomMediaInput"""
+  displayOrder: Int
 }
 
 enum ApplyPolicy {

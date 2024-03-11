@@ -19,6 +19,7 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var vwTripAdvisor: UIView!
     @IBOutlet weak var vwYoutube: UIView!
     @IBOutlet weak var vwTwitter: UIView!
+    @IBOutlet weak var vwVisitSite: UIView!
     @IBOutlet weak var mapVw: GMSMapView!
     var selectVisitSiteTapped: (() -> Void)?
     var instagramTapped: (() -> Void)?
@@ -48,6 +49,7 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
         self.vwYoutube.isHidden = uiModel.youtubeUrl == nil
         self.vwTripAdvisor.isHidden = uiModel.tripAdvisorUrl == nil
         self.vwFacebook.isHidden = uiModel.facebookUrl == nil
+        self.vwVisitSite.isHidden = uiModel.companyURL == nil
         
         let camera = GMSCameraPosition.camera(withLatitude: uiModel.latitude ?? 0.0, longitude: uiModel.longitude ?? 0.0, zoom: 16.0)
         mapVw.camera = camera
@@ -95,7 +97,7 @@ extension CompanyDetailTopTVC {
     struct UiModel {
         let imgUrl: String?
         let companyName: String?
-        let starCount: Float?
+        let companyURL: String?
         let instagramUrl: String?
         let facebookUrl: String?
         let youtubeUrl: String?

@@ -5,8 +5,8 @@ import ApolloAPI
 
 public extension Objects {
   /// The return object from a filter query that supports a pagination token for paging through results
-  static let LocationConnection = ApolloAPI.Object(
-    typename: "locationConnection",
+  static let TagConnection = ApolloAPI.Object(
+    typename: "tagConnection",
     implementedInterfaces: []
   )
 }

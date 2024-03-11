@@ -1,7 +1,5 @@
 query Companies {
     companies {
-        endCursor
-        hasNextPage
         items {
             ID
             CompanyName
@@ -16,19 +14,41 @@ query Companies {
             TripadvisorURL
             YoutubeURL
             TwitterURL
-            theEscapers_URL
-            location(filter: null) {
+            room {
                 items {
-                    ID
-                    address
-                    country
-                    city
-                    rowNumber
-                    versionRow
-                    GmapsGeocode
-                    latitude
-                    longitude
-                    GPS
+                    RoomName
+                    category {
+                        items {
+                            Name
+                        }
+                    }
+                    theme {
+                        items {
+                            Theme
+                        }
+                    }
+                    language {
+                        items {
+                            language
+                        }
+                    }
+                    tag {
+                        items {
+                            tag
+                        }
+                    }
+                    location {
+                        ID
+                        address
+                        country
+                        city
+                        rowNumber
+                        versionRow
+                        GmapsGeocode
+                        latitude
+                        longitude
+                        GPS
+                    }
                 }
             }
         }

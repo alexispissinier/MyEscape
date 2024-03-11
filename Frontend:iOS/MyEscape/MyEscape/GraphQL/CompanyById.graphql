@@ -1,9 +1,6 @@
 query CompanyByPK($companyId: UUID!) {
   company_by_pk(ID: $companyId) {
-        ID
         CompanyName
-        rowNumber
-        versionRow
         Status
         Description
         Phone
@@ -13,38 +10,38 @@ query CompanyByPK($companyId: UUID!) {
         TripadvisorURL
         YoutubeURL
         TwitterURL
-        theEscapers_URL
-        location {
+        companyMedia(filter: { displayOrder: { eq: 1 } }) {
             items {
-                address
+                URLmedia
+                displayOrder
             }
         }
         room {
             items {
-                    ID
-                    CompanyID
-                    RoomName
-                    Price
-                    MinPlayers
-                    MaxPlayers
-                    Satisfaction
-                    Description
-                    rowNumber
-                    versionRow
-                    Status
-                    Difficulty
-                    isAdaptableDifficulty
-                    Duration
-                    MinAge
-                    SuccessRate
-                    Fouille
-                    Manipulation
-                    Reflexion
-                    isPregrantFriendly
-                    isImpairedFriendly
-                    isHandicapFriendly
+                ID
+                RoomName
+                Status
+                Difficulty
+                location {
+                    address
+                    latitude
+                    longitude
+                    GPS
                 }
+                theme {
+                    items {
+                        Theme
+                    }
+                }
+                roomMedia(filter: { displayOrder: { eq: 1 } }) {
+                    items {
+                        URLmedia
+                        displayOrder
+                    }
+                }
+            }
         }
+        ID
     }
 }
 

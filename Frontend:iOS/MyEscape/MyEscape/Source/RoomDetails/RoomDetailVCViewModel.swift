@@ -105,7 +105,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getAddress()->String?{
-        return companyDetail.value == nil ? companyFromPreviousScreen?.location.items.first?.address : companyDetail.value?.location.items.first?.address
+        return companyDetail.value == nil ? companyFromPreviousScreen?.room.items.first?.location?.address : companyDetail.value?.room.items.first?.location?.address
     }
     
     func getRoomDescription()->String?{

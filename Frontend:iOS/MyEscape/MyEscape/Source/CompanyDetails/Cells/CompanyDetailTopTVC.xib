@@ -42,9 +42,9 @@
                                                 <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="trj-fq-KRa">
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="trj-fq-KRa">
                                                 <rect key="frame" x="24" y="10" width="108" height="85"/>
-                                                <color key="backgroundColor" red="0.91764705879999997" green="0.32156862749999998" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="108" id="EEB-2r-wH0"/>
                                                     <constraint firstAttribute="height" constant="85" id="VIU-qE-Ex0"/>
@@ -56,10 +56,10 @@
                                                 </userDefinedRuntimeAttributes>
                                             </imageView>
                                             <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Lzi-is-Qzt">
-                                                <rect key="frame" x="24" y="105" width="393" height="24"/>
+                                                <rect key="frame" x="24" y="105" width="297" height="24"/>
                                                 <subviews>
-                                                    <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
-                                                        <rect key="frame" x="0.0" y="0.0" width="90" height="24"/>
+                                                    <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
+                                                        <rect key="frame" x="-90" y="0.0" width="90" height="24"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ICS-Cn-EBI" customClass="CosmosView" customModule="Cosmos">
                                                                 <rect key="frame" x="0.0" y="4" width="90" height="20"/>
@@ -101,7 +101,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g5K-hQ-J8w">
-                                                        <rect key="frame" x="96" y="0.0" width="147" height="24"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Voir le site" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J6V-Kb-J0X">
                                                                 <rect key="frame" x="0.0" y="0.0" width="147" height="24"/>
@@ -130,7 +130,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gpp-aa-WA9">
-                                                        <rect key="frame" x="249" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="153" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zPL-4e-y1D">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -154,7 +154,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nfs-Pe-qPZ">
-                                                        <rect key="frame" x="279" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="183" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6vI-7Q-zaD">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -178,7 +178,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="39L-Pn-2rM">
-                                                        <rect key="frame" x="309" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="213" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6d3-Uh-ruz">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -202,7 +202,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3qh-iO-V8A">
-                                                        <rect key="frame" x="339" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="243" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wfm-gB-ckm">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -226,7 +226,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wv0-QT-6d8">
-                                                        <rect key="frame" x="369" y="0.0" width="24" height="24"/>
+                                                        <rect key="frame" x="273" y="0.0" width="24" height="24"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CYy-fD-af7">
                                                                 <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
@@ -316,6 +316,7 @@
                 <outlet property="vwStars" destination="ICS-Cn-EBI" id="pdy-Up-GMu"/>
                 <outlet property="vwTripAdvisor" destination="39L-Pn-2rM" id="zeQ-0x-lu9"/>
                 <outlet property="vwTwitter" destination="wv0-QT-6d8" id="HJX-xA-zkD"/>
+                <outlet property="vwVisitSite" destination="g5K-hQ-J8w" id="KCB-rP-UPD"/>
                 <outlet property="vwYoutube" destination="3qh-iO-V8A" id="aHW-UQ-7IY"/>
             </connections>
             <point key="canvasLocation" x="-51.145038167938928" y="-32.394366197183103"/>

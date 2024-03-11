@@ -140,7 +140,7 @@ class SearchEscapeRoomVC: UIViewController {
     func showMarkerOnMap() {
         for obj in viewModel.locationList {
             if let loc = obj.location, let com = obj.company {
-                placeMarker(location: CLLocationCoordinate2D(latitude: loc.latitude?.toDouble() ?? 0.0, longitude: loc .longitude?.toDouble() ?? 0.0), loc: obj)
+                placeMarker(location: CLLocationCoordinate2D(latitude: loc.location?.latitude?.toDouble() ?? 0.0, longitude: loc.location?.longitude?.toDouble() ?? 0.0), loc: obj)
             }
          }
         

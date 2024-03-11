@@ -39,7 +39,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
                     resultsList.append(contentsOf: company.items.compactMap({ $0 }))
                     
                     for obj in resultsList {
-                        for loc in obj.location.items {
+                        for loc in obj.room.items {
                             let locObj = LocationForCompany()
                             locObj.location = loc
                             locObj.company = obj
@@ -63,6 +63,6 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
 }
 
 class LocationForCompany {
-    var location: CompaniesQuery.Data.Companies.Item.Location.Item?
+    var location: CompaniesQuery.Data.Companies.Item.Room.Item?
     var company: CompaniesQuery.Data.Companies.Item?
 }

@@ -17,12 +17,26 @@ class CompanyDetailVC: UIViewController {
         // Do any additional setup after loading the view.
         self.loadCards()
         self.viewModel?.getCompanyDetail()
+        self.bind()
     }
     
     func setDependancy(
         viewModel: CompanyDetailVCViewModelProtocol
     ) {
         self.viewModel = viewModel
+    }
+    
+    func bind() {
+        viewModel?.isLoading.bind {[weak self]  loading in
+            if loading{
+//                self?.btnContinue.showLoader(userInteraction: false)
+            }else{
+                // self?.loadCards()
+            }
+        }
+        viewModel?.companyDetail.bind {[weak self] company in
+            self?.loadCards()
+        }
     }
     
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -36,7 +50,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             CompanyDetailTopTVC.self,
             item: CompanyDetailTopTVC.UiModel(
-                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), starCount: self.viewModel?.getRateValue(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, selectVisitSiteTapped: {
+                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), companyURL: self.viewModel?.getCompanySiteUrl(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, selectVisitSiteTapped: {
                     guard let url = URL(string: self.viewModel?.getCompanySiteUrl() ?? "") else {
                       return //be safe
                     }
@@ -85,9 +99,9 @@ extension CompanyDetailVC{
                 )
         ))
         sections.append(CardTableViewSection(
-            PhoneNumberTVC.self,
-            item: PhoneNumberTVC.UiModel(
-                address: self.viewModel?.getCompanyEmail(), tappedOnPhoneNumber: {
+            MailTVC.self,
+            item: MailTVC.UiModel(
+                mailAddress: self.viewModel?.getCompanyPhoneNumber(), tappedOnMail: {
                     
                 }
                 )
@@ -108,22 +122,15 @@ extension CompanyDetailVC{
                 )
         ))
         
-        sections.append(CardTableViewSection(
-            RoomListTVC.self,
-            item: RoomListTVC.UiModel(
-                title: "Proche de moi",
-                selectRowTapped: { [weak self] in
-                    Router.showRoomDetail(comp: nil)
-                })
-        ))
-        sections.append(CardTableViewSection(
-            RoomListTVC.self,
-            item: RoomListTVC.UiModel(
-                title: "Proche de moi",
-                selectRowTapped: { [weak self] in
-                    Router.showRoomDetail(comp: nil)
-                })
-        ))
+        for room in (self.viewModel?.getCompanyRooms() ?? []) {
+            sections.append(CardTableViewSection(
+                RoomListTVC.self,
+                item: RoomListTVC.UiModel(
+                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: room.difficulty ?? "", imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", selectRowTapped: {
+                        Router.showRoomDetail(comp: nil)
+                    }
+            )))
+        }
         
         tableView.reloadCards(for: sections)
     }

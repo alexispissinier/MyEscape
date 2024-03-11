@@ -24,13 +24,22 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
     switch typename {
     case "Query": return MyEscapeAPI.Objects.Query
     case "company": return MyEscapeAPI.Objects.Company
-    case "locationConnection": return MyEscapeAPI.Objects.LocationConnection
-    case "location": return MyEscapeAPI.Objects.Location
+    case "companyMediaConnection": return MyEscapeAPI.Objects.CompanyMediaConnection
+    case "companyMedia": return MyEscapeAPI.Objects.CompanyMedia
     case "roomConnection": return MyEscapeAPI.Objects.RoomConnection
     case "room": return MyEscapeAPI.Objects.Room
-    case "companyConnection": return MyEscapeAPI.Objects.CompanyConnection
+    case "location": return MyEscapeAPI.Objects.Location
     case "themeConnection": return MyEscapeAPI.Objects.ThemeConnection
     case "theme": return MyEscapeAPI.Objects.Theme
+    case "roomMediaConnection": return MyEscapeAPI.Objects.RoomMediaConnection
+    case "roomMedia": return MyEscapeAPI.Objects.RoomMedia
+    case "companyConnection": return MyEscapeAPI.Objects.CompanyConnection
+    case "categoryConnection": return MyEscapeAPI.Objects.CategoryConnection
+    case "category": return MyEscapeAPI.Objects.Category
+    case "languageConnection": return MyEscapeAPI.Objects.LanguageConnection
+    case "language": return MyEscapeAPI.Objects.Language
+    case "tagConnection": return MyEscapeAPI.Objects.TagConnection
+    case "tag": return MyEscapeAPI.Objects.Tag
     default: return nil
     }
   }
