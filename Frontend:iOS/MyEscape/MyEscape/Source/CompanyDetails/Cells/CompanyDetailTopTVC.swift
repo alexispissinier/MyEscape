@@ -51,10 +51,26 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
         self.vwFacebook.isHidden = uiModel.facebookUrl == nil
         self.vwVisitSite.isHidden = uiModel.companyURL == nil
         
-        let camera = GMSCameraPosition.camera(withLatitude: uiModel.latitude ?? 0.0, longitude: uiModel.longitude ?? 0.0, zoom: 16.0)
-        mapVw.camera = camera
-        showMarker(position: camera.target)
-        mapVw.isMyLocationEnabled = true
+        self.mapVw.isUserInteractionEnabled = false
+        
+//        let camera = GMSCameraPosition.camera(withLatitude: uiModel.latitude ?? 0.0, longitude: uiModel.longitude ?? 0.0, zoom: 16.0)
+//        mapVw.camera = camera
+//        showMarker(position: camera.target)
+//        mapVw.isMyLocationEnabled = true
+        
+        var bounds = GMSCoordinateBounds()
+        
+        for obj in uiModel.locationList {
+            if let loc = obj.location, let com = obj.company {
+                placeMarker(location: CLLocationCoordinate2D(latitude: loc.location?.latitude?.toDouble() ?? 0.0, longitude: loc.location?.longitude?.toDouble() ?? 0.0), loc: obj)
+                
+                bounds = bounds.includingCoordinate(CLLocationCoordinate2DMake( loc.location?.latitude?.toDouble() ?? 0.0, loc.location?.longitude?.toDouble() ?? 0.0))
+                
+            }
+         }
+        
+        let update = GMSCameraUpdate.fit(bounds, withPadding: 50)
+        mapVw.animate(with: update)
         
         self.selectVisitSiteTapped = uiModel.selectVisitSiteTapped
         self.instagramTapped = uiModel.instagramTapped
@@ -83,14 +99,16 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
         self.twitterTapped?()
     }
     
-    
-    func showMarker(position: CLLocationCoordinate2D){
-            let marker = GMSMarker()
-            marker.position = position
-            marker.title = "paris"
-            marker.snippet = "France"
-            marker.map = mapVw
-        }
+    func placeMarker(location: CLLocationCoordinate2D, loc: LocationForRoom) {
+        let marker = GMSMarker(position: CLLocationCoordinate2DMake(location.latitude, location.longitude))
+        marker.userData = loc
+        let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
+        let markerView = UIImageView(image: icon)
+        marker.iconView = markerView
+        marker.tracksViewChanges = true
+//        clusterManager.add(marker)
+        marker.map = mapVw
+    }
     
 }
 extension CompanyDetailTopTVC {
@@ -105,6 +123,7 @@ extension CompanyDetailTopTVC {
         let twitterUrl: String?
         let latitude: Double?
         let longitude: Double?
+        var locationList: [LocationForRoom]
         var selectVisitSiteTapped: (() -> Void)?
         var instagramTapped: (() -> Void)?
         var facebookTapped: (() -> Void)?

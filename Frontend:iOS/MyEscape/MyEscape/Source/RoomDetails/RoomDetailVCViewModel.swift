@@ -15,7 +15,7 @@ protocol RoomDetailVCViewModelProtocol {
     
     var isLoading: Bindable<Bool> { get }
     
-//    var companyDetail: Bindable<CompanyByPKQuery.Data.Company_by_pk?> { get }
+    var roomDetail: Bindable<Room_by_pkQuery.Data.Room_by_pk?> { get }
     
     func getRoomImage()->String
     func getRoomName()->String
@@ -38,30 +38,34 @@ protocol RoomDetailVCViewModelProtocol {
     func getPrice()->String?
     func getLanguages()->[String]
     func isFavorite()->Bool
+    func getFouilleValue()->Float?
+    func getManipulationValue()->Float?
+    func getReflexionValue()->Float?
+    func getCustomCompany()->CompanyCustom?
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     
-    var companyDetail: Bindable<MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk?> = Bindable(nil)
+    var roomDetail: Bindable<MyEscapeAPI.Room_by_pkQuery.Data.Room_by_pk?> = Bindable(nil)
     
     let isLoading: Bindable<Bool> = Bindable(false)
-    var companyFromPreviousScreen : CompaniesQuery.Data.Companies.Item?
+    var roomFromPreviousScreen : RoomCustom?
     
     init(
-        comp:  CompaniesQuery.Data.Companies.Item? = nil
+        room: RoomCustom? = nil
     ) {
-        self.companyFromPreviousScreen = comp
+        self.roomFromPreviousScreen = room
     }
     
     func getRoomDetail() {
         self.isLoading.update(with: true)
-        let query = CompanyByPKQuery(companyId: companyFromPreviousScreen?.id ?? "")
+        let query = Room_by_pkQuery(roomId: "de8ae3e0-5ddd-ee11-85f9-00224838aa61")//roomFromPreviousScreen?.id ?? "")
         NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
             self?.isLoading.update(with: false)
             switch result {
             case .success(let value):
-                if let company = value.data?.company_by_pk {
-                    self?.companyDetail = Bindable(company)
+                if let room = value.data?.room_by_pk {
+                    self?.roomDetail.update(with: room)
                 }
                 
             case .failure(let error):
@@ -71,12 +75,11 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getRoomImage()->String {
-        return "https://questroom.com/_next/image?url=https%3A%2F%2Fd1m0ythknd9tj.cloudfront.net%2Fmost_popular_escape_room_themes_and_objectives_600x3382x_result_001e038c5d.webp&w=1920&q=75"
-//        companyDetail == nil ? companyFromPreviousScreen.
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.roomMainImage?.first ?? "") :  (roomDetail.value?.roomMedia.items.first?.uRLmedia ?? (roomFromPreviousScreen?.roomMainImage?.first ?? ""))
     }
     
     func getRoomName()->String{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.companyName ?? "") : (companyDetail.value?.companyName ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.roomName ?? "") :  (roomDetail.value?.roomName ?? "")
     }
     
     func getRateValue()->Float{
@@ -85,78 +88,98 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getInstagramLink()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.instagramURL) : (companyDetail.value?.instagramURL)
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.instagramURL) :  (roomDetail.value?.company?.instagramURL)
     }
     
     func getFacebookLink()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.facebookURL) : (companyDetail.value?.facebookURL)
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.facebookURL) :  (roomDetail.value?.company?.facebookURL)
     }
     
     func getTripAdvisorLink()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.tripadvisorURL) : (companyDetail.value?.tripadvisorURL)
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.tripadvisorURL) :  (roomDetail.value?.company?.tripadvisorURL)
     }
     
     func getYoutubeLink()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.youtubeURL) : (companyDetail.value?.youtubeURL)
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.youtubeURL) :  (roomDetail.value?.company?.youtubeURL)
     }
     
     func getTwitterLink()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.twitterURL) : (companyDetail.value?.twitterURL)
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.twitterURL) :  (roomDetail.value?.company?.twitterURL)
     }
     
     func getAddress()->String?{
-        return companyDetail.value == nil ? companyFromPreviousScreen?.room.items.first?.location?.address : companyDetail.value?.room.items.first?.location?.address
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.roomAddress) :  (roomDetail.value?.location?.address)
     }
     
     func getRoomDescription()->String?{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.description ?? "") : (companyDetail.value?.description ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.description ) :  (roomDetail.value?.description)
     }
     
     func getCompanySiteUrl()->String? {
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.websiteURL) :  (roomDetail.value?.company?.websiteURL)
     }
     
     func getCompanyName() -> String {
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.companyName ?? "") : (companyDetail.value?.companyName ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.companyName ?? "") :  (roomDetail.value?.company?.companyName ?? "")
     }
     
     func getRoomDifficulty() -> String? {
-        return "Difficile"
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.difficulty) :  (roomDetail.value?.difficulty)
     }
     
     func getThemes() -> [String] {
-        return ["Science-Fiction", "Fantastique" ]
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.theme ?? []) :  (roomDetail.value?.theme.items.compactMap({ ob in
+            ob.theme
+        }) ?? [])
     }
     
     func getRoomSiteUrl() -> String? {
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.websiteURL ?? "") :  (roomDetail.value?.company?.websiteURL ?? "")
     }
     
     func getReserveSiteUrl() -> String?  {
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.company?.websiteURL ?? "") :  (roomDetail.value?.company?.websiteURL ?? "")
     }
     
     func getDurationInSec() -> Int? {
-        return 60
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.duration) :  (roomDetail.value?.duration)
     }
     
     func getAgeRequirement() -> String? {
-        return "min 10 year"
+        return roomDetail.value?.minAge == nil ? nil : "min \(roomDetail.value?.minAge ?? 0) year"
     }
     
     func getLanguages() -> [String] {
-        return ["https://cdn.britannica.com/82/682-004-F0B47FCB/Flag-France.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXaKoxDqi5no-zMwoogpVG1ps1W03zK9P79g&usqp=CAU"]
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.languages ?? []) :  (roomDetail.value?.language.items.compactMap({ ob in
+            ob.language
+        }) ?? [])
     }
     func getNumberOfPlayers() -> String? {
-        return "10ans min"
+        return roomDetail.value?.minPlayers == nil ? nil : "\(roomDetail.value?.minPlayers ?? 0) ans min"
     }
     
     func getPrice() -> String? {
-        return "17€ - 28€"
+        return roomDetail.value?.price == nil ? nil : (roomDetail.value?.price ?? "0.0")
+    }
+    
+    func getFouilleValue()->Float? {
+        return roomDetail.value?.fouille == nil ? nil : Float(roomDetail.value?.fouille ?? 0)/100.0
+    }
+    
+    func getManipulationValue()->Float? {
+        return roomDetail.value?.manipulation == nil ? nil : Float(roomDetail.value?.manipulation ?? 0)/100.0
+    }
+    
+    func getReflexionValue()->Float? {
+        return roomDetail.value?.reflexion == nil ? nil : Float(roomDetail.value?.reflexion ?? 0)/100.0
     }
     
     func isFavorite()->Bool {
         return true
+    }
+    
+    func getCustomCompany()->CompanyCustom? {
+        return roomDetail.value == nil ? roomFromPreviousScreen?.company : CompanyCustom(obj: roomDetail.value?.company)
     }
     
 }

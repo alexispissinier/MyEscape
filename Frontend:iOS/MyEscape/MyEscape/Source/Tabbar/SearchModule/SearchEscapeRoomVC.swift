@@ -35,6 +35,7 @@ class SearchEscapeRoomVC: UIViewController {
         // Do any additional setup after loading the view.
         
        // mpView.rot
+        LocationService.sharedInstance.startUpdatingLocation()
         self.setupMapView()
         self.vwBgList.isHidden = true
         self.vwBgTopBar.backgroundColor = .clear
@@ -157,11 +158,11 @@ class SearchEscapeRoomVC: UIViewController {
     }
     
     func showRooms() {
-        self.roomListTableBG.isHidden = false
-        self.consRoomListTableHeight.constant = 400
-        UIView.animate(withDuration: 0.5) {
-            self.view.layoutIfNeeded()
-        }
+//        self.roomListTableBG.isHidden = false
+//        self.consRoomListTableHeight.constant = 400
+//        UIView.animate(withDuration: 0.5) {
+//            self.view.layoutIfNeeded()
+//        }
     }
 }
 
@@ -174,7 +175,7 @@ extension SearchEscapeRoomVC{
         for obj in viewModel.locationList {
             arrLocList.append(CompanyListTVC.UiModel(title: "TBD", companyName: obj.company?.companyName, theme: "TBD", difficult: "TBD", distance: "TBD", imgUrl: "TBD") {
                 print("Tapped on room")
-                Router.showRoomDetail(comp: nil)
+//                Router.showRoomDetail(room: nil)
             } )
         }
         
@@ -297,7 +298,10 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
     func mapView(_ mapView: GMSMapView, didTapInfoWindowOf marker: GMSMarker) {
         // Handle info window tap
         if let loc : LocationForCompany = marker.userData as? LocationForCompany {
-            Router.showCompanyDetail(comp: loc.company)
+            if let companyObj = loc.company {
+                Router.showCompanyDetail(comp: CompanyCustom(obj: companyObj))
+            }
+            
         }
     }
 }

@@ -15,7 +15,9 @@ class RoomDetailVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        self.bind()
         self.loadCards()
+        self.viewModel?.getRoomDetail()
     }
     
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -25,6 +27,19 @@ class RoomDetailVC: UIViewController {
         viewModel: RoomDetailVCViewModelProtocol
     ) {
         self.viewModel = viewModel
+    }
+    
+    func bind() {
+        viewModel?.isLoading.bind {[weak self]  loading in
+            if loading{
+//                self?.btnContinue.showLoader(userInteraction: false)
+            }else{
+                // self?.loadCards()
+            }
+        }
+        viewModel?.roomDetail.bind {[weak self] room in
+            self?.loadCards()
+        }
     }
     
 }
@@ -37,6 +52,7 @@ extension RoomDetailVC{
             item: RoomNameRateTVC.UiModel(
                 roomName: self.viewModel?.getRoomName(), companyName: self.viewModel?.getCompanyName(), rateValue: self.viewModel?.getRateValue(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), selectCompanyTapped: {
                     //open company url
+                    Router.showCompanyDetail(comp: self.viewModel?.getCustomCompany())
                     
                 }, gotoSiteTapped: {
                     guard let url = URL(string: self.viewModel?.getRoomSiteUrl() ?? "") else {
@@ -87,32 +103,58 @@ extension RoomDetailVC{
                 )
         ))
         
-        sections.append(CardTableViewSection(
-            RoomDetailTagsTVC.self,
-            item: RoomDetailTagsTVC.UiModel(
-                arrTags: ["\((self.viewModel?.getDurationInSec() ?? 0)/60) min", self.viewModel?.getNumberOfPlayers() ?? "", self.viewModel?.getPrice() ?? "", self.viewModel?.getAgeRequirement() ?? ""],
-                arrColorCode: ["980722", "A33E51", "EF9292", "FF8BA1"]
-                )
-        ))
+        var arrTags = [String]()
         
-        sections.append(CardTableViewSection(
-            RoomProgressTVC.self,
-            item: RoomProgressTVC.UiModel(
-                titleProgress: "Fouille", progress: 0.5
+        if let duration = self.viewModel?.getDurationInSec() {
+            arrTags.append("\(duration/60) min")
+        }
+        
+        if let numPlayers = self.viewModel?.getNumberOfPlayers() {
+            arrTags.append(numPlayers)
+        }
+        if let price = self.viewModel?.getPrice() {
+            arrTags.append(price)
+        }
+        if let age = self.viewModel?.getAgeRequirement() {
+            arrTags.append(age)
+        }
+        if arrTags.count > 0 {
+            sections.append(CardTableViewSection(
+                RoomDetailTagsTVC.self,
+                item: RoomDetailTagsTVC.UiModel(
+                    arrTags: arrTags,
+                    arrColorCode: ["980722", "A33E51", "EF9292", "FF8BA1"]
+                    )
+            ))
+        }
+        
+        if let fouille = self.viewModel?.getFouilleValue() {
+            sections.append(CardTableViewSection(
+                RoomProgressTVC.self,
+                item: RoomProgressTVC.UiModel(
+                    titleProgress: "Fouille", progress: fouille
+                    )
+            ))
+        }
+        
+        if let manipulation = self.viewModel?.getManipulationValue() {
+            sections.append(CardTableViewSection(
+                RoomProgressTVC.self,
+                item: RoomProgressTVC.UiModel(
+                    titleProgress: "Manipulation", progress: manipulation
                 )
-        ))
-        sections.append(CardTableViewSection(
-            RoomProgressTVC.self,
-            item: RoomProgressTVC.UiModel(
-                titleProgress: "Manipulation", progress: 0.3
-                )
-        ))
-        sections.append(CardTableViewSection(
-            RoomProgressTVC.self,
-            item: RoomProgressTVC.UiModel(
-                titleProgress: "Reflexion", progress: 0.25
-                )
-        ))
+            ))
+        }
+        
+        if let reflexion = self.viewModel?.getReflexionValue() {
+            sections.append(CardTableViewSection(
+                RoomProgressTVC.self,
+                item: RoomProgressTVC.UiModel(
+                    titleProgress: "Reflexion", progress: reflexion
+                    )
+            ))
+        }
+        
         
         sections.append(CardTableViewSection(
             RoomLanguageTVC.self,

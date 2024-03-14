@@ -28,14 +28,27 @@ protocol CompanyDetailVCViewModelProtocol {
     func getYoutubeLink()->String?
     func getTwitterLink()->String?
     func getAddresses()->[String]
-    func getCompanyPhoneNumber()->String
-    func getCompanyEmail()->String
+    func getCompanyPhoneNumber()->String?
+    func getCompanyEmail()->String?
     func getCompanyDescription()->String
     func getCompanySiteUrl()->String
     func getCompanyRooms()->[CompanyByPKQuery.Data.Company_by_pk.Room.Item]
+    func getCompanyLocations()-> [LocationForRoom]
 }
 
 class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
+    func getCompanyLocations() -> [LocationForRoom] {
+        var arrLocs = [LocationForRoom]()
+        for loc in (self.companyDetail.value?.room.items ?? []) {
+            let locObj = LocationForRoom()
+            locObj.location = loc
+            locObj.company = companyDetail.value
+            
+            arrLocs.append(locObj)
+        }
+        return arrLocs
+    }
+    
     func getCompanyRooms() -> [MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item] {
         return self.companyDetail.value?.room.items ?? [] 
     }
@@ -43,10 +56,10 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     var companyDetail: Bindable<MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk?> = Bindable(nil)
     
     let isLoading: Bindable<Bool> = Bindable(false)
-    var companyFromPreviousScreen : CompaniesQuery.Data.Companies.Item?
+    var companyFromPreviousScreen : CompanyCustom?
     
     init(
-        comp:  CompaniesQuery.Data.Companies.Item? = nil
+        comp:  CompanyCustom? = nil
     ) {
         self.companyFromPreviousScreen = comp
     }
@@ -103,15 +116,15 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getAddresses()->[String]{
-        return companyDetail.value == nil ? companyFromPreviousScreen?.room.items.compactMap({ ob in ob.location?.address }) ?? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location?.address })) ?? []
+        return companyDetail.value == nil ? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location?.address })) ?? []
     }
     
-    func getCompanyPhoneNumber()->String{
-        return companyDetail.value == nil ? (companyFromPreviousScreen?.phone ?? "") : (companyDetail.value?.phone ?? "")
+    func getCompanyPhoneNumber()->String?{
+        return companyDetail.value == nil ? (companyFromPreviousScreen?.phone) : (companyDetail.value?.phone)
     }
     
-    func getCompanyEmail()->String{
-        return "test@test.com"
+    func getCompanyEmail()->String?{
+        return nil
 //        return companyDetail.value == nil ? (companyFromPreviousScreen?. ?? "") : (companyDetail.value?.phone ?? "")
     }
     
@@ -123,4 +136,8 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
         return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
     }
     
+}
+class LocationForRoom {
+    var location: CompanyByPKQuery.Data.Company_by_pk.Room.Item?
+    var company: CompanyByPKQuery.Data.Company_by_pk?
 }

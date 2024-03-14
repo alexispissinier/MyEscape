@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreLocation
 
 class CompanyDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -50,7 +51,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             CompanyDetailTopTVC.self,
             item: CompanyDetailTopTVC.UiModel(
-                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), companyURL: self.viewModel?.getCompanySiteUrl(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, selectVisitSiteTapped: {
+                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), companyURL: self.viewModel?.getCompanySiteUrl(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, locationList: self.viewModel?.getCompanyLocations() ?? [], selectVisitSiteTapped: {
                     guard let url = URL(string: self.viewModel?.getCompanySiteUrl() ?? "") else {
                       return //be safe
                     }
@@ -79,7 +80,7 @@ extension CompanyDetailVC{
                 })
         ))
         
-        let arrAddress = self.viewModel?.getAddresses()
+        let arrAddress = self.viewModel?.getAddresses().unique{$0 == $1 }
         var arrAddressItems = [AddressTVC.UiModel]()
         
         for obj in (arrAddress ?? []) {
@@ -91,21 +92,31 @@ extension CompanyDetailVC{
         }
         
         sections.append(CardTableViewSection(
-            PhoneNumberTVC.self,
-            item: PhoneNumberTVC.UiModel(
-                address: self.viewModel?.getCompanyPhoneNumber(), tappedOnPhoneNumber: {
-                    
-                }
-                )
+            AddressTVC.self,
+            items: arrAddressItems
         ))
-        sections.append(CardTableViewSection(
-            MailTVC.self,
-            item: MailTVC.UiModel(
-                mailAddress: self.viewModel?.getCompanyPhoneNumber(), tappedOnMail: {
-                    
-                }
+        
+        if self.viewModel?.getCompanyPhoneNumber() != nil {
+            sections.append(CardTableViewSection(
+                PhoneNumberTVC.self,
+                item: PhoneNumberTVC.UiModel(
+                    address: self.viewModel?.getCompanyPhoneNumber(), tappedOnPhoneNumber: {
+                        
+                    }
+                    )
+            ))
+        }
+        
+        if self.viewModel?.getCompanyEmail() != nil {
+            sections.append(CardTableViewSection(
+                MailTVC.self,
+                item: MailTVC.UiModel(
+                    mailAddress: self.viewModel?.getCompanyEmail(), tappedOnMail: {
+                        
+                    }
                 )
-        ))
+            ))
+        }
         sections.append(CardTableViewSection(
             CompanyDescriptionTVC.self,
             item: CompanyDescriptionTVC.UiModel(
@@ -123,11 +134,20 @@ extension CompanyDetailVC{
         ))
         
         for room in (self.viewModel?.getCompanyRooms() ?? []) {
+            
+            let myLocation = CLLocation(latitude: LocationService.sharedInstance.lastLocation?.coordinate.latitude ?? 0.0, longitude: LocationService.sharedInstance.lastLocation?.coordinate.longitude ?? 0.0)
+
+            //room location
+            let roomLocation = CLLocation(latitude: room.location?.latitude?.toDouble() ?? 0.0, longitude: room.location?.longitude?.toDouble() ?? 0.0)
+
+            //Measuring my distance to room (in km)
+            let distance = myLocation.distance(from: roomLocation) / 1000
+            
             sections.append(CardTableViewSection(
                 RoomListTVC.self,
                 item: RoomListTVC.UiModel(
-                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: room.difficulty ?? "", imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", selectRowTapped: {
-                        Router.showRoomDetail(comp: nil)
+                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: room.difficulty ?? "", distance: String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", selectRowTapped: {
+                        Router.showRoomDetail(room: RoomCustom(obj: room))
                     }
             )))
         }

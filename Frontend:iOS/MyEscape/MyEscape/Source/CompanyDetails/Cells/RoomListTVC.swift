@@ -31,7 +31,8 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
         self.lblTheme.text = uiModel.theme
         self.imgMain.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
         self.lblTitle.text = uiModel.title
-//        self.lblDistance.text = uiModel.theme
+        self.lblDistance.text = uiModel.distance
+        self.lblDifficult.text = uiModel.difficulty
         
         self.selectRowTapped = uiModel.selectRowTapped
     }
@@ -44,6 +45,7 @@ extension RoomListTVC {
         let title: String?
         let theme: String?
         let difficulty: String?
+        let distance: String?
         let imgUrl: String?
         var selectRowTapped: (() -> Void)?
     }
