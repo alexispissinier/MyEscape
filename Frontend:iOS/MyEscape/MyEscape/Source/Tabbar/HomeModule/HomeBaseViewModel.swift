@@ -38,8 +38,9 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
             guard let jwt = try? decode(jwt: credentials.idToken),
                   let name = jwt["name"].string,
                   let email = jwt["email"].string,
+                  let userId = jwt["sub"].string,
                   let picture = jwt["picture"].string else { return }
-            userProfile = UserProfile.init(fullName: name, email: email, image: picture)
+            userProfile = UserProfile.init(fullName: name, email: email, image: picture, userId: userId)
             self.profileFetchSuccess.update(with: true)
         }
     }

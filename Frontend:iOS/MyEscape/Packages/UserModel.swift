@@ -10,12 +10,14 @@ struct UserProfile {
     let fullName: String?
     let email: String?
     let image: String?
-    
+    let userId: String?
     public init(fullName: String = "",
                 email: String = "",
-                image: String = "") {
+                image: String = "",
+                userId: String = "") {
         self.fullName = fullName
         self.email = email
         self.image = image
+        self.userId = userId
     }
 }
