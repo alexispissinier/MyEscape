@@ -72,6 +72,9 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="btnReserve" destination="NXD-Xa-wAI" id="Mdc-Xf-ATp"/>
+            </connections>
             <point key="canvasLocation" x="204.58015267175571" y="-20.070422535211268"/>
         </tableViewCell>
     </objects>

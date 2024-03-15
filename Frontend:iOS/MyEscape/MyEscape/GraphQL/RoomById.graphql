@@ -14,6 +14,8 @@ query Room_by_pk($roomId: UUID!) {
         Fouille
         Manipulation
         Reflexion
+        NbOfRating
+        AvgRating
         theme {
             items {
                 Theme

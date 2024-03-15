@@ -9,3 +9,22 @@
 "DeleteAccount" = "Delete Account";
 "Greeting" = "Hello";
 "Description" = "Description";
+
+"Easy" = "Easy";
+"Medium" = "Medium";
+"Hard" = "Hard";
+"Expert" = "Expert";
+
+"Reviews"="Reviews";
+"Visit Site"="Visit Site";
+"Difficulty"="Difficulty";
+"Search"="Search";
+"Handling"="Handling";
+"Reflection"="Reflection";
+"Available languages"="Available languages";
+"Reserve"="Reserve";
+
+"Players"="Players";
+"years min"="years min";
+"About"="About";
+"All rooms"="All rooms";

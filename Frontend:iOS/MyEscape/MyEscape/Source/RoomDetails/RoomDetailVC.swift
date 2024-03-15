@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import CoreLocation
+import MapKit
 
 class RoomDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -90,7 +92,10 @@ extension RoomDetailVC{
             AddressTVC.self,
             item: AddressTVC.UiModel(
                 address: self.viewModel?.getAddress(), tappedOnAddress: {
-                    
+                    let coordinate = CLLocationCoordinate2DMake(self.viewModel?.getAddressLatitude()?.toDouble() ?? 0.0,self.viewModel?.getAddressLongitude()?.toDouble() ?? 0.0)
+                    let mapItem = MKMapItem(placemark: MKPlacemark(coordinate: coordinate, addressDictionary:nil))
+                    mapItem.name = self.viewModel?.getRoomName()
+                    mapItem.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey : MKLaunchOptionsDirectionsModeDriving])
                 }
                 )
         ))
@@ -132,7 +137,7 @@ extension RoomDetailVC{
             sections.append(CardTableViewSection(
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
-                    titleProgress: "Fouille", progress: fouille
+                    titleProgress: "Search"~, progress: fouille
                     )
             ))
         }
@@ -141,7 +146,7 @@ extension RoomDetailVC{
             sections.append(CardTableViewSection(
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
-                    titleProgress: "Manipulation", progress: manipulation
+                    titleProgress: "Handling"~, progress: manipulation
                 )
             ))
         }
@@ -150,7 +155,7 @@ extension RoomDetailVC{
             sections.append(CardTableViewSection(
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
-                    titleProgress: "Reflexion", progress: reflexion
+                    titleProgress: "Reflection"~, progress: reflexion
                     )
             ))
         }
@@ -166,7 +171,7 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomDifficultyInfo.self,
             item: RoomDifficultyInfo.UiModel(
-                strDifficulty: "Difficulté modulable", tappedOnInfo: {
+                strDifficulty: ("Difficulty"~)+" "+(self.viewModel?.getRoomDifficulty() ?? ""), tappedOnInfo: {
                     
                 }
                 )
@@ -175,7 +180,7 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomRatingTVC.self,
             item: RoomRatingTVC.UiModel(
-                strReviews: "10 avis de joueurs", tappedOnReview: {
+                strReviews: "\(self.viewModel?.getNumberOfRating() ?? 0) "+"Reviews"~, reviewValue: self.viewModel?.getRateValue(), tappedOnReview: {
                     
                 }
                 )
@@ -184,7 +189,17 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomReserveTVC.self,
             item: RoomReserveTVC.UiModel(
-                
+                tappedOnReserve: {
+                    guard let url = URL(string: self.viewModel?.getRoomSiteUrl() ?? "") else {
+                        return //be safe
+                    }
+                    
+                    if #available(iOS 10.0, *) {
+                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                    } else {
+                        UIApplication.shared.openURL(url)
+                    }
+                }
                 )
         ))
         

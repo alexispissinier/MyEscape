@@ -7,7 +7,7 @@ public class CompanyByPKQuery: GraphQLQuery {
   public static let operationName: String = "CompanyByPK"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query CompanyByPK($companyId: UUID!) { company_by_pk(ID: $companyId) { __typename CompanyName Status Description Phone WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL companyMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } room { __typename items { __typename ID RoomName Status Difficulty location { __typename address latitude longitude GPS } theme { __typename items { __typename Theme } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } } ID } }"#
+      #"query CompanyByPK($companyId: UUID!) { company_by_pk(ID: $companyId) { __typename CompanyName Status Description Phone WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL companyMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } room { __typename items { __typename ID RoomName Status Difficulty NbOfRating AvgRating location { __typename address latitude longitude GPS } theme { __typename items { __typename Theme } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } } ID } }"#
     ))
 
   public var companyId: UUID
@@ -134,6 +134,8 @@ public class CompanyByPKQuery: GraphQLQuery {
             .field("RoomName", String?.self),
             .field("Status", String?.self),
             .field("Difficulty", String?.self),
+            .field("NbOfRating", Int?.self),
+            .field("AvgRating", Int?.self),
             .field("location", Location?.self),
             .field("theme", Theme.self),
             .field("roomMedia", RoomMedia.self, arguments: ["filter": ["displayOrder": ["eq": 1]]]),
@@ -143,6 +145,8 @@ public class CompanyByPKQuery: GraphQLQuery {
           public var roomName: String? { __data["RoomName"] }
           public var status: String? { __data["Status"] }
           public var difficulty: String? { __data["Difficulty"] }
+          public var nbOfRating: Int? { __data["NbOfRating"] }
+          public var avgRating: Int? { __data["AvgRating"] }
           public var location: Location? { __data["location"] }
           public var theme: Theme { __data["theme"] }
           public var roomMedia: RoomMedia { __data["roomMedia"] }

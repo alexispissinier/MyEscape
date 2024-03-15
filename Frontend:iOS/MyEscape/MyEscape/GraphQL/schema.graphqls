@@ -120,6 +120,7 @@ type company {
   TwitterURL: String
   theEscapers_URL: String
   locationID: UUID
+  Email: String
   location: location
   room(
     """The number of items to return from the page start point"""
@@ -158,6 +159,7 @@ type language {
   language: String
   rowNumber: Long!
   versionRow: ByteArray
+  URLFLag: String
 }
 
 type room {
@@ -184,6 +186,8 @@ type room {
   isHandicapFriendly: Boolean
   locationID: UUID
   theEscapers_URL: String
+  NbOfRating: Int
+  AvgRating: Int
   location: location
   category(
     """The number of items to return from the page start point"""
@@ -424,6 +428,9 @@ input companyOrderByInput {
   """Order by options for locationID"""
   locationID: OrderBy
 
+  """Order by options for Email"""
+  Email: OrderBy
+
   """Order by options for location"""
   location: locationOrderByInput
 
@@ -571,6 +578,9 @@ input companyFilterInput {
   """Filter options for locationID"""
   locationID: UuidFilterInput
 
+  """Filter options for Email"""
+  Email: StringFilterInput
+
   """Filter options for location"""
   location: locationFilterInput
 
@@ -601,6 +611,9 @@ input languageOrderByInput {
   """Order by options for versionRow"""
   versionRow: OrderBy
 
+  """Order by options for URLFLag"""
+  URLFLag: OrderBy
+
   """Conditions to be treated as AND operations"""
   and: [languageOrderByInput]
 
@@ -621,6 +634,9 @@ input languageFilterInput {
 
   """Filter options for versionRow"""
   versionRow: ByteArrayFilterInput
+
+  """Filter options for URLFLag"""
+  URLFLag: StringFilterInput
 
   """Conditions to be treated as AND operations"""
   and: [languageFilterInput]
@@ -699,6 +715,12 @@ input roomOrderByInput {
 
   """Order by options for theEscapers_URL"""
   theEscapers_URL: OrderBy
+
+  """Order by options for NbOfRating"""
+  NbOfRating: OrderBy
+
+  """Order by options for AvgRating"""
+  AvgRating: OrderBy
 
   """Order by options for location"""
   location: locationOrderByInput
@@ -861,6 +883,12 @@ input roomFilterInput {
 
   """Filter options for theEscapers_URL"""
   theEscapers_URL: StringFilterInput
+
+  """Filter options for NbOfRating"""
+  NbOfRating: IntFilterInput
+
+  """Filter options for AvgRating"""
+  AvgRating: IntFilterInput
 
   """Filter options for location"""
   location: locationFilterInput
@@ -2071,6 +2099,9 @@ input CreatecompanyInput {
 
   """Input for field locationID on type CreatecompanyInput"""
   locationID: UUID
+
+  """Input for field Email on type CreatecompanyInput"""
+  Email: String
 }
 
 """Input type for updating company"""
@@ -2113,6 +2144,9 @@ input UpdatecompanyInput {
 
   """Input for field locationID on type UpdatecompanyInput"""
   locationID: UUID
+
+  """Input for field Email on type UpdatecompanyInput"""
+  Email: String
 }
 
 """Input type for creating language"""
@@ -2122,6 +2156,9 @@ input CreatelanguageInput {
 
   """Input for field language on type CreatelanguageInput"""
   language: String
+
+  """Input for field URLFLag on type CreatelanguageInput"""
+  URLFLag: String
 }
 
 """Input type for updating language"""
@@ -2131,6 +2168,9 @@ input UpdatelanguageInput {
 
   """Input for field language on type UpdatelanguageInput"""
   language: String
+
+  """Input for field URLFLag on type UpdatelanguageInput"""
+  URLFLag: String
 }
 
 """Input type for creating room"""
@@ -2197,6 +2237,12 @@ input CreateroomInput {
 
   """Input for field theEscapers_URL on type CreateroomInput"""
   theEscapers_URL: String
+
+  """Input for field NbOfRating on type CreateroomInput"""
+  NbOfRating: Int
+
+  """Input for field AvgRating on type CreateroomInput"""
+  AvgRating: Int
 }
 
 """Input type for updating room"""
@@ -2263,6 +2309,12 @@ input UpdateroomInput {
 
   """Input for field theEscapers_URL on type UpdateroomInput"""
   theEscapers_URL: String
+
+  """Input for field NbOfRating on type UpdateroomInput"""
+  NbOfRating: Int
+
+  """Input for field AvgRating on type UpdateroomInput"""
+  AvgRating: Int
 }
 
 """Input type for creating category"""

@@ -310,6 +310,7 @@
             <connections>
                 <outlet property="imgCompany" destination="trj-fq-KRa" id="TMt-Vs-lKk"/>
                 <outlet property="lblCompanyName" destination="2Th-2e-VCZ" id="xgJ-ch-FSF"/>
+                <outlet property="lblVisitSite" destination="J6V-Kb-J0X" id="Bpe-eN-BH4"/>
                 <outlet property="mapVw" destination="ykm-hW-OM8" id="irV-9h-HAn"/>
                 <outlet property="vwFacebook" destination="Nfs-Pe-qPZ" id="mui-pa-OEc"/>
                 <outlet property="vwInstagram" destination="gpp-aa-WA9" id="DA1-by-Jjw"/>

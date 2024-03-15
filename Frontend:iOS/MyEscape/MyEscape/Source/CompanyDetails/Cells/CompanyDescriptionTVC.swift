@@ -23,7 +23,7 @@ class CompanyDescriptionTVC: UITableViewCell, CardTableViewCell {
     }
     
     func setup(with model: Any?) {
-        guard let uiModel = model as? RoomDescriptionTVC.UiModel else { return }
+        guard let uiModel = model as? CompanyDescriptionTVC.UiModel else { return }
         self.lblTitle.text = uiModel.title ?? ""
         self.lblCaption.text = uiModel.detail ?? ""
     }

@@ -9,6 +9,7 @@ import UIKit
 
 class RoomReserveTVC: UITableViewCell, CardTableViewCell {
     var tappedOnReserve: (() -> Void)?
+    @IBOutlet weak var btnReserve: UIButton!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -24,6 +25,7 @@ class RoomReserveTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomReserveTVC.UiModel else { return }
         self.tappedOnReserve = uiModel.tappedOnReserve
+        self.btnReserve.setTitle("Reserve"~, for: .normal)
     }
     
 }

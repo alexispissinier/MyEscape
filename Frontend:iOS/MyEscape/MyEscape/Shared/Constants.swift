@@ -38,7 +38,26 @@ struct AppConstant{
 enum WinLooseEnum: String {
     case win = "win"
     case lose = "lose"
+}
+
+enum DifficultyEnum: String {
+    case Easy = "1"
+    case Medium = "2"
+    case Hard = "3"
+    case Expert = "4"
     
+    var displayTitle: String {
+        switch self {
+        case .Easy:
+            return "Easy"~
+        case .Medium:
+            return "Medium"~
+        case .Hard:
+            return "Hard"~
+        case .Expert:
+            return "Expert"~
+        }
+    }
 }
 
 postfix operator ~

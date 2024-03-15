@@ -27,13 +27,13 @@
                         <rect key="frame" x="24" y="0.0" width="272" height="44"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Langues disponibles" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="89e-gT-9bS">
-                                <rect key="frame" x="0.0" y="13.333333333333334" width="122.66666666666667" height="17.666666666666664"/>
+                                <rect key="frame" x="0.0" y="13.999999999999998" width="129" height="16.333333333333329"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
                                 <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Kro-mv-DUC">
-                                <rect key="frame" x="126.66666666666664" y="9" width="145.33333333333337" height="26"/>
+                                <rect key="frame" x="133" y="9" width="139" height="26"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="26" id="RHG-d5-7Ns"/>
@@ -72,6 +72,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="collView" destination="Kro-mv-DUC" id="6pT-uX-j6A"/>
+                <outlet property="lblLanguages" destination="89e-gT-9bS" id="zU6-vv-Aaf"/>
             </connections>
             <point key="canvasLocation" x="51.908396946564885" y="-32.394366197183103"/>
         </tableViewCell>

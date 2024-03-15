@@ -9,3 +9,22 @@
 "DeleteAccount" = "Supprimer mon compte";
 "Greeting" = "Bonjour";
 "Description" = "Description";
+
+"Easy" = "Facile";
+"Medium" = "Intermédiaire";
+"Hard" = "Difficile";
+"Expert" = "Expert";
+
+"Reviews"="avis";
+"Visit Site"="Voir le site";
+"Difficulty"="Difficulté";
+"Search"="Fouille";
+"Handling"="Manipulation";
+"Reflection"="Reflexion";
+"Available languages"="Langues disponibles";
+"Reserve"="Réserver";
+
+"Players"="joueurs";
+"years min"="ans min";
+"About"="A propos";
+"All rooms"="Toutes les salles";

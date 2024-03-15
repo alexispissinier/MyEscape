@@ -22,6 +22,8 @@ query CompanyByPK($companyId: UUID!) {
                 RoomName
                 Status
                 Difficulty
+                NbOfRating
+                AvgRating
                 location {
                     address
                     latitude

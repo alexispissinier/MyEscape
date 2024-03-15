@@ -101,7 +101,13 @@ extension CompanyDetailVC{
                 PhoneNumberTVC.self,
                 item: PhoneNumberTVC.UiModel(
                     address: self.viewModel?.getCompanyPhoneNumber(), tappedOnPhoneNumber: {
-                        
+                        if let url = URL(string: "tel://\(self.viewModel?.getCompanyPhoneNumber() ?? "")"), UIApplication.shared.canOpenURL(url) {
+                            if #available(iOS 10, *) {
+                                UIApplication.shared.open(url)
+                            } else {
+                                UIApplication.shared.openURL(url)
+                            }
+                        }
                     }
                     )
             ))
@@ -112,7 +118,14 @@ extension CompanyDetailVC{
                 MailTVC.self,
                 item: MailTVC.UiModel(
                     mailAddress: self.viewModel?.getCompanyEmail(), tappedOnMail: {
-                        
+                        let email = self.viewModel?.getCompanyEmail() ?? ""
+                        if let url = URL(string: "mailto:\(email)") {
+                          if #available(iOS 10.0, *) {
+                            UIApplication.shared.open(url)
+                          } else {
+                            UIApplication.shared.openURL(url)
+                          }
+                        }
                     }
                 )
             ))
@@ -120,7 +133,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             CompanyDescriptionTVC.self,
             item: CompanyDescriptionTVC.UiModel(
-                title: "A propos", detail: self.viewModel?.getCompanyDescription(), onExpandTapped: {
+                title: "About"~, detail: self.viewModel?.getCompanyDescription(), onExpandTapped: {
                     
                 }
                 )
@@ -129,7 +142,7 @@ extension CompanyDetailVC{
         sections.append(CardTableViewSection(
             HeaderTVC.self,
             item: HeaderTVC.UiModel(
-                title: "Toutes les salles"
+                title: "All rooms"~
                 )
         ))
         
@@ -146,7 +159,7 @@ extension CompanyDetailVC{
             sections.append(CardTableViewSection(
                 RoomListTVC.self,
                 item: RoomListTVC.UiModel(
-                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: room.difficulty ?? "", distance: String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", selectRowTapped: {
+                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
                         Router.showRoomDetail(room: RoomCustom(obj: room))
                     }
             )))

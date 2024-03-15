@@ -258,6 +258,7 @@
             <connections>
                 <outlet property="lblCompanyName" destination="5o1-Sg-gbr" id="Sga-ZR-Prz"/>
                 <outlet property="lblRoomName" destination="hXQ-fS-r2X" id="yf1-mx-xxl"/>
+                <outlet property="lblVisitSite" destination="sj9-YF-8UA" id="lSF-5p-bU0"/>
                 <outlet property="vwFacebook" destination="UAY-Lj-yBr" id="SCn-sW-BbI"/>
                 <outlet property="vwInstagram" destination="Iga-FB-uKE" id="r5m-i0-VHa"/>
                 <outlet property="vwTripAdvisor" destination="Ies-kH-hKG" id="G2w-Bp-6Ia"/>

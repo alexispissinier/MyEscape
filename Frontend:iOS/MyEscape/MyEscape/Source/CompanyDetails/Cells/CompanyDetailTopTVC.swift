@@ -21,6 +21,7 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var vwTwitter: UIView!
     @IBOutlet weak var vwVisitSite: UIView!
     @IBOutlet weak var mapVw: GMSMapView!
+    @IBOutlet weak var lblVisitSite: UILabel!
     var selectVisitSiteTapped: (() -> Void)?
     var instagramTapped: (() -> Void)?
     var facebookTapped: (() -> Void)?
@@ -50,6 +51,9 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
         self.vwTripAdvisor.isHidden = uiModel.tripAdvisorUrl == nil
         self.vwFacebook.isHidden = uiModel.facebookUrl == nil
         self.vwVisitSite.isHidden = uiModel.companyURL == nil
+        
+        self.lblVisitSite.text = "Visit Site"~
+        self.lblVisitSite.addUnderline()
         
         self.mapVw.isUserInteractionEnabled = false
         

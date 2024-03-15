@@ -113,6 +113,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="lblReview" destination="nT0-ay-KXT" id="g9h-72-iH8"/>
+                <outlet property="starView" destination="Ghr-pp-woC" id="uTE-PN-oaF"/>
             </connections>
             <point key="canvasLocation" x="212.97709923664121" y="-34.507042253521128"/>
         </tableViewCell>

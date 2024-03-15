@@ -7,7 +7,7 @@ public class Room_by_pkQuery: GraphQLQuery {
   public static let operationName: String = "Room_by_pk"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query Room_by_pk($roomId: UUID!) { room_by_pk(ID: $roomId) { __typename CompanyID RoomName Price MinPlayers MaxPlayers Description Status Difficulty isAdaptableDifficulty Duration MinAge Fouille Manipulation Reflexion theme { __typename items { __typename Theme } } company { __typename ID CompanyName WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL } location { __typename address latitude longitude } language { __typename items { __typename language } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } }"#
+      #"query Room_by_pk($roomId: UUID!) { room_by_pk(ID: $roomId) { __typename CompanyID RoomName Price MinPlayers MaxPlayers Description Status Difficulty isAdaptableDifficulty Duration MinAge Fouille Manipulation Reflexion NbOfRating AvgRating theme { __typename items { __typename Theme } } company { __typename ID CompanyName WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL } location { __typename address latitude longitude } language { __typename items { __typename language } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } }"#
     ))
 
   public var roomId: UUID
@@ -54,6 +54,8 @@ public class Room_by_pkQuery: GraphQLQuery {
         .field("Fouille", Int?.self),
         .field("Manipulation", Int?.self),
         .field("Reflexion", Int?.self),
+        .field("NbOfRating", Int?.self),
+        .field("AvgRating", Int?.self),
         .field("theme", Theme.self),
         .field("company", Company?.self),
         .field("location", Location?.self),
@@ -75,6 +77,8 @@ public class Room_by_pkQuery: GraphQLQuery {
       public var fouille: Int? { __data["Fouille"] }
       public var manipulation: Int? { __data["Manipulation"] }
       public var reflexion: Int? { __data["Reflexion"] }
+      public var nbOfRating: Int? { __data["NbOfRating"] }
+      public var avgRating: Int? { __data["AvgRating"] }
       public var theme: Theme { __data["theme"] }
       public var company: Company? { __data["company"] }
       public var location: Location? { __data["location"] }

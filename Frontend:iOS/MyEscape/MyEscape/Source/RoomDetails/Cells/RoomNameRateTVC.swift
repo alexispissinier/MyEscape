@@ -11,6 +11,7 @@ import Cosmos
 class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
 
     @IBOutlet weak var lblRoomName: UILabel!
+    @IBOutlet weak var lblVisitSite: UILabel!
     @IBOutlet weak var lblCompanyName: UILabel!
     var selectCompanyTapped: (() -> Void)?
     var gotoSiteTapped: (() -> Void)?
@@ -57,6 +58,9 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
         self.tripAdvisorTapped = uiModel.tripAdvisorTapped
         self.youtubeTapped = uiModel.youtubeTapped
         self.twitterTapped = uiModel.twitterTapped
+        
+        self.lblVisitSite.text = "Visit Site"~
+        self.lblVisitSite.addUnderline()
     }
     @IBAction func rowSelected(_ sender: UIButton) {
         self.selectCompanyTapped?()

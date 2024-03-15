@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Cosmos
 
 class RoomListTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var imgMain: UIImageView!
@@ -13,6 +14,8 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var lblTheme: UILabel!
     @IBOutlet weak var lblDifficult: UILabel!
     @IBOutlet weak var lblDistance: UILabel!
+    @IBOutlet weak var lblReview: UILabel!
+    @IBOutlet weak var starView: CosmosView!
     var selectRowTapped: (() -> Void)?
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -33,6 +36,8 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
         self.lblTitle.text = uiModel.title
         self.lblDistance.text = uiModel.distance
         self.lblDifficult.text = uiModel.difficulty
+        self.lblReview.text = uiModel.review
+        self.starView.rating = Double(uiModel.reviewValue ?? 0.0)
         
         self.selectRowTapped = uiModel.selectRowTapped
     }
@@ -47,6 +52,8 @@ extension RoomListTVC {
         let difficulty: String?
         let distance: String?
         let imgUrl: String?
+        let review: String?
+        let reviewValue: Float?
         var selectRowTapped: (() -> Void)?
     }
 }

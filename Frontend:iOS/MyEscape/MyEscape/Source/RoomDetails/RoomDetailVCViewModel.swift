@@ -42,6 +42,11 @@ protocol RoomDetailVCViewModelProtocol {
     func getManipulationValue()->Float?
     func getReflexionValue()->Float?
     func getCustomCompany()->CompanyCustom?
+    func getAddressLatitude()->String?
+    func getAddressLongitude()->String?
+    
+    func getNumberOfRating()->Int?
+    func getAvgRating()->Double?
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
@@ -124,7 +129,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getRoomDifficulty() -> String? {
-        return roomDetail.value == nil ? (roomFromPreviousScreen?.difficulty) :  (roomDetail.value?.difficulty)
+        return roomDetail.value == nil ? (DifficultyEnum(rawValue: roomFromPreviousScreen?.difficulty ?? "1")?.displayTitle ) :  (DifficultyEnum(rawValue: roomDetail.value?.difficulty ?? "1")?.displayTitle )
     }
     
     func getThemes() -> [String] {
@@ -146,7 +151,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getAgeRequirement() -> String? {
-        return roomDetail.value?.minAge == nil ? nil : "min \(roomDetail.value?.minAge ?? 0) year"
+        return roomDetail.value?.minAge == nil ? nil : "\(roomDetail.value?.minAge ?? 0) "+"years min"~
     }
     
     func getLanguages() -> [String] {
@@ -155,7 +160,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
         }) ?? [])
     }
     func getNumberOfPlayers() -> String? {
-        return roomDetail.value?.minPlayers == nil ? nil : "\(roomDetail.value?.minPlayers ?? 0) ans min"
+        return roomDetail.value?.minPlayers == nil ? nil : "\(roomDetail.value?.minPlayers ?? 0) "+"Players"~
     }
     
     func getPrice() -> String? {
@@ -180,6 +185,19 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     
     func getCustomCompany()->CompanyCustom? {
         return roomDetail.value == nil ? roomFromPreviousScreen?.company : CompanyCustom(obj: roomDetail.value?.company)
+    }
+    
+    func getAddressLatitude()->String? {
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.locationLatitude) :  (roomDetail.value?.location?.latitude)
+    }
+    func getAddressLongitude()->String? {
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.locationLongitude) :  (roomDetail.value?.location?.longitude)
+    }
+    func getNumberOfRating()->Int? {
+        return roomDetail.value == nil ? nil :  (roomDetail.value?.nbOfRating)
+    }
+    func getAvgRating()->Double? {
+        return roomDetail.value == nil ? nil :  Double(roomDetail.value?.avgRating ?? 0)
     }
     
 }

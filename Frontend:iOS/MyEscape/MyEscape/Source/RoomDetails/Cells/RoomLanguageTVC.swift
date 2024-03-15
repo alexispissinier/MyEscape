@@ -9,6 +9,7 @@ import UIKit
 
 class RoomLanguageTVC: UITableViewCell, CardTableViewCell{
     @IBOutlet weak var collView: UICollectionView!
+    @IBOutlet weak var lblLanguages: UILabel!
     
     private var images: [String] = []
     
@@ -26,6 +27,7 @@ class RoomLanguageTVC: UITableViewCell, CardTableViewCell{
     
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomLanguageTVC.UiModel else { return }
+        self.lblLanguages.text = "Available languages"~
         if let images = uiModel.arrFlagImages {
             self.images = images
             collView.reloadData()
