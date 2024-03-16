@@ -1,0 +1,24 @@
+query RoomUsers($userId: String!) {
+    roomUsers(
+        filter: { isFavourite: { eq: true }, user: { auth0ID: { eq: $userId } } }
+    ) {
+        items {
+            ID
+            roomID
+            isFavourite
+            isPlayed
+            room {
+                RoomName
+                company {
+                    CompanyName
+                }
+                Difficulty
+                theme {
+                    items {
+                        Theme
+                    }
+                }
+            }
+        }
+    }
+}

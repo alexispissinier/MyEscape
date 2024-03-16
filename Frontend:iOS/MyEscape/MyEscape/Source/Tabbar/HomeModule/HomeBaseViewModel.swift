@@ -41,6 +41,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
                   let userId = jwt["sub"].string,
                   let picture = jwt["picture"].string else { return }
             userProfile = UserProfile.init(fullName: name, email: email, image: picture, userId: userId)
+            FavoriteManager.sharedInstance.user = userProfile ?? UserProfile(fullName: "", email: "", image: "", userId: "")
             self.profileFetchSuccess.update(with: true)
         }
     }

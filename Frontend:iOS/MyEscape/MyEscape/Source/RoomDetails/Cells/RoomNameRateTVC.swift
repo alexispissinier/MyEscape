@@ -58,6 +58,7 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
         self.tripAdvisorTapped = uiModel.tripAdvisorTapped
         self.youtubeTapped = uiModel.youtubeTapped
         self.twitterTapped = uiModel.twitterTapped
+        self.gotoSiteTapped = uiModel.gotoSiteTapped
         
         self.lblVisitSite.text = "Visit Site"~
         self.lblVisitSite.addUnderline()

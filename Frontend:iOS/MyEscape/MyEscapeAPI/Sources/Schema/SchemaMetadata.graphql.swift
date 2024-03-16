@@ -40,6 +40,10 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
     case "language": return MyEscapeAPI.Objects.Language
     case "tagConnection": return MyEscapeAPI.Objects.TagConnection
     case "tag": return MyEscapeAPI.Objects.Tag
+    case "Mutation": return MyEscapeAPI.Objects.Mutation
+    case "upsertFavouriteRoom": return MyEscapeAPI.Objects.UpsertFavouriteRoom
+    case "roomUserConnection": return MyEscapeAPI.Objects.RoomUserConnection
+    case "roomUser": return MyEscapeAPI.Objects.RoomUser
     default: return nil
     }
   }

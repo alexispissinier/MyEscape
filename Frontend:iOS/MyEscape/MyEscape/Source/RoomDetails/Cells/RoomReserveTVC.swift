@@ -28,6 +28,10 @@ class RoomReserveTVC: UITableViewCell, CardTableViewCell {
         self.btnReserve.setTitle("Reserve"~, for: .normal)
     }
     
+    @IBAction func btnReserveClicked(_ sender: UIButton) {
+        self.tappedOnReserve?()
+    }
+    
 }
 extension RoomReserveTVC {
     struct UiModel {

@@ -24,6 +24,7 @@ class HomeBaseVC: UIViewController {
         self.viewModel.getHomeData()
         self.bind()
         
+        
     }
     func setDependency() {
         self.viewModel = HomeBaseViewModel.init()
@@ -42,7 +43,7 @@ class HomeBaseVC: UIViewController {
         viewModel.profileFetchSuccess.bind { [weak self] status in
             guard status else { return }
             self?.setData()
-            
+            FavoriteManager.sharedInstance.getAllFavoriteRooms()
         }
     }
     private func addSkeletonView() {

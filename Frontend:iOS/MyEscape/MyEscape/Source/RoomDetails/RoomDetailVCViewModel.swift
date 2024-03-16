@@ -47,6 +47,7 @@ protocol RoomDetailVCViewModelProtocol {
     
     func getNumberOfRating()->Int?
     func getAvgRating()->Double?
+    func getRoomId()->String?
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
@@ -64,7 +65,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     
     func getRoomDetail() {
         self.isLoading.update(with: true)
-        let query = Room_by_pkQuery(roomId: "de8ae3e0-5ddd-ee11-85f9-00224838aa61")//roomFromPreviousScreen?.id ?? "")
+        let query = Room_by_pkQuery(roomId: roomFromPreviousScreen?.id ?? "")//"de8ae3e0-5ddd-ee11-85f9-00224838aa61")//
         NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
             self?.isLoading.update(with: false)
             switch result {
@@ -87,9 +88,8 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
         return roomDetail.value == nil ? (roomFromPreviousScreen?.roomName ?? "") :  (roomDetail.value?.roomName ?? "")
     }
     
-    func getRateValue()->Float{
-        return 3.0
-        //return companyDetail.value == nil ? (companyFromPreviousScreen?.companyName ?? "") : (companyDetail.value?.companyName ?? "")
+    func getRateValue()->Float {
+        return Float(roomDetail.value?.avgRating ?? 0)
     }
     
     func getInstagramLink()->String?{
@@ -180,7 +180,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func isFavorite()->Bool {
-        return true
+        return FavoriteManager.sharedInstance.isRoomFavorite(roomId: roomFromPreviousScreen?.id ?? "")
     }
     
     func getCustomCompany()->CompanyCustom? {
@@ -199,5 +199,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     func getAvgRating()->Double? {
         return roomDetail.value == nil ? nil :  Double(roomDetail.value?.avgRating ?? 0)
     }
-    
+    func getRoomId()->String? {
+        return roomFromPreviousScreen?.id
+    }
 }

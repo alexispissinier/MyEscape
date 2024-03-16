@@ -1,0 +1,10 @@
+mutation ExecuteupsertFavouriteRoom($userId: String!, $roomId: String!, $isFav: Int!) {
+    executeupsertFavouriteRoom(
+        auth0ID: $userId
+        roomID: $roomId
+        isFavourite: $isFav
+    ) {
+        result
+    }
+}
+

@@ -152,6 +152,10 @@
 		8EBA9C4C2B7CD55B00E581D1 /* SearchEscapeRoomVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBA9C4B2B7CD55B00E581D1 /* SearchEscapeRoomVCViewModel.swift */; };
 		8ECE2D622B6CDB4300BFD19E /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */; };
 		8EE3EA092BA1BBFF004B90F0 /* RoomById.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EE3EA082BA1BBFF004B90F0 /* RoomById.graphql */; };
+		8EE722C52BA46E1D00EBBD41 /* FavoriteManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE722C42BA46E1D00EBBD41 /* FavoriteManager.swift */; };
+		8EE722C72BA4700F00EBBD41 /* RoomUsersFavorite.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */; };
+		8EE722C92BA4739E00EBBD41 /* MutateFavoriteRoom.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */; };
+		8EE722CC2BA4881200EBBD41 /* MessageToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE722CB2BA4881200EBBD41 /* MessageToast.swift */; };
 		8EF4BA292B8747C700137E71 /* RoomDetailVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EF4BA282B8747C700137E71 /* RoomDetailVCViewModel.swift */; };
 		8EFDA9692B625D5800C2159C /* RoomNameRateTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */; };
 		8EFDA96A2B625D5800C2159C /* RoomNameRateTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8EFDA9682B625D5800C2159C /* RoomNameRateTVC.xib */; };
@@ -346,6 +350,10 @@
 		8EBA9C4D2B7CDEBE00E581D1 /* CompanyList.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = CompanyList.graphql; sourceTree = "<group>"; };
 		8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		8EE3EA082BA1BBFF004B90F0 /* RoomById.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = RoomById.graphql; sourceTree = "<group>"; };
+		8EE722C42BA46E1D00EBBD41 /* FavoriteManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteManager.swift; sourceTree = "<group>"; };
+		8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = RoomUsersFavorite.graphql; sourceTree = "<group>"; };
+		8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = MutateFavoriteRoom.graphql; sourceTree = "<group>"; };
+		8EE722CB2BA4881200EBBD41 /* MessageToast.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageToast.swift; sourceTree = "<group>"; };
 		8EF4BA282B8747C700137E71 /* RoomDetailVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDetailVCViewModel.swift; sourceTree = "<group>"; };
 		8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomNameRateTVC.swift; sourceTree = "<group>"; };
 		8EFDA9682B625D5800C2159C /* RoomNameRateTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RoomNameRateTVC.xib; sourceTree = "<group>"; };
@@ -621,6 +629,7 @@
 		8E05930B2B4EC482001F8AFA /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
+				8EE722CA2BA4881200EBBD41 /* MessageToast */,
 				8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */,
 				8E0593132B4EC56D001F8AFA /* CustomViews */,
 				8E05930C2B4EC495001F8AFA /* Bindable.swift */,
@@ -742,6 +751,7 @@
 			isa = PBXGroup;
 			children = (
 				8E05934B2B4FD969001F8AFA /* FavoriteListVC.swift */,
+				8EE722C42BA46E1D00EBBD41 /* FavoriteManager.swift */,
 			);
 			path = FavoriteModule;
 			sourceTree = "<group>";
@@ -884,6 +894,8 @@
 				8EBA9C4D2B7CDEBE00E581D1 /* CompanyList.graphql */,
 				8E2F1C122B84A42500561D0D /* CompanyById.graphql */,
 				8EE3EA082BA1BBFF004B90F0 /* RoomById.graphql */,
+				8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */,
+				8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */,
 			);
 			path = GraphQL;
 			sourceTree = "<group>";
@@ -895,6 +907,14 @@
 				8E7D09742BA08017003B1DA6 /* RoomCustom.swift */,
 			);
 			path = ModelCustom;
+			sourceTree = "<group>";
+		};
+		8EE722CA2BA4881200EBBD41 /* MessageToast */ = {
+			isa = PBXGroup;
+			children = (
+				8EE722CB2BA4881200EBBD41 /* MessageToast.swift */,
+			);
+			path = MessageToast;
 			sourceTree = "<group>";
 		};
 		8EFDA96B2B625D5E00C2159C /* Cells */ = {
@@ -1079,6 +1099,7 @@
 				8EFDA98F2B629F5600C2159C /* RoomTagsCVC.xib in Resources */,
 				8E05934A2B4FD932001F8AFA /* Favorite.storyboard in Resources */,
 				8E0F30BD2B5A60E700A3367E /* CompanyListTVC.xib in Resources */,
+				8EE722C72BA4700F00EBBD41 /* RoomUsersFavorite.graphql in Resources */,
 				8E4A0D812B63D98600D017F6 /* PhoneNumberTVC.xib in Resources */,
 				3375BA5C2B5A5464009EEC04 /* SourceSansPro-BlackIt.otf in Resources */,
 				8EFDA9772B6263E800C2159C /* RoomDetailTagsTVC.xib in Resources */,
@@ -1114,6 +1135,7 @@
 				8E7D0E0C2B67C93B00C1132E /* RoomAddCancelTVC.xib in Resources */,
 				8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */,
 				3375BA652B5A5943009EEC04 /* ProfileTVC.xib in Resources */,
+				8EE722C92BA4739E00EBBD41 /* MutateFavoriteRoom.graphql in Resources */,
 				3375BA582B5A5464009EEC04 /* SourceSansPro-ExtraLight.otf in Resources */,
 				3375BA5B2B5A5464009EEC04 /* SourceSansPro-Bold.otf in Resources */,
 				3331447A2B51428100450AC2 /* CategoryDetailCVC.xib in Resources */,
@@ -1367,6 +1389,7 @@
 				8ECE2D622B6CDB4300BFD19E /* ImagePicker.swift in Sources */,
 				8EFDA98E2B629F5600C2159C /* RoomTagsCVC.swift in Sources */,
 				8E7D0DEF2B67B95300C1132E /* Router+AddRoom.swift in Sources */,
+				8EE722CC2BA4881200EBBD41 /* MessageToast.swift in Sources */,
 				8E4A0D7C2B63D93800D017F6 /* CompanyDescriptionTVC.swift in Sources */,
 				8EFDA9762B6263E800C2159C /* RoomDetailTagsTVC.swift in Sources */,
 				333144792B51428100450AC2 /* CategoryDetailCVC.swift in Sources */,
@@ -1374,6 +1397,7 @@
 				8E0593032B4EC44D001F8AFA /* UIColor+Helper.swift in Sources */,
 				8E0593092B4EC44D001F8AFA /* Font.swift in Sources */,
 				8E0592FF2B4EC44D001F8AFA /* UIViewController+Addition.swift in Sources */,
+				8EE722C52BA46E1D00EBBD41 /* FavoriteManager.swift in Sources */,
 				8E4C78AF2B8DD132009CD2DA /* RoomDifficultyInfo.swift in Sources */,
 				8E0593062B4EC44D001F8AFA /* Common.swift in Sources */,
 				8E0592FE2B4EC44D001F8AFA /* UIImage+Addition.swift in Sources */,
