@@ -81,4 +81,21 @@ struct RoomCustom {
         })
         self.roomAddress = obj.location?.address
     }
+    init(obj : RoomUsersQuery.Data.RoomUsers.Item.Room) {
+        self.id = obj.id
+        self.roomName = obj.roomName
+//        self.status = obj.status
+        self.difficulty = obj.difficulty
+        
+        self.locationLatitude = obj.location?.latitude
+        self.locationLongitude = obj.location?.longitude
+        self.theme = obj.theme.items.compactMap({ ob in
+            ob.theme
+        })
+        self.roomMainImage = obj.roomMedia.items.compactMap({ ob in
+            ob.uRLmedia
+        })
+        self.roomAddress = obj.location?.address
+    }
+    
 }

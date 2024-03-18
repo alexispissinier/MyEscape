@@ -27,19 +27,19 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7ez-sZ-KkL">
-                        <rect key="frame" x="24" y="0.0" width="406" height="257"/>
+                        <rect key="frame" x="21" y="0.0" width="412" height="257"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RHh-fn-h75">
-                                <rect key="frame" x="0.0" y="0.0" width="406" height="257"/>
+                                <rect key="frame" x="0.0" y="0.0" width="412" height="257"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Description" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WKc-4F-fGJ">
-                                        <rect key="frame" x="0.0" y="10" width="406" height="28"/>
+                                        <rect key="frame" x="0.0" y="10" width="412" height="28"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="22"/>
                                         <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sjx-sS-Yo2">
-                                        <rect key="frame" x="0.0" y="43" width="406" height="203.66666666666663"/>
+                                        <rect key="frame" x="0.0" y="43" width="412" height="203.66666666666663"/>
                                         <string key="text">Hiver 1934. 23h42.
 Le mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le luxe et le calme Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse libero augue, vestibulum et ex tempor, rutrum blandit risus. Maecenas blandit lorem id risus luctus finibus. Vivamus vestibulum interdum nisi. Donec cursus odio . ...voir plus</string>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="18"/>
@@ -70,8 +70,8 @@ Le mythique Orient-Express poursuit son voyage en direction d’Istanbul dans le
                 </subviews>
                 <constraints>
                     <constraint firstItem="7ez-sZ-KkL" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="6aa-Sz-9uU"/>
-                    <constraint firstItem="7ez-sZ-KkL" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="LTp-xv-7Yr"/>
-                    <constraint firstAttribute="trailing" secondItem="7ez-sZ-KkL" secondAttribute="trailing" constant="24" id="fTm-nH-UhQ"/>
+                    <constraint firstItem="7ez-sZ-KkL" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="21" id="LTp-xv-7Yr"/>
+                    <constraint firstAttribute="trailing" secondItem="7ez-sZ-KkL" secondAttribute="trailing" constant="21" id="fTm-nH-UhQ"/>
                     <constraint firstAttribute="bottom" secondItem="7ez-sZ-KkL" secondAttribute="bottom" id="yyh-ow-FCm"/>
                 </constraints>
             </tableViewCellContentView>

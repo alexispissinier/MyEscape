@@ -7,7 +7,7 @@ public class RoomUsersQuery: GraphQLQuery {
   public static let operationName: String = "RoomUsers"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query RoomUsers($userId: String!) { roomUsers( filter: { isFavourite: { eq: true }, user: { auth0ID: { eq: $userId } } } ) { __typename items { __typename ID roomID isFavourite isPlayed room { __typename RoomName company { __typename CompanyName } Difficulty theme { __typename items { __typename Theme } } } } } }"#
+      #"query RoomUsers($userId: String!) { roomUsers( filter: { isFavourite: { eq: true }, user: { auth0ID: { eq: $userId } } } ) { __typename items { __typename ID roomID isFavourite isPlayed room { __typename ID RoomName company { __typename CompanyName } location { __typename address latitude longitude GPS } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } NbOfRating AvgRating Difficulty theme { __typename items { __typename Theme } } } } } }"#
     ))
 
   public var userId: String
@@ -82,14 +82,24 @@ public class RoomUsersQuery: GraphQLQuery {
           public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Room }
           public static var __selections: [ApolloAPI.Selection] { [
             .field("__typename", String.self),
+            .field("ID", MyEscapeAPI.UUID.self),
             .field("RoomName", String?.self),
             .field("company", Company?.self),
+            .field("location", Location?.self),
+            .field("roomMedia", RoomMedia.self, arguments: ["filter": ["displayOrder": ["eq": 1]]]),
+            .field("NbOfRating", Int?.self),
+            .field("AvgRating", Int?.self),
             .field("Difficulty", String?.self),
             .field("theme", Theme.self),
           ] }
 
+          public var id: MyEscapeAPI.UUID { __data["ID"] }
           public var roomName: String? { __data["RoomName"] }
           public var company: Company? { __data["company"] }
+          public var location: Location? { __data["location"] }
+          public var roomMedia: RoomMedia { __data["roomMedia"] }
+          public var nbOfRating: Int? { __data["NbOfRating"] }
+          public var avgRating: Int? { __data["AvgRating"] }
           public var difficulty: String? { __data["Difficulty"] }
           public var theme: Theme { __data["theme"] }
 
@@ -107,6 +117,63 @@ public class RoomUsersQuery: GraphQLQuery {
             ] }
 
             public var companyName: String? { __data["CompanyName"] }
+          }
+
+          /// RoomUsers.Item.Room.Location
+          ///
+          /// Parent Type: `Location`
+          public struct Location: MyEscapeAPI.SelectionSet {
+            public let __data: DataDict
+            public init(_dataDict: DataDict) { __data = _dataDict }
+
+            public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Location }
+            public static var __selections: [ApolloAPI.Selection] { [
+              .field("__typename", String.self),
+              .field("address", String?.self),
+              .field("latitude", String?.self),
+              .field("longitude", String?.self),
+              .field("GPS", String?.self),
+            ] }
+
+            public var address: String? { __data["address"] }
+            public var latitude: String? { __data["latitude"] }
+            public var longitude: String? { __data["longitude"] }
+            public var gps: String? { __data["GPS"] }
+          }
+
+          /// RoomUsers.Item.Room.RoomMedia
+          ///
+          /// Parent Type: `RoomMediaConnection`
+          public struct RoomMedia: MyEscapeAPI.SelectionSet {
+            public let __data: DataDict
+            public init(_dataDict: DataDict) { __data = _dataDict }
+
+            public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomMediaConnection }
+            public static var __selections: [ApolloAPI.Selection] { [
+              .field("__typename", String.self),
+              .field("items", [Item].self),
+            ] }
+
+            /// The list of items that matched the filter
+            public var items: [Item] { __data["items"] }
+
+            /// RoomUsers.Item.Room.RoomMedia.Item
+            ///
+            /// Parent Type: `RoomMedia`
+            public struct Item: MyEscapeAPI.SelectionSet {
+              public let __data: DataDict
+              public init(_dataDict: DataDict) { __data = _dataDict }
+
+              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomMedia }
+              public static var __selections: [ApolloAPI.Selection] { [
+                .field("__typename", String.self),
+                .field("URLmedia", String?.self),
+                .field("displayOrder", Int.self),
+              ] }
+
+              public var uRLmedia: String? { __data["URLmedia"] }
+              public var displayOrder: Int { __data["displayOrder"] }
+            }
           }
 
           /// RoomUsers.Item.Room.Theme

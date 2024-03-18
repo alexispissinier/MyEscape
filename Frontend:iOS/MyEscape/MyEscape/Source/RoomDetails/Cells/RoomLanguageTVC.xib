@@ -24,16 +24,16 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cjb-u1-Hwl">
-                        <rect key="frame" x="24" y="0.0" width="272" height="44"/>
+                        <rect key="frame" x="21" y="0.0" width="278" height="44"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Langues disponibles" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="89e-gT-9bS">
-                                <rect key="frame" x="0.0" y="13.999999999999998" width="129" height="16.333333333333329"/>
+                                <rect key="frame" x="0.0" y="13.333333333333334" width="122.66666666666667" height="17.666666666666664"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
                                 <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Kro-mv-DUC">
-                                <rect key="frame" x="133" y="9" width="139" height="26"/>
+                                <rect key="frame" x="126.66666666666664" y="9" width="151.33333333333337" height="26"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="26" id="RHG-d5-7Ns"/>
@@ -63,9 +63,9 @@
                     </view>
                 </subviews>
                 <constraints>
-                    <constraint firstItem="cjb-u1-Hwl" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="3Fx-2r-dUj"/>
+                    <constraint firstItem="cjb-u1-Hwl" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="21" id="3Fx-2r-dUj"/>
                     <constraint firstAttribute="bottom" secondItem="cjb-u1-Hwl" secondAttribute="bottom" id="ctP-fa-1j1"/>
-                    <constraint firstAttribute="trailing" secondItem="cjb-u1-Hwl" secondAttribute="trailing" constant="24" id="tGV-ks-gB2"/>
+                    <constraint firstAttribute="trailing" secondItem="cjb-u1-Hwl" secondAttribute="trailing" constant="21" id="tGV-ks-gB2"/>
                     <constraint firstItem="cjb-u1-Hwl" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="yLd-0W-Hqh"/>
                 </constraints>
             </tableViewCellContentView>

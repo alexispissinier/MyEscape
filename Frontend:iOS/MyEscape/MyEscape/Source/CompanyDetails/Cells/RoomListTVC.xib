@@ -37,8 +37,14 @@
                                 <rect key="frame" x="122" y="10" width="244" height="88"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Pandore &amp; Associés" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="muE-Cv-33I">
-                                        <rect key="frame" x="0.0" y="0.0" width="244" height="48"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="244" height="28"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                                        <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Theme" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nKd-Cj-dqK">
+                                        <rect key="frame" x="0.0" y="34" width="244" height="14"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="11"/>
                                         <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
@@ -167,6 +173,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="imgMain" destination="prC-8J-S3Q" id="gku-xR-9Vo"/>
+                <outlet property="lblCompany" destination="nKd-Cj-dqK" id="Eoq-vM-mr7"/>
                 <outlet property="lblDifficult" destination="a3c-0n-Dyb" id="RKe-qw-iQe"/>
                 <outlet property="lblDistance" destination="t52-Rw-Vi4" id="YH9-rJ-Hvp"/>
                 <outlet property="lblReview" destination="xBB-r8-dhQ" id="avy-vJ-SD1"/>

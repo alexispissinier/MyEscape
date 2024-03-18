@@ -11,6 +11,7 @@ import Cosmos
 class RoomListTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var imgMain: UIImageView!
     @IBOutlet weak var lblTitle: UILabel!
+    @IBOutlet weak var lblCompany: UILabel!
     @IBOutlet weak var lblTheme: UILabel!
     @IBOutlet weak var lblDifficult: UILabel!
     @IBOutlet weak var lblDistance: UILabel!
@@ -37,6 +38,7 @@ class RoomListTVC: UITableViewCell, CardTableViewCell {
         self.lblDistance.text = uiModel.distance
         self.lblDifficult.text = uiModel.difficulty
         self.lblReview.text = uiModel.review
+        self.lblCompany.text = uiModel.companyName
         self.starView.rating = Double(uiModel.reviewValue ?? 0.0)
         
         self.selectRowTapped = uiModel.selectRowTapped
@@ -53,6 +55,7 @@ extension RoomListTVC {
         let distance: String?
         let imgUrl: String?
         let review: String?
+        let companyName: String?
         let reviewValue: Float?
         var selectRowTapped: (() -> Void)?
     }

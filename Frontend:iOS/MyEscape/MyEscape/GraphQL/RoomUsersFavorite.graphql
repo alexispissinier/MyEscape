@@ -8,10 +8,25 @@ query RoomUsers($userId: String!) {
             isFavourite
             isPlayed
             room {
+                ID
                 RoomName
                 company {
                     CompanyName
                 }
+                location {
+                    address
+                    latitude
+                    longitude
+                    GPS
+                }
+                roomMedia(filter: { displayOrder: { eq: 1 } }) {
+                    items {
+                        URLmedia
+                        displayOrder
+                    }
+                }
+                NbOfRating
+                AvgRating
                 Difficulty
                 theme {
                     items {

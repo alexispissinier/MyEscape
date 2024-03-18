@@ -159,7 +159,7 @@ extension CompanyDetailVC{
             sections.append(CardTableViewSection(
                 RoomListTVC.self,
                 item: RoomListTVC.UiModel(
-                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
+                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: self.viewModel?.getCompanyName(), reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
                         Router.showRoomDetail(room: RoomCustom(obj: room))
                     }
             )))

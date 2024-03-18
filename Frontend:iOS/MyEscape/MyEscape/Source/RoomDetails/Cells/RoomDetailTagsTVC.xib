@@ -19,7 +19,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="u2y-EP-LHg">
-                        <rect key="frame" x="24" y="0.0" width="272" height="44"/>
+                        <rect key="frame" x="21" y="0.0" width="278" height="44"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ARd-cf-Zcy">
                             <size key="itemSize" width="128" height="128"/>
@@ -34,8 +34,8 @@
                     </collectionView>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="trailing" secondItem="u2y-EP-LHg" secondAttribute="trailing" constant="24" id="9pk-FU-egr"/>
-                    <constraint firstItem="u2y-EP-LHg" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="hkU-Va-OcD"/>
+                    <constraint firstAttribute="trailing" secondItem="u2y-EP-LHg" secondAttribute="trailing" constant="21" id="9pk-FU-egr"/>
+                    <constraint firstItem="u2y-EP-LHg" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="21" id="hkU-Va-OcD"/>
                     <constraint firstAttribute="bottom" secondItem="u2y-EP-LHg" secondAttribute="bottom" id="pU8-zT-rtL"/>
                     <constraint firstItem="u2y-EP-LHg" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="r0u-Cc-vMg"/>
                 </constraints>

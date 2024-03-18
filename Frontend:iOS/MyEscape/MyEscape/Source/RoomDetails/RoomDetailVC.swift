@@ -172,7 +172,7 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomDifficultyInfo.self,
             item: RoomDifficultyInfo.UiModel(
-                strDifficulty: ("Difficulty"~)+" "+(self.viewModel?.getRoomDifficulty() ?? ""), tappedOnInfo: {
+                strDifficulty: ("Difficulty"~)+": "+(self.viewModel?.getRoomDifficulty() ?? ""), tappedOnInfo: {
                     
                 }
                 )
