@@ -156,7 +156,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     
     func getLanguages() -> [String] {
         return roomDetail.value == nil ? (roomFromPreviousScreen?.languages ?? []) :  (roomDetail.value?.language.items.compactMap({ ob in
-            ob.language
+            ob.uRLFLag
         }) ?? [])
     }
     func getNumberOfPlayers() -> String? {

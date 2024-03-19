@@ -7,7 +7,7 @@ public class Room_by_pkQuery: GraphQLQuery {
   public static let operationName: String = "Room_by_pk"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query Room_by_pk($roomId: UUID!) { room_by_pk(ID: $roomId) { __typename CompanyID RoomName Price MinPlayers MaxPlayers Description Status Difficulty isAdaptableDifficulty Duration MinAge Fouille Manipulation Reflexion NbOfRating AvgRating theme { __typename items { __typename Theme } } company { __typename ID CompanyName WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL } location { __typename address latitude longitude } language { __typename items { __typename language } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } }"#
+      #"query Room_by_pk($roomId: UUID!) { room_by_pk(ID: $roomId) { __typename CompanyID RoomName Price MinPlayers MaxPlayers Description Status Difficulty isAdaptableDifficulty Duration MinAge Fouille Manipulation Reflexion NbOfRating AvgRating theme { __typename items { __typename Theme } } company { __typename ID CompanyName WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL } location { __typename address latitude longitude } language { __typename items { __typename language URLFLag } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } }"#
     ))
 
   public var roomId: UUID
@@ -195,9 +195,11 @@ public class Room_by_pkQuery: GraphQLQuery {
           public static var __selections: [ApolloAPI.Selection] { [
             .field("__typename", String.self),
             .field("language", String?.self),
+            .field("URLFLag", String?.self),
           ] }
 
           public var language: String? { __data["language"] }
+          public var uRLFLag: String? { __data["URLFLag"] }
         }
       }
 

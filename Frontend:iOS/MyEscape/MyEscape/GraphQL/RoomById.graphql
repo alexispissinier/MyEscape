@@ -39,6 +39,7 @@ query Room_by_pk($roomId: UUID!) {
         language {
             items {
                 language
+                URLFLag
             }
         }
         roomMedia(filter: { displayOrder: { eq: 1 } }) {
