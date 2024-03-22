@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="SearchItemTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="578" height="45"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="578" height="45"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K3h-fE-mYR">
+                        <rect key="frame" x="0.0" y="0.0" width="578" height="45"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Proche de moi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m2u-0C-xDl">
+                                <rect key="frame" x="24" y="11.666666666666666" width="494" height="21.666666666666671"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uxN-Og-sCT">
+                                <rect key="frame" x="532" y="11.666666666666664" width="22" height="22"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="22" id="37r-7h-Lza"/>
+                                    <constraint firstAttribute="height" constant="22" id="tdx-14-rvR"/>
+                                </constraints>
+                                <color key="tintColor" name="AppRedColor"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="uncheck"/>
+                                <state key="selected" image="check"/>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8NE-m0-hzd">
+                                <rect key="frame" x="476" y="0.0" width="102" height="45"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="102" id="SCV-HS-2KJ"/>
+                                </constraints>
+                                <color key="tintColor" name="AppRedColor"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <connections>
+                                    <action selector="btnSelectTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="pKf-Rb-KnB"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="m2u-0C-xDl" secondAttribute="trailing" constant="60" id="1JZ-kD-3LB"/>
+                            <constraint firstAttribute="bottom" secondItem="8NE-m0-hzd" secondAttribute="bottom" id="3Tg-Uo-o8e"/>
+                            <constraint firstAttribute="bottom" secondItem="m2u-0C-xDl" secondAttribute="bottom" constant="11.67" id="7Gi-5x-jFf"/>
+                            <constraint firstAttribute="trailing" secondItem="uxN-Og-sCT" secondAttribute="trailing" constant="24" id="JJu-3J-TFC"/>
+                            <constraint firstAttribute="trailing" secondItem="8NE-m0-hzd" secondAttribute="trailing" id="dkX-Hv-ndf"/>
+                            <constraint firstItem="uxN-Og-sCT" firstAttribute="centerY" secondItem="K3h-fE-mYR" secondAttribute="centerY" id="ebf-hW-MKQ"/>
+                            <constraint firstItem="m2u-0C-xDl" firstAttribute="leading" secondItem="K3h-fE-mYR" secondAttribute="leading" constant="24" id="ezS-pm-jCB"/>
+                            <constraint firstItem="8NE-m0-hzd" firstAttribute="top" secondItem="K3h-fE-mYR" secondAttribute="top" id="fec-LG-hxi"/>
+                            <constraint firstItem="m2u-0C-xDl" firstAttribute="top" secondItem="K3h-fE-mYR" secondAttribute="top" constant="11.67" id="nGz-N5-muE"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="K3h-fE-mYR" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="H6z-T1-Ymx"/>
+                    <constraint firstItem="K3h-fE-mYR" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="Vgw-Tm-mur"/>
+                    <constraint firstAttribute="trailing" secondItem="K3h-fE-mYR" secondAttribute="trailing" id="iGb-hO-JNc"/>
+                    <constraint firstAttribute="bottom" secondItem="K3h-fE-mYR" secondAttribute="bottom" id="n96-KG-uqI"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="btnSelect" destination="uxN-Og-sCT" id="HGS-6Z-iEv"/>
+                <outlet property="lblTitle" destination="m2u-0C-xDl" id="a3P-ze-kbc"/>
+            </connections>
+            <point key="canvasLocation" x="326.71755725190837" y="-32.74647887323944"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="check" width="22" height="22"/>
+        <image name="uncheck" width="22" height="22"/>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

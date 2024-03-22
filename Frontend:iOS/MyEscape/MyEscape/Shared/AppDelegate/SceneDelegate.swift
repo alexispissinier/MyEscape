@@ -20,6 +20,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         let window = UIWindow(windowScene: windowScene)
         self.window = window
+        FilterManager.sharedInstance.resetFilters()
         Thread.sleep(forTimeInterval: 1.5)
         Router.launch(with: window)
         Router.setInitialController()

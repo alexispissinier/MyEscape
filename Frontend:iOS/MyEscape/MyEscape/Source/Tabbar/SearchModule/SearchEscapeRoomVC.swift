@@ -22,6 +22,9 @@ class SearchEscapeRoomVC: UIViewController {
     @IBOutlet weak var vwBgList: UIView!
     private var viewModel: SearchEscapeRoomVCViewModelProtocol!
     
+    @IBOutlet weak var consFiltersHeight: NSLayoutConstraint!
+    @IBOutlet weak var btnClearAll: UIButton!
+    @IBOutlet weak var collView: UICollectionView!
     var locationManager: CLLocationManager!
     var currentLocation: CLLocation?
     var preciseLocationZoomLevel: Float = 15.0
@@ -60,7 +63,7 @@ class SearchEscapeRoomVC: UIViewController {
         self.setDependency()
         self.viewModel.getDataForLocation()
         self.bind()
-
+        collView.registerCell(type: RoomTagsCVC.self)
     }
     
     func setDependency() {
@@ -84,6 +87,18 @@ class SearchEscapeRoomVC: UIViewController {
         }
     }
 
+    @IBAction func textUpdateInSearch(_ sender: UITextField) {
+        
+    }
+    @IBAction func btnFilterPressed(_ sender: UIButton) {
+        Router.showSearchOptions {
+            self.designSearchHeader()
+        }
+    }
+    @IBAction func btnClearAllPressed(_ sender: UIButton) {
+        FilterManager.sharedInstance.resetFilters()
+        self.designSearchHeader()
+    }
     @IBAction func mapListSwitched(_ sender: UISegmentedControl) {
         if self.segmentVW.selectedSegmentIndex == 0 {
             self.vwBgList.isHidden = true
@@ -185,6 +200,37 @@ extension SearchEscapeRoomVC{
         ))
         
         tableView.reloadCards(for: sections)
+    }
+    
+    func designSearchHeader() {
+        let arrSelectedFilters = FilterManager.sharedInstance.getFilterStringArray()
+        
+        if arrSelectedFilters.count > 0 {
+            self.btnClearAll.isHidden = false
+            self.collView.isHidden = false
+            self.consFiltersHeight.constant = 48
+        } else {
+            self.btnClearAll.isHidden = true
+            self.collView.isHidden = true
+            self.consFiltersHeight.constant = 0
+        }
+        
+        self.collView.reloadData()
+        
+//        var sections = [CardCollectionViewSection]()
+//        
+//        var arrFilterList = [RoomTagsCVC.UiModel]()
+//        
+//        for obj in arrSelectedFilters {
+//            arrFilterList.append(RoomTagsCVC.UiModel(title: obj, color: UIColor.getRandomAppRedColor())  )
+//        }
+//        
+//        sections.append(CardCollectionViewSection(
+//            RoomTagsCVC.self,
+//            items: arrFilterList
+//        ))
+//        
+//        collView.reloadCards(for: sections)
     }
 }
 extension SearchEscapeRoomVC: CLLocationManagerDelegate {
@@ -305,6 +351,20 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
         }
     }
 }
+
+extension SearchEscapeRoomVC : UICollectionViewDelegate, UICollectionViewDataSource{
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return FilterManager.sharedInstance.getFilterStringArray().count
+    }
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueCell(withType: RoomTagsCVC.self, for: indexPath)
+        let obj = FilterManager.sharedInstance.getFilterStringArray()[indexPath.item]
+        cell.lblTag.text = obj
+        cell.vwBg.backgroundColor = UIColor.getRandomAppRedColor()
+        return cell
+    }
+}
+
 class POIItem: NSObject, GMUClusterItem {
   var position: CLLocationCoordinate2D
   var name: String!

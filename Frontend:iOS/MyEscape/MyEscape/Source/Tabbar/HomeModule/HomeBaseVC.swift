@@ -23,8 +23,6 @@ class HomeBaseVC: UIViewController {
         self.viewModel.getProfileData()
         self.viewModel.getHomeData()
         self.bind()
-        
-        
     }
     func setDependency() {
         self.viewModel = HomeBaseViewModel.init()

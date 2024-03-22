@@ -20,10 +20,17 @@ public class CardCollectionView: UICollectionView {
         layout.minimumInteritemSpacing = spacing
         super.init(frame: frame, collectionViewLayout: layout)
     }
-
-    @available(*, unavailable)
+    
     required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
+        self.spacing = 12
+        let layout = UICollectionViewFlowLayout()
+        layout.sectionInsetReference = .fromContentInset
+        layout.scrollDirection = .horizontal
+        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
+
+        layout.minimumLineSpacing = spacing
+        layout.minimumInteritemSpacing = spacing
+        super.init(coder: coder)
     }
 
     public func reloadCards(for sections: [CardCollectionViewSection]) {

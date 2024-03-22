@@ -81,6 +81,10 @@ extension UIColor {
         let tintRGB = CMYKtoRGB(cyan: originCMYK.cyan, magenta: originCMYK.magenta, yellow: originCMYK.yellow, key: kVal)
         return UIColor(red: tintRGB.red, green: tintRGB.green, blue: tintRGB.blue, alpha: 1.0)
     }
+    class func getRandomAppRedColor() -> UIColor {
+        let arrColorCode = ["980722", "A33E51", "EF9292", "FF8BA1"]
+        return UIColor.hexStringToUIColor(hexStr: arrColorCode.randomElement() ?? "980722")
+    }
     class func hexStringToUIColor (hexStr: String) -> UIColor {
         var cString:String = hexStr.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         

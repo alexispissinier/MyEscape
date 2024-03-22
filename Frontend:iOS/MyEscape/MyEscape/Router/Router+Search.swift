@@ -16,4 +16,11 @@ extension Router {
         askLocationPermissionVC.handlerDismiss = handlerDismiss
         present(askLocationPermissionVC)
     }
+    
+    static func showSearchOptions(handlerDismiss: (() -> Void)?) {
+        let searchFilter: SearchFilterVC = .create(with: .search, identifier: "SearchFilterVC")
+//        searchFilter.modalPresentationStyle = .overFullScreen
+        searchFilter.handlerDismiss = handlerDismiss
+        present(searchFilter)
+    }
 }

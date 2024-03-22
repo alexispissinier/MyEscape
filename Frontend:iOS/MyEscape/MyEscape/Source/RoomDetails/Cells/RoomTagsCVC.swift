@@ -7,7 +7,7 @@
 
 import UIKit
 
-class RoomTagsCVC: UICollectionViewCell {
+class RoomTagsCVC: UICollectionViewCell, CardCollectionViewCell {    
     @IBOutlet weak var lblTag: UILabel!
     @IBOutlet weak var vwBg: UIView!
     
@@ -16,4 +16,16 @@ class RoomTagsCVC: UICollectionViewCell {
         // Initialization code
     }
 
+    func setup(with model: Any?) {
+        guard let uiModel = model as? RoomTagsCVC.UiModel else { return }
+        self.lblTag.text = uiModel.title ?? ""
+        self.vwBg.backgroundColor = uiModel.color
+    }
+}
+extension RoomTagsCVC {
+    struct UiModel {
+        var title: String?
+        var color: UIColor?
+        var onExpandTapped: (() -> Void)?
+    }
 }
