@@ -31,23 +31,23 @@
                         <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="zeW-Mf-vB3">
-                                <rect key="frame" x="0.0" y="0.0" width="443" height="235"/>
+                                <rect key="frame" x="0.0" y="0.0" width="443" height="258"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D4m-ej-2MD">
-                                        <rect key="frame" x="0.0" y="0.0" width="443" height="134"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="443" height="157"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The One Escape" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Th-2e-VCZ">
-                                                <rect key="frame" x="142" y="42.333333333333336" width="277" height="20.333333333333336"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                                                <rect key="frame" x="164" y="49.000000000000007" width="255" height="30.333333333333336"/>
+                                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="24"/>
                                                 <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="trj-fq-KRa">
-                                                <rect key="frame" x="24" y="10" width="108" height="85"/>
+                                                <rect key="frame" x="24" y="10" width="130" height="108"/>
                                                 <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" constant="108" id="EEB-2r-wH0"/>
-                                                    <constraint firstAttribute="height" constant="85" id="VIU-qE-Ex0"/>
+                                                    <constraint firstAttribute="width" constant="130" id="EEB-2r-wH0"/>
+                                                    <constraint firstAttribute="height" constant="108" id="VIU-qE-Ex0"/>
                                                 </constraints>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
@@ -56,7 +56,7 @@
                                                 </userDefinedRuntimeAttributes>
                                             </imageView>
                                             <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Lzi-is-Qzt">
-                                                <rect key="frame" x="24" y="105" width="297" height="24"/>
+                                                <rect key="frame" x="24" y="128" width="297" height="24"/>
                                                 <subviews>
                                                     <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
                                                         <rect key="frame" x="-90" y="0.0" width="90" height="24"/>
@@ -269,7 +269,7 @@
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ekD-9D-n7M">
-                                        <rect key="frame" x="0.0" y="134" width="443" height="101"/>
+                                        <rect key="frame" x="0.0" y="157" width="443" height="101"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ykm-hW-OM8" customClass="GMSMapView">
                                                 <rect key="frame" x="24" y="10" width="395" height="120"/>
@@ -341,7 +341,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray6Color">
-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

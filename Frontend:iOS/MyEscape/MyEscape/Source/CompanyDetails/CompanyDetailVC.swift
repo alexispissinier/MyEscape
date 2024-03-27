@@ -7,6 +7,7 @@
 
 import UIKit
 import CoreLocation
+import MapKit
 
 class CompanyDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -80,13 +81,16 @@ extension CompanyDetailVC{
                 })
         ))
         
-        let arrAddress = self.viewModel?.getAddresses().unique{$0 == $1 }
+        let arrAddress = self.viewModel?.getAddresses().unique{$0.address == $1.address }
         var arrAddressItems = [AddressTVC.UiModel]()
         
         for obj in (arrAddress ?? []) {
             arrAddressItems.append(AddressTVC.UiModel(
-                address: obj, tappedOnAddress: {
-                    
+                address: obj.address, tappedOnAddress: {
+                    let coordinate = CLLocationCoordinate2DMake(obj.latitude?.toDouble() ?? 0.0,obj.longitude?.toDouble() ?? 0.0)
+                    let mapItem = MKMapItem(placemark: MKPlacemark(coordinate: coordinate, addressDictionary:nil))
+                    mapItem.name = obj.address ?? "Room"
+                    mapItem.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey : MKLaunchOptionsDirectionsModeDriving])
                 }
             ))
         }
@@ -159,7 +163,7 @@ extension CompanyDetailVC{
             sections.append(CardTableViewSection(
                 RoomListTVC.self,
                 item: RoomListTVC.UiModel(
-                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: self.viewModel?.getCompanyName(), reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
+                    title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: "", reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
                         Router.showRoomDetail(room: RoomCustom(obj: room))
                     }
             )))

@@ -161,22 +161,28 @@ extension RoomDetailVC{
             ))
         }
         
+        if let arrLang = self.viewModel?.getLanguages() {
+            if arrLang.count > 0 {
+                sections.append(CardTableViewSection(
+                    RoomLanguageTVC.self,
+                    item: RoomLanguageTVC.UiModel(
+                        arrFlagImages: arrLang
+                    )
+                ))
+            }
+        }
         
-        sections.append(CardTableViewSection(
-            RoomLanguageTVC.self,
-            item: RoomLanguageTVC.UiModel(
-                arrFlagImages: self.viewModel?.getLanguages()
-                )
-        ))
+        if self.viewModel?.getIsRoomDifficultyAdaptable() ?? false {
+            sections.append(CardTableViewSection(
+                RoomDifficultyInfo.self,
+                item: RoomDifficultyInfo.UiModel(
+                    strDifficulty: "Modular difficulty"~, tappedOnInfo: {
+                        
+                    }
+                    )
+            ))
+        }
         
-        sections.append(CardTableViewSection(
-            RoomDifficultyInfo.self,
-            item: RoomDifficultyInfo.UiModel(
-                strDifficulty: ("Difficulty"~)+": "+(self.viewModel?.getRoomDifficulty() ?? ""), tappedOnInfo: {
-                    
-                }
-                )
-        ))
         
         sections.append(CardTableViewSection(
             RoomRatingTVC.self,

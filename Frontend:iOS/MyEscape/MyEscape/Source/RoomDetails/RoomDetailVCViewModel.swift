@@ -28,6 +28,7 @@ protocol RoomDetailVCViewModelProtocol {
     func getTwitterLink()->String?
     func getAddress()->String?
     func getRoomDifficulty()->String?
+    func getIsRoomDifficultyAdaptable() -> Bool
     func getThemes()->[String]
     func getRoomDescription()->String?
     func getRoomSiteUrl()->String?
@@ -130,6 +131,10 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     
     func getRoomDifficulty() -> String? {
         return roomDetail.value == nil ? (DifficultyEnum(rawValue: roomFromPreviousScreen?.difficulty ?? "1")?.displayTitle ) :  (DifficultyEnum(rawValue: roomDetail.value?.difficulty ?? "1")?.displayTitle )
+    }
+    
+    func getIsRoomDifficultyAdaptable() -> Bool {
+        return roomDetail.value?.isAdaptableDifficulty ?? false
     }
     
     func getThemes() -> [String] {

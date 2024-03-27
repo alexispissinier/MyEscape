@@ -32,6 +32,19 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        
+        do {
+                    // Set the map style by passing the URL of the local file.
+                    if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                        mapVw.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+
+                    } else {
+                        NSLog("Unable to find style.json")
+                    }
+                } catch {
+                    NSLog("One or more of the map styles failed to load. \(error)")
+                }
+        
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
@@ -72,9 +85,14 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
                 
             }
          }
+//        if uiModel.locationList.count == 1 {
+//            let update = GMSCameraUpdate.fit(bounds, withPadding: 50)
+//            mapVw.animate(with: update)
+//        } else {
+            let update = GMSCameraUpdate.fit(bounds, withPadding: 50)
+            mapVw.animate(with: update)
+//        }
         
-        let update = GMSCameraUpdate.fit(bounds, withPadding: 50)
-        mapVw.animate(with: update)
         
         self.selectVisitSiteTapped = uiModel.selectVisitSiteTapped
         self.instagramTapped = uiModel.instagramTapped

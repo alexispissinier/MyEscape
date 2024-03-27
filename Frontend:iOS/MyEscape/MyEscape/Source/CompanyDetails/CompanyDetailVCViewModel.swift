@@ -27,7 +27,7 @@ protocol CompanyDetailVCViewModelProtocol {
     func getTripAdvisorLink()->String?
     func getYoutubeLink()->String?
     func getTwitterLink()->String?
-    func getAddresses()->[String]
+    func getAddresses()->[MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item.Location]
     func getCompanyPhoneNumber()->String?
     func getCompanyEmail()->String?
     func getCompanyDescription()->String
@@ -115,8 +115,8 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
         return companyDetail.value == nil ? (companyFromPreviousScreen?.twitterURL) : (companyDetail.value?.twitterURL)
     }
     
-    func getAddresses()->[String]{
-        return companyDetail.value == nil ? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location?.address })) ?? []
+    func getAddresses()->[MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item.Location]{
+        return companyDetail.value == nil ? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location })) ?? []
     }
     
     func getCompanyPhoneNumber()->String?{
