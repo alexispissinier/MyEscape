@@ -98,7 +98,7 @@ extension FavoriteListVC: UITableViewDelegate, UITableViewDataSource{
                 // delete the item here
                 
                 if let room = self.viewModel.getModelForRow(index: indexPath.row)?.room {
-                    FavoriteManager.sharedInstance.addRemoveRoomToFavorite(roomId: room.id)
+                    FavoriteManager.sharedInstance.addRemoveRoomToFavorite(roomId: room.id, fromVc: self)
                     self.viewModel.removeItemAtRow(index: indexPath.row)
                     self.tableView.reloadData {
                         

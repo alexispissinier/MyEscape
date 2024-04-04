@@ -7,6 +7,7 @@
 
 import Foundation
 import MyEscapeAPI
+import Loaf
 
 class FavoriteManager: NSObject {
     
@@ -34,12 +35,13 @@ class FavoriteManager: NSObject {
         }
     }
     
-    func addRemoveRoomToFavorite(roomId: String) {
+    func addRemoveRoomToFavorite(roomId: String, fromVc: UIViewController) {
         if favoriteRoomIds.contains(roomId) {
             favoriteRoomIds.removeAll { ob in
                 ob == roomId
             }
-            MessageToast.sharedInstance.showToast(message: "Removed from favorite"~, imageName: nil)
+           // MessageToast.sharedInstance.showToast(message: "Removed from favorite"~, imageName: nil)
+            Loaf("Removed from favorite"~, state: .custom(.init(backgroundColor: .hexStringToUIColor(hexStr: "A1A1A1"), textColor: .white, font: UIFont.SourceSansProMedium(ofSize: 20.0), icon: UIImage(named: "remove"), textAlignment: .left, iconAlignment: .right, width: .screenPercentage(0.9))), location: .top, sender: fromVc).show(.short)
             //Call remove API
             let query = ExecuteupsertFavouriteRoomMutation(userId: user.userId ?? "", roomId: roomId, isFav: 0)
             NetworkService.shared.apollo.perform(mutation: query) { [weak self] result in
@@ -55,7 +57,8 @@ class FavoriteManager: NSObject {
             favoriteRoomIds.append(roomId)
             //Call add API
             let query = ExecuteupsertFavouriteRoomMutation(userId: user.userId ?? "", roomId: roomId, isFav: 1)
-            MessageToast.sharedInstance.showToast(message: "Added to favorite"~, imageName: nil)
+//            MessageToast.sharedInstance.showToast(message: "Added to favorite"~, imageName: nil)
+            Loaf("Added to favorite"~, state: .custom(.init(backgroundColor: .hexStringToUIColor(hexStr: "A1A1A1"), textColor: .white, font: UIFont.SourceSansProMedium(ofSize: 20.0), icon: UIImage(named: "addFav"), textAlignment: .left, iconAlignment: .right, width: .screenPercentage(0.9))), location: .top, sender: fromVc).show(.short)
             NetworkService.shared.apollo.perform(mutation: query) { [weak self] result in
                 switch result {
                 case .success(let value):

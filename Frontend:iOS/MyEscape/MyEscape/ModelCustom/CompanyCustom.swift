@@ -64,5 +64,8 @@ struct CompanyCustom {
         self.twitterURL = obj?.twitterURL
         self.tripadvisorURL = obj?.tripadvisorURL
     }
+    init(idStr : String?) {
+        self.id = idStr
+    }
 }
 

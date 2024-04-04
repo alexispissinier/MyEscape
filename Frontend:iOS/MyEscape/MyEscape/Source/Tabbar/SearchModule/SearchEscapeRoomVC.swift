@@ -64,8 +64,17 @@ class SearchEscapeRoomVC: UIViewController {
         self.viewModel.getDataForLocation()
         self.bind()
         collView.registerCell(type: RoomTagsCVC.self)
+        
+        let button = UIButton(frame: CGRect(x: 20, y: screenHeight-150, width: 150, height: 30))
+          button.backgroundColor = .gray
+          button.setTitle("Test Company", for: .normal)
+          button.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
+        button.roundedCorner(radius: 4.0)
+          self.view.addSubview(button)
     }
-    
+    @objc func buttonAction(sender: UIButton!) {
+        Router.showCompanyDetail(comp: CompanyCustom(idStr: "2be808b4-c4bd-ee11-b661-00224838a5b3"))
+    }
     func setDependency() {
         self.viewModel = SearchEscapeRoomVCViewModel.init()
     }
