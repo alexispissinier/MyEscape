@@ -265,7 +265,7 @@ extension String {
 
 extension String {
     func toDouble() -> Double {
-        return NumberFormatter().number(from: self)?.doubleValue ?? 0.0
+        return Double(self) ?? 0.0//NumberFormatter().number(from: self)?.doubleValue ?? 0.0
     }
     
     func removingHTMLTags() -> String {
