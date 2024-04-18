@@ -231,6 +231,7 @@
 		334AD72E2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyEscapeUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeBaseViewModel.swift; sourceTree = "<group>"; };
+		3364D4A12BD11267007C0700 /* MyEscape.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyEscape.entitlements; sourceTree = "<group>"; };
 		336F9A3A2B60E6E800188D03 /* UserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserModel.swift; path = Packages/UserModel.swift; sourceTree = SOURCE_ROOT; };
 		3375BA492B5A5463009EEC04 /* SourceSansPro-BoldIt.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-BoldIt.otf"; sourceTree = "<group>"; };
 		3375BA4A2B5A5463009EEC04 /* SourceSansPro-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-Regular.otf"; sourceTree = "<group>"; };
@@ -488,6 +489,7 @@
 		334AD70A2B4E6E3000C45F64 /* MyEscape */ = {
 			isa = PBXGroup;
 			children = (
+				3364D4A12BD11267007C0700 /* MyEscape.entitlements */,
 				8EE23B6D2B9AEDDE006E1350 /* ModelCustom */,
 				8EAFED642B7A00C500F10237 /* GraphQL */,
 				3375BA702B5A7B05009EEC04 /* Packages */,
@@ -1630,6 +1632,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MyEscape/MyEscape.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -1662,6 +1665,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MyEscape/MyEscape.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
