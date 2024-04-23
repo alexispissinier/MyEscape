@@ -16,6 +16,7 @@ target 'MyEscape' do
   pod 'Google-Maps-iOS-Utils' 
   pod 'Cosmos'
   pod 'Loaf'
+  pod 'ProgressHUD'
 
   target 'MyEscapeTests' do
     inherit! :search_paths

@@ -10,6 +10,7 @@ import GoogleMaps
 import MyEscapeAPI
 import GoogleMapsUtils
 import CommonData
+import ProgressHUD
 
 class SearchEscapeRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -63,7 +64,7 @@ class SearchEscapeRoomVC: UIViewController {
         segmentVW.clipsToBounds = false
         
         self.setDependency()
-        self.viewModel.getDataForLocation()
+        
         self.bind()
         collView.registerCell(type: RoomTagsCVC.self)
         
@@ -76,9 +77,9 @@ class SearchEscapeRoomVC: UIViewController {
     func bind() {
         viewModel.isLoading.bind {[weak self]  loading in
             if loading{
-//                self?.btnContinue.showLoader(userInteraction: false)
+                ProgressHUD.animate()
             }else{
-                self?.loadCards()
+                ProgressHUD.dismiss()
             }
         }
         
@@ -122,7 +123,15 @@ class SearchEscapeRoomVC: UIViewController {
     func setupMapView() {
         locationManager = CLLocationManager()
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
-        locationManager.requestWhenInUseAuthorization()
+        
+        let authStatus = locationManager.authorizationStatus
+        if authStatus == .notDetermined {
+            locationManager.requestWhenInUseAuthorization()
+        } else {
+            
+        }
+        
+        
         locationManager.distanceFilter = 50
         locationManager.startUpdatingLocation()
         locationManager.delegate = self
@@ -144,7 +153,7 @@ class SearchEscapeRoomVC: UIViewController {
                 }
         
         let iconGenerator = GMUDefaultClusterIconGenerator(buckets: [99999], backgroundColors: [UIColor.appRed])
-        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 50)
+        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 4)
         let renderer = GMUDefaultClusterRenderer(mapView: mpView, clusterIconGenerator: iconGenerator)
         clusterManager = GMUClusterManager(map: mpView, algorithm: algorithm ?? GMUNonHierarchicalDistanceBasedAlgorithm(), renderer: renderer)
         
@@ -165,11 +174,19 @@ class SearchEscapeRoomVC: UIViewController {
             placeMarker(location: CLLocationCoordinate2D(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0), loc: obj)
          }
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 //call any function
             let camera = GMSCameraPosition.camera(withLatitude: self?.locationManager.location?.coordinate.latitude ?? 0.0, longitude: self?.locationManager.location?.coordinate.longitude ?? 0.0,
                                                   zoom: zoomLevel)
-              self?.mpView.animate(to: camera)//.animate(toZoom: 12.0)//camera = camera
+             // self?.mpView.animate(to: camera)//.animate(toZoom: 12.0)//camera = camera
+            
+          //  self?.mpView.camera = camera
+
+
+                    CATransaction.begin()
+                    CATransaction.setValue(2.0, forKey: kCATransactionAnimationDuration)
+            self?.mpView.animate(to: camera)
+                    CATransaction.commit()
          }
         
     }
@@ -263,8 +280,10 @@ extension SearchEscapeRoomVC: CLLocationManagerDelegate {
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     let location: CLLocation = locations.last!
     print("Location: \(location)")
+      
+      self.viewModel.getDataForLocation(latitude: String(location.coordinate.latitude), longitude: String(location.coordinate.longitude))
 
-      let zoomLevel = Float(4.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
+      let zoomLevel = Float(5.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
     let camera = GMSCameraPosition.camera(withLatitude: location.coordinate.latitude,
                                           longitude: location.coordinate.longitude,
                                           zoom: zoomLevel)
@@ -338,6 +357,7 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
             let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
             let markerView = UIImageView(image: icon)
             selectedMarker.iconView = markerView
+            marker.zIndex = 1
         }
         
         // select new marker and make green
@@ -346,7 +366,7 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
         let icon = UIImage(named: "pinMapSelected")?.withRenderingMode(.alwaysOriginal)
         let markerView = UIImageView(image: icon)
         marker.iconView = markerView
-        
+        marker.zIndex = 10
       return true
     }
 //    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {

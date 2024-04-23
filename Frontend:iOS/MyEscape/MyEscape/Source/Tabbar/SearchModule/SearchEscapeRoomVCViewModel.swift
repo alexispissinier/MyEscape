@@ -11,7 +11,7 @@ import JWTDecode
 import CommonData
 import MyEscapeAPI
 protocol SearchEscapeRoomVCViewModelProtocol {
-    func getDataForLocation()
+    func getDataForLocation(latitude: String, longitude: String)
     
     var isLoading: Bindable<Bool> { get }
     
@@ -29,13 +29,13 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     var locationList: Bindable<[Value]> = Bindable([])
     var companyList: Bindable<[CompaniesQuery.Data.Companies.Item]> = Bindable([])
     
-    func getDataForLocation() {
+    func getDataForLocation(latitude: String, longitude: String) {
         self.isLoading.update(with: true)
         
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(75.906240 30.310144)') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
-            print(response)
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
             self.searchResponseModel = response
             self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
+            self.isLoading.update(with: false)
         } failed: { err in
             print(err)
         }

@@ -8,6 +8,7 @@
 import UIKit
 import GoogleMaps
 import CommonData
+import ProgressHUD
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -18,6 +19,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Override point for customization after application launch.
         CommonData.initialize(with: AppConstant.kBaseURL)
         GMSServices.provideAPIKey(Constants.LibraryKeys.GoogleAPIKey)
+        ProgressHUD.colorBanner = .appRed
+        ProgressHUD.colorBackground = .appRed
+        ProgressHUD.colorAnimation = .appRed
+        ProgressHUD.colorProgress = .appRed
+        ProgressHUD.colorHUD = .appRed
         return true
     }
 
