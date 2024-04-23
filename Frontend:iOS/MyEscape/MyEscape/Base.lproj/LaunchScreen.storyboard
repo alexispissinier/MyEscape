@@ -4,7 +4,6 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
-        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -17,29 +16,43 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="app_bg" translatesAutoresizingMaskIntoConstraints="NO" id="bfH-J8-wLl">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="appLogo" translatesAutoresizingMaskIntoConstraints="NO" id="KZ2-ZB-3JJ">
-                                <rect key="frame" x="40" y="259" width="313" height="79"/>
+                                <rect key="frame" x="40" y="266.33333333333331" width="313" height="79"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="splashTxt.png" translatesAutoresizingMaskIntoConstraints="NO" id="0Za-Wg-f91">
+                                <rect key="frame" x="16" y="380.33333333333331" width="361" height="128"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="128" id="1oB-RK-h6i"/>
+                                </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" name="AppRedColor"/>
                         <constraints>
+                            <constraint firstItem="0Za-Wg-f91" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="1WA-Cr-3Dq"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="0Za-Wg-f91" secondAttribute="trailing" constant="16" id="8KN-cP-0WG"/>
                             <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="centerX" secondItem="6Tk-OE-BBY" secondAttribute="centerX" id="G5A-ds-L13"/>
-                            <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="200" id="kuq-7Y-UlK"/>
+                            <constraint firstItem="bfH-J8-wLl" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Oj9-38-zVj"/>
+                            <constraint firstItem="0Za-Wg-f91" firstAttribute="top" secondItem="KZ2-ZB-3JJ" secondAttribute="bottom" constant="35" id="R7k-Bf-Q6N"/>
+                            <constraint firstItem="bfH-J8-wLl" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="T0W-RI-UtZ"/>
+                            <constraint firstAttribute="bottom" secondItem="bfH-J8-wLl" secondAttribute="bottom" id="jq8-na-M4N"/>
                             <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="40" id="kyi-2e-IXW"/>
+                            <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="centerY" secondItem="6Tk-OE-BBY" secondAttribute="centerY" multiplier="348:499" id="lsI-HW-iJA"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="KZ2-ZB-3JJ" secondAttribute="trailing" constant="40" id="n9s-9D-VaN"/>
+                            <constraint firstItem="bfH-J8-wLl" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="nkT-uX-RCv"/>
                         </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="53" y="375"/>
+            <point key="canvasLocation" x="52.671755725190835" y="374.64788732394368"/>
         </scene>
     </scenes>
     <resources>
         <image name="appLogo" width="359" height="79"/>
-        <namedColor name="AppRedColor">
-            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
+        <image name="app_bg" width="428" height="926"/>
+        <image name="splashTxt.png" width="380" height="128"/>
     </resources>
 </document>
