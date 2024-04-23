@@ -15,54 +15,48 @@ protocol SearchEscapeRoomVCViewModelProtocol {
     
     var isLoading: Bindable<Bool> { get }
     
-    var locationList: [LocationForCompany] { get }
+    var searchResponseModel: SearchResponseModel?{ get }
+    var locationList: Bindable<[Value]> { get }
     var companyList: Bindable<[CompaniesQuery.Data.Companies.Item]> { get }
+    func getListForCompany(idCompany: String) -> [Value]
 }
 
 class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     let isLoading: Bindable<Bool> = Bindable(false)
     
-    var locationList: [LocationForCompany] = []
+    var searchResponseModel: SearchResponseModel? = nil
+    
+    var locationList: Bindable<[Value]> = Bindable([])
     var companyList: Bindable<[CompaniesQuery.Data.Companies.Item]> = Bindable([])
     
     func getDataForLocation() {
         self.isLoading.update(with: true)
-        let query = CompaniesQuery()
-        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
-            self?.isLoading.update(with: false)
-            switch result {
-            case .success(let value):
-                if let company = value.data?.companies {
-                    
-                    var resultsList = [CompaniesQuery.Data.Companies.Item]()
-                    
-                    resultsList.append(contentsOf: company.items.compactMap({ $0 }))
-                    
-                    for obj in resultsList {
-                        for loc in obj.room.items {
-                            let locObj = LocationForCompany()
-                            locObj.location = loc
-                            locObj.company = obj
-                            
-                            self?.locationList.append(locObj)
-                            
-                        }
-                        
-                    }
-                    
-                    self?.companyList.update(with: resultsList)
-                    
-                    
-                }
-                
-            case .failure(let error):
-                debugPrint(error.localizedDescription)
-            }
+        
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(75.906240 30.310144)') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
+            print(response)
+            self.searchResponseModel = response
+            self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
+        } failed: { err in
+            print(err)
         }
     }
-}
-
-class LocationForCompany {
-    var location: CompaniesQuery.Data.Companies.Item.Room.Item?
-    var company: CompaniesQuery.Data.Companies.Item?
+    
+    func removeDuplicateElements(rooms: [Value]) -> [Value] {
+        var uniqueRooms = [Value]()
+        for room in rooms {
+            if !uniqueRooms.contains(where: {$0.id == room.id }) {
+                uniqueRooms.append(room)
+            } else {
+                print("duplicate")
+            }
+        }
+        return uniqueRooms
+    }
+    
+    func getListForCompany(idCompany: String) -> [Value] {
+        if self.locationList.value.count < 5 {
+            return []
+        }
+        return [self.locationList.value[0], self.locationList.value[1], self.locationList.value[2]]
+    }
 }

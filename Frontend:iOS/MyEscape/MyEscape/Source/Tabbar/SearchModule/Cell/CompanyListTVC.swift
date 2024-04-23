@@ -32,7 +32,7 @@ class CompanyListTVC: UITableViewCell, CardTableViewCell {
         
         self.selectRowTapped = uiModel.selectRowTapped
         self.lblTitle.text = uiModel.title
-        self.lblCompany.text = uiModel.distance
+        self.lblCompany.text = uiModel.companyName
         self.imgMain.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
         self.lblTheme.text = uiModel.theme
         self.lblDifficult.text = uiModel.difficult

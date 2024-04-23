@@ -32,6 +32,9 @@ extension LoginBaseVC{
                         LocalStorage.updateUserCred(userCred)
                         Router.setInitialController()
                     case .failure(let error):
+//                        UserDefaults.standard.setValue(true, forKey: "isLoggedIn")
+//                        Router.setInitialController()
+
                         print("Failed with: \(error)")
                     }
                 }

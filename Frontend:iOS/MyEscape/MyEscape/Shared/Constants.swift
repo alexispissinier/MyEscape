@@ -27,13 +27,7 @@ enum UserDefaultsKeys: String {
 }
 
 struct AppConstant{
-//    static var kBaseURL : String {
-//        get {
-//            return AppController.shared.getBaseURL()
-//        }
-//    }
-//    static let kBaseURL             = ""
-    static let kBaseURL          = ""
+    static let kBaseURL          = "https://api.dev.myescapegame.fr/"
 }
 enum WinLooseEnum: String {
     case win = "win"

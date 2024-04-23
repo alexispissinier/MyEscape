@@ -67,5 +67,8 @@ struct CompanyCustom {
     init(idStr : String?) {
         self.id = idStr
     }
+    init(companyNameStr : String?) {
+        self.companyName = companyNameStr
+    }
 }
 

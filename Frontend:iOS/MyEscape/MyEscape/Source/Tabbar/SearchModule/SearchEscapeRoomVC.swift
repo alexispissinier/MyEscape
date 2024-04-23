@@ -9,6 +9,7 @@ import UIKit
 import GoogleMaps
 import MyEscapeAPI
 import GoogleMapsUtils
+import CommonData
 
 class SearchEscapeRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -21,6 +22,7 @@ class SearchEscapeRoomVC: UIViewController {
     @IBOutlet weak var mpView: GMSMapView!
     @IBOutlet weak var vwBgList: UIView!
     private var viewModel: SearchEscapeRoomVCViewModelProtocol!
+    var allMarkers = [GMSMarker]()
     
     @IBOutlet weak var consFiltersHeight: NSLayoutConstraint!
     @IBOutlet weak var btnClearAll: UIButton!
@@ -65,16 +67,8 @@ class SearchEscapeRoomVC: UIViewController {
         self.bind()
         collView.registerCell(type: RoomTagsCVC.self)
         
-        let button = UIButton(frame: CGRect(x: 20, y: screenHeight-150, width: 150, height: 30))
-          button.backgroundColor = .gray
-          button.setTitle("Test Company", for: .normal)
-          button.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
-        button.roundedCorner(radius: 4.0)
-          self.view.addSubview(button)
     }
-    @objc func buttonAction(sender: UIButton!) {
-        Router.showCompanyDetail(comp: CompanyCustom(idStr: "2be808b4-c4bd-ee11-b661-00224838a5b3"))
-    }
+   
     func setDependency() {
         self.viewModel = SearchEscapeRoomVCViewModel.init()
     }
@@ -88,11 +82,12 @@ class SearchEscapeRoomVC: UIViewController {
             }
         }
         
-        viewModel.companyList.bind { [weak self] arr in
+        viewModel.locationList.bind { [weak self] arr in
             self?.mpView.clear()
             self?.clusterManager.clearItems()
             
             self?.showMarkerOnMap()
+            self?.loadCards()
         }
     }
 
@@ -132,7 +127,7 @@ class SearchEscapeRoomVC: UIViewController {
         locationManager.startUpdatingLocation()
         locationManager.delegate = self
         
-        let camera = GMSCameraPosition.camera(withLatitude: 48.865716, longitude: 2.349014, zoom: 10.0)
+        let camera = GMSCameraPosition.camera(withLatitude: 48.865716, longitude: 2.349014, zoom: 1.0)
         mpView.camera = camera
         mpView.isMyLocationEnabled = true
         
@@ -149,9 +144,9 @@ class SearchEscapeRoomVC: UIViewController {
                 }
         
         let iconGenerator = GMUDefaultClusterIconGenerator(buckets: [99999], backgroundColors: [UIColor.appRed])
-        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm()
+        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 50)
         let renderer = GMUDefaultClusterRenderer(mapView: mpView, clusterIconGenerator: iconGenerator)
-        clusterManager = GMUClusterManager(map: mpView, algorithm: algorithm, renderer: renderer)
+        clusterManager = GMUClusterManager(map: mpView, algorithm: algorithm ?? GMUNonHierarchicalDistanceBasedAlgorithm(), renderer: renderer)
         
         // Register self to listen to GMSMapViewDelegate events.
         clusterManager.setMapDelegate(self)
@@ -162,15 +157,23 @@ class SearchEscapeRoomVC: UIViewController {
         // Call cluster() after items have been added to perform the clustering and rendering on map.
         clusterManager.cluster()
     }
-    func showMarkerOnMap() {
-        for obj in viewModel.locationList {
-            if let loc = obj.location, let com = obj.company {
-                placeMarker(location: CLLocationCoordinate2D(latitude: loc.location?.latitude?.toDouble() ?? 0.0, longitude: loc.location?.longitude?.toDouble() ?? 0.0), loc: obj)
-            }
+    func showMarkerOnMap() {        let zoomLevel = Float(12.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
+      
+        
+        allMarkers.removeAll()
+        for obj in viewModel.locationList.value {
+            placeMarker(location: CLLocationCoordinate2D(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0), loc: obj)
+         }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                //call any function
+            let camera = GMSCameraPosition.camera(withLatitude: self?.locationManager.location?.coordinate.latitude ?? 0.0, longitude: self?.locationManager.location?.coordinate.longitude ?? 0.0,
+                                                  zoom: zoomLevel)
+              self?.mpView.animate(to: camera)//.animate(toZoom: 12.0)//camera = camera
          }
         
     }
-    func placeMarker(location: CLLocationCoordinate2D, loc: LocationForCompany) {
+    func placeMarker(location: CLLocationCoordinate2D, loc: Value) {
         let marker = GMSMarker(position: CLLocationCoordinate2DMake(location.latitude, location.longitude))
         marker.userData = loc
         let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
@@ -178,6 +181,7 @@ class SearchEscapeRoomVC: UIViewController {
         marker.iconView = markerView
         marker.tracksViewChanges = true
         clusterManager.add(marker)
+        allMarkers.append(marker)
         //            marker.map = mpView
     }
     
@@ -196,8 +200,19 @@ extension SearchEscapeRoomVC{
         
         var arrLocList = [CompanyListTVC.UiModel]()
         
-        for obj in viewModel.locationList {
-            arrLocList.append(CompanyListTVC.UiModel(title: "TBD", companyName: obj.company?.companyName, theme: "TBD", difficult: "TBD", distance: "TBD", imgUrl: "TBD") {
+        for obj in viewModel.locationList.value {
+            
+            let myLocation = CLLocation(latitude: LocationService.sharedInstance.lastLocation?.coordinate.latitude ?? 0.0, longitude: LocationService.sharedInstance.lastLocation?.coordinate.longitude ?? 0.0)
+
+            //room location
+            let roomLocation = CLLocation(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0)
+
+            //Measuring my distance to room (in km)
+            let distance = myLocation.distance(from: roomLocation) / 1000
+        
+            
+            arrLocList.append(CompanyListTVC.UiModel(title: obj.roomName
+                                                     , companyName: obj.companyName, theme: obj.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficult: DifficultyEnum(rawValue: obj.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: obj.urLmedia) {
                 print("Tapped on room")
 //                Router.showRoomDetail(room: nil)
             } )
@@ -249,7 +264,7 @@ extension SearchEscapeRoomVC: CLLocationManagerDelegate {
     let location: CLLocation = locations.last!
     print("Location: \(location)")
 
-    let zoomLevel = locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
+      let zoomLevel = Float(4.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
     let camera = GMSCameraPosition.camera(withLatitude: location.coordinate.latitude,
                                           longitude: location.coordinate.longitude,
                                           zoom: zoomLevel)
@@ -318,44 +333,57 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
         let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 15.0)
         self.mpView.animate(to: camera)
         
-        
-      return false
-    }
-    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
-        // Customize the info window view
-        if let loc : LocationForCompany = marker.userData as? LocationForCompany {
-            var widthText = loc.company?.companyName?.widthOfString(usingFont: .SourceSansProMedium(ofSize: 15)) ?? 50
-            if widthText > 200 {
-                widthText = 200
-            }
-            let infoWindow = UIView(frame: CGRect(x: 0, y: 0, width: widthText+20, height: 35))
-            infoWindow.backgroundColor = UIColor.hexStringToUIColor(hexStr: "F8F8F9")
-            infoWindow.layer.cornerRadius = 5
-            infoWindow.layer.masksToBounds = true
-            
-            
-            let titleLabel = UILabel(frame: CGRect(x: 10, y: 7.5, width: widthText, height: 20))
-            titleLabel.textColor = .appRed
-            titleLabel.font = .SourceSansProMedium(ofSize: 15)
-            
-       
-            
-            titleLabel.text = loc.company?.companyName
-            infoWindow.addSubview(titleLabel)
-            
-            return infoWindow
-        } else {
-            return nil
+        // remove color from currently selected marker
+        if let selectedMarker = mapView.selectedMarker {
+            let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
+            let markerView = UIImageView(image: icon)
+            selectedMarker.iconView = markerView
         }
         
+        // select new marker and make green
+        mapView.selectedMarker = marker
+        marker.iconView = nil
+        let icon = UIImage(named: "pinMapSelected")?.withRenderingMode(.alwaysOriginal)
+        let markerView = UIImageView(image: icon)
+        marker.iconView = markerView
         
+      return true
     }
+//    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
+//        // Customize the info window view
+//        if let loc : Value = marker.userData as? Value {
+//            var widthText = loc.companyName?.widthOfString(usingFont: .SourceSansProMedium(ofSize: 15)) ?? 50
+//            if widthText > 200 {
+//                widthText = 200
+//            }
+//            let infoWindow = UIView(frame: CGRect(x: 0, y: 0, width: widthText+20, height: 35))
+//            infoWindow.backgroundColor = UIColor.hexStringToUIColor(hexStr: "F8F8F9")
+//            infoWindow.layer.cornerRadius = 5
+//            infoWindow.layer.masksToBounds = true
+//            
+//            
+//            let titleLabel = UILabel(frame: CGRect(x: 10, y: 7.5, width: widthText, height: 20))
+//            titleLabel.textColor = .appRed
+//            titleLabel.font = .SourceSansProMedium(ofSize: 15)
+//            
+//       
+//            
+//            titleLabel.text = loc.companyName
+//            infoWindow.addSubview(titleLabel)
+//            
+//            return infoWindow
+//        } else {
+//            return nil
+//        }
+//        
+//        
+//    }
     func mapView(_ mapView: GMSMapView, didTapInfoWindowOf marker: GMSMarker) {
         // Handle info window tap
-        if let loc : LocationForCompany = marker.userData as? LocationForCompany {
-            if let companyObj = loc.company {
-                Router.showCompanyDetail(comp: CompanyCustom(obj: companyObj))
-            }
+        if let loc : Value = marker.userData as? Value {
+//            if let companyObj = loc.company {
+//                Router.showCompanyDetail(comp: CompanyCustom(obj: companyObj))
+//            }
             
         }
     }
