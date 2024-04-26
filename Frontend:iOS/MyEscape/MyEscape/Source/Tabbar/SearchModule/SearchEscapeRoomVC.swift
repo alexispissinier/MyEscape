@@ -41,7 +41,7 @@ class SearchEscapeRoomVC: UIViewController {
         // Do any additional setup after loading the view.
         
        // mpView.rot
-        LocationService.sharedInstance.startUpdatingLocation()
+        
         self.setupMapView()
         self.vwBgList.isHidden = true
         self.vwBgTopBar.backgroundColor = .clear

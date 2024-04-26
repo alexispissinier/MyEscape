@@ -14,24 +14,41 @@ protocol HomeBaseViewModelProtocol {
     var userProfile: UserProfile? { get }
     var profileFetchSuccess: Bindable<Bool> { get }
     func getProfileData()
-    func getHomeData()
     
-    var isLoading: Bindable<Bool> { get }
-    var shouldShowSkeleton: Bindable<Bool> { get }
+    var isLoadingNearby: Bindable<Bool> { get }
+    var isLoadingRecomandation: Bindable<Bool> { get }
+    var isLoadingThemes: Bindable<Bool> { get }        
     
+    var roomNearbyList: [Value]? { get }
+    var themeList: [GetThemeQuery.Data.Themes.Item]? { get }
+    var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? { get }
     
-    var roomList: [HomeQuery.Data.Rooms.Item] { get }
-    var themeList: [HomeQuery.Data.Themes.Item] { get }
+    func triggerIsloadingsForSkeleton()
+    func getRecomendationData()
+    func getThemeData()
+    
+    func getDataForLocation(latitude: String, longitude: String)
 }
 
 class HomeBaseViewModel: HomeBaseViewModelProtocol {
+    var isLoadingNearby: Bindable<Bool> = Bindable(false)
+    
+    var isLoadingRecomandation: Bindable<Bool> = Bindable(false)
+    
+    var isLoadingThemes: Bindable<Bool> = Bindable(false)
+    
     var userProfile: UserProfile? = nil
     var profileFetchSuccess: Bindable<Bool> = .init(false)
-    let isLoading: Bindable<Bool> = Bindable(false)
-    let shouldShowSkeleton: Bindable<Bool> = Bindable(false)
     
-    var roomList: [HomeQuery.Data.Rooms.Item] = []
-    var themeList: [HomeQuery.Data.Themes.Item] = []
+    var roomNearbyList: [Value]? = []
+    var themeList: [GetThemeQuery.Data.Themes.Item]? = []
+    var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? = []
+    
+    func triggerIsloadingsForSkeleton() {
+        self.isLoadingNearby.update(with: true)
+        self.isLoadingThemes.update(with: true)
+        self.isLoadingRecomandation.update(with: true)
+    }
     
     func getProfileData(){
         if let credentials = LocalStorage.cred{
@@ -46,28 +63,50 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
         }
     }
     
-    func getHomeData(stationList: [HomeQuery.Data.Rooms], themeList: [HomeQuery.Data.Themes] ) {
-        self.getHomeData()
-    }
-    
-    func getHomeData() {
-        self.isLoading.update(with: true)
-        self.shouldShowSkeleton.update(with: true)
-        let query = HomeQuery()
+    func getRecomendationData() {
+        self.isLoadingRecomandation.update(with: true)
+        let query = ExecutegetRecommendationQuery(userId: userProfile?.userId ?? "")
         NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
-            self?.shouldShowSkeleton.update(with: false)
-            self?.isLoading.update(with: false)
+            self?.isLoadingRecomandation.update(with: false)
             switch result {
             case .success(let value):
-                if let themes = value.data?.themes {
-                    self?.themeList.append(contentsOf: themes.items.compactMap({ $0 }))
+                if let rooms = value.data?.executegetRecommendation {
+                    self?.roomRecommendedList = rooms
                 }
-                if let rooms = value.data?.rooms {
-                    self?.roomList.append(contentsOf: rooms.items.compactMap({ $0 }))
-                }
+                
             case .failure(let error):
                 debugPrint(error.localizedDescription)
             }
         }
     }
+    func getThemeData() {
+        self.isLoadingThemes.update(with: true)
+        let query = GetThemeQuery()
+        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
+            
+            switch result {
+            case .success(let value):
+                if let themes = value.data?.themes {
+                    self?.themeList = themes.items
+                }
+            case .failure(let error):
+                debugPrint(error.localizedDescription)
+            }
+            self?.isLoadingThemes.update(with: false)
+        }
+    }
+    
+    func getDataForLocation(latitude: String, longitude: String) {
+        self.isLoadingNearby.update(with: true)
+        
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
+            
+            self.roomNearbyList = response.value ?? []
+            self.isLoadingNearby.update(with: false)
+            
+        } failed: { err in
+            print(err)
+        }
+    }
+    
 }

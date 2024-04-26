@@ -151,6 +151,8 @@
 		8E9771EC2B5FA7FA0056E825 /* CompanyDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */; };
 		8E9771EE2B5FA82A0056E825 /* RoomDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */; };
 		8E9771F02B5FA8CD0056E825 /* Company.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E9771EF2B5FA8CD0056E825 /* Company.storyboard */; };
+		8EAEAD2E2BD9297200FF6265 /* GetThemes.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */; };
+		8EAEAD302BD92BD300FF6265 /* GetRecomendedRooms.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */; };
 		8EAFED632B79FF8C00F10237 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 8EAFED622B79FF8C00F10237 /* Apollo */; };
 		8EAFED662B7A012800F10237 /* schema.graphqls in Resources */ = {isa = PBXBuildFile; fileRef = 8EAFED652B7A012800F10237 /* schema.graphqls */; };
 		8EAFED6B2B7A2BD200F10237 /* MyEscapeAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */; };
@@ -358,8 +360,9 @@
 		8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDetailVC.swift; sourceTree = "<group>"; };
 		8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDetailVC.swift; sourceTree = "<group>"; };
 		8E9771EF2B5FA8CD0056E825 /* Company.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Company.storyboard; sourceTree = "<group>"; };
+		8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetThemes.graphql; sourceTree = "<group>"; };
+		8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetRecomendedRooms.graphql; sourceTree = "<group>"; };
 		8EAFED652B7A012800F10237 /* schema.graphqls */ = {isa = PBXFileReference; lastKnownFileType = text; path = schema.graphqls; sourceTree = "<group>"; };
-		8EAFED672B7A08D200F10237 /* HomeData.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = HomeData.graphql; sourceTree = "<group>"; };
 		8EAFED6C2B7A2C4200F10237 /* NetworkService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		8EBA85D32B6B7BF10070A3BC /* UITextField+Addition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITextField+Addition.swift"; sourceTree = "<group>"; };
 		8EBA85D52B6B94490070A3BC /* AddRoomVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRoomVCViewModel.swift; sourceTree = "<group>"; };
@@ -932,12 +935,13 @@
 			children = (
 				8EAFED6C2B7A2C4200F10237 /* NetworkService.swift */,
 				8EAFED652B7A012800F10237 /* schema.graphqls */,
-				8EAFED672B7A08D200F10237 /* HomeData.graphql */,
 				8EBA9C4D2B7CDEBE00E581D1 /* CompanyList.graphql */,
 				8E2F1C122B84A42500561D0D /* CompanyById.graphql */,
 				8EE3EA082BA1BBFF004B90F0 /* RoomById.graphql */,
 				8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */,
 				8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */,
+				8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */,
+				8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */,
 			);
 			path = GraphQL;
 			sourceTree = "<group>";
@@ -1159,6 +1163,7 @@
 				8EFDA97B2B62644100C2159C /* RoomProgressTVC.xib in Resources */,
 				33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */,
 				334AD7182B4E6E3200C45F64 /* LaunchScreen.storyboard in Resources */,
+				8EAEAD302BD92BD300FF6265 /* GetRecomendedRooms.graphql in Resources */,
 				8E4C78B02B8DD132009CD2DA /* RoomDifficultyInfo.xib in Resources */,
 				8E0593462B4FD914001F8AFA /* Search.storyboard in Resources */,
 				8EFDA9832B62656500C2159C /* RoomReserveTVC.xib in Resources */,
@@ -1188,6 +1193,7 @@
 				3331447C2B51428100450AC2 /* RoomDetailCVC.xib in Resources */,
 				334AD7152B4E6E3200C45F64 /* Assets.xcassets in Resources */,
 				3331447F2B51428100450AC2 /* CategoryCollectionTVC.xib in Resources */,
+				8EAEAD2E2BD9297200FF6265 /* GetThemes.graphql in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

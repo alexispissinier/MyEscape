@@ -15,6 +15,7 @@ class RoomDetailCVC: UICollectionViewCell {
     @IBOutlet weak var lblType: UILabel!
     @IBOutlet weak var imgBg: UIImageView!
     @IBOutlet weak var vwBg: UIView!
+    @IBOutlet weak var themeBg: UIView!
     
     override func awakeFromNib() {
         super.awakeFromNib()

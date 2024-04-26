@@ -8,6 +8,7 @@
 import UIKit
 import Auth0
 import Kingfisher
+import CoreLocation
 class HomeBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     @IBOutlet private weak var lblHeader: UILabel!
@@ -19,38 +20,65 @@ class HomeBaseVC: UIViewController {
 
         // Do any additional setup after loading the view.
         
+       
         self.setDependency()
+        self.viewModel.triggerIsloadingsForSkeleton()
+        self.loadCards()
         self.viewModel.getProfileData()
-        self.viewModel.getHomeData()
+        self.viewModel.getThemeData()
         self.bind()
+        if LocationService.sharedInstance.isAskedForPermission() {
+            LocationService.sharedInstance.delegate = self
+            LocationService.sharedInstance.startUpdatingLocation()
+        } else {
+            Router.showAskLocationPermissionPopup {
+                LocationService.sharedInstance.delegate = self
+                LocationService.sharedInstance.startUpdatingLocation()
+            }
+        }
+        tableView.contentInset.bottom = 100
+
     }
     func setDependency() {
         self.viewModel = HomeBaseViewModel.init()
     }
     func bind() {
-        viewModel.isLoading.bind {[weak self]  loading in
+        viewModel.isLoadingNearby.bind {[weak self]  loading in
             if loading{
-//                self?.btnContinue.showLoader(userInteraction: false)
+                
             }else{
                 self?.loadCards()
             }
         }
-        viewModel.shouldShowSkeleton.bind {[weak self] showSkeleton in
-            showSkeleton ? self?.addSkeletonView() : self?.hideSkeletonView()
+        viewModel.isLoadingThemes.bind {[weak self]  loading in
+            if loading{
+                
+            }else{
+                self?.loadCards()
+            }
         }
+        viewModel.isLoadingRecomandation.bind {[weak self]  loading in
+            if loading{
+                
+            }else{
+                self?.loadCards()
+            }
+        }
+        
         viewModel.profileFetchSuccess.bind { [weak self] status in
             guard status else { return }
             self?.setData()
             FavoriteManager.sharedInstance.getAllFavoriteRooms()
+            self?.viewModel.getRecomendationData()
         }
     }
     private func addSkeletonView() {
-        let screenWidth = UIScreen.main.bounds.width
-        showSkeletonView(configurations: [
-            .skeleton(frame: .init(x: 0, y: 0, width: screenWidth, height: 100), cornerRadius: 0),
-            .skeleton(frame: .init(x: 10, y: 108, width: 100, height: 70), cornerRadius: 4),
-            .skeleton(frame: .init(x: 10, y: 188, width: 320, height: 70), cornerRadius: 4),
-            .skeleton(frame: .init(x: 10, y: 268, width: screenWidth-20, height: 100), cornerRadius: 4)])
+//        let screenWidth = UIScreen.main.bounds.width
+//        showSkeletonView(configurations: [
+//            .skeleton(frame: .init(x: 0, y: 0, width: screenWidth, height: 100), cornerRadius: 0),
+//            .skeleton(frame: .init(x: 10, y: 108, width: 100, height: 70), cornerRadius: 4),
+//            .skeleton(frame: .init(x: 10, y: 188, width: 320, height: 70), cornerRadius: 4),
+//            .skeleton(frame: .init(x: 10, y: 268, width: screenWidth-20, height: 100), cornerRadius: 4)])
     }
     private func setData(){
         var strHeader = "Greeting"~
@@ -82,18 +110,22 @@ class HomeBaseVC: UIViewController {
         sections.append(CardTableViewSection(
             RoomCollectionTVC.self,
             item: RoomCollectionTVC.UiModel(
-                title: "Proche de moi",
-                rooms: ["","","",""],
-                selectRowTapped: { [weak self] in
-                    
+                title: "Nearby"~,
+                rooms: self.viewModel.roomNearbyList?.compactMap({ ob in
+                    RoomCustom(obj: ob)
+                }),
+                isloading: self.viewModel.isLoadingNearby.value,
+                selectRowTapped: { room in
+                    Router.showRoomDetail(room: room)
                 })
         ))
         
         sections.append(CardTableViewSection(
             CategoryCollectionTVC.self,
             item: CategoryCollectionTVC.UiModel(
-                title: "Thème populaires",
-                categories: viewModel.themeList,
+                title: "Popular themes"~,
+                isloading: self.viewModel.isLoadingThemes.value,
+                categories: viewModel.themeList ?? [],
                 selectRowTapped: { [weak self] in
                     
                 })
@@ -102,10 +134,13 @@ class HomeBaseVC: UIViewController {
         sections.append(CardTableViewSection(
             RoomCollectionTVC.self,
             item: RoomCollectionTVC.UiModel(
-                title: "Recommandé pour vous",
-                rooms: ["","","",""],
-                selectRowTapped: { [weak self] in
-                    
+                title: "Recommended for you"~,
+                rooms: self.viewModel.roomRecommendedList?.compactMap({ ob in
+                    RoomCustom(obj: ob)
+                }),
+                isloading: self.viewModel.isLoadingRecomandation.value,
+                selectRowTapped: { [weak self] room in
+                    Router.showRoomDetail(room: room)
                 })
         ))
         
@@ -113,4 +148,24 @@ class HomeBaseVC: UIViewController {
         tableView.reloadCards(for: sections)
     }
 
+}
+
+extension HomeBaseVC: LocationServiceDelegate {
+    func tracingLocation(currentLocation: CLLocation) {
+        //Call api for nearby location
+        if self.viewModel.isLoadingNearby.value {
+            self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+        }
+        
+    }
+    
+    func tracingLocationDidFailWithError(error: NSError) {
+        
+    }
+    
+    func updateLocationAuthorizationStatus(status: CLAuthorizationStatus) {
+        
+    }
+    
+    
 }

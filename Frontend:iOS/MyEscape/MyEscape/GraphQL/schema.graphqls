@@ -188,6 +188,8 @@ type room {
   theEscapers_URL: String
   NbOfRating: Int
   AvgRating: Int
+  PriceMin: Decimal
+  PriceMax: Decimal
   location: location
   category(
     """The number of items to return from the page start point"""
@@ -379,6 +381,25 @@ type upsertFavouriteRoom {
 type upsertRoomPlayed {
   """Contains output of stored-procedure execution"""
   result: String
+}
+
+type upsertLocation {
+  """Contains output of stored-procedure execution"""
+  result: String
+}
+
+type getRecommendation {
+  id: UUID!
+  RoomName: String
+  Difficulty: String
+  AvgRating: Int
+  NbOfRating: Int
+  CompanyName: String
+  Themes: String
+  URLmedia: String
+  latitude: String
+  longitude: String
+  GPS: String
 }
 
 """Order by input for company GraphQL type"""
@@ -722,6 +743,12 @@ input roomOrderByInput {
   """Order by options for AvgRating"""
   AvgRating: OrderBy
 
+  """Order by options for PriceMin"""
+  PriceMin: OrderBy
+
+  """Order by options for PriceMax"""
+  PriceMax: OrderBy
+
   """Order by options for location"""
   location: locationOrderByInput
 
@@ -889,6 +916,12 @@ input roomFilterInput {
 
   """Filter options for AvgRating"""
   AvgRating: IntFilterInput
+
+  """Filter options for PriceMin"""
+  PriceMin: DecimalFilterInput
+
+  """Filter options for PriceMax"""
+  PriceMax: DecimalFilterInput
 
   """Filter options for location"""
   location: locationFilterInput
@@ -1615,6 +1648,14 @@ type Query {
 
   """Get a roomMedia from the database by its ID/primary key"""
   roomMedia_by_pk(roomID: UUID!, displayOrder: Int!): roomMedia
+
+  """
+  Execute Stored-Procedure getRecommendation and get results from the database
+  """
+  executegetRecommendation(
+    """parameters for getRecommendation stored-procedure"""
+    auth0ID: String = "string"
+  ): [getRecommendation!]!
 }
 
 """
@@ -2057,6 +2098,14 @@ type Mutation {
     """parameters for upsertRoomPlayed stored-procedure"""
     gameImage: String = "string"
   ): [upsertRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure upsertLocation and get results from the database
+  """
+  executeupsertLocation(
+    """parameters for upsertLocation stored-procedure"""
+    address: String = "string"
+  ): [upsertLocation!]!
 }
 
 """Input type for creating company"""
@@ -2243,6 +2292,12 @@ input CreateroomInput {
 
   """Input for field AvgRating on type CreateroomInput"""
   AvgRating: Int
+
+  """Input for field PriceMin on type CreateroomInput"""
+  PriceMin: Decimal
+
+  """Input for field PriceMax on type CreateroomInput"""
+  PriceMax: Decimal
 }
 
 """Input type for updating room"""
@@ -2315,6 +2370,12 @@ input UpdateroomInput {
 
   """Input for field AvgRating on type UpdateroomInput"""
   AvgRating: Int
+
+  """Input for field PriceMin on type UpdateroomInput"""
+  PriceMin: Decimal
+
+  """Input for field PriceMax on type UpdateroomInput"""
+  PriceMax: Decimal
 }
 
 """Input type for creating category"""

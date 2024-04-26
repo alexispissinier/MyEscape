@@ -65,3 +65,21 @@ extension UIViewController {
         }
     }
 }
+
+extension UIView {
+    public func showSkeletonView(configurations: [SkeletonContainerView.Configuration]) {
+        hideSkeletonView()
+        let containerView = SkeletonContainerView(
+            frame: self.bounds,
+            backgroundColor: UIColor.white,
+            configurations: configurations
+        )
+        self.addSubview(containerView)
+    }
+
+    public func hideSkeletonView() {
+        for view in self.subviews where view is SkeletonContainerView {
+            view.removeFromSuperview()
+        }
+    }
+}

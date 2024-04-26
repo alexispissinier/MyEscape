@@ -7,6 +7,7 @@
 
 import Foundation
 import MyEscapeAPI
+import CommonData
 
 struct RoomCustom {
     public var id: String?
@@ -98,4 +99,27 @@ struct RoomCustom {
         self.roomAddress = obj.location?.address
     }
     
+    init(obj : Value) {
+        self.id = obj.id
+        self.roomName = obj.roomName
+        self.difficulty = obj.difficulty
+        self.company = CompanyCustom(companyNameStr: obj.companyName)
+        self.locationLatitude = obj.latitude
+        self.locationLongitude = obj.longitude
+        self.theme = obj.themes?.compactMap({ ob in
+            ob.theme
+        })
+        self.roomMainImage = [obj.urLmedia ?? ""]
+    }
+    
+    init(obj : ExecutegetRecommendationQuery.Data.ExecutegetRecommendation) {
+        self.id = obj.id
+        self.roomName = obj.roomName
+        self.difficulty = obj.difficulty
+        
+        self.locationLatitude = obj.latitude
+        self.locationLongitude = obj.longitude
+        self.theme = [obj.themes ?? ""]
+        self.roomMainImage = [obj.uRLmedia ?? ""]
+    }
 }

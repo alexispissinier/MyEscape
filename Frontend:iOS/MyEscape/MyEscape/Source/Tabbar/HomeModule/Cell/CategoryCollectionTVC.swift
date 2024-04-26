@@ -13,7 +13,7 @@ class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var collView: UICollectionView!
     
     var selectRowTapped: (() -> Void)?
-    private var category: [HomeQuery.Data.Themes.Item] = []
+    private var category: [GetThemeQuery.Data.Themes.Item] = []
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -38,6 +38,18 @@ class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
         
         self.lbltitle.text = uiModel.title
         
+        if uiModel.isloading {
+            self.addSkeletonView()
+        } else {
+            self.collView.hideSkeletonView()
+        }
+    }
+    
+    private func addSkeletonView() {
+        self.collView.showSkeletonView(configurations: [
+            .skeleton(frame: .init(x: 20, y: 0, width: 152, height: 197), cornerRadius: 4),
+            .skeleton(frame: .init(x: 192, y: 0, width: 152, height: 197), cornerRadius: 4),
+            .skeleton(frame: .init(x: 364, y: 0, width: 152, height: 197), cornerRadius: 4)])
     }
     
     @IBAction func btnSelectRowPressed(_ sender: UIButton) {
@@ -67,7 +79,8 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
 extension CategoryCollectionTVC {
     struct UiModel {
         let title: String?
-        var categories: [HomeQuery.Data.Themes.Item] = []
+        let isloading: Bool
+        var categories: [GetThemeQuery.Data.Themes.Item] = []
         var selectRowTapped: (() -> Void)?
     }
 }
