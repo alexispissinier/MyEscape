@@ -21,6 +21,7 @@ class EscapeTabbarVC: UITabBarController {
         
         self.viewControllers = [homeTabNavigation, searchTabNavigation, addTabNavigation, statisticsTabNavigation, favoriteTabNavigation]
         setApperience()
+        homeTabNavigation.hidesBottomBarWhenPushed = false
         delegate = self
 //        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
 //            self.addTabbarIndicatorView(index: 0, isFirstTime: true)

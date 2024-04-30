@@ -29,6 +29,7 @@ class PhoneNumberTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? PhoneNumberTVC.UiModel else { return }
         self.lblPhoneNumber.text = uiModel.address
+        self.lblPhoneNumber.addUnderline()
         self.tappedOnPhoneNumber = uiModel.tappedOnPhoneNumber
     }
     

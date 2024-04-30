@@ -14,6 +14,7 @@ import ProgressHUD
 
 class SearchEscapeRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
+    @IBOutlet private weak var companyRoomTableView: CardTableView!
     @IBOutlet weak var vwBgTopBar: UIView!
     @IBOutlet weak var roomListTableBG: UIView!
     @IBOutlet weak var consRoomListTableHeight: NSLayoutConstraint!
@@ -34,6 +35,7 @@ class SearchEscapeRoomVC: UIViewController {
     var approximateLocationZoomLevel: Float = 10.0
     private var clusterManager: GMUClusterManager!
     var isShowingRooms: Bool = false
+    @IBOutlet weak var lblCompanyName: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -67,9 +69,30 @@ class SearchEscapeRoomVC: UIViewController {
         
         self.bind()
         collView.registerCell(type: RoomTagsCVC.self)
+        tableView.contentInset.bottom = 100
         
+        // Initialize Swipe Gesture Recognizer
+            let swipeGestureRecognizerDown = UISwipeGestureRecognizer(target: self, action: #selector(didSwipe(_:)))
+
+            // Configure Swipe Gesture Recognizer
+            swipeGestureRecognizerDown.direction = .down
+        roomListTableBG.addGestureRecognizer(swipeGestureRecognizerDown)
+        
+        roomListTableBG.layer.shadowOffset = CGSize(width: 2, height: 2)
+        roomListTableBG.layer.shadowColor = UIColor.black.cgColor
+        roomListTableBG.layer.shadowOpacity = 0.3
+        roomListTableBG.layer.shadowRadius = 4
+        roomListTableBG.clipsToBounds = false
     }
    
+    @objc private func didSwipe(_ sender: UISwipeGestureRecognizer) {
+        self.consRoomListTableHeight.constant = 0
+        UIView.animate(withDuration: 0.5) {
+            self.roomListTableBG.isHidden = true
+            self.view.layoutIfNeeded()
+        }
+    }
+    
     func setDependency() {
         self.viewModel = SearchEscapeRoomVCViewModel.init()
     }
@@ -103,6 +126,14 @@ class SearchEscapeRoomVC: UIViewController {
     @IBAction func btnClearAllPressed(_ sender: UIButton) {
         FilterManager.sharedInstance.resetFilters()
         self.designSearchHeader()
+    }
+    @IBAction func btnHideCompanyTablePressed(_ sender: UIButton) {
+        
+        self.consRoomListTableHeight.constant = 0
+        UIView.animate(withDuration: 0.5) {
+            self.roomListTableBG.isHidden = true
+            self.view.layoutIfNeeded()
+        }
     }
     @IBAction func mapListSwitched(_ sender: UISegmentedControl) {
         if self.segmentVW.selectedSegmentIndex == 0 {
@@ -166,7 +197,8 @@ class SearchEscapeRoomVC: UIViewController {
         // Call cluster() after items have been added to perform the clustering and rendering on map.
         clusterManager.cluster()
     }
-    func showMarkerOnMap() {        let zoomLevel = Float(12.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
+    func showMarkerOnMap() {      
+        let zoomLevel = Float(12.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
       
         
         allMarkers.removeAll()
@@ -202,12 +234,20 @@ class SearchEscapeRoomVC: UIViewController {
         //            marker.map = mpView
     }
     
-    func showRooms() {
-//        self.roomListTableBG.isHidden = false
-//        self.consRoomListTableHeight.constant = 400
-//        UIView.animate(withDuration: 0.5) {
-//            self.view.layoutIfNeeded()
-//        }
+    func showRooms(for companyId: String) {
+        self.loadCardsForSelected(for: companyId)
+        let probableHeight = CGFloat((self.viewModel.getListForCompany(idCompany: companyId).count*108)+44+40)
+        var heightActual = CGFloat(0)
+        if probableHeight > self.mpView.frame.height-CGFloat(300) {
+            heightActual = self.mpView.frame.height-CGFloat(300)
+        } else {
+            heightActual = CGFloat(probableHeight)
+        }
+        self.roomListTableBG.isHidden = false
+        self.consRoomListTableHeight.constant = heightActual
+        UIView.animate(withDuration: 0.5) {
+            self.view.layoutIfNeeded()
+        }
     }
 }
 
@@ -215,32 +255,66 @@ extension SearchEscapeRoomVC{
     private func loadCards() {
         var sections = [CardTableViewSection]()
         
-        var arrLocList = [CompanyListTVC.UiModel]()
+        var arrLocList = [RoomListTVC.UiModel]()
         
-        for obj in viewModel.locationList.value {
+        for room in viewModel.locationList.value {
             
             let myLocation = CLLocation(latitude: LocationService.sharedInstance.lastLocation?.coordinate.latitude ?? 0.0, longitude: LocationService.sharedInstance.lastLocation?.coordinate.longitude ?? 0.0)
 
             //room location
-            let roomLocation = CLLocation(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0)
+            let roomLocation = CLLocation(latitude: room.latitude?.toDouble() ?? 0.0, longitude: room.longitude?.toDouble() ?? 0.0)
 
             //Measuring my distance to room (in km)
             let distance = myLocation.distance(from: roomLocation) / 1000
         
             
-            arrLocList.append(CompanyListTVC.UiModel(title: obj.roomName
-                                                     , companyName: obj.companyName, theme: obj.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficult: DifficultyEnum(rawValue: obj.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: obj.urLmedia) {
-                print("Tapped on room")
-//                Router.showRoomDetail(room: nil)
-            } )
+//            arrLocList.append(CompanyListTVC.UiModel(title: obj.roomName
+//                                                     , companyName: obj.companyName, theme: obj.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficult: DifficultyEnum(rawValue: obj.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: obj.urLmedia) {
+//                print("Tapped on room")
+////                Router.showRoomDetail(room: nil)
+//            } )
+            arrLocList.append(RoomListTVC.UiModel(
+                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? "0") "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? "0"), selectRowTapped: {
+                    Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
+                }
+        ))
         }
         
         sections.append(CardTableViewSection(
-            CompanyListTVC.self,
+            RoomListTVC.self,
             items: arrLocList
         ))
         
         tableView.reloadCards(for: sections)
+    }
+    private func loadCardsForSelected(for companyId: String) {
+        var sections = [CardTableViewSection]()
+        
+        var arrLocList = [RoomListTVC.UiModel]()
+        
+        for room in viewModel.getListForCompany(idCompany: companyId) {
+            
+            let myLocation = CLLocation(latitude: LocationService.sharedInstance.lastLocation?.coordinate.latitude ?? 0.0, longitude: LocationService.sharedInstance.lastLocation?.coordinate.longitude ?? 0.0)
+
+            //room location
+            let roomLocation = CLLocation(latitude: room.latitude?.toDouble() ?? 0.0, longitude: room.longitude?.toDouble() ?? 0.0)
+
+            //Measuring my distance to room (in km)
+            let distance = myLocation.distance(from: roomLocation) / 1000
+        
+            arrLocList.append(RoomListTVC.UiModel(
+                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? "0") "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? "0"), selectRowTapped: {
+                    Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
+                }
+        ))
+        }
+        
+        sections.append(CardTableViewSection(
+            RoomListTVC.self,
+            items: arrLocList
+        ))
+        
+        companyRoomTableView.reloadCards(for: sections)
     }
     
     func designSearchHeader() {
@@ -345,12 +419,22 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
       }
       NSLog("Did tap marker")
         isShowingRooms = true
-        self.showRooms()
-        let mapInsets = UIEdgeInsets(top: 20.0, left: 0.0, bottom: 150, right: 0.0)
+        if let loc : Value = marker.userData as? Value {
+            self.showRooms(for: loc.companyID ?? "")
+            self.lblCompanyName.text = loc.companyName
+        }
+        
+        let mapInsets = UIEdgeInsets(top: 20.0, left: 0.0, bottom: 250, right: 0.0)
         self.mpView.padding = mapInsets
         
         let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 15.0)
         self.mpView.animate(to: camera)
+        
+        if let loc : Value = marker.userData as? Value, let locPrev : Value = mapView.selectedMarker?.userData as? Value {
+            if loc.id == locPrev.id {
+                return true
+            }
+        }
         
         // remove color from currently selected marker
         if let selectedMarker = mapView.selectedMarker {
@@ -402,7 +486,7 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
         // Handle info window tap
         if let loc : Value = marker.userData as? Value {
 //            if let companyObj = loc.company {
-//                Router.showCompanyDetail(comp: CompanyCustom(obj: companyObj))
+//                Router.showCompanyDetail(comp: CompanyCustom(obj: companyObj), navController: self.navigationController)
 //            }
             
         }

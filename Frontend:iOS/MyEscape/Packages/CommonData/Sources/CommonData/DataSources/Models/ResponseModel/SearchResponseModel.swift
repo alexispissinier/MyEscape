@@ -40,6 +40,7 @@ public struct Value: Codable {
     public let difficulty: String?
     public let avgRating, nbOfRating: String?
     public let companyName: String?
+    public let companyID: String?
     public let themes: [Theme]?
 
     enum CodingKeys: String, CodingKey {
@@ -52,6 +53,7 @@ public struct Value: Codable {
         case avgRating = "AvgRating"
         case nbOfRating = "NbOfRating"
         case companyName = "CompanyName"
+        case companyID = "companyID"
         case themes
     }
 }

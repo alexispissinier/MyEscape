@@ -116,7 +116,7 @@ class HomeBaseVC: UIViewController {
                 }),
                 isloading: self.viewModel.isLoadingNearby.value,
                 selectRowTapped: { room in
-                    Router.showRoomDetail(room: room)
+                    Router.showRoomDetail(room: room, navController: self.navigationController)
                 })
         ))
         
@@ -140,7 +140,7 @@ class HomeBaseVC: UIViewController {
                 }),
                 isloading: self.viewModel.isLoadingRecomandation.value,
                 selectRowTapped: { [weak self] room in
-                    Router.showRoomDetail(room: room)
+                    Router.showRoomDetail(room: room, navController: self?.navigationController)
                 })
         ))
         

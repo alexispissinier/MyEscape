@@ -10,11 +10,15 @@ import UIKit
 import MyEscapeAPI
 
 extension Router {
-    static func showCompanyDetail(comp: CompanyCustom?) {
+    static func showCompanyDetail(comp: CompanyCustom?, navController: UINavigationController?) {
         let controller: CompanyDetailVC = .create(with: .company)
         controller.setDependancy(
             viewModel: CompanyDetailVCViewModel(comp: comp)
         )
-        pushController(controller)
+        if let nav = navController {
+            nav.pushViewController(controller, animated: true)
+        } else {
+            pushController(controller)
+        }
     }
 }

@@ -8,6 +8,7 @@
 import UIKit
 import CoreLocation
 import MapKit
+import ProgressHUD
 
 class CompanyDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -17,9 +18,10 @@ class CompanyDetailVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        self.loadCards()
+       // self.loadCards()
         self.viewModel?.getCompanyDetail()
         self.bind()
+        tableView.contentInset.bottom = 100
     }
     
     func setDependancy(
@@ -31,8 +33,10 @@ class CompanyDetailVC: UIViewController {
     func bind() {
         viewModel?.isLoading.bind {[weak self]  loading in
             if loading{
+                ProgressHUD.animate()
 //                self?.btnContinue.showLoader(userInteraction: false)
             }else{
+                ProgressHUD.dismiss()
                 // self?.loadCards()
             }
         }
@@ -164,7 +168,7 @@ extension CompanyDetailVC{
                 RoomListTVC.self,
                 item: RoomListTVC.UiModel(
                     title: room.roomName, theme: room.theme.items.first?.theme ?? "", difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.roomMedia.items.first?.uRLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: "", reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
-                        Router.showRoomDetail(room: RoomCustom(obj: room))
+                        Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
                     }
             )))
         }

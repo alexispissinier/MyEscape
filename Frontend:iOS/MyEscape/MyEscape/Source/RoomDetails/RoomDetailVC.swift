@@ -8,6 +8,7 @@
 import UIKit
 import CoreLocation
 import MapKit
+import ProgressHUD
 
 class RoomDetailVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
@@ -18,8 +19,9 @@ class RoomDetailVC: UIViewController {
 
         // Do any additional setup after loading the view.
         self.bind()
-        self.loadCards()
+//        self.loadCards()
         self.viewModel?.getRoomDetail()
+        tableView.contentInset.bottom = 100
     }
     
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -35,8 +37,10 @@ class RoomDetailVC: UIViewController {
         viewModel?.isLoading.bind {[weak self]  loading in
             if loading{
 //                self?.btnContinue.showLoader(userInteraction: false)
+                ProgressHUD.animate()
             }else{
                 // self?.loadCards()
+                ProgressHUD.dismiss()
             }
         }
         viewModel?.roomDetail.bind {[weak self] room in
@@ -54,7 +58,7 @@ extension RoomDetailVC{
             item: RoomNameRateTVC.UiModel(
                 roomName: self.viewModel?.getRoomName(), companyName: self.viewModel?.getCompanyName(), rateValue: self.viewModel?.getRateValue(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), selectCompanyTapped: {
                     //open company url
-                    Router.showCompanyDetail(comp: self.viewModel?.getCustomCompany())
+                    Router.showCompanyDetail(comp: self.viewModel?.getCustomCompany(), navController: self.navigationController)
                     
                 }, gotoSiteTapped: {
                     guard let url = URL(string: self.viewModel?.getRoomSiteUrl() ?? "") else {
@@ -112,7 +116,7 @@ extension RoomDetailVC{
         var arrTags = [String]()
         
         if let duration = self.viewModel?.getDurationInSec() {
-            arrTags.append("\(duration/60) min")
+            arrTags.append("\(duration) min")
         }
         
         if let numPlayers = self.viewModel?.getNumberOfPlayers() {

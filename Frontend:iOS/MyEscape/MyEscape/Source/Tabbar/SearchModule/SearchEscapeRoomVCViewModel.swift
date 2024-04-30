@@ -32,7 +32,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoading.update(with: true)
         
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID")) { response in
             self.searchResponseModel = response
             self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
             self.isLoading.update(with: false)
@@ -54,9 +54,19 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     }
     
     func getListForCompany(idCompany: String) -> [Value] {
-        if self.locationList.value.count < 5 {
-            return []
+        var rooms = [Value]()
+        for room in self.searchResponseModel?.value ?? [] {
+            if room.companyID == idCompany {
+                if !rooms.contains(where: {$0.id == room.id }) {
+                    rooms.append(room)
+                } else {
+                    print("duplicate")
+                }
+            } else {
+                
+            }
+            
         }
-        return [self.locationList.value[0], self.locationList.value[1], self.locationList.value[2]]
+        return rooms
     }
 }

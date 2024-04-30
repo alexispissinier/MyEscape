@@ -27,7 +27,8 @@ class AddressTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? AddressTVC.UiModel else { return }
-        self.lblAddress.text = uiModel.address
+        self.lblAddress.attributedText = NSAttributedString(string: uiModel.address ?? "", attributes:
+                                                                        [.underlineStyle: NSUnderlineStyle.single.rawValue, .font: UIFont.SourceSansProRegular(ofSize: 14)])
         self.tappedOnAddress = uiModel.tappedOnAddress
     }
     
