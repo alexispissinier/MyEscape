@@ -16,7 +16,7 @@ class SearchFilterVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        localFilterArray = FilterManager.sharedInstance.filterArray
+        FilterManager.sharedInstance.initializeFilter()
         self.loadCards()
         
     }
@@ -27,7 +27,7 @@ class SearchFilterVC: UIViewController {
     }
     
     @IBAction func btnApplyPressed(_ sender: UIButton) {
-        FilterManager.sharedInstance.filterArray = self.localFilterArray
+        FilterManager.sharedInstance.applyFilter()
         self.handlerDismiss?()
         self.dismiss(animated: true)
     }
@@ -36,24 +36,108 @@ class SearchFilterVC: UIViewController {
 extension SearchFilterVC{
     private func loadCards() {
         var sections = [CardTableViewSection]()
+        //Number of Players
+        sections.append(CardTableViewSection(
+            SearchHeadingTVC.self,
+            item: SearchHeadingTVC.UiModel(title: "Number of Players")
+        ))
+        sections.append(CardTableViewSection(
+            FilterStepperTVC.self,
+            item: FilterStepperTVC.UiModel(stepperValue: "\(FilterManager.sharedInstance.numberOfPlayers)", minValue: 1, maxValue: 1000, onStepperValueChanged: { val in
+                FilterManager.sharedInstance.numberOfPlayers = val
+            })
+        ))
         
-        for (i, heading) in localFilterArray.enumerated() {
-            sections.append(CardTableViewSection(
-                SearchHeadingTVC.self,
-                item: SearchHeadingTVC.UiModel(title: heading.heading)
-            ))
-            
-            for (j, item) in heading.items.enumerated() {
-                sections.append(CardTableViewSection(
-                    SearchItemTVC.self,
-                    item: SearchItemTVC.UiModel(title: item.title, isSelected: item.selected, onItemTapped: {
-                        self.localFilterArray[i].items[j].selected = !self.localFilterArray[i].items[j].selected
-                        
-                        self.loadCards()
-                    })
-                ))
-            }
+        //Difficulty
+        sections.append(CardTableViewSection(
+            SearchHeadingTVC.self,
+            item: SearchHeadingTVC.UiModel(title: "Difficulty")
+        ))
+        sections.append(CardTableViewSection(
+            AddTagTableViewCell.self,
+            item: AddTagTableViewCell.UiModel(tags: [Tag(title: "🔒Easy", difficulty: DifficultyEnum.Easy, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Easy })),
+                                                     Tag(title: "🔒🔒Medium", difficulty: DifficultyEnum.Medium,  isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Medium })),
+                                                     Tag(title: "🔒🔒🔒Hard", difficulty: DifficultyEnum.Hard, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Hard })),
+                                                     Tag(title: "🔒🔒🔒🔒Expert", difficulty: DifficultyEnum.Expert, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Expert })),
+                                                     Tag(title: "Unrated", difficulty: DifficultyEnum.unrated, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.unrated }))], tagSelected: { arrSelectedTag in
+                                                         FilterManager.sharedInstance.arrSelectedDifficulty = arrSelectedTag.compactMap({ diff in
+                                                             diff.difficulty
+                                                         })
+                                                         
+                                                         //Call Number API
+            })
+        ))
+        
+        //Theme
+        sections.append(CardTableViewSection(
+            SearchHeadingTVC.self,
+            item: SearchHeadingTVC.UiModel(title: "Theme")
+        ))
+        
+        let arrTags = FilterManager.sharedInstance.arrTheme.compactMap { theme in
+            return Tag(title: theme.theme ?? "", Theme: theme, isSelected: FilterManager.sharedInstance.arrSelectedTheme.contains(where: { obj in obj.id == theme.id }))
         }
+        
+        sections.append(CardTableViewSection(
+            AddTagTableViewCell.self,
+            item: AddTagTableViewCell.UiModel(tags: arrTags, tagSelected: { arrTag in
+                FilterManager.sharedInstance.arrSelectedTheme = arrTag.compactMap({ tag in
+                    tag.Theme
+                })
+                
+                //Call Number API
+            })
+        ))
+        
+        //Maximum price
+        sections.append(CardTableViewSection(
+            SearchHeadingTVC.self,
+            item: SearchHeadingTVC.UiModel(title: "Maximum price")
+        ))
+        sections.append(CardTableViewSection(
+            FilterSliderTVC.self,
+            item: FilterSliderTVC.UiModel(sliderValue: FilterManager.sharedInstance.maxPrice, minValue: "0", maxValue: "150", onSliderValueChanged: { val in
+                FilterManager.sharedInstance.maxPrice = Int(val)
+            })
+        ))
+        
+        //Minimum Age
+        sections.append(CardTableViewSection(
+            SearchHeadingTVC.self,
+            item: SearchHeadingTVC.UiModel(title: "Minimum Age")
+        ))
+        sections.append(CardTableViewSection(
+            FilterStepperTVC.self,
+            item: FilterStepperTVC.UiModel(stepperValue: "\(FilterManager.sharedInstance.minimumAge)", minValue: 0, maxValue: 1000, onStepperValueChanged: { val in
+                FilterManager.sharedInstance.minimumAge = val
+            })
+        ))
+        
+        
+//        sections.append(CardTableViewSection(
+//            FilterStepperTVC.self,
+//            item: FilterStepperTVC.UiModel(stepperValue: "22", minValue: 2, maxValue: 10, onStepperValueChanged: { val in
+//                print("")
+//            })
+//        ))
+//        
+//        for (i, heading) in localFilterArray.enumerated() {
+//            sections.append(CardTableViewSection(
+//                SearchHeadingTVC.self,
+//                item: SearchHeadingTVC.UiModel(title: heading.heading)
+//            ))
+//            
+//            for (j, item) in heading.items.enumerated() {
+//                sections.append(CardTableViewSection(
+//                    SearchItemTVC.self,
+//                    item: SearchItemTVC.UiModel(title: item.title, isSelected: item.selected, onItemTapped: {
+//                        self.localFilterArray[i].items[j].selected = !self.localFilterArray[i].items[j].selected
+//                        
+//                        self.loadCards()
+//                    })
+//                ))
+//            }
+//        }
         
         tableView.reloadCards(for: sections)
     }

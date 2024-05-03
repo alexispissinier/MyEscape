@@ -39,6 +39,7 @@ enum DifficultyEnum: String {
     case Medium = "2"
     case Hard = "3"
     case Expert = "4"
+    case unrated = "0"
     
     var displayTitle: String {
         switch self {
@@ -50,6 +51,8 @@ enum DifficultyEnum: String {
             return "Hard"~
         case .Expert:
             return "Expert"~
+        case .unrated:
+            return "Unrated"~
         }
     }
 }

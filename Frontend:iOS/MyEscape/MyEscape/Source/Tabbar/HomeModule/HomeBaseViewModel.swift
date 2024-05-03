@@ -87,6 +87,9 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
             switch result {
             case .success(let value):
                 if let themes = value.data?.themes {
+                    FilterManager.sharedInstance.arrTheme = themes.items.map({ obj in
+                        ThemeCustom(obj: obj)
+                    })
                     self?.themeList = themes.items
                 }
             case .failure(let error):
@@ -99,7 +102,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoadingNearby.update(with: true)
         
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes")) { response in
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes", filter: nil)) { response in
             
             self.roomNearbyList = response.value ?? []
             self.isLoadingNearby.update(with: false)

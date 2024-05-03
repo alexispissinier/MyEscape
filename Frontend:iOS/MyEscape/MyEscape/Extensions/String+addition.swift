@@ -1,6 +1,6 @@
 //
 //  String+addition.swift
-//  Plannet
+//  MyEscape
 //
 //  Created by Kshitij on 28/07/23.
 //

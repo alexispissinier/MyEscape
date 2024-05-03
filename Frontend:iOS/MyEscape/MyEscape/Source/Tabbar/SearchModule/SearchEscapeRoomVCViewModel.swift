@@ -32,7 +32,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoading.update(with: true)
         
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID")) { response in
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID", filter: FilterManager.sharedInstance.makeSearchStringFromFilters()) ) { response in
             self.searchResponseModel = response
             self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
             self.isLoading.update(with: false)

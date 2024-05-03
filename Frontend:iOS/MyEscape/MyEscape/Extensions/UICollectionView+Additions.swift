@@ -1,6 +1,6 @@
 //
 //  UICollectionView+Additions.swift
-//  Plannet
+//  MyEscape
 //
 //  Created by Kshitij on 13/04/23.
 //

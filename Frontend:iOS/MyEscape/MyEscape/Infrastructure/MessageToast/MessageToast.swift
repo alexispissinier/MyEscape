@@ -1,6 +1,6 @@
 //
 //  MessageToast.swift
-//  Plannet
+//  MyEscape
 //
 //  Created by Kshitij on 8/9/23.
 //

@@ -17,6 +17,7 @@ target 'MyEscape' do
   pod 'Cosmos'
   pod 'Loaf'
   pod 'ProgressHUD'
+  pod 'iLabeledSeekSlider', '~> 1.0.2'
 
   target 'MyEscapeTests' do
     inherit! :search_paths

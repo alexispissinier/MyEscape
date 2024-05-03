@@ -1,6 +1,6 @@
 //
 //  UIImage+Addition.swift
-//  Plannet
+//  MyEscape
 //
 //  Created by Kshitij on 05/08/23.
 //

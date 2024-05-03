@@ -1,6 +1,6 @@
 //
 //  UIColour+Helper.swift
-//  Plannet
+//  MyEscape
 //
 //  Created by Kshitij on 26/07/23.
 //
