@@ -6,31 +6,71 @@
 //
 
 import UIKit
+import CommonData
 
 class SearchFilterVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
-    var handlerDismiss: (() -> Void)?
+    @IBOutlet private weak var btnApply: LoadingButton!
+    var searchResponseModel: SearchResponseModel? = nil
+    var handlerDismiss: ((SearchResponseModel?) -> Void)?
     var localFilterArray = [filterItem]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        tableView.contentInset.bottom = 100
         FilterManager.sharedInstance.initializeFilter()
         self.loadCards()
-        
+        self.btnApply.indicator = MaterialLoadingIndicator(color: UIColor.white)
+        self.designApplyButton()
     }
  
     @IBAction func btnBackPressed(_ sender: UIButton) {
-        self.handlerDismiss?()
         self.dismiss(animated: true)
     }
     
     @IBAction func btnApplyPressed(_ sender: UIButton) {
         FilterManager.sharedInstance.applyFilter()
-        self.handlerDismiss?()
+        self.handlerDismiss?(searchResponseModel)
         self.dismiss(animated: true)
     }
+    
+    @IBAction func btnResetPressed(_ sender: UIButton) {
+        FilterManager.sharedInstance.resetFilters()
+        self.loadCards()
+        self.updateApplyButton()
+    }
+    
+    func updateApplyButton() {
+        self.getDataForLocation(latitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.latitude ?? 0.0), longitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.longitude ?? 0.0))
+    }
+    
+    func designApplyButton() {
+        if let count = self.searchResponseModel?.odataCount {
+            self.btnApply.setTitle("Show \(count) Results", for: .normal)
+        } else {
+            self.btnApply.setTitle("Show Results", for: .normal)
+        }
+        
+    }
+    
+    func getDataForLocation(latitude: String, longitude: String) {
+        self.btnApply.showLoader(userInteraction: false)
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID", filter: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers()) ) { response in
+            DispatchQueue.main.async {
+                self.btnApply.hideLoader()
+                self.searchResponseModel = response
+                self.designApplyButton()
+            }
+        } failed: { err in
+            DispatchQueue.main.async {
+                self.btnApply.hideLoader()
+            }
+            print(err)
+        }
+    }
+    
 }
 
 extension SearchFilterVC{
@@ -45,6 +85,7 @@ extension SearchFilterVC{
             FilterStepperTVC.self,
             item: FilterStepperTVC.UiModel(stepperValue: "\(FilterManager.sharedInstance.numberOfPlayers)", minValue: 1, maxValue: 1000, onStepperValueChanged: { val in
                 FilterManager.sharedInstance.numberOfPlayers = val
+                self.updateApplyButton()
             })
         ))
         
@@ -65,6 +106,7 @@ extension SearchFilterVC{
                                                          })
                                                          
                                                          //Call Number API
+                                                         self.updateApplyButton()
             })
         ))
         
@@ -86,6 +128,7 @@ extension SearchFilterVC{
                 })
                 
                 //Call Number API
+                self.updateApplyButton()
             })
         ))
         
@@ -98,6 +141,7 @@ extension SearchFilterVC{
             FilterSliderTVC.self,
             item: FilterSliderTVC.UiModel(sliderValue: FilterManager.sharedInstance.maxPrice, minValue: "0", maxValue: "150", onSliderValueChanged: { val in
                 FilterManager.sharedInstance.maxPrice = Int(val)
+                self.updateApplyButton()
             })
         ))
         
@@ -110,6 +154,7 @@ extension SearchFilterVC{
             FilterStepperTVC.self,
             item: FilterStepperTVC.UiModel(stepperValue: "\(FilterManager.sharedInstance.minimumAge)", minValue: 0, maxValue: 1000, onStepperValueChanged: { val in
                 FilterManager.sharedInstance.minimumAge = val
+                self.updateApplyButton()
             })
         ))
         

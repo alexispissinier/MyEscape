@@ -10,9 +10,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="SourceSansPro-Black.otf">
-            <string>SourceSansPro-Black</string>
-        </array>
         <array key="SourceSansPro-Bold.otf">
             <string>SourceSansPro-Bold</string>
         </array>
@@ -199,7 +196,7 @@
                                     <constraint firstAttribute="trailing" secondItem="1ZX-fX-Clj" secondAttribute="trailing" constant="-10" id="qTm-C4-CXu"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="T1O-YM-N7f">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T1O-YM-N7f">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="182"/>
                                 <subviews>
                                     <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="xzE-GQ-DCH">
@@ -256,42 +253,32 @@
                                         </userDefinedRuntimeAttributes>
                                     </view>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3BX-hk-m1a">
-                                        <rect key="frame" x="347" y="126" width="35" height="32"/>
+                                        <rect key="frame" x="353" y="126" width="35" height="32"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" image="Filter"/>
+                                        <state key="normal" image="filterInactive"/>
+                                        <state key="selected" image="filterActive"/>
                                         <connections>
                                             <action selector="btnFilterPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="oQm-xc-Hl9"/>
-                                        </connections>
-                                    </button>
-                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WsN-Lv-1sx">
-                                        <rect key="frame" x="322" y="157.66666666666666" width="60" height="33"/>
-                                        <fontDescription key="fontDescription" name="SourceSansPro-Black" family="Source Sans Pro" pointSize="16"/>
-                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" title="Clear All">
-                                            <color key="titleColor" red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="btnClearAllPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="JtE-fN-YcP"/>
                                         </connections>
                                     </button>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="trailing" secondItem="3BX-hk-m1a" secondAttribute="trailing" constant="11" id="0Q8-4e-E3O"/>
+                                    <constraint firstAttribute="trailing" secondItem="3BX-hk-m1a" secondAttribute="trailing" constant="5" id="0Q8-4e-E3O"/>
                                     <constraint firstAttribute="trailing" secondItem="1ZN-se-KvW" secondAttribute="trailing" constant="50" id="7Iw-Iq-owh"/>
-                                    <constraint firstItem="3BX-hk-m1a" firstAttribute="leading" secondItem="1ZN-se-KvW" secondAttribute="trailing" constant="4" id="7Vf-p3-pmk"/>
+                                    <constraint firstItem="3BX-hk-m1a" firstAttribute="leading" secondItem="1ZN-se-KvW" secondAttribute="trailing" constant="10" id="7Vf-p3-pmk"/>
                                     <constraint firstItem="1ZN-se-KvW" firstAttribute="top" secondItem="xzE-GQ-DCH" secondAttribute="bottom" constant="20" id="A08-mi-299"/>
                                     <constraint firstItem="3BX-hk-m1a" firstAttribute="centerY" secondItem="1ZN-se-KvW" secondAttribute="centerY" id="CmZ-Jz-4uX"/>
-                                    <constraint firstItem="WsN-Lv-1sx" firstAttribute="trailing" secondItem="3BX-hk-m1a" secondAttribute="trailing" id="Oph-Oe-RyL"/>
+                                    <constraint firstAttribute="bottom" secondItem="1ZN-se-KvW" secondAttribute="bottom" constant="16" id="UbS-Tz-NJ3"/>
                                     <constraint firstItem="xzE-GQ-DCH" firstAttribute="centerX" secondItem="T1O-YM-N7f" secondAttribute="centerX" id="g7G-XM-UPm"/>
                                     <constraint firstItem="1ZN-se-KvW" firstAttribute="leading" secondItem="T1O-YM-N7f" secondAttribute="leading" constant="24" id="sYr-JE-U87"/>
                                     <constraint firstItem="xzE-GQ-DCH" firstAttribute="top" secondItem="T1O-YM-N7f" secondAttribute="top" constant="67" id="vX4-h6-nYN"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nW2-bD-RVv">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nW2-bD-RVv">
                                 <rect key="frame" x="0.0" y="182" width="393" height="670"/>
                                 <subviews>
-                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="42c-kz-M78" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="42c-kz-M78" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="670"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <view key="tableHeaderView" contentMode="scaleToFill" id="cBU-Vg-ZGN">
@@ -353,7 +340,7 @@
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="btnClearAll" destination="WsN-Lv-1sx" id="E7u-2m-LlJ"/>
+                        <outlet property="btnFilter" destination="3BX-hk-m1a" id="4bK-38-1c7"/>
                         <outlet property="companyRoomTableView" destination="rJN-qf-qff" id="9BK-F7-TaC"/>
                         <outlet property="consRoomListTableHeight" destination="KeO-yY-ACc" id="Kgs-Q0-air"/>
                         <outlet property="lblCompanyName" destination="Wje-P5-bD0" id="Dlc-MO-aZ0"/>
@@ -428,7 +415,7 @@
                                             <color key="titleColor" red="0.1176470588" green="0.1176470588" blue="0.1176470588" alpha="1" colorSpace="calibratedRGB"/>
                                         </state>
                                         <connections>
-                                            <action selector="btnBackPressed:" destination="hHl-MN-sli" eventType="touchUpInside" id="iM2-QN-gK7"/>
+                                            <action selector="btnResetPressed:" destination="hHl-MN-sli" eventType="touchUpInside" id="sKe-g2-M1B"/>
                                         </connections>
                                     </button>
                                 </subviews>
@@ -450,14 +437,14 @@
                                 </userDefinedRuntimeAttributes>
                             </view>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="26O-xp-HKa" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="102" width="393" height="675"/>
+                                <rect key="frame" x="0.0" y="102" width="393" height="656"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CyO-xj-blJ">
-                                <rect key="frame" x="0.0" y="777" width="393" height="41"/>
+                                <rect key="frame" x="0.0" y="758" width="393" height="60"/>
                                 <subviews>
-                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KMV-fK-Jzt">
-                                        <rect key="frame" x="20" y="0.0" width="353" height="41"/>
+                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KMV-fK-Jzt" customClass="LoadingButton" customModule="MyEscape" customModuleProvider="target">
+                                        <rect key="frame" x="20" y="0.0" width="353" height="60"/>
                                         <color key="backgroundColor" name="AppRedColor"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="20"/>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -468,6 +455,9 @@
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
                                                 <real key="value" value="5"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="bgColor">
+                                                <color key="value" name="AppRedColor"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
                                         <connections>
@@ -480,7 +470,7 @@
                                     <constraint firstItem="KMV-fK-Jzt" firstAttribute="top" secondItem="CyO-xj-blJ" secondAttribute="top" id="8aa-5E-YmZ"/>
                                     <constraint firstAttribute="trailing" secondItem="KMV-fK-Jzt" secondAttribute="trailing" constant="20" id="Pqp-ve-IiC"/>
                                     <constraint firstAttribute="bottom" secondItem="KMV-fK-Jzt" secondAttribute="bottom" id="SrZ-Md-rCe"/>
-                                    <constraint firstAttribute="height" constant="41" id="f2C-Bd-ziq"/>
+                                    <constraint firstAttribute="height" constant="60" id="f2C-Bd-ziq"/>
                                     <constraint firstItem="KMV-fK-Jzt" firstAttribute="leading" secondItem="CyO-xj-blJ" secondAttribute="leading" constant="20" id="nId-Nj-E0x"/>
                                 </constraints>
                             </view>
@@ -502,6 +492,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="btnApply" destination="KMV-fK-Jzt" id="OMf-ES-dRX"/>
                         <outlet property="tableView" destination="26O-xp-HKa" id="OHf-1d-esT"/>
                     </connections>
                 </viewController>
@@ -510,10 +501,16 @@
             <point key="canvasLocation" x="-938.16793893129773" y="-742.25352112676057"/>
         </scene>
     </scenes>
+    <designables>
+        <designable name="KMV-fK-Jzt">
+            <size key="intrinsicContentSize" width="50" height="38"/>
+        </designable>
+    </designables>
     <resources>
-        <image name="Filter" width="35" height="32"/>
         <image name="Localisation" width="130" height="130"/>
         <image name="cross" width="16" height="16"/>
+        <image name="filterActive" width="35" height="32"/>
+        <image name="filterInactive" width="35" height="32"/>
         <image name="searchIcon" width="18" height="17"/>
         <namedColor name="AppRedColor">
             <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

@@ -29,6 +29,11 @@ class EscapeTabbarVC: UITabBarController {
         self.updateTabNames()
         
     }
+    func updateSearchViewController () {
+        if let vc = self.searchTabNavigation.viewControllers.first as? SearchEscapeRoomVC {
+            vc.refreshResults()
+        }
+    }
     func updateTabNames() {
         tabBar.items?[0].title = "Home"~
         tabBar.items?[1].title = "Search"~

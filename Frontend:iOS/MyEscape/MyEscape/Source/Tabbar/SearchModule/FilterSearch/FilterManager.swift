@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CommonData
 
 class FilterManager: NSObject {
     
@@ -31,8 +32,8 @@ class FilterManager: NSObject {
         minimumAge = 0
         maxPrice = 150
         numberOfPlayers = 1
-        arrDifficulty = []
-        arrTheme = []
+        arrSelectedDifficulty = []
+        arrSelectedTheme = []
     }
     
     func applyFilter() {
@@ -55,7 +56,11 @@ class FilterManager: NSObject {
         var strFilter = ""
         
         if arrSelectedDifficultyFinal.count > 0 {
-            strFilter.append(", ")
+            if strFilter.isEmpty {
+                
+            } else {
+                strFilter.append(" and ")
+            }
             
             for (index, obj) in arrSelectedDifficultyFinal.enumerated() {
                 if index == 0 {
@@ -69,7 +74,12 @@ class FilterManager: NSObject {
         }
         
         if arrSelectedThemeFinal.count > 0 {
-            strFilter.append(", themes/any(theme: ")
+            if strFilter.isEmpty {
+                strFilter.append("themes/any(theme: ")
+            } else {
+                strFilter.append(" and themes/any(theme: ")
+            }
+            
             
             for (index, obj) in arrSelectedThemeFinal.enumerated() {
                 if index == 0 {
@@ -84,16 +94,104 @@ class FilterManager: NSObject {
         }
         
         if maxPriceFinal < 150 {
-            strFilter.append(", PriceMax ge \(maxPriceFinal)")
+            if strFilter.isEmpty {
+                strFilter.append("PriceMax ge \(maxPriceFinal)")
+            } else {
+                strFilter.append(" and PriceMax ge \(maxPriceFinal)")
+            }
+            
         }
         
         if minimumAgeFinal > 0 {
-            strFilter.append(", MinAge ge \(minimumAgeFinal)")
+            if strFilter.isEmpty {
+                strFilter.append("MinAge ge \(minimumAgeFinal)")
+            } else {
+                strFilter.append(" and MinAge ge \(minimumAgeFinal)")
+            }
         }
         
         
         if numberOfPlayersFinal > 1 {
-            strFilter.append(", MinPlayers ge \(numberOfPlayersFinal)")
+            if strFilter.isEmpty {
+                strFilter.append("MinPlayers ge \(numberOfPlayersFinal)")
+            } else {
+                strFilter.append(" and MinPlayers ge \(numberOfPlayersFinal)")
+            }
+        }
+        
+       
+        
+        if strFilter.isEmpty {
+            return nil
+        }
+        return strFilter
+    }
+    
+    func makeSearchStringFromFiltersForNumbers() -> String? {
+        var strFilter = ""
+        
+        if arrSelectedDifficulty.count > 0 {
+            if strFilter.isEmpty {
+                
+            } else {
+                strFilter.append(" and ")
+            }
+            
+            for (index, obj) in arrSelectedDifficulty.enumerated() {
+                if index == 0 {
+                    strFilter.append("Difficulty eq '\(obj.rawValue)'")
+                } else {
+                    strFilter.append(" or Difficulty eq '\(obj.rawValue)'")
+                }
+                
+            }
+            
+        }
+        
+        if arrSelectedTheme.count > 0 {
+            if strFilter.isEmpty {
+                strFilter.append("themes/any(theme: ")
+            } else {
+                strFilter.append(" and themes/any(theme: ")
+            }
+            
+            
+            for (index, obj) in arrSelectedTheme.enumerated() {
+                if index == 0 {
+                    strFilter.append("theme/Theme eq '\(obj.theme ?? "")'")
+                } else {
+                    strFilter.append(" or theme/Theme eq '\(obj.theme ?? "")'")
+                }
+                
+            }
+            strFilter.append(")")
+            
+        }
+        
+        if maxPrice < 150 {
+            if strFilter.isEmpty {
+                strFilter.append("PriceMax ge \(maxPrice)")
+            } else {
+                strFilter.append(" and PriceMax ge \(maxPrice)")
+            }
+            
+        }
+        
+        if minimumAge > 0 {
+            if strFilter.isEmpty {
+                strFilter.append("MinAge ge \(minimumAge)")
+            } else {
+                strFilter.append(" and MinAge ge \(minimumAge)")
+            }
+        }
+        
+        
+        if numberOfPlayers > 1 {
+            if strFilter.isEmpty {
+                strFilter.append("MinPlayers ge \(numberOfPlayers)")
+            } else {
+                strFilter.append(" and MinPlayers ge \(numberOfPlayers)")
+            }
         }
         
        
@@ -101,6 +199,8 @@ class FilterManager: NSObject {
         
         return strFilter
     }
+    
+    
     
 }
 

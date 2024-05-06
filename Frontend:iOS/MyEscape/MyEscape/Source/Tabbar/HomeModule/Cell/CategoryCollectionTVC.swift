@@ -12,8 +12,8 @@ class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var lbltitle: UILabel!
     @IBOutlet weak var collView: UICollectionView!
     
-    var selectRowTapped: (() -> Void)?
-    private var category: [GetThemeQuery.Data.Themes.Item] = []
+    var selectRowTapped: ((ThemeCustom) -> Void)?
+    private var category: [ThemeCustom] = []
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -52,9 +52,6 @@ class CategoryCollectionTVC: UITableViewCell, CardTableViewCell {
             .skeleton(frame: .init(x: 364, y: 0, width: 152, height: 197), cornerRadius: 4)])
     }
     
-    @IBAction func btnSelectRowPressed(_ sender: UIButton) {
-        self.selectRowTapped?()
-    }
 }
 extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -65,14 +62,14 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
         let cell = collectionView.dequeueCell(withType: CategoryDetailCVC.self, for: indexPath)
         let obj = category[indexPath.item]
         cell.lblName.text = obj.theme ?? ""
+        cell.imgCat.image = UIImage(named: obj.theme ?? "")
         return cell
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        let width = UIScreen.main.bounds.size.width
         return CGSize(width: 92, height: 118)
     }
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        selectRowTapped?()
+        selectRowTapped?(category[indexPath.item])
     }
     
 }
@@ -80,7 +77,7 @@ extension CategoryCollectionTVC {
     struct UiModel {
         let title: String?
         let isloading: Bool
-        var categories: [GetThemeQuery.Data.Themes.Item] = []
-        var selectRowTapped: (() -> Void)?
+        var categories: [ThemeCustom] = []
+        var selectRowTapped: ((ThemeCustom) -> Void)?
     }
 }

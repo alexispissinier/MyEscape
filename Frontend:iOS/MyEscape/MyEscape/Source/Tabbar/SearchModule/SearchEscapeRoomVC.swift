@@ -25,9 +25,11 @@ class SearchEscapeRoomVC: UIViewController {
     @IBOutlet weak var vwBgList: UIView!
     private var viewModel: SearchEscapeRoomVCViewModelProtocol!
     var allMarkers = [GMSMarker]()
+    var isLoadedView = false
     
     @IBOutlet weak var consFiltersHeight: NSLayoutConstraint!
     @IBOutlet weak var btnClearAll: UIButton!
+    @IBOutlet weak var btnFilter: UIButton!
     var locationManager: CLLocationManager!
     var currentLocation: CLLocation?
     var preciseLocationZoomLevel: Float = 15.0
@@ -42,6 +44,7 @@ class SearchEscapeRoomVC: UIViewController {
         // Do any additional setup after loading the view.
         
        // mpView.rot
+        self.isLoadedView = true
         
         self.setupMapView()
         self.vwBgList.isHidden = true
@@ -82,6 +85,10 @@ class SearchEscapeRoomVC: UIViewController {
         roomListTableBG.layer.shadowRadius = 4
         roomListTableBG.clipsToBounds = false
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        self.designSearchHeader()
+    }
    
     @objc private func didSwipe(_ sender: UISwipeGestureRecognizer) {
         self.consRoomListTableHeight.constant = 0
@@ -93,6 +100,12 @@ class SearchEscapeRoomVC: UIViewController {
     
     func setDependency() {
         self.viewModel = SearchEscapeRoomVCViewModel.init()
+    }
+    func refreshResults() {
+        if self.isLoadedView {
+            self.viewModel.getDataForLocation(latitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.latitude ?? 0.0), longitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.longitude ?? 0.0))
+        }
+        
     }
     
     func bind() {
@@ -117,10 +130,15 @@ class SearchEscapeRoomVC: UIViewController {
         
     }
     @IBAction func btnFilterPressed(_ sender: UIButton) {
-        Router.showSearchOptions {
+        Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
+            print("")
             self.designSearchHeader()
-            self.viewModel.getDataForLocation(latitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.latitude ?? 0.0), longitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.longitude ?? 0.0))
+            self.consRoomListTableHeight.constant = 0
+            self.roomListTableBG.isHidden = true
+            self.view.layoutIfNeeded()
+            self.viewModel.setDataForLocation(responseModel: response)
         }
+        
     }
     @IBAction func btnClearAllPressed(_ sender: UIButton) {
         FilterManager.sharedInstance.resetFilters()
@@ -317,8 +335,7 @@ extension SearchEscapeRoomVC{
     }
     
     func designSearchHeader() {
-        
-
+        self.btnFilter.isSelected = !(FilterManager.sharedInstance.makeSearchStringFromFilters() == nil)
     }
 }
 extension SearchEscapeRoomVC: CLLocationManagerDelegate {

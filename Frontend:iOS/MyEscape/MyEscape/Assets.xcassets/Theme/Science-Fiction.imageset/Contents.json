@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "Science-Fiction.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

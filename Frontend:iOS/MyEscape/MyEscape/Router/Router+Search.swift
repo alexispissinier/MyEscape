@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import CommonData
 
 extension Router {
     static func showAskLocationPermissionPopup(handlerDismiss: (() -> Void)?) {
@@ -17,10 +18,11 @@ extension Router {
         present(askLocationPermissionVC)
     }
     
-    static func showSearchOptions(handlerDismiss: (() -> Void)?) {
+    static func showSearchOptions(searchResponseModel: SearchResponseModel?, handlerDismiss: ((SearchResponseModel?) -> Void)?) {
         let searchFilter: SearchFilterVC = .create(with: .search, identifier: "SearchFilterVC")
 //        searchFilter.modalPresentationStyle = .overFullScreen
         searchFilter.handlerDismiss = handlerDismiss
+        searchFilter.searchResponseModel = searchResponseModel
         present(searchFilter)
     }
 }

@@ -126,8 +126,14 @@ class HomeBaseVC: UIViewController {
                 title: "Popular themes"~,
                 isloading: self.viewModel.isLoadingThemes.value,
                 categories: viewModel.themeList ?? [],
-                selectRowTapped: { [weak self] in
-                    
+                selectRowTapped: { [weak self] theme in
+                    FilterManager.sharedInstance.resetFilters()
+                    FilterManager.sharedInstance.arrSelectedTheme.append(theme)
+                    FilterManager.sharedInstance.applyFilter()
+                    self?.tabBarController?.selectedIndex = 1
+                    if let tbbar = self?.tabBarController as? EscapeTabbarVC {
+                        tbbar.updateSearchViewController()
+                    }
                 })
         ))
         

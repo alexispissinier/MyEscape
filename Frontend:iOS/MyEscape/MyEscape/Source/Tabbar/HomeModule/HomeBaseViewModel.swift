@@ -20,7 +20,7 @@ protocol HomeBaseViewModelProtocol {
     var isLoadingThemes: Bindable<Bool> { get }        
     
     var roomNearbyList: [Value]? { get }
-    var themeList: [GetThemeQuery.Data.Themes.Item]? { get }
+    var themeList: [ThemeCustom]? { get }
     var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? { get }
     
     func triggerIsloadingsForSkeleton()
@@ -41,7 +41,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     var profileFetchSuccess: Bindable<Bool> = .init(false)
     
     var roomNearbyList: [Value]? = []
-    var themeList: [GetThemeQuery.Data.Themes.Item]? = []
+    var themeList: [ThemeCustom]? = []
     var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? = []
     
     func triggerIsloadingsForSkeleton() {
@@ -90,7 +90,12 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
                     FilterManager.sharedInstance.arrTheme = themes.items.map({ obj in
                         ThemeCustom(obj: obj)
                     })
-                    self?.themeList = themes.items
+                    self?.themeList?.removeAll()
+                    for obj in themes.items {
+                        if let img = UIImage(named: obj.theme ?? "") {
+                            self?.themeList?.append(ThemeCustom(obj: obj))
+                        }
+                    }
                 }
             case .failure(let error):
                 debugPrint(error.localizedDescription)

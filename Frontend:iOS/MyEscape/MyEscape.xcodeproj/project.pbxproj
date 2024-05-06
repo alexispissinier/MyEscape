@@ -174,6 +174,11 @@
 		8EE722C72BA4700F00EBBD41 /* RoomUsersFavorite.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */; };
 		8EE722C92BA4739E00EBBD41 /* MutateFavoriteRoom.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */; };
 		8EE722CC2BA4881200EBBD41 /* MessageToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE722CB2BA4881200EBBD41 /* MessageToast.swift */; };
+		8EED16F32BE4BFA500FF0210 /* NVActivityIndicatorShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED16ED2BE4BFA400FF0210 /* NVActivityIndicatorShape.swift */; };
+		8EED16F42BE4BFA500FF0210 /* LBIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED16EE2BE4BFA400FF0210 /* LBIndicator.swift */; };
+		8EED16F52BE4BFA500FF0210 /* MaterialLoadingIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED16EF2BE4BFA400FF0210 /* MaterialLoadingIndicator.swift */; };
+		8EED16F62BE4BFA500FF0210 /* IndicatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED16F02BE4BFA400FF0210 /* IndicatorProtocol.swift */; };
+		8EED16F72BE4BFA500FF0210 /* LoadingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED16F22BE4BFA400FF0210 /* LoadingButton.swift */; };
 		8EF4BA292B8747C700137E71 /* RoomDetailVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EF4BA282B8747C700137E71 /* RoomDetailVCViewModel.swift */; };
 		8EFCCF1C2BE3588800D8871C /* ThemeCustom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFCCF1B2BE3588800D8871C /* ThemeCustom.swift */; };
 		8EFDA9692B625D5800C2159C /* RoomNameRateTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */; };
@@ -391,6 +396,12 @@
 		8EE722C62BA4700F00EBBD41 /* RoomUsersFavorite.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = RoomUsersFavorite.graphql; sourceTree = "<group>"; };
 		8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = MutateFavoriteRoom.graphql; sourceTree = "<group>"; };
 		8EE722CB2BA4881200EBBD41 /* MessageToast.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageToast.swift; sourceTree = "<group>"; };
+		8EED16ED2BE4BFA400FF0210 /* NVActivityIndicatorShape.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NVActivityIndicatorShape.swift; sourceTree = "<group>"; };
+		8EED16EE2BE4BFA400FF0210 /* LBIndicator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LBIndicator.swift; sourceTree = "<group>"; };
+		8EED16EF2BE4BFA400FF0210 /* MaterialLoadingIndicator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MaterialLoadingIndicator.swift; sourceTree = "<group>"; };
+		8EED16F02BE4BFA400FF0210 /* IndicatorProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IndicatorProtocol.swift; sourceTree = "<group>"; };
+		8EED16F12BE4BFA400FF0210 /* LoadingButtons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoadingButtons.h; sourceTree = "<group>"; };
+		8EED16F22BE4BFA400FF0210 /* LoadingButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoadingButton.swift; sourceTree = "<group>"; };
 		8EF4BA282B8747C700137E71 /* RoomDetailVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDetailVCViewModel.swift; sourceTree = "<group>"; };
 		8EFCCF1B2BE3588800D8871C /* ThemeCustom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeCustom.swift; sourceTree = "<group>"; };
 		8EFDA9672B625D5800C2159C /* RoomNameRateTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomNameRateTVC.swift; sourceTree = "<group>"; };
@@ -669,6 +680,7 @@
 		8E05930B2B4EC482001F8AFA /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
+				8EED16EA2BE4BFA400FF0210 /* ButtonWithLoader */,
 				8EE722CA2BA4881200EBBD41 /* MessageToast */,
 				8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */,
 				8E0593132B4EC56D001F8AFA /* CustomViews */,
@@ -988,6 +1000,35 @@
 				8EE722CB2BA4881200EBBD41 /* MessageToast.swift */,
 			);
 			path = MessageToast;
+			sourceTree = "<group>";
+		};
+		8EED16EA2BE4BFA400FF0210 /* ButtonWithLoader */ = {
+			isa = PBXGroup;
+			children = (
+				8EED16EB2BE4BFA400FF0210 /* LoadingButtons */,
+			);
+			path = ButtonWithLoader;
+			sourceTree = "<group>";
+		};
+		8EED16EB2BE4BFA400FF0210 /* LoadingButtons */ = {
+			isa = PBXGroup;
+			children = (
+				8EED16EC2BE4BFA400FF0210 /* Indicators */,
+				8EED16F12BE4BFA400FF0210 /* LoadingButtons.h */,
+				8EED16F22BE4BFA400FF0210 /* LoadingButton.swift */,
+			);
+			path = LoadingButtons;
+			sourceTree = "<group>";
+		};
+		8EED16EC2BE4BFA400FF0210 /* Indicators */ = {
+			isa = PBXGroup;
+			children = (
+				8EED16ED2BE4BFA400FF0210 /* NVActivityIndicatorShape.swift */,
+				8EED16EE2BE4BFA400FF0210 /* LBIndicator.swift */,
+				8EED16EF2BE4BFA400FF0210 /* MaterialLoadingIndicator.swift */,
+				8EED16F02BE4BFA400FF0210 /* IndicatorProtocol.swift */,
+			);
+			path = Indicators;
 			sourceTree = "<group>";
 		};
 		8EFDA96B2B625D5E00C2159C /* Cells */ = {
@@ -1392,6 +1433,7 @@
 				3375BA642B5A5943009EEC04 /* ProfileTVC.swift in Sources */,
 				8E28CC2C2BAC0BE200CD3BF0 /* SearchItemTVC.swift in Sources */,
 				3331447E2B51428100450AC2 /* CategoryCollectionTVC.swift in Sources */,
+				8EED16F32BE4BFA500FF0210 /* NVActivityIndicatorShape.swift in Sources */,
 				8E05934C2B4FD969001F8AFA /* FavoriteListVC.swift in Sources */,
 				8E0593022B4EC44D001F8AFA /* UILabel+addition.swift in Sources */,
 				8E0592FC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift in Sources */,
@@ -1417,6 +1459,7 @@
 				8E0593272B4EC56D001F8AFA /* EventNavigationView.swift in Sources */,
 				8EDF94F32BE10BD000C39D11 /* FilterSliderTVC.swift in Sources */,
 				8E0593082B4EC44D001F8AFA /* Date+Addition.swift in Sources */,
+				8EED16F52BE4BFA500FF0210 /* MaterialLoadingIndicator.swift in Sources */,
 				8E7D0DF72B67C59E00C1132E /* RoomWinLoseTVC.swift in Sources */,
 				8E7D0DFB2B67C6AC00C1132E /* RoomAddTimeTVC.swift in Sources */,
 				8E7D0E072B67C8CF00C1132E /* RoomUploadImageTVC.swift in Sources */,
@@ -1433,11 +1476,13 @@
 				3306981A2B5902AC0083E353 /* ProfileBaseVC.swift in Sources */,
 				8E0593382B4FD67E001F8AFA /* LoginBaseVC.swift in Sources */,
 				8E4C78B42B8F54F9009CD2DA /* DatePickerViewController.swift in Sources */,
+				8EED16F62BE4BFA500FF0210 /* IndicatorProtocol.swift in Sources */,
 				8E0593502B4FD999001F8AFA /* SearchEscapeRoomVC.swift in Sources */,
 				8E0593102B4EC4DB001F8AFA /* Router.swift in Sources */,
 				8E28CC272BAB119D00CD3BF0 /* SearchHeadingTVC.swift in Sources */,
 				8E0593542B4FDD03001F8AFA /* Router+Login.swift in Sources */,
 				8E0593442B4FD829001F8AFA /* EscapeTabbarVC.swift in Sources */,
+				8EED16F42BE4BFA500FF0210 /* LBIndicator.swift in Sources */,
 				8E05930D2B4EC495001F8AFA /* Bindable.swift in Sources */,
 				339B0CEF2B67A15100EC34E4 /* StatisticsViewModel.swift in Sources */,
 				8E0F30B32B566B6400A3367E /* LocationPermissionAskVC.swift in Sources */,
@@ -1466,6 +1511,7 @@
 				8E7D0E032B67C83300C1132E /* RoomAddRateTVC.swift in Sources */,
 				8EFDA9692B625D5800C2159C /* RoomNameRateTVC.swift in Sources */,
 				334AD70C2B4E6E3000C45F64 /* AppDelegate.swift in Sources */,
+				8EED16F72BE4BFA500FF0210 /* LoadingButton.swift in Sources */,
 				8E9771EE2B5FA82A0056E825 /* RoomDetailVC.swift in Sources */,
 				8E0593322B4EC67D001F8AFA /* Constants.swift in Sources */,
 				8E28CC222BA9B44C00CD3BF0 /* SearchFilterVC.swift in Sources */,

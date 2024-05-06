@@ -12,6 +12,7 @@ import CommonData
 import MyEscapeAPI
 protocol SearchEscapeRoomVCViewModelProtocol {
     func getDataForLocation(latitude: String, longitude: String)
+    func setDataForLocation(responseModel: SearchResponseModel?)
     
     var isLoading: Bindable<Bool> { get }
     
@@ -39,6 +40,11 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
         } failed: { err in
             print(err)
         }
+    }
+    func setDataForLocation(responseModel: SearchResponseModel?) {
+        self.searchResponseModel = responseModel
+        self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
+        self.isLoading.update(with: false)
     }
     
     func removeDuplicateElements(rooms: [Value]) -> [Value] {

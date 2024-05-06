@@ -445,3 +445,4 @@ extension URL {
     }
 
 }
+public typealias LBCallback = (() -> Void)?
