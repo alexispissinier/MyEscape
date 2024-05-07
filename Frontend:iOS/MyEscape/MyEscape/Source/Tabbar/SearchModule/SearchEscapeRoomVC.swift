@@ -126,10 +126,12 @@ class SearchEscapeRoomVC: UIViewController {
         }
     }
 
-    @IBAction func textUpdateInSearch(_ sender: UITextField) {
-        
-    }
+   
     @IBAction func btnFilterPressed(_ sender: UIButton) {
+        if self.viewModel.isLoading.value {
+            return
+        }
+        self.tfSearch.resignFirstResponder()
         Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
             print("")
             self.designSearchHeader()
@@ -154,19 +156,26 @@ class SearchEscapeRoomVC: UIViewController {
     }
     @IBAction func mapListSwitched(_ sender: UISegmentedControl) {
         if self.segmentVW.selectedSegmentIndex == 0 {
-            self.vwBgList.isHidden = true
-            self.vwBgTopBar.backgroundColor = .clear
-            self.vwBgSearch.backgroundColor = .white
-            vwBgSearch.clipsToBounds = false
-            segmentVW.clipsToBounds = false
+            self.selectMap()
         } else {
-            self.vwBgList.isHidden = false
-            self.vwBgTopBar.backgroundColor = .white
-            self.vwBgSearch.backgroundColor = .hexStringToUIColor(hexStr: "F2F2F2")
-            vwBgSearch.clipsToBounds = true
-            segmentVW.clipsToBounds = true
-            
+            self.selectList()
         }
+    }
+    func selectList() {
+        self.tfSearch.resignFirstResponder()
+        self.vwBgList.isHidden = false
+        self.vwBgTopBar.backgroundColor = .white
+        self.vwBgSearch.backgroundColor = .hexStringToUIColor(hexStr: "F2F2F2")
+        vwBgSearch.clipsToBounds = true
+        segmentVW.clipsToBounds = true
+    }
+    func selectMap() {
+        self.tfSearch.resignFirstResponder()
+        self.vwBgList.isHidden = true
+        self.vwBgTopBar.backgroundColor = .clear
+        self.vwBgSearch.backgroundColor = .white
+        vwBgSearch.clipsToBounds = false
+        segmentVW.clipsToBounds = false
     }
     func setupMapView() {
         locationManager = CLLocationManager()
@@ -273,8 +282,15 @@ extension SearchEscapeRoomVC{
         var sections = [CardTableViewSection]()
         
         var arrLocList = [RoomListTVC.UiModel]()
+        var arrLocations = viewModel.locationList.value
         
-        for room in viewModel.locationList.value {
+        if let strSearch = self.tfSearch.text?.lowercased(), strSearch.isEmpty == false {
+            arrLocations = arrLocations.filter({ ob in
+                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
+            })
+        }
+        
+        for room in arrLocations {
             
             let myLocation = CLLocation(latitude: LocationService.sharedInstance.lastLocation?.coordinate.latitude ?? 0.0, longitude: LocationService.sharedInstance.lastLocation?.coordinate.longitude ?? 0.0)
 
@@ -480,6 +496,22 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
 //            }
             
         }
+    }
+}
+
+extension SearchEscapeRoomVC: UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        if self.viewModel.isLoading.value {
+            return false
+        }
+        if self.segmentVW.selectedSegmentIndex == 0 {
+            self.selectList()
+            self.segmentVW.selectedSegmentIndex = 1
+        }
+        return true
+    }
+    @IBAction func textUpdateInSearch(_ sender: UITextField) {
+        self.loadCards()
     }
 }
 

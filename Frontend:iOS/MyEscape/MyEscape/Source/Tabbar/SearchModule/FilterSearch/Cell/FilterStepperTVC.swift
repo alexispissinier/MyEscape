@@ -48,8 +48,10 @@ class FilterStepperTVC: UITableViewCell, CardTableViewCell {
             
         } else {
             currentValue += 1
+            self.onStepperValueChanged?(currentValue)
         }
         self.countLabel.text = "\(currentValue)"
+        
     }
     
     @IBAction func decrementBtnTapped(_ sender: UIButton) {
@@ -57,8 +59,10 @@ class FilterStepperTVC: UITableViewCell, CardTableViewCell {
             
         } else {
             currentValue -= 1
+            self.onStepperValueChanged?(currentValue)
         }
         self.countLabel.text = "\(currentValue)"
+        
     }
     
 }

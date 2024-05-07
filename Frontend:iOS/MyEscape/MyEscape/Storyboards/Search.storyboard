@@ -225,7 +225,8 @@
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="18"/>
                                                 <textInputTraits key="textInputTraits"/>
                                                 <connections>
-                                                    <action selector="textUpdateInSearch:" destination="Y6W-OH-hqX" eventType="valueChanged" id="gAh-SS-DWT"/>
+                                                    <action selector="textUpdateInSearch:" destination="Y6W-OH-hqX" eventType="editingChanged" id="aDe-Gu-jMb"/>
+                                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="p6Y-pM-QPD"/>
                                                 </connections>
                                             </textField>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="searchIcon" translatesAutoresizingMaskIntoConstraints="NO" id="bVy-N5-Cal">

@@ -10,7 +10,8 @@ import iLabeledSeekSlider
 
 class FilterSliderTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var slider: iLabeledSeekSlider!
-    private var onSliderValueChanged: ((Float) -> Void)?
+    private var onSliderValueChanged: ((Int) -> Void)?
+    var currentValue = 150
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -41,11 +42,20 @@ class FilterSliderTVC: UITableViewCell, CardTableViewCell {
         slider.isDisabled = false
 
         
-        slider.onValueChanged = { value in
+        slider.onValueChanged = {[weak self] value in
             print("Slider value: \(value)")
+            self?.currentValue = value
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                // your code here
+                if self?.currentValue == self?.slider.currentValue {
+                    self?.onSliderValueChanged?(self?.currentValue ?? 150)
+                }
+            }
         }
         
     }
+    
+    
 
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
@@ -60,6 +70,7 @@ class FilterSliderTVC: UITableViewCell, CardTableViewCell {
         
       //  slider.value = uiModel.sliderValue ?? 0.0
         slider.defaultValue = uiModel.sliderValue
+        currentValue = uiModel.sliderValue
         self.onSliderValueChanged = uiModel.onSliderValueChanged
     }
     
@@ -69,6 +80,6 @@ extension FilterSliderTVC {
         var sliderValue: Int
         var minValue: String
         var maxValue: String
-        var onSliderValueChanged: ((Float) -> Void)?
+        var onSliderValueChanged: ((Int) -> Void)?
     }
 }
