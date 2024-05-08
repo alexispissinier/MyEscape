@@ -124,6 +124,7 @@
                     <connections>
                         <outlet property="imgSelf" destination="frg-dJ-h2o" id="V1B-s9-G1p"/>
                         <outlet property="lblHeader" destination="cvq-ZL-ksJ" id="AQO-X3-UNv"/>
+                        <outlet property="searchTf" destination="92l-e9-RmO" id="haT-sT-eZA"/>
                         <outlet property="tableView" destination="PGW-mB-Clc" id="8cY-me-DCn"/>
                     </connections>
                 </viewController>

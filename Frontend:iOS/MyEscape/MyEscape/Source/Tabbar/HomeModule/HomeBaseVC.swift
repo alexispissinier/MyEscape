@@ -12,15 +12,18 @@ import CoreLocation
 class HomeBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     @IBOutlet private weak var lblHeader: UILabel!
+    @IBOutlet private weak var searchTf: UISearchBar!
     @IBOutlet private weak var imgSelf: UIImageView!
-    private var viewModel: HomeBaseViewModelProtocol!
+    private var viewModel: HomeBaseViewModelProtocol!//Find a room near you
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
         
-       
+        searchTf.text = "Find a room near you"~
+        searchTf.searchTextField.font = UIFont.SourceSansProRegular(ofSize: 16)
+        searchTf.searchTextField.textColor = .hexStringToUIColor(hexStr: "7E8389")
         self.setDependency()
         self.viewModel.triggerIsloadingsForSkeleton()
         self.loadCards()

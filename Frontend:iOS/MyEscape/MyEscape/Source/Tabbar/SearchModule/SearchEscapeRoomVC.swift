@@ -210,7 +210,7 @@ class SearchEscapeRoomVC: UIViewController {
                 }
         
         let iconGenerator = GMUDefaultClusterIconGenerator(buckets: [99999], backgroundColors: [UIColor.appRed])
-        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 4)
+        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 20)
         let renderer = GMUDefaultClusterRenderer(mapView: mpView, clusterIconGenerator: iconGenerator)
         clusterManager = GMUClusterManager(map: mpView, algorithm: algorithm ?? GMUNonHierarchicalDistanceBasedAlgorithm(), renderer: renderer)
         

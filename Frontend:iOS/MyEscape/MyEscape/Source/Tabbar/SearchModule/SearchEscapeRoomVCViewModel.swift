@@ -50,7 +50,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     func removeDuplicateElements(rooms: [Value]) -> [Value] {
         var uniqueRooms = [Value]()
         for room in rooms {
-            if !uniqueRooms.contains(where: {$0.id == room.id }) {
+            if !uniqueRooms.contains(where: {($0.latitude == room.latitude && $0.longitude == room.longitude) }) {
                 uniqueRooms.append(room)
             } else {
                 print("duplicate")
