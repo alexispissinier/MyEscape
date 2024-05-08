@@ -14,6 +14,9 @@ class SearchFilterVC: UIViewController {
     var searchResponseModel: SearchResponseModel? = nil
     var handlerDismiss: ((SearchResponseModel?) -> Void)?
     var localFilterArray = [filterItem]()
+    private var searchWorkItem: DispatchWorkItem?
+    private let queue = DispatchQueue.global(qos: .userInteractive)
+    var currentAPICount = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -43,7 +46,18 @@ class SearchFilterVC: UIViewController {
     }
     
     func updateApplyButton() {
-        self.getDataForLocation(latitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.latitude ?? 0.0), longitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.longitude ?? 0.0))
+        searchWorkItem?.cancel()
+        
+       // self.btnApply.hideLoader()
+      //  self.designApplyButton()
+        self.btnApply.showLoader(userInteraction: false)
+        searchWorkItem = DispatchWorkItem { [weak self] in
+            self?.getDataForLocation(latitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.latitude ?? 0.0), longitude: String(LocationService.sharedInstance.locationManager?.location?.coordinate.longitude ?? 0.0))
+        }
+        if let workItem = searchWorkItem {
+            queue.asyncAfter(deadline: .now()+1, execute: workItem)
+        }
+        
     }
     
     func designApplyButton() {
@@ -56,16 +70,22 @@ class SearchFilterVC: UIViewController {
     }
     
     func getDataForLocation(latitude: String, longitude: String) {
-        self.btnApply.showLoader(userInteraction: false)
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID", filter: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers()) ) { response in
-            DispatchQueue.main.async {
-                self.btnApply.hideLoader()
-                self.searchResponseModel = response
-                self.designApplyButton()
+        
+        let apiCount = currentAPICount + 1
+        currentAPICount = currentAPICount + 1
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID", filter: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers()) ) {[weak self] response in
+            if apiCount != self?.currentAPICount {
+                return
             }
-        } failed: { err in
             DispatchQueue.main.async {
-                self.btnApply.hideLoader()
+                self?.btnApply.hideLoader()
+                self?.searchResponseModel = response
+                self?.loadCards()
+                self?.designApplyButton()
+            }
+        } failed: {[weak self] err in
+            DispatchQueue.main.async {
+                self?.btnApply.hideLoader()
             }
             print(err)
         }
