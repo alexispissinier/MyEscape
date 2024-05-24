@@ -63,6 +63,7 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
         let obj = category[indexPath.item]
         cell.lblName.text = obj.theme ?? ""
         cell.imgCat.image = UIImage(named: obj.theme ?? "")
+        cell.vwBgColor.backgroundColor = .getRandomAppRedColor(index: indexPath.item)
         return cell
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {

@@ -71,7 +71,7 @@ extension RoomCollectionTVC: UICollectionViewDelegate, UICollectionViewDataSourc
         cell.lblSubTitle.text = obj.company?.companyName
         
         if let themeArr = obj.theme{
-            cell.lblType.text = themeArr.joined(separator: "|")
+            cell.lblType.text = themeArr.joined(separator: "/")
         }
         
         

@@ -15,20 +15,21 @@ protocol SearchEscapeRoomVCViewModelProtocol {
     func setDataForLocation(responseModel: SearchResponseModel?)
     
     var isLoading: Bindable<Bool> { get }
-    
+    var selectedCompanyId: String? { get }
     var searchResponseModel: SearchResponseModel?{ get }
     var locationList: Bindable<[Value]> { get }
-    var companyList: Bindable<[CompaniesQuery.Data.Companies.Item]> { get }
+    var companyListNameSelected: Bindable<[CompanyCustom]> { get }
     func getListForCompany(idCompany: String) -> [Value]
+    func getListOfCompanyAt(latitude: String, longitude: String)
 }
 
 class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     let isLoading: Bindable<Bool> = Bindable(false)
-    
+    var selectedCompanyId: String? = nil
     var searchResponseModel: SearchResponseModel? = nil
     
     var locationList: Bindable<[Value]> = Bindable([])
-    var companyList: Bindable<[CompaniesQuery.Data.Companies.Item]> = Bindable([])
+    var companyListNameSelected: Bindable<[CompanyCustom]> = Bindable([])
     
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoading.update(with: true)
@@ -59,7 +60,25 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
         return uniqueRooms
     }
     
+    func getListOfCompanyAt(latitude: String, longitude: String) {
+        var uniqueCompanyName = [CompanyCustom]()
+        for room in self.searchResponseModel?.value ?? [] {
+            if room.latitude == latitude && room.longitude == longitude {
+                if !uniqueCompanyName.contains(where: {$0.id == room.companyID }) {
+                    uniqueCompanyName.append(CompanyCustom(idStr: room.companyID, companyNameStr: room.companyName))
+                } else {
+                    print("duplicate")
+                }
+            } else {
+                
+            }
+            
+        }
+        
+        self.companyListNameSelected.update(with: uniqueCompanyName)
+    }
     func getListForCompany(idCompany: String) -> [Value] {
+        self.selectedCompanyId = idCompany
         var rooms = [Value]()
         for room in self.searchResponseModel?.value ?? [] {
             if room.companyID == idCompany {

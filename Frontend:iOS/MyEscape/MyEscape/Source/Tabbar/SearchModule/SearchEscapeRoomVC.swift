@@ -15,6 +15,7 @@ import ProgressHUD
 class SearchEscapeRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     @IBOutlet private weak var companyRoomTableView: CardTableView!
+    @IBOutlet private weak var companyNameCollView: UICollectionView!
     @IBOutlet weak var vwBgTopBar: UIView!
     @IBOutlet weak var roomListTableBG: UIView!
     @IBOutlet weak var consRoomListTableHeight: NSLayoutConstraint!
@@ -26,6 +27,7 @@ class SearchEscapeRoomVC: UIViewController {
     private var viewModel: SearchEscapeRoomVCViewModelProtocol!
     var allMarkers = [GMSMarker]()
     var isLoadedView = false
+    var allowAutoChangeInZoom = true
     
     @IBOutlet weak var consFiltersHeight: NSLayoutConstraint!
     @IBOutlet weak var btnClearAll: UIButton!
@@ -36,7 +38,6 @@ class SearchEscapeRoomVC: UIViewController {
     var approximateLocationZoomLevel: Float = 10.0
     private var clusterManager: GMUClusterManager!
     var isShowingRooms: Bool = false
-    @IBOutlet weak var lblCompanyName: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -117,6 +118,10 @@ class SearchEscapeRoomVC: UIViewController {
             }
         }
         
+        viewModel.companyListNameSelected.bind { [weak self] arr in
+            self?.companyNameCollView.reloadData()
+        }
+        
         viewModel.locationList.bind { [weak self] arr in
             self?.mpView.clear()
             self?.clusterManager.clearItems()
@@ -131,6 +136,7 @@ class SearchEscapeRoomVC: UIViewController {
         if self.viewModel.isLoading.value {
             return
         }
+        self.allowAutoChangeInZoom = false
         self.tfSearch.resignFirstResponder()
         Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
             print("")
@@ -231,22 +237,22 @@ class SearchEscapeRoomVC: UIViewController {
         for obj in viewModel.locationList.value {
             placeMarker(location: CLLocationCoordinate2D(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0), loc: obj)
          }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+        if self.allowAutoChangeInZoom {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 //call any function
-            let camera = GMSCameraPosition.camera(withLatitude: self?.locationManager.location?.coordinate.latitude ?? 0.0, longitude: self?.locationManager.location?.coordinate.longitude ?? 0.0,
-                                                  zoom: zoomLevel)
-             // self?.mpView.animate(to: camera)//.animate(toZoom: 12.0)//camera = camera
-            
-          //  self?.mpView.camera = camera
-
-
-                    CATransaction.begin()
-                    CATransaction.setValue(2.0, forKey: kCATransactionAnimationDuration)
-            self?.mpView.animate(to: camera)
-                    CATransaction.commit()
-         }
-        
+                let camera = GMSCameraPosition.camera(withLatitude: self?.locationManager.location?.coordinate.latitude ?? 0.0, longitude: self?.locationManager.location?.coordinate.longitude ?? 0.0,
+                                                      zoom: zoomLevel)
+                // self?.mpView.animate(to: camera)//.animate(toZoom: 12.0)//camera = camera
+                
+                //  self?.mpView.camera = camera
+                
+                
+                CATransaction.begin()
+                CATransaction.setValue(2.0, forKey: kCATransactionAnimationDuration)
+                self?.mpView.animate(to: camera)
+                CATransaction.commit()
+            }
+        }
     }
     func placeMarker(location: CLLocationCoordinate2D, loc: Value) {
         let marker = GMSMarker(position: CLLocationCoordinate2DMake(location.latitude, location.longitude))
@@ -416,6 +422,21 @@ extension SearchEscapeRoomVC: CLLocationManagerDelegate {
 }
 extension SearchEscapeRoomVC: GMSMapViewDelegate {
     
+    func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
+        self.consRoomListTableHeight.constant = 0
+        UIView.animate(withDuration: 0.5) {
+            self.roomListTableBG.isHidden = true
+            self.view.layoutIfNeeded()
+        }
+        for obj in allMarkers {
+            let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
+            let markerView = UIImageView(image: icon)
+            obj.iconView = markerView
+            obj.zIndex = 1
+        }
+        
+    }
+    
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
       mapView.animate(toLocation: marker.position)
       if let _ = marker.userData as? GMUCluster {
@@ -426,14 +447,14 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
       NSLog("Did tap marker")
         isShowingRooms = true
         if let loc : Value = marker.userData as? Value {
+            self.viewModel.getListOfCompanyAt(latitude: loc.latitude ?? "", longitude: loc.longitude ?? "")
             self.showRooms(for: loc.companyID ?? "")
-            self.lblCompanyName.text = loc.companyName
         }
         
         let mapInsets = UIEdgeInsets(top: 20.0, left: 0.0, bottom: 250, right: 0.0)
         self.mpView.padding = mapInsets
         
-        let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 15.0)
+        let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 13.0)
         self.mpView.animate(to: camera)
         
         if let loc : Value = marker.userData as? Value, let locPrev : Value = mapView.selectedMarker?.userData as? Value {
@@ -499,6 +520,32 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
     }
 }
 
+extension SearchEscapeRoomVC: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout{
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return self.viewModel.companyListNameSelected.value.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueCell(withType: CompanyNameCVC.self, for: indexPath)
+        let obj = self.viewModel.companyListNameSelected.value[indexPath.item]
+        cell.lblName.text = obj.companyName
+        if obj.id == self.viewModel.selectedCompanyId {
+            cell.lblName.font = UIFont.SourceSansProMedium(ofSize: 20)
+            cell.lblName.textColor = .black
+        } else {
+            cell.lblName.font = UIFont.SourceSansProRegular(ofSize: 16)
+            cell.lblName.textColor = .lightGray
+        }
+        return cell
+    }
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let obj = self.viewModel.companyListNameSelected.value[indexPath.item]
+        showRooms(for: obj.id ?? "")
+        self.companyNameCollView.reloadData()
+    }
+    
+}
+
 extension SearchEscapeRoomVC: UITextFieldDelegate {
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         if self.viewModel.isLoading.value {
@@ -525,3 +572,12 @@ class POIItem: NSObject, GMUClusterItem {
   }
 }
 
+class CompanyNameCVC: UICollectionViewCell {
+    @IBOutlet weak var lblName: UILabel!
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        // Initialization code
+    }
+
+}
