@@ -53,7 +53,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     func getProfileData(){
         if let credentials = LocalStorage.cred{
             guard let jwt = try? decode(jwt: credentials.idToken),
-                  let name = jwt["given_name"].string,
+                  let name = jwt["given_name"].string ?? jwt["nickname"].string,
                   let email = jwt["email"].string,
                   let userId = jwt["sub"].string,
                   let picture = jwt["picture"].string else { return }
