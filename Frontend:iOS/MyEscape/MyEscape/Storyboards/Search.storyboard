@@ -11,6 +11,9 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="SourceSansPro-Black.otf">
+            <string>SourceSansPro-Black</string>
+        </array>
         <array key="SourceSansPro-Bold.otf">
             <string>SourceSansPro-Bold</string>
         </array>
@@ -122,23 +125,27 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T1O-YM-N7f">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="182"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="211"/>
                                 <subviews>
-                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="xzE-GQ-DCH">
-                                        <rect key="frame" x="151" y="67" width="91" height="32"/>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="xzE-GQ-DCH" customClass="CustomSegmentedControl" customModule="MyEscape" customModuleProvider="target">
+                                        <rect key="frame" x="121.66666666666669" y="67" width="150" height="31"/>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="30" id="Hwi-ad-8L1"/>
+                                            <constraint firstAttribute="width" constant="150" id="TPJ-Th-7ey"/>
+                                        </constraints>
                                         <segments>
                                             <segment title="Map"/>
                                             <segment title="List"/>
                                         </segments>
                                         <color key="tintColor" red="0.91764705879999997" green="0.32156862749999998" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                                        <color key="selectedSegmentTintColor" red="0.91764705882352937" green="0.32156862745098036" blue="0.32156862745098036" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="selectedSegmentTintColor" red="0.4823529411764706" green="0.050980392156862744" blue="0.015686274509803921" alpha="1" colorSpace="calibratedRGB"/>
                                         <connections>
                                             <action selector="mapListSwitched:" destination="Y6W-OH-hqX" eventType="valueChanged" id="5ua-gz-jv6"/>
                                         </connections>
                                     </segmentedControl>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1ZN-se-KvW">
-                                        <rect key="frame" x="24" y="118" width="319" height="48"/>
+                                        <rect key="frame" x="24" y="147" width="319" height="48"/>
                                         <subviews>
                                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Par lieu, par thématique" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="85K-GW-SaM">
                                                 <rect key="frame" x="40" y="0.0" width="279" height="48"/>
@@ -148,7 +155,7 @@
                                                 </constraints>
                                                 <color key="textColor" red="0.1176470588" green="0.1176470588" blue="0.1176470588" alpha="1" colorSpace="calibratedRGB"/>
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
-                                                <textInputTraits key="textInputTraits"/>
+                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
                                                 <connections>
                                                     <action selector="textUpdateInSearch:" destination="Y6W-OH-hqX" eventType="editingChanged" id="aDe-Gu-jMb"/>
                                                     <outlet property="delegate" destination="Y6W-OH-hqX" id="p6Y-pM-QPD"/>
@@ -179,7 +186,7 @@
                                         </userDefinedRuntimeAttributes>
                                     </view>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3BX-hk-m1a">
-                                        <rect key="frame" x="353" y="126" width="35" height="32"/>
+                                        <rect key="frame" x="353" y="155" width="35" height="32"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                         <state key="normal" image="filterInactive"/>
                                         <state key="selected" image="filterActive"/>
@@ -187,25 +194,34 @@
                                             <action selector="btnFilterPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="oQm-xc-Hl9"/>
                                         </connections>
                                     </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recherche" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lIq-QO-QBh">
+                                        <rect key="frame" x="24" y="106.66666666666667" width="319" height="30.333333333333329"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Black" family="Source Sans Pro" pointSize="24"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="3BX-hk-m1a" secondAttribute="trailing" constant="5" id="0Q8-4e-E3O"/>
+                                    <constraint firstItem="lIq-QO-QBh" firstAttribute="trailing" secondItem="1ZN-se-KvW" secondAttribute="trailing" id="2bc-5a-CJJ"/>
                                     <constraint firstAttribute="trailing" secondItem="1ZN-se-KvW" secondAttribute="trailing" constant="50" id="7Iw-Iq-owh"/>
                                     <constraint firstItem="3BX-hk-m1a" firstAttribute="leading" secondItem="1ZN-se-KvW" secondAttribute="trailing" constant="10" id="7Vf-p3-pmk"/>
-                                    <constraint firstItem="1ZN-se-KvW" firstAttribute="top" secondItem="xzE-GQ-DCH" secondAttribute="bottom" constant="20" id="A08-mi-299"/>
+                                    <constraint firstItem="1ZN-se-KvW" firstAttribute="top" secondItem="xzE-GQ-DCH" secondAttribute="bottom" constant="50" id="A08-mi-299"/>
                                     <constraint firstItem="3BX-hk-m1a" firstAttribute="centerY" secondItem="1ZN-se-KvW" secondAttribute="centerY" id="CmZ-Jz-4uX"/>
+                                    <constraint firstItem="1ZN-se-KvW" firstAttribute="top" secondItem="lIq-QO-QBh" secondAttribute="bottom" constant="10" id="Jgf-1B-ct3"/>
                                     <constraint firstAttribute="bottom" secondItem="1ZN-se-KvW" secondAttribute="bottom" constant="16" id="UbS-Tz-NJ3"/>
                                     <constraint firstItem="xzE-GQ-DCH" firstAttribute="centerX" secondItem="T1O-YM-N7f" secondAttribute="centerX" id="g7G-XM-UPm"/>
+                                    <constraint firstItem="lIq-QO-QBh" firstAttribute="leading" secondItem="1ZN-se-KvW" secondAttribute="leading" id="mOY-qa-s2t"/>
                                     <constraint firstItem="1ZN-se-KvW" firstAttribute="leading" secondItem="T1O-YM-N7f" secondAttribute="leading" constant="24" id="sYr-JE-U87"/>
                                     <constraint firstItem="xzE-GQ-DCH" firstAttribute="top" secondItem="T1O-YM-N7f" secondAttribute="top" constant="67" id="vX4-h6-nYN"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nW2-bD-RVv">
-                                <rect key="frame" x="0.0" y="182" width="393" height="670"/>
+                                <rect key="frame" x="0.0" y="211" width="393" height="641"/>
                                 <subviews>
-                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="42c-kz-M78" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="670"/>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="42c-kz-M78" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="641"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <view key="tableHeaderView" contentMode="scaleToFill" id="cBU-Vg-ZGN">
                                             <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
@@ -396,6 +412,8 @@
                         <outlet property="companyNameCollView" destination="bAO-qH-WJU" id="ujy-LT-hbx"/>
                         <outlet property="companyRoomTableView" destination="rJN-qf-qff" id="9BK-F7-TaC"/>
                         <outlet property="consRoomListTableHeight" destination="KeO-yY-ACc" id="Kgs-Q0-air"/>
+                        <outlet property="lblSearchListTitle" destination="fHQ-3g-oHh" id="wzu-V6-ltl"/>
+                        <outlet property="lblSearchTopTitle" destination="lIq-QO-QBh" id="qiF-Ps-7Lt"/>
                         <outlet property="mpView" destination="j2P-W7-6Ti" id="3yu-zE-Hj1"/>
                         <outlet property="roomListTableBG" destination="qW8-Ha-fcr" id="4PW-ff-sy2"/>
                         <outlet property="segmentVW" destination="xzE-GQ-DCH" id="XEG-gS-ivW"/>

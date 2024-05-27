@@ -22,7 +22,7 @@ class SearchFilterVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        tableView.contentInset.bottom = 100
+        tableView.contentInset.bottom = 30
         FilterManager.sharedInstance.initializeFilter()
         self.loadCards()
         self.btnApply.indicator = MaterialLoadingIndicator(color: UIColor.white)

@@ -9,8 +9,8 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="SourceSansPro-Regular.otf">
-            <string>SourceSansPro-Regular</string>
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
         </array>
     </customFonts>
     <objects>
@@ -28,7 +28,7 @@
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Time" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y33-Wx-uuu">
                                 <rect key="frame" x="10" y="0.0" width="125" height="32"/>
-                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="16"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="14"/>
                                 <color key="textColor" name="AppRedColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -36,7 +36,6 @@
                         <color key="backgroundColor" name="colorD7D7D7CC-80"/>
                         <constraints>
                             <constraint firstItem="Y33-Wx-uuu" firstAttribute="top" secondItem="ZpD-Wu-dWL" secondAttribute="top" id="03o-mc-oon"/>
-                            <constraint firstAttribute="height" constant="32" id="6qQ-jj-iQR"/>
                             <constraint firstAttribute="bottom" secondItem="Y33-Wx-uuu" secondAttribute="bottom" id="GsI-Iv-YXi"/>
                             <constraint firstAttribute="trailing" secondItem="Y33-Wx-uuu" secondAttribute="trailing" constant="10" id="WWh-3X-cSK"/>
                             <constraint firstItem="Y33-Wx-uuu" firstAttribute="leading" secondItem="ZpD-Wu-dWL" secondAttribute="leading" constant="10" id="gXX-n2-w5g"/>

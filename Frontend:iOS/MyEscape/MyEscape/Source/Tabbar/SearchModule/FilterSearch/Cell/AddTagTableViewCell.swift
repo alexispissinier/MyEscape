@@ -36,7 +36,7 @@ class AddTagTableViewCell: UITableViewCell, CardTableViewCell {
         let group = NSCollectionLayoutGroup.horizontal(
             layoutSize: .init(
                 widthDimension: .fractionalWidth(1.0),  // 100% width as inset by its Section
-                heightDimension: .estimated(50)         // variable height; allows for multiple rows of items
+                heightDimension: .estimated(42)         // variable height; allows for multiple rows of items
             ),
             subitems: [item]
         )
@@ -63,13 +63,13 @@ class AddTagTableViewCell: UITableViewCell, CardTableViewCell {
     
     func getCollectioCellHeightForTag(arrString: [String]) -> CGFloat {
         let contentWidth = screenWidth - 40
-        let cellSpace: CGFloat = 10
+        let cellSpace: CGFloat = 0
         
         var width: CGFloat = 0
         var rowCount = 1
         
         for value in arrString {
-            let cellWidth = value.WidthWithNoConstrainedHeight(font: UIFont.SourceSansProMedium(ofSize: 14.0)) + 30
+            let cellWidth = value.WidthWithNoConstrainedHeight(font: UIFont.SourceSansProMedium(ofSize: 14.0)) + 29
             
             if width + cellWidth <= contentWidth {
                 width += (cellWidth + cellSpace)
@@ -79,7 +79,7 @@ class AddTagTableViewCell: UITableViewCell, CardTableViewCell {
             }
         }
         let lineSpace = 1 * CGFloat(rowCount - 1)
-        let height = (42 * CGFloat(rowCount) + lineSpace)
+        let height = (42 * CGFloat(rowCount) + 0)
         return height
     }
 }
@@ -93,8 +93,12 @@ extension AddTagTableViewCell: UICollectionViewDelegate, UICollectionViewDataSou
         let tag = tags[indexPath.item]
         
         let cell = collectionView.dequeueCell(withType: TagCollectionViewCell.self, for: indexPath)
-        cell.tagLabel.text = tag.title
-        cell.tagLabel.textColor = tag.isSelected ? UIColor.white : UIColor.gray
+//        cell.tagLabel.text = tag.title
+//        cell.tagLabel.textColor = tag.isSelected ? UIColor.white : UIColor.gray
+//        let fontAttributes = [NSAttributedString.Key.font: UIFont.SourceSansProMedium(ofSize: 14.0), NSAttributedString.Key.foregroundColor: tag.isSelected ? UIColor.white : UIColor.gray]
+        
+        cell.tagLabel.attributedText = NSAttributedString(string: tag.title, attributes: [NSAttributedString.Key.font: UIFont.SourceSansProMedium(ofSize: 14.0), NSAttributedString.Key.foregroundColor: tag.isSelected ? UIColor.white : UIColor.gray])
+        
         cell.bgView.backgroundColor = tag.isSelected ? UIColor.appRed : UIColor.white
         return cell
     }

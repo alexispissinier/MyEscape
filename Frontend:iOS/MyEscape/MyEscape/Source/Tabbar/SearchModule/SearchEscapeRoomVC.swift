@@ -29,6 +29,8 @@ class SearchEscapeRoomVC: UIViewController {
     var isLoadedView = false
     var allowAutoChangeInZoom = true
     
+    @IBOutlet weak var lblSearchListTitle: UILabel!
+    @IBOutlet weak var lblSearchTopTitle: UILabel!
     @IBOutlet weak var consFiltersHeight: NSLayoutConstraint!
     @IBOutlet weak var btnClearAll: UIButton!
     @IBOutlet weak var btnFilter: UIButton!
@@ -52,7 +54,7 @@ class SearchEscapeRoomVC: UIViewController {
         self.vwBgTopBar.backgroundColor = .clear
         
         let titleTextSelectedAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white, NSAttributedString.Key.font: UIFont.SourceSansProRegular(ofSize: 16)]
-        let titleTextUnSelectedAttributes = [NSAttributedString.Key.foregroundColor: UIColor.hexStringToUIColor(hexStr: "EF9292"), NSAttributedString.Key.font: UIFont.SourceSansProRegular(ofSize: 16)]
+        let titleTextUnSelectedAttributes = [NSAttributedString.Key.foregroundColor: UIColor.hexStringToUIColor(hexStr: "7B0D04"), NSAttributedString.Key.font: UIFont.SourceSansProRegular(ofSize: 16)]
         segmentVW.setTitleTextAttributes(titleTextUnSelectedAttributes as [NSAttributedString.Key : Any], for: .normal)
         segmentVW.setTitleTextAttributes(titleTextSelectedAttributes as [NSAttributedString.Key : Any], for: .selected)
         
@@ -67,6 +69,8 @@ class SearchEscapeRoomVC: UIViewController {
         segmentVW.layer.shadowOpacity = 0.3
         segmentVW.layer.shadowRadius = 4
         segmentVW.clipsToBounds = false
+        segmentVW.setTitle("mapSegment"~, forSegmentAt: 0)
+        segmentVW.setTitle("listSegment"~, forSegmentAt: 1)
         
         self.setDependency()
         
@@ -85,13 +89,22 @@ class SearchEscapeRoomVC: UIViewController {
         roomListTableBG.layer.shadowOpacity = 0.3
         roomListTableBG.layer.shadowRadius = 4
         roomListTableBG.clipsToBounds = false
+        
+        self.lblSearchListTitle.text = "Search results"~
+        self.lblSearchTopTitle.text = "Research"~
     }
     
     override func viewWillAppear(_ animated: Bool) {
         self.designSearchHeader()
     }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        self.tfSearch.text = ""
+    }
    
     @objc private func didSwipe(_ sender: UISwipeGestureRecognizer) {
+        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+        self.mpView.padding = mapInsets
         self.consRoomListTableHeight.constant = 0
         UIView.animate(withDuration: 0.5) {
             self.roomListTableBG.isHidden = true
@@ -136,11 +149,16 @@ class SearchEscapeRoomVC: UIViewController {
         if self.viewModel.isLoading.value {
             return
         }
+        if FilterManager.sharedInstance.arrTheme.count == 0 {
+            return
+        }
         self.allowAutoChangeInZoom = false
         self.tfSearch.resignFirstResponder()
         Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
             print("")
             self.designSearchHeader()
+            let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+            self.mpView.padding = mapInsets
             self.consRoomListTableHeight.constant = 0
             self.roomListTableBG.isHidden = true
             self.view.layoutIfNeeded()
@@ -153,6 +171,9 @@ class SearchEscapeRoomVC: UIViewController {
         self.designSearchHeader()
     }
     @IBAction func btnHideCompanyTablePressed(_ sender: UIButton) {
+        
+        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+        self.mpView.padding = mapInsets
         
         self.consRoomListTableHeight.constant = 0
         UIView.animate(withDuration: 0.5) {
@@ -173,7 +194,7 @@ class SearchEscapeRoomVC: UIViewController {
         self.vwBgTopBar.backgroundColor = .white
         self.vwBgSearch.backgroundColor = .hexStringToUIColor(hexStr: "F2F2F2")
         vwBgSearch.clipsToBounds = true
-        segmentVW.clipsToBounds = true
+        segmentVW.clipsToBounds = false
     }
     func selectMap() {
         self.tfSearch.resignFirstResponder()
@@ -232,12 +253,23 @@ class SearchEscapeRoomVC: UIViewController {
     func showMarkerOnMap() {      
         let zoomLevel = Float(12.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
       
-        
+        self.mpView.clear()
+        self.clusterManager.clearItems()
         allMarkers.removeAll()
-        for obj in viewModel.locationList.value {
+        
+        var arrLocations = viewModel.locationList.value
+        
+        if let strSearch = self.tfSearch.text?.lowercased(), strSearch.isEmpty == false {
+            arrLocations = arrLocations.filter({ ob in
+                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
+            })
+        }
+        
+        for obj in arrLocations {//viewModel.locationList.value {
             placeMarker(location: CLLocationCoordinate2D(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0), loc: obj)
          }
         if self.allowAutoChangeInZoom {
+            self.allowAutoChangeInZoom = false
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 //call any function
                 let camera = GMSCameraPosition.camera(withLatitude: self?.locationManager.location?.coordinate.latitude ?? 0.0, longitude: self?.locationManager.location?.coordinate.longitude ?? 0.0,
@@ -423,6 +455,8 @@ extension SearchEscapeRoomVC: CLLocationManagerDelegate {
 extension SearchEscapeRoomVC: GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
+        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+        self.mpView.padding = mapInsets
         self.consRoomListTableHeight.constant = 0
         UIView.animate(withDuration: 0.5) {
             self.roomListTableBG.isHidden = true
@@ -547,17 +581,22 @@ extension SearchEscapeRoomVC: UICollectionViewDelegate, UICollectionViewDataSour
 }
 
 extension SearchEscapeRoomVC: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        self.tfSearch.resignFirstResponder()
+        return true
+    }
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         if self.viewModel.isLoading.value {
             return false
         }
-        if self.segmentVW.selectedSegmentIndex == 0 {
-            self.selectList()
-            self.segmentVW.selectedSegmentIndex = 1
-        }
+//        if self.segmentVW.selectedSegmentIndex == 0 {
+//            self.selectList()
+//            self.segmentVW.selectedSegmentIndex = 1
+//        }
         return true
     }
     @IBAction func textUpdateInSearch(_ sender: UITextField) {
+        self.showMarkerOnMap()
         self.loadCards()
     }
 }
