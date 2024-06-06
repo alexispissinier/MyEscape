@@ -103,13 +103,14 @@ class SearchEscapeRoomVC: UIViewController {
     }
    
     @objc private func didSwipe(_ sender: UISwipeGestureRecognizer) {
-        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
-        self.mpView.padding = mapInsets
-        self.consRoomListTableHeight.constant = 0
-        UIView.animate(withDuration: 0.5) {
-            self.roomListTableBG.isHidden = true
-            self.view.layoutIfNeeded()
-        }
+//        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+//        self.mpView.padding = mapInsets
+//        self.consRoomListTableHeight.constant = 0
+//        UIView.animate(withDuration: 0.5) {
+//            self.roomListTableBG.isHidden = true
+//            self.view.layoutIfNeeded()
+//        }
+        self.unselectMarker()
     }
     
     func setDependency() {
@@ -157,11 +158,12 @@ class SearchEscapeRoomVC: UIViewController {
         Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
             print("")
             self.designSearchHeader()
-            let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
-            self.mpView.padding = mapInsets
-            self.consRoomListTableHeight.constant = 0
-            self.roomListTableBG.isHidden = true
-            self.view.layoutIfNeeded()
+//            let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+//            self.mpView.padding = mapInsets
+//            self.consRoomListTableHeight.constant = 0
+//            self.roomListTableBG.isHidden = true
+//            self.view.layoutIfNeeded()
+            self.hideCompanyTable()
             self.viewModel.setDataForLocation(responseModel: response)
         }
         
@@ -172,9 +174,21 @@ class SearchEscapeRoomVC: UIViewController {
     }
     @IBAction func btnHideCompanyTablePressed(_ sender: UIButton) {
         
+        self.hideCompanyTable()
+    }
+    func unselectMarker() {
+        self.hideCompanyTable()
+        self.mpView.selectedMarker = nil
+        for obj in allMarkers {
+            let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
+            let markerView = UIImageView(image: icon)
+            obj.iconView = markerView
+            obj.zIndex = 1
+        }
+    }
+    func hideCompanyTable() {
         let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
         self.mpView.padding = mapInsets
-        
         self.consRoomListTableHeight.constant = 0
         UIView.animate(withDuration: 0.5) {
             self.roomListTableBG.isHidden = true
@@ -195,6 +209,7 @@ class SearchEscapeRoomVC: UIViewController {
         self.vwBgSearch.backgroundColor = .hexStringToUIColor(hexStr: "F2F2F2")
         vwBgSearch.clipsToBounds = true
         segmentVW.clipsToBounds = false
+        self.unselectMarker()
     }
     func selectMap() {
         self.tfSearch.resignFirstResponder()
@@ -223,6 +238,8 @@ class SearchEscapeRoomVC: UIViewController {
         let camera = GMSCameraPosition.camera(withLatitude: 48.865716, longitude: 2.349014, zoom: 1.0)
         mpView.camera = camera
         mpView.isMyLocationEnabled = true
+        mpView.settings.myLocationButton = true
+
         
         do {
                     // Set the map style by passing the URL of the local file.
@@ -455,20 +472,14 @@ extension SearchEscapeRoomVC: CLLocationManagerDelegate {
 extension SearchEscapeRoomVC: GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
-        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
-        self.mpView.padding = mapInsets
-        self.consRoomListTableHeight.constant = 0
-        UIView.animate(withDuration: 0.5) {
-            self.roomListTableBG.isHidden = true
-            self.view.layoutIfNeeded()
-        }
-        for obj in allMarkers {
-            let icon = UIImage(named: "pinMap")?.withRenderingMode(.alwaysOriginal)
-            let markerView = UIImageView(image: icon)
-            obj.iconView = markerView
-            obj.zIndex = 1
-        }
-        
+//        let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+//        self.mpView.padding = mapInsets
+//        self.consRoomListTableHeight.constant = 0
+//        UIView.animate(withDuration: 0.5) {
+//            self.roomListTableBG.isHidden = true
+//            self.view.layoutIfNeeded()
+//        }
+        self.unselectMarker()
     }
     
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
