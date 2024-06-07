@@ -62,7 +62,7 @@ extension CategoryCollectionTVC: UICollectionViewDelegate, UICollectionViewDataS
         let cell = collectionView.dequeueCell(withType: CategoryDetailCVC.self, for: indexPath)
         let obj = category[indexPath.item]
         cell.lblName.text = obj.theme ?? ""
-        cell.imgCat.image = UIImage(named: obj.theme ?? "")
+        cell.imgCat.image = UIImage(named: obj.id ?? "")
         cell.vwBgColor.backgroundColor = .getRandomAppRedColor(index: indexPath.item)
         return cell
     }

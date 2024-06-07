@@ -92,7 +92,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
                     })
                     self?.themeList?.removeAll()
                     for obj in themes.items {
-                        if let img = UIImage(named: obj.theme ?? "") {
+                        if let img = UIImage(named: obj.id ?? "") {
                             self?.themeList?.append(ThemeCustom(obj: obj))
                         }
                     }
