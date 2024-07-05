@@ -8,17 +8,19 @@
 import UIKit
 
 class RoomWinLoseTVC: UITableViewCell, CardTableViewCell {
-    @IBOutlet weak var segmentWinLoose: UISegmentedControl!
+    @IBOutlet weak var winBtn: UIButton!
+    @IBOutlet weak var looseBtn: UIButton!
+    var currentState : WinLooseEnum = .win
     private var onWinLooseSelected: ((WinLooseEnum) -> Void)?
 
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        segmentWinLoose.layer.shadowOffset = CGSize(width: 2, height: 2)
-        segmentWinLoose.layer.shadowColor = UIColor.black.cgColor
-        segmentWinLoose.layer.shadowOpacity = 0.3
-        segmentWinLoose.layer.shadowRadius = 4
-        segmentWinLoose.clipsToBounds = false
+        self.winBtn.borderWidth = 1
+        self.winBtn.borderColor = .appRed
+        
+        self.looseBtn.borderWidth = 1
+        self.looseBtn.borderColor = .appRed
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
@@ -31,14 +33,33 @@ class RoomWinLoseTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? RoomWinLoseTVC.UiModel else { return }
         
         self.onWinLooseSelected = uiModel.onWinLooseSelected
+        self.currentState = uiModel.currentState
+        self.designButtons()
     }
     
-    @IBAction func winLooseSwitched(_ sender: UISegmentedControl) {
-        if segmentWinLoose.selectedSegmentIndex == 0 {
-            self.onWinLooseSelected?(.win)
+    func designButtons() {
+        if self.currentState == .win {
+            self.winBtn.backgroundColor = .appRed
+            self.looseBtn.backgroundColor = .white
+            self.winBtn.setTitleColor(.white, for: .normal)
+            self.looseBtn.setTitleColor(.appRed, for: .normal)
         } else {
-            self.onWinLooseSelected?(.lose)
+            self.winBtn.backgroundColor = .white
+            self.looseBtn.backgroundColor = .appRed
+            self.winBtn.setTitleColor(.appRed, for: .normal)
+            self.looseBtn.setTitleColor(.white, for: .normal)
         }
+    }
+    
+    @IBAction func winSelected(_ sender: UIButton) {
+        self.onWinLooseSelected?(.win)
+        self.currentState = .win
+        self.designButtons()
+    }
+    @IBAction func looseSelected(_ sender: UIButton) {
+        self.onWinLooseSelected?(.lose)
+        self.currentState = .lose
+        self.designButtons()
     }
 }
 extension RoomWinLoseTVC {

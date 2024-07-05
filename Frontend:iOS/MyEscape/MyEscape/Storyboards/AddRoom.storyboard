@@ -8,6 +8,11 @@
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
     <scenes>
         <!--Add RoomVC-->
         <scene sceneID="s0d-6b-0kx">
@@ -20,32 +25,61 @@
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YdH-AO-OhX">
                                 <rect key="frame" x="0.0" y="79" width="393" height="739"/>
                                 <subviews>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7YK-qi-Adk" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="17" width="393" height="722"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <view key="tableHeaderView" contentMode="scaleToFill" id="g3c-gK-G2q">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="35"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add a part" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RZU-3L-Osg">
+                                                    <rect key="frame" x="146" y="-4.6666666666666661" width="101.33333333333331" height="29.333333333333329"/>
+                                                    <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="23"/>
+                                                    <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerX" secondItem="g3c-gK-G2q" secondAttribute="centerX" id="20r-di-zue"/>
+                                                <constraint firstAttribute="height" constant="20" id="SHG-0u-XBI"/>
+                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerX" secondItem="g3c-gK-G2q" secondAttribute="centerX" id="Xlb-Mw-SeY"/>
+                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerY" secondItem="g3c-gK-G2q" secondAttribute="centerY" id="zeT-0w-dJx"/>
+                                            </constraints>
+                                        </view>
+                                        <prototypes>
+                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="OnJ-bU-qXV">
+                                                <rect key="frame" x="0.0" y="85" width="393" height="44"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OnJ-bU-qXV" id="I3O-Tc-DNq">
+                                                    <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                </tableViewCellContentView>
+                                            </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fpX-tc-A83">
-                                        <rect key="frame" x="0.0" y="0.0" width="39" height="37"/>
+                                        <rect key="frame" x="15" y="10" width="39" height="37"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="37" id="8FG-JC-bEp"/>
                                             <constraint firstAttribute="width" constant="39" id="rV3-JN-QsK"/>
                                         </constraints>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" image="back"/>
+                                        <state key="normal" image="CloseCircle"/>
                                         <connections>
                                             <action selector="btnBackPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="6rW-GK-mf3"/>
                                         </connections>
                                     </button>
-                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7YK-qi-Adk" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="37" width="393" height="702"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                    </tableView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="bottom" secondItem="7YK-qi-Adk" secondAttribute="bottom" id="0il-Gc-3kh"/>
-                                    <constraint firstItem="7YK-qi-Adk" firstAttribute="top" secondItem="fpX-tc-A83" secondAttribute="bottom" id="L4k-tp-wVn"/>
+                                    <constraint firstItem="7YK-qi-Adk" firstAttribute="top" secondItem="fpX-tc-A83" secondAttribute="bottom" constant="-30" id="L4k-tp-wVn"/>
                                     <constraint firstItem="7YK-qi-Adk" firstAttribute="leading" secondItem="YdH-AO-OhX" secondAttribute="leading" id="QFJ-SU-pPy"/>
                                     <constraint firstAttribute="trailing" secondItem="7YK-qi-Adk" secondAttribute="trailing" id="bJk-xY-EHJ"/>
-                                    <constraint firstItem="fpX-tc-A83" firstAttribute="top" secondItem="YdH-AO-OhX" secondAttribute="top" id="icy-eF-qTa"/>
-                                    <constraint firstItem="fpX-tc-A83" firstAttribute="leading" secondItem="YdH-AO-OhX" secondAttribute="leading" id="yQ5-bc-pYf"/>
+                                    <constraint firstItem="fpX-tc-A83" firstAttribute="top" secondItem="YdH-AO-OhX" secondAttribute="top" constant="10" id="icy-eF-qTa"/>
+                                    <constraint firstItem="fpX-tc-A83" firstAttribute="leading" secondItem="YdH-AO-OhX" secondAttribute="leading" constant="15" id="yQ5-bc-pYf"/>
                                 </constraints>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
@@ -55,7 +89,7 @@
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
-                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.69921389952400659" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="YdH-AO-OhX" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="20" id="Cwh-5H-sEO"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="YdH-AO-OhX" secondAttribute="bottom" id="JCs-CF-dnt"/>
@@ -69,11 +103,11 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="132" y="-55"/>
+            <point key="canvasLocation" x="130.53435114503816" y="-55.633802816901408"/>
         </scene>
     </scenes>
     <resources>
-        <image name="back" width="15.666666984558105" height="15.333333015441895"/>
+        <image name="CloseCircle" width="15" height="16"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

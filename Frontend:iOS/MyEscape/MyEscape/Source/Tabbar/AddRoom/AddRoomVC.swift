@@ -20,6 +20,7 @@ class AddRoomVC: UIViewController {
     var datePicked: Date?
     
     private var imagePicker: ImagePicker?
+    var arrNameStr = [String]()
     
     var ratingValue: Double = 5.0
     var datePicker: UIDatePicker?
@@ -111,17 +112,19 @@ extension AddRoomVC{
         var sections = [CardTableViewSection]()
         
         sections.append(CardTableViewSection(
-            AddRoomNameTVC.self,
-            item: AddRoomNameTVC.UiModel(pickRoomTapped: {
-                
-            })
-        ))
-        sections.append(CardTableViewSection(
             RoomWinLoseTVC.self,
             item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
                 self.winStatus = winStatus
             })
         ))
+        
+        sections.append(CardTableViewSection(
+            AddRoomNameTVC.self,
+            item: AddRoomNameTVC.UiModel(pickRoomTapped: {
+                
+            })
+        ))
+        
         sections.append(CardTableViewSection(
             RoomAddTimeTVC.self,
             item: RoomAddTimeTVC.UiModel(timeInMins: self.timeMins, timeInMinsUpdated: { str in
@@ -153,6 +156,25 @@ extension AddRoomVC{
                 self.imagePicker?.openImagePicker()
             })
         ))
+        
+        sections.append(CardTableViewSection(
+            AddGuestTVC.self,
+            item: AddGuestTVC.UiModel(addNamePressed: { str in
+                self.arrNameStr.append(str ?? "")
+                self.loadCards()
+            })
+        ))
+        
+        for (index, name) in self.arrNameStr.enumerated() {
+            sections.append(CardTableViewSection(
+                GuestDetailTVC.self,
+                item: GuestDetailTVC.UiModel(strName: name, addCrossPressed: {
+                    self.arrNameStr.remove(at: index)
+                    self.loadCards()
+                })
+            ))
+        }
+        
         sections.append(CardTableViewSection(
             RoomAddCancelTVC.self,
             item: RoomAddCancelTVC.UiModel(isValid: true, submitTapped: {

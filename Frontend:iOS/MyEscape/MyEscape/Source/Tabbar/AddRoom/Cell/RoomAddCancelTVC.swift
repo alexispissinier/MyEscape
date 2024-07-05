@@ -8,12 +8,17 @@
 import UIKit
 
 class RoomAddCancelTVC: UITableViewCell, CardTableViewCell {
+    @IBOutlet weak var submitBtn: UIButton!
+    @IBOutlet weak var cancelBtn: UIButton!
+    
     var submitTapped: (() -> Void)?
     var cancelTapped: (() -> Void)?
 
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.cancelBtn.borderWidth = 1
+        self.cancelBtn.borderColor = .appRed
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

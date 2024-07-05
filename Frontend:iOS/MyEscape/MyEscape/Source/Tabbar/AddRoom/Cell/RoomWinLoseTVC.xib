@@ -4,44 +4,122 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Black.otf">
+            <string>SourceSansPro-Black</string>
+        </array>
+        <array key="SourceSansPro-Semibold.otf">
+            <string>SourceSansPro-Semibold</string>
+        </array>
+    </customFonts>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="56" id="KGk-i7-Jjw" customClass="RoomWinLoseTVC" customModule="MyEscape" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="56"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="121" id="KGk-i7-Jjw" customClass="RoomWinLoseTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="535" height="121"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="56"/>
+                <rect key="frame" x="0.0" y="0.0" width="535" height="121"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="kEc-Qj-H67">
-                        <rect key="frame" x="113.66666666666669" y="20" width="93" height="17"/>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        <segments>
-                            <segment title="Won"/>
-                            <segment title="Lost"/>
-                        </segments>
-                        <color key="tintColor" red="0.91764705879999997" green="0.32156862749999998" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                        <color key="selectedSegmentTintColor" red="0.91764705879999997" green="0.32156862749999998" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Escape Game successful?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AT2-e5-4NF">
+                        <rect key="frame" x="46" y="30" width="443" height="27.333333333333329"/>
+                        <fontDescription key="fontDescription" name="SourceSansPro-Black" family="Source Sans Pro" pointSize="16"/>
+                        <color key="textColor" name="AppRedColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Djv-6L-5uR" customClass="LoadingButton" customModule="MyEscape" customModuleProvider="target">
+                        <rect key="frame" x="46" y="80.333333333333329" width="216" height="30"/>
+                        <color key="backgroundColor" name="AppRedColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="30" id="hCX-a8-Ra6"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" title="Yes">
+                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </state>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                <real key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="color" keyPath="bgColor">
+                                <color key="value" name="AppRedColor"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="btnCornerRadius">
+                                <real key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
                         <connections>
-                            <action selector="winLooseSwitched:" destination="KGk-i7-Jjw" eventType="valueChanged" id="gPZ-7t-efy"/>
+                            <action selector="winSelected:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="072-o3-YPj"/>
                         </connections>
-                    </segmentedControl>
+                    </button>
+                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="76N-gM-q8h" customClass="LoadingButton" customModule="MyEscape" customModuleProvider="target">
+                        <rect key="frame" x="273" y="80.333333333333329" width="216" height="30"/>
+                        <color key="backgroundColor" name="AppRedColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="30" id="YAM-Ve-dIj"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
+                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" title="No">
+                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </state>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                <real key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="color" keyPath="bgColor">
+                                <color key="value" name="AppRedColor"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="btnCornerRadius">
+                                <real key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                        <connections>
+                            <action selector="looseSelected:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="nDf-bF-Mgz"/>
+                        </connections>
+                    </button>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="kEc-Qj-H67" secondAttribute="bottom" constant="20" id="5rh-LT-Ck0"/>
-                    <constraint firstItem="kEc-Qj-H67" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="FwF-4K-2kS"/>
-                    <constraint firstItem="kEc-Qj-H67" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="w7f-yz-hJW"/>
+                    <constraint firstItem="AT2-e5-4NF" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="30" id="5ua-ll-Jxl"/>
+                    <constraint firstItem="76N-gM-q8h" firstAttribute="top" secondItem="Djv-6L-5uR" secondAttribute="top" id="QTF-Jd-feB"/>
+                    <constraint firstItem="AT2-e5-4NF" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="Sq0-iU-Ufm"/>
+                    <constraint firstItem="Djv-6L-5uR" firstAttribute="top" secondItem="AT2-e5-4NF" secondAttribute="bottom" constant="23" id="U1H-Bk-P7O"/>
+                    <constraint firstItem="Djv-6L-5uR" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="VFA-ZG-hxN"/>
+                    <constraint firstAttribute="bottom" secondItem="Djv-6L-5uR" secondAttribute="bottom" constant="10.67" id="qe1-SL-Q4d"/>
+                    <constraint firstAttribute="trailing" secondItem="76N-gM-q8h" secondAttribute="trailing" constant="46" id="rdk-m9-QBR"/>
+                    <constraint firstItem="76N-gM-q8h" firstAttribute="leading" secondItem="Djv-6L-5uR" secondAttribute="trailing" constant="11" id="tr3-ac-rOy"/>
+                    <constraint firstAttribute="trailing" secondItem="AT2-e5-4NF" secondAttribute="trailing" constant="46" id="uer-IV-jIC"/>
+                    <constraint firstItem="76N-gM-q8h" firstAttribute="bottom" secondItem="Djv-6L-5uR" secondAttribute="bottom" id="vwp-qi-fKs"/>
+                    <constraint firstItem="Djv-6L-5uR" firstAttribute="width" secondItem="76N-gM-q8h" secondAttribute="width" id="xPq-1H-EEw"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
-                <outlet property="segmentWinLoose" destination="kEc-Qj-H67" id="tvn-gB-yDL"/>
+                <outlet property="looseBtn" destination="76N-gM-q8h" id="Y7j-71-CAy"/>
+                <outlet property="winBtn" destination="Djv-6L-5uR" id="QxL-RS-3yB"/>
             </connections>
-            <point key="canvasLocation" x="129.7709923664122" y="-28.169014084507044"/>
+            <point key="canvasLocation" x="293.89312977099235" y="-5.2816901408450709"/>
         </tableViewCell>
     </objects>
+    <designables>
+        <designable name="76N-gM-q8h">
+            <size key="intrinsicContentSize" width="30" height="33"/>
+        </designable>
+        <designable name="Djv-6L-5uR">
+            <size key="intrinsicContentSize" width="30" height="33"/>
+        </designable>
+    </designables>
+    <resources>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>

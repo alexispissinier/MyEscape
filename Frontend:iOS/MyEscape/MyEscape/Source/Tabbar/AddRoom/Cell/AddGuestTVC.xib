@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Black.otf">
+            <string>SourceSansPro-Black</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="105" id="KGk-i7-Jjw" customClass="AddGuestTVC" customModule="MyEscape" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="444" height="105"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="444" height="105"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Xmq-0k-0hi">
+                        <rect key="frame" x="46" y="20" width="352" height="85"/>
+                        <subviews>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="uzr-dX-Psi">
+                                <rect key="frame" x="0.0" y="37" width="302" height="48"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Teammate Name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="mp3-M6-sBe">
+                                        <rect key="frame" x="0.0" y="0.0" width="302" height="48"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="PEp-2g-MfZ"/>
+                                        </constraints>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Black" family="Source Sans Pro" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" spellCheckingType="no" textContentType="name"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="paddingLeftCustom">
+                                                <real key="value" value="10"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="paddingRightCustom">
+                                                <real key="value" value="10"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="nameUpdated:" destination="KGk-i7-Jjw" eventType="editingChanged" id="lxa-ck-KL0"/>
+                                        </connections>
+                                    </textField>
+                                </subviews>
+                                <color key="backgroundColor" red="0.94901960780000005" green="0.94901960780000005" blue="0.94901960780000005" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="mp3-M6-sBe" secondAttribute="trailing" id="2kN-yI-xSl"/>
+                                    <constraint firstAttribute="bottom" secondItem="mp3-M6-sBe" secondAttribute="bottom" id="Kp7-qG-rtl"/>
+                                    <constraint firstItem="mp3-M6-sBe" firstAttribute="leading" secondItem="uzr-dX-Psi" secondAttribute="leading" id="bbw-XC-nFc"/>
+                                    <constraint firstItem="mp3-M6-sBe" firstAttribute="top" secondItem="uzr-dX-Psi" secondAttribute="top" id="ibA-2i-MUi"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                        <real key="value" value="25"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teammate(s)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5dv-4v-3Mc">
+                                <rect key="frame" x="0.0" y="0.0" width="94" height="28"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Black" family="Source Sans Pro" pointSize="16"/>
+                                <color key="textColor" name="AppRedColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NRe-Pp-p6M">
+                                <rect key="frame" x="307" y="38.666666666666664" width="45" height="44.999999999999993"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="45" id="DOY-UI-NeZ"/>
+                                    <constraint firstAttribute="width" constant="45" id="g1A-vK-yii"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="User_fill_add"/>
+                                <connections>
+                                    <action selector="addPressed:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="6AV-5b-ZxB"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="uzr-dX-Psi" firstAttribute="top" secondItem="5dv-4v-3Mc" secondAttribute="bottom" constant="9" id="M24-Gn-bEN"/>
+                            <constraint firstAttribute="trailing" secondItem="uzr-dX-Psi" secondAttribute="trailing" constant="50" id="NpU-Hc-gXx"/>
+                            <constraint firstItem="5dv-4v-3Mc" firstAttribute="top" secondItem="Xmq-0k-0hi" secondAttribute="top" id="O4A-s4-bgL"/>
+                            <constraint firstItem="uzr-dX-Psi" firstAttribute="leading" secondItem="Xmq-0k-0hi" secondAttribute="leading" id="WbQ-UG-MzF"/>
+                            <constraint firstAttribute="trailing" secondItem="NRe-Pp-p6M" secondAttribute="trailing" id="gG2-BY-IDP"/>
+                            <constraint firstAttribute="bottom" secondItem="uzr-dX-Psi" secondAttribute="bottom" id="kTI-5B-Ig7"/>
+                            <constraint firstItem="NRe-Pp-p6M" firstAttribute="centerY" secondItem="uzr-dX-Psi" secondAttribute="centerY" id="lCO-nz-ZSk"/>
+                            <constraint firstItem="5dv-4v-3Mc" firstAttribute="leading" secondItem="Xmq-0k-0hi" secondAttribute="leading" id="wmi-F2-bJr"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Xmq-0k-0hi" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="68o-HH-dbE"/>
+                    <constraint firstAttribute="bottom" secondItem="Xmq-0k-0hi" secondAttribute="bottom" id="EaI-B4-uw8"/>
+                    <constraint firstAttribute="trailing" secondItem="Xmq-0k-0hi" secondAttribute="trailing" constant="46" id="aOy-A1-grd"/>
+                    <constraint firstItem="Xmq-0k-0hi" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="joS-ug-hf0"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="btnAdd" destination="NRe-Pp-p6M" id="3jW-lC-ty1"/>
+                <outlet property="txtName" destination="mp3-M6-sBe" id="8KG-Za-W1o"/>
+            </connections>
+            <point key="canvasLocation" x="233.58778625954199" y="20.070422535211268"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="User_fill_add" width="31" height="30"/>
+        <namedColor name="AppRedColor">
+            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
