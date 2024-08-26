@@ -22,7 +22,7 @@ public class ExecutegetRecommendationQuery: GraphQLQuery {
     public let __data: DataDict
     public init(_dataDict: DataDict) { __data = _dataDict }
 
-    public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
+    public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
     public static var __selections: [ApolloAPI.Selection] { [
       .field("executegetRecommendation", [ExecutegetRecommendation].self, arguments: ["auth0ID": .variable("userId")]),
     ] }
@@ -37,7 +37,7 @@ public class ExecutegetRecommendationQuery: GraphQLQuery {
       public let __data: DataDict
       public init(_dataDict: DataDict) { __data = _dataDict }
 
-      public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.GetRecommendation }
+      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.GetRecommendation }
       public static var __selections: [ApolloAPI.Selection] { [
         .field("__typename", String.self),
         .field("id", MyEscapeAPI.UUID.self),

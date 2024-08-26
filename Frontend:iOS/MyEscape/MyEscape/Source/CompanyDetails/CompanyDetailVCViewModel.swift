@@ -39,7 +39,7 @@ protocol CompanyDetailVCViewModelProtocol {
 class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     func getCompanyLocations() -> [LocationForRoom] {
         var arrLocs = [LocationForRoom]()
-        for loc in (self.companyDetail.value?.room.items ?? []) {
+        for loc in (self.companyDetail.value?.room?.items ?? []) {
             let locObj = LocationForRoom()
             locObj.location = loc
             locObj.company = companyDetail.value
@@ -50,7 +50,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getCompanyRooms() -> [MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item] {
-        return self.companyDetail.value?.room.items ?? [] 
+        return self.companyDetail.value?.room?.items ?? [] 
     }
     
     var companyDetail: Bindable<MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk?> = Bindable(nil)
@@ -82,7 +82,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getCompanyImage()->String {
-        return companyDetail.value?.companyMedia.items.first?.uRLmedia ?? ""
+        return companyDetail.value?.companyMedia?.items.first?.uRLmedia ?? ""
        // companyDetail == nil ? companyFromPreviousScreen.
     }
     
@@ -116,7 +116,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getAddresses()->[MyEscapeAPI.CompanyByPKQuery.Data.Company_by_pk.Room.Item.Location]{
-        return companyDetail.value == nil ? [] : (companyDetail.value?.room.items.compactMap({ ob in ob.location })) ?? []
+        return companyDetail.value == nil ? [] : (companyDetail.value?.room?.items.compactMap({ ob in ob.location })) ?? []
     }
     
     func getCompanyPhoneNumber()->String?{

@@ -32,6 +32,15 @@ struct AppConstant{
 enum WinLooseEnum: String {
     case win = "win"
     case lose = "lose"
+    
+    var apiParam: String {
+        switch self {
+        case .win:
+            return "WIN"
+        case .lose:
+            return "LOSE"
+        }
+    }
 }
 
 enum DifficultyEnum: String {

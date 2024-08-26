@@ -6,12 +6,15 @@
 //
 
 import UIKit
+import Loaf
+import ProgressHUD
 
 class AddRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     private var viewModel: AddRoomVCViewModelProtocol!
     
     var roomName: String = ""
+    var roomObj: RoomCustom?
     
     var winStatus: WinLooseEnum = .win
     
@@ -30,9 +33,11 @@ class AddRoomVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        self.bind()
         self.loadCards()
         self.setup()
     }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -101,10 +106,54 @@ class AddRoomVC: UIViewController {
         }
     }
     
+    func btnSavePressed() {
+        if isValidInputFields() {
+            self.viewModel.addRoomToPlayed(roomId: "3886e3e0-5ddd-ee11-85f9-00224838aa61", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameImage: "")
+        } else {
+            
+        }
+       
+        
+    }
+    
+    func isValidInputFields() -> Bool {
+        var isValid = true
+        
+        if self.roomObj == nil || self.datePicked == nil {
+            isValid = false
+        }
+        
+        if (((self.timeMins?.trim().isEmpty) ?? false) || ((self.timeMins?.trim().isEmpty) ?? false)) {
+            isValid = false
+        }
+        
+        return isValid
+    }
+    
+    func btnCancelPressed() {
+        self.dismiss(animated: true) {
+            
+        }
+    }
+    
+    
     func setDependancy(
         viewModel: AddRoomVCViewModelProtocol
     ) {
         self.viewModel = viewModel
+    }
+    
+    func bind() {
+        viewModel?.isLoading.bind {[weak self]  loading in
+            if loading{
+//                self?.btnContinue.showLoader(userInteraction: false)
+                ProgressHUD.animate()
+            }else{
+                // self?.loadCards()
+                ProgressHUD.dismiss()
+            }
+        }
+        
     }
 }
 extension AddRoomVC{
@@ -177,10 +226,10 @@ extension AddRoomVC{
         
         sections.append(CardTableViewSection(
             RoomAddCancelTVC.self,
-            item: RoomAddCancelTVC.UiModel(isValid: true, submitTapped: {
-                
+            item: RoomAddCancelTVC.UiModel(isValid: self.isValidInputFields(), submitTapped: {
+                self.btnSavePressed()
             }, cancelTapped: {
-                self.dismiss(animated: true)
+                self.btnCancelPressed()
             })
         ))
         

@@ -16,7 +16,7 @@ public class GetThemeQuery: GraphQLQuery {
     public let __data: DataDict
     public init(_dataDict: DataDict) { __data = _dataDict }
 
-    public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
+    public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
     public static var __selections: [ApolloAPI.Selection] { [
       .field("themes", Themes.self),
     ] }
@@ -31,7 +31,7 @@ public class GetThemeQuery: GraphQLQuery {
       public let __data: DataDict
       public init(_dataDict: DataDict) { __data = _dataDict }
 
-      public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.ThemeConnection }
+      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.ThemeConnection }
       public static var __selections: [ApolloAPI.Selection] { [
         .field("__typename", String.self),
         .field("items", [Item].self),
@@ -47,7 +47,7 @@ public class GetThemeQuery: GraphQLQuery {
         public let __data: DataDict
         public init(_dataDict: DataDict) { __data = _dataDict }
 
-        public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Theme }
+        public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Theme }
         public static var __selections: [ApolloAPI.Selection] { [
           .field("__typename", String.self),
           .field("ID", MyEscapeAPI.UUID.self),

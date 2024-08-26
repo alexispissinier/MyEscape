@@ -1,0 +1,13 @@
+mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameImageStr: String) {
+    executeupsertRoomPlayed(
+        auth0ID: $userId
+        roomID: $roomId
+        gameDate: $gameDateStr
+        gameDuration: $gameDurationInt
+        gameResult: $gameResultStr
+        isPlayed: $isPlayedInt
+        gameImage: $gameImageStr
+    ) {
+        result
+    }
+}

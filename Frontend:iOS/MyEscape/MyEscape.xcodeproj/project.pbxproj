@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		28EFD2241EBF5CC25551CDC0 /* Pods_MyEscapeTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1C42A1826B7484AFFAE8314 /* Pods_MyEscapeTests.framework */; };
+		059548701D9B8D2D9590D257 /* Pods_MyEscapeTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F78C64A4D8267D8304B6CD48 /* Pods_MyEscapeTests.framework */; };
+		0B458F2C79E9ED8C68A526FF /* Pods_MyEscape.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D579B4BEB921970161D61042 /* Pods_MyEscape.framework */; };
+		2ABD64E619D56E0A0DEB87B0 /* Pods_MyEscape_MyEscapeUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74E68A8C3243903BD7C2697A /* Pods_MyEscape_MyEscapeUITests.framework */; };
 		330698182B5901A00083E353 /* Router+Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330698172B5901A00083E353 /* Router+Profile.swift */; };
 		3306981A2B5902AC0083E353 /* ProfileBaseVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330698192B5902AC0083E353 /* ProfileBaseVC.swift */; };
 		3310F9322B5A44D200DBBC18 /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3310F9312B5A44D200DBBC18 /* Profile.storyboard */; };
@@ -50,7 +52,6 @@
 		33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */ = {isa = PBXBuildFile; fileRef = 33A96BA52BD7AB1A008049BC /* splashTxt.png */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
 		33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33EE27002B50196400F6FF61 /* AddRoom.storyboard */; };
-		86520D0E642F31CBDB11B6AF /* Pods_MyEscape_MyEscapeUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7685A50C836B99F1F3BEE1CE /* Pods_MyEscape_MyEscapeUITests.framework */; };
 		8E0592FB2B4EC44D001F8AFA /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EB2B4EC44D001F8AFA /* UITableView.swift */; };
 		8E0592FC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift */; };
 		8E0592FD2B4EC44D001F8AFA /* UICollectionView+Additions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592ED2B4EC44D001F8AFA /* UICollectionView+Additions.swift */; };
@@ -110,6 +111,11 @@
 		8E28CC2D2BAC0BE200CD3BF0 /* SearchItemTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8E28CC2B2BAC0BE200CD3BF0 /* SearchItemTVC.xib */; };
 		8E2F1C132B84A42500561D0D /* CompanyById.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8E2F1C122B84A42500561D0D /* CompanyById.graphql */; };
 		8E2F1C152B85C43C00561D0D /* CompanyDetailVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E2F1C142B85C43C00561D0D /* CompanyDetailVCViewModel.swift */; };
+		8E40A42A2C6F160E00CFF73F /* AddPlayedRoom.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8E40A4292C6F160E00CFF73F /* AddPlayedRoom.graphql */; };
+		8E40A42D2C6F717500CFF73F /* SearchRoomVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E40A42C2C6F717500CFF73F /* SearchRoomVC.swift */; };
+		8E40A4302C6F775E00CFF73F /* SearchRoomTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E40A42E2C6F775E00CFF73F /* SearchRoomTVC.swift */; };
+		8E40A4312C6F775E00CFF73F /* SearchRoomTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8E40A42F2C6F775E00CFF73F /* SearchRoomTVC.xib */; };
+		8E40A4332C6F7CCA00CFF73F /* SearchRoomViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E40A4322C6F7CCA00CFF73F /* SearchRoomViewModel.swift */; };
 		8E4A0D7C2B63D93800D017F6 /* CompanyDescriptionTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4A0D7A2B63D93800D017F6 /* CompanyDescriptionTVC.swift */; };
 		8E4A0D7D2B63D93800D017F6 /* CompanyDescriptionTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8E4A0D7B2B63D93800D017F6 /* CompanyDescriptionTVC.xib */; };
 		8E4A0D802B63D98600D017F6 /* PhoneNumberTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4A0D7E2B63D98600D017F6 /* PhoneNumberTVC.swift */; };
@@ -205,7 +211,6 @@
 		8EFDA98B2B629C2800C2159C /* FlagCVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8EFDA9892B629C2800C2159C /* FlagCVC.xib */; };
 		8EFDA98E2B629F5600C2159C /* RoomTagsCVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFDA98C2B629F5600C2159C /* RoomTagsCVC.swift */; };
 		8EFDA98F2B629F5600C2159C /* RoomTagsCVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8EFDA98D2B629F5600C2159C /* RoomTagsCVC.xib */; };
-		93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31523481FF1B13C150BB017E /* Pods_MyEscape.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -226,8 +231,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		26EF2E91B434FFB4B623C0A8 /* Pods-MyEscape.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape.release.xcconfig"; path = "Target Support Files/Pods-MyEscape/Pods-MyEscape.release.xcconfig"; sourceTree = "<group>"; };
-		31523481FF1B13C150BB017E /* Pods_MyEscape.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscape.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BAE840F45EA2D3F3407F796 /* Pods-MyEscape.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape.release.xcconfig"; path = "Target Support Files/Pods-MyEscape/Pods-MyEscape.release.xcconfig"; sourceTree = "<group>"; };
+		179731ACD3668CED1E506329 /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		330698172B5901A00083E353 /* Router+Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Router+Profile.swift"; sourceTree = "<group>"; };
 		330698192B5902AC0083E353 /* ProfileBaseVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProfileBaseVC.swift; path = MyEscape/Router/ProfileBaseVC.swift; sourceTree = SOURCE_ROOT; };
 		3310F9312B5A44D200DBBC18 /* Profile.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Profile.storyboard; sourceTree = "<group>"; };
@@ -273,9 +278,8 @@
 		33A96BA52BD7AB1A008049BC /* splashTxt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = splashTxt.png; sourceTree = "<group>"; };
 		33EE26FE2B50031500F6FF61 /* Auth0.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auth0.plist; sourceTree = "<group>"; };
 		33EE27002B50196400F6FF61 /* AddRoom.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = AddRoom.storyboard; sourceTree = "<group>"; };
-		602E04586898D313351DC9D7 /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
-		7685A50C836B99F1F3BEE1CE /* Pods_MyEscape_MyEscapeUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscape_MyEscapeUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		817266B21CA7A7C9490678A8 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.release.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.release.xcconfig"; sourceTree = "<group>"; };
+		51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
+		74E68A8C3243903BD7C2697A /* Pods_MyEscape_MyEscapeUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscape_MyEscapeUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E0592EB2B4EC44D001F8AFA /* UITableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UITableView.swift; sourceTree = "<group>"; };
 		8E0592EC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIStoryboard+NavigationHelper.swift"; sourceTree = "<group>"; };
 		8E0592ED2B4EC44D001F8AFA /* UICollectionView+Additions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Additions.swift"; sourceTree = "<group>"; };
@@ -337,6 +341,11 @@
 		8E28CC2B2BAC0BE200CD3BF0 /* SearchItemTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SearchItemTVC.xib; sourceTree = "<group>"; };
 		8E2F1C122B84A42500561D0D /* CompanyById.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = CompanyById.graphql; sourceTree = "<group>"; };
 		8E2F1C142B85C43C00561D0D /* CompanyDetailVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDetailVCViewModel.swift; sourceTree = "<group>"; };
+		8E40A4292C6F160E00CFF73F /* AddPlayedRoom.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = AddPlayedRoom.graphql; sourceTree = "<group>"; };
+		8E40A42C2C6F717500CFF73F /* SearchRoomVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchRoomVC.swift; sourceTree = "<group>"; };
+		8E40A42E2C6F775E00CFF73F /* SearchRoomTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchRoomTVC.swift; sourceTree = "<group>"; };
+		8E40A42F2C6F775E00CFF73F /* SearchRoomTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SearchRoomTVC.xib; sourceTree = "<group>"; };
+		8E40A4322C6F7CCA00CFF73F /* SearchRoomViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchRoomViewModel.swift; sourceTree = "<group>"; };
 		8E4A0D7A2B63D93800D017F6 /* CompanyDescriptionTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDescriptionTVC.swift; sourceTree = "<group>"; };
 		8E4A0D7B2B63D93800D017F6 /* CompanyDescriptionTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CompanyDescriptionTVC.xib; sourceTree = "<group>"; };
 		8E4A0D7E2B63D98600D017F6 /* PhoneNumberTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumberTVC.swift; sourceTree = "<group>"; };
@@ -432,10 +441,11 @@
 		8EFDA9892B629C2800C2159C /* FlagCVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FlagCVC.xib; sourceTree = "<group>"; };
 		8EFDA98C2B629F5600C2159C /* RoomTagsCVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomTagsCVC.swift; sourceTree = "<group>"; };
 		8EFDA98D2B629F5600C2159C /* RoomTagsCVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RoomTagsCVC.xib; sourceTree = "<group>"; };
-		A1C42A1826B7484AFFAE8314 /* Pods_MyEscapeTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscapeTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		D80013D48BCCF68CB013840F /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		E8E6461470EEAFD141945E08 /* Pods-MyEscapeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.release.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.release.xcconfig"; sourceTree = "<group>"; };
-		F225C16E1AA309E5F6BE4CD4 /* Pods-MyEscape.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape/Pods-MyEscape.debug.xcconfig"; sourceTree = "<group>"; };
+		9E9BE1F9A99E9519562B339F /* Pods-MyEscape.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape.debug.xcconfig"; path = "Target Support Files/Pods-MyEscape/Pods-MyEscape.debug.xcconfig"; sourceTree = "<group>"; };
+		A4CCD950634142504B9E7245 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscape-MyEscapeUITests.release.xcconfig"; path = "Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests.release.xcconfig"; sourceTree = "<group>"; };
+		A8F8C57A8D8AD59524C9A8D8 /* Pods-MyEscapeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.release.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.release.xcconfig"; sourceTree = "<group>"; };
+		D579B4BEB921970161D61042 /* Pods_MyEscape.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscape.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F78C64A4D8267D8304B6CD48 /* Pods_MyEscapeTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscapeTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -446,8 +456,8 @@
 				3375BA6F2B5A7AD2009EEC04 /* CommonData in Frameworks */,
 				8EAFED632B79FF8C00F10237 /* Apollo in Frameworks */,
 				8EAFED6B2B7A2BD200F10237 /* MyEscapeAPI in Frameworks */,
-				93C7554B5546A825C3681311 /* Pods_MyEscape.framework in Frameworks */,
 				3375BA6C2B5A7A2A009EEC04 /* CommonData in Frameworks */,
+				0B458F2C79E9ED8C68A526FF /* Pods_MyEscape.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -455,7 +465,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				28EFD2241EBF5CC25551CDC0 /* Pods_MyEscapeTests.framework in Frameworks */,
+				059548701D9B8D2D9590D257 /* Pods_MyEscapeTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -463,7 +473,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				86520D0E642F31CBDB11B6AF /* Pods_MyEscape_MyEscapeUITests.framework in Frameworks */,
+				2ABD64E619D56E0A0DEB87B0 /* Pods_MyEscape_MyEscapeUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,12 +483,12 @@
 		2CAA33FB9F4D5C3CFFBD8131 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				F225C16E1AA309E5F6BE4CD4 /* Pods-MyEscape.debug.xcconfig */,
-				26EF2E91B434FFB4B623C0A8 /* Pods-MyEscape.release.xcconfig */,
-				D80013D48BCCF68CB013840F /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */,
-				817266B21CA7A7C9490678A8 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */,
-				602E04586898D313351DC9D7 /* Pods-MyEscapeTests.debug.xcconfig */,
-				E8E6461470EEAFD141945E08 /* Pods-MyEscapeTests.release.xcconfig */,
+				9E9BE1F9A99E9519562B339F /* Pods-MyEscape.debug.xcconfig */,
+				0BAE840F45EA2D3F3407F796 /* Pods-MyEscape.release.xcconfig */,
+				179731ACD3668CED1E506329 /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */,
+				A4CCD950634142504B9E7245 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */,
+				51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */,
+				A8F8C57A8D8AD59524C9A8D8 /* Pods-MyEscapeTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -514,7 +524,7 @@
 				334AD72B2B4E6E3200C45F64 /* MyEscapeUITests */,
 				334AD7092B4E6E3000C45F64 /* Products */,
 				2CAA33FB9F4D5C3CFFBD8131 /* Pods */,
-				AFCDFDE0FC3CECD2213B746F /* Frameworks */,
+				EEB59A84C162D5021EF2FAF8 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -906,9 +916,21 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
+		8E40A42B2C6F712F00CFF73F /* SearchRoom */ = {
+			isa = PBXGroup;
+			children = (
+				8E40A42C2C6F717500CFF73F /* SearchRoomVC.swift */,
+				8E40A4322C6F7CCA00CFF73F /* SearchRoomViewModel.swift */,
+				8E40A42E2C6F775E00CFF73F /* SearchRoomTVC.swift */,
+				8E40A42F2C6F775E00CFF73F /* SearchRoomTVC.xib */,
+			);
+			path = SearchRoom;
+			sourceTree = "<group>";
+		};
 		8E7D0DEB2B67AED200C1132E /* AddRoom */ = {
 			isa = PBXGroup;
 			children = (
+				8E40A42B2C6F712F00CFF73F /* SearchRoom */,
 				8E7D0DF02B67BF8200C1132E /* Cell */,
 				8E7D0DEC2B67AEFF00C1132E /* AddRoomVC.swift */,
 				8EBA85D52B6B94490070A3BC /* AddRoomVCViewModel.swift */,
@@ -992,6 +1014,7 @@
 				8EE722C82BA4739E00EBBD41 /* MutateFavoriteRoom.graphql */,
 				8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */,
 				8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */,
+				8E40A4292C6F160E00CFF73F /* AddPlayedRoom.graphql */,
 			);
 			path = GraphQL;
 			sourceTree = "<group>";
@@ -1074,12 +1097,12 @@
 			path = Cells;
 			sourceTree = "<group>";
 		};
-		AFCDFDE0FC3CECD2213B746F /* Frameworks */ = {
+		EEB59A84C162D5021EF2FAF8 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				31523481FF1B13C150BB017E /* Pods_MyEscape.framework */,
-				7685A50C836B99F1F3BEE1CE /* Pods_MyEscape_MyEscapeUITests.framework */,
-				A1C42A1826B7484AFFAE8314 /* Pods_MyEscapeTests.framework */,
+				D579B4BEB921970161D61042 /* Pods_MyEscape.framework */,
+				74E68A8C3243903BD7C2697A /* Pods_MyEscape_MyEscapeUITests.framework */,
+				F78C64A4D8267D8304B6CD48 /* Pods_MyEscapeTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1091,12 +1114,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 334AD7322B4E6E3200C45F64 /* Build configuration list for PBXNativeTarget "MyEscape" */;
 			buildPhases = (
-				B7612716AFF4BEEB43F599B1 /* [CP] Check Pods Manifest.lock */,
+				A358FA950607D4BE2BA05AA4 /* [CP] Check Pods Manifest.lock */,
 				334AD7042B4E6E3000C45F64 /* Sources */,
 				334AD7052B4E6E3000C45F64 /* Frameworks */,
 				334AD7062B4E6E3000C45F64 /* Resources */,
-				0F1FF6DB8E3676323D51314E /* [CP] Embed Pods Frameworks */,
-				B29C3DD3D89BE46EB62ECA06 /* [CP] Copy Pods Resources */,
+				0E124AC8AF09F6AC18F31615 /* [CP] Embed Pods Frameworks */,
+				CB28C794163641D7F351CC4F /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1117,7 +1140,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 334AD7352B4E6E3200C45F64 /* Build configuration list for PBXNativeTarget "MyEscapeTests" */;
 			buildPhases = (
-				777A309D7C5D5A2A3C55C240 /* [CP] Check Pods Manifest.lock */,
+				DB8677F5980FCE1AABACCD4A /* [CP] Check Pods Manifest.lock */,
 				334AD71A2B4E6E3200C45F64 /* Sources */,
 				334AD71B2B4E6E3200C45F64 /* Frameworks */,
 				334AD71C2B4E6E3200C45F64 /* Resources */,
@@ -1136,12 +1159,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 334AD7382B4E6E3200C45F64 /* Build configuration list for PBXNativeTarget "MyEscapeUITests" */;
 			buildPhases = (
-				73C118F38CEC5AFE0D3A353E /* [CP] Check Pods Manifest.lock */,
+				EFD901290A86CAFFD144584C /* [CP] Check Pods Manifest.lock */,
 				334AD7242B4E6E3200C45F64 /* Sources */,
 				334AD7252B4E6E3200C45F64 /* Frameworks */,
 				334AD7262B4E6E3200C45F64 /* Resources */,
-				17298BD76C2C7ACDDD01130C /* [CP] Embed Pods Frameworks */,
-				0700E3529A35685374095C5A /* [CP] Copy Pods Resources */,
+				8B1B7FFC84F5EA0BA79CAE4A /* [CP] Embed Pods Frameworks */,
+				3C42526036B31DB648CF02E8 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1231,6 +1254,7 @@
 				8E4A0D812B63D98600D017F6 /* PhoneNumberTVC.xib in Resources */,
 				3375BA5C2B5A5464009EEC04 /* SourceSansPro-BlackIt.otf in Resources */,
 				8EFDA9772B6263E800C2159C /* RoomDetailTagsTVC.xib in Resources */,
+				8E40A42A2C6F160E00CFF73F /* AddPlayedRoom.graphql in Resources */,
 				8EFDA9732B62624C00C2159C /* RoomPhotoTVC.xib in Resources */,
 				8EE3EA092BA1BBFF004B90F0 /* RoomById.graphql in Resources */,
 				8E2F1C132B84A42500561D0D /* CompanyById.graphql in Resources */,
@@ -1263,6 +1287,7 @@
 				8E4B4CDC2BE24F1900FFAC09 /* TagCollectionViewCell.xib in Resources */,
 				8E4A0D852B63D9A700D017F6 /* MailTVC.xib in Resources */,
 				3375BA572B5A5464009EEC04 /* SourceSansPro-ExtraLightIt.otf in Resources */,
+				8E40A4312C6F775E00CFF73F /* SearchRoomTVC.xib in Resources */,
 				3310F9322B5A44D200DBBC18 /* Profile.storyboard in Resources */,
 				8E4C78AC2B8DD0F7009CD2DA /* RoomRatingTVC.xib in Resources */,
 				8E7D0E0C2B67C93B00C1132E /* RoomAddCancelTVC.xib in Resources */,
@@ -1300,24 +1325,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0700E3529A35685374095C5A /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		0F1FF6DB8E3676323D51314E /* [CP] Embed Pods Frameworks */ = {
+		0E124AC8AF09F6AC18F31615 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1334,7 +1342,24 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		17298BD76C2C7ACDDD01130C /* [CP] Embed Pods Frameworks */ = {
+		3C42526036B31DB648CF02E8 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		8B1B7FFC84F5EA0BA79CAE4A /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1351,7 +1376,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape-MyEscapeUITests/Pods-MyEscape-MyEscapeUITests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		73C118F38CEC5AFE0D3A353E /* [CP] Check Pods Manifest.lock */ = {
+		A358FA950607D4BE2BA05AA4 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1366,14 +1391,31 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MyEscape-MyEscapeUITests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-MyEscape-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		777A309D7C5D5A2A3C55C240 /* [CP] Check Pods Manifest.lock */ = {
+		CB28C794163641D7F351CC4F /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		DB8677F5980FCE1AABACCD4A /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1395,24 +1437,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		B29C3DD3D89BE46EB62ECA06 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MyEscape/Pods-MyEscape-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B7612716AFF4BEEB43F599B1 /* [CP] Check Pods Manifest.lock */ = {
+		EFD901290A86CAFFD144584C /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1427,7 +1452,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MyEscape-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-MyEscape-MyEscapeUITests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1450,6 +1475,7 @@
 				8EED16F32BE4BFA500FF0210 /* NVActivityIndicatorShape.swift in Sources */,
 				8E05934C2B4FD969001F8AFA /* FavoriteListVC.swift in Sources */,
 				8E0593022B4EC44D001F8AFA /* UILabel+addition.swift in Sources */,
+				8E40A4302C6F775E00CFF73F /* SearchRoomTVC.swift in Sources */,
 				8E0592FC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift in Sources */,
 				8E05934E2B4FD97D001F8AFA /* StatisticVC.swift in Sources */,
 				8E05932B2B4EC56D001F8AFA /* PlaceholderTextView.swift in Sources */,
@@ -1527,6 +1553,7 @@
 				8EFDA9692B625D5800C2159C /* RoomNameRateTVC.swift in Sources */,
 				334AD70C2B4E6E3000C45F64 /* AppDelegate.swift in Sources */,
 				8EED16F72BE4BFA500FF0210 /* LoadingButton.swift in Sources */,
+				8E40A4332C6F7CCA00CFF73F /* SearchRoomViewModel.swift in Sources */,
 				8E9771EE2B5FA82A0056E825 /* RoomDetailVC.swift in Sources */,
 				8E0593322B4EC67D001F8AFA /* Constants.swift in Sources */,
 				8E28CC222BA9B44C00CD3BF0 /* SearchFilterVC.swift in Sources */,
@@ -1546,6 +1573,7 @@
 				8EFDA9762B6263E800C2159C /* RoomDetailTagsTVC.swift in Sources */,
 				333144792B51428100450AC2 /* CategoryDetailCVC.swift in Sources */,
 				8E0593072B4EC44D001F8AFA /* UIView+corner.swift in Sources */,
+				8E40A42D2C6F717500CFF73F /* SearchRoomVC.swift in Sources */,
 				8E0593032B4EC44D001F8AFA /* UIColor+Helper.swift in Sources */,
 				8E0593092B4EC44D001F8AFA /* Font.swift in Sources */,
 				8E0592FF2B4EC44D001F8AFA /* UIViewController+Addition.swift in Sources */,
@@ -1736,7 +1764,7 @@
 		};
 		334AD7332B4E6E3200C45F64 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F225C16E1AA309E5F6BE4CD4 /* Pods-MyEscape.debug.xcconfig */;
+			baseConfigurationReference = 9E9BE1F9A99E9519562B339F /* Pods-MyEscape.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1769,7 +1797,7 @@
 		};
 		334AD7342B4E6E3200C45F64 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 26EF2E91B434FFB4B623C0A8 /* Pods-MyEscape.release.xcconfig */;
+			baseConfigurationReference = 0BAE840F45EA2D3F3407F796 /* Pods-MyEscape.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1802,7 +1830,7 @@
 		};
 		334AD7362B4E6E3200C45F64 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 602E04586898D313351DC9D7 /* Pods-MyEscapeTests.debug.xcconfig */;
+			baseConfigurationReference = 51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1822,7 +1850,7 @@
 		};
 		334AD7372B4E6E3200C45F64 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E8E6461470EEAFD141945E08 /* Pods-MyEscapeTests.release.xcconfig */;
+			baseConfigurationReference = A8F8C57A8D8AD59524C9A8D8 /* Pods-MyEscapeTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1842,7 +1870,7 @@
 		};
 		334AD7392B4E6E3200C45F64 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D80013D48BCCF68CB013840F /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */;
+			baseConfigurationReference = 179731ACD3668CED1E506329 /* Pods-MyEscape-MyEscapeUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1860,7 +1888,7 @@
 		};
 		334AD73A2B4E6E3200C45F64 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 817266B21CA7A7C9490678A8 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */;
+			baseConfigurationReference = A4CCD950634142504B9E7245 /* Pods-MyEscape-MyEscapeUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;

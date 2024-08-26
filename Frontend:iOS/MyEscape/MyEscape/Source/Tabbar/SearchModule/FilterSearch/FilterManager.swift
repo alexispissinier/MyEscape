@@ -200,7 +200,19 @@ class FilterManager: NSObject {
         return strFilter
     }
     
-    
+    func makeSearchStringForSearchByName(strName : String) -> String? {
+        var strFilter = ""
+        
+        if !strName.isEmpty {
+            strFilter = ""//Need to be updated
+        }
+       
+        
+        if strFilter.isEmpty {
+            return nil
+        }
+        return strFilter
+    }
     
 }
 

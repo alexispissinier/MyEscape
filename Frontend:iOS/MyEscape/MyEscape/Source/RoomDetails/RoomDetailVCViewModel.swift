@@ -82,7 +82,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getRoomImage()->String {
-        return roomDetail.value == nil ? (roomFromPreviousScreen?.roomMainImage?.first ?? "") :  (roomDetail.value?.roomMedia.items.first?.uRLmedia ?? (roomFromPreviousScreen?.roomMainImage?.first ?? ""))
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.roomMainImage?.first ?? "") :  (roomDetail.value?.roomMedia?.items.first?.uRLmedia ?? (roomFromPreviousScreen?.roomMainImage?.first ?? ""))
     }
     
     func getRoomName()->String{
@@ -138,7 +138,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getThemes() -> [String] {
-        return roomDetail.value == nil ? (roomFromPreviousScreen?.theme ?? []) :  (roomDetail.value?.theme.items.compactMap({ ob in
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.theme ?? []) :  (roomDetail.value?.theme?.items.compactMap({ ob in
             ob.theme
         }) ?? [])
     }
@@ -160,7 +160,7 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     
     func getLanguages() -> [String] {
-        return roomDetail.value == nil ? (roomFromPreviousScreen?.languages ?? []) :  (roomDetail.value?.language.items.compactMap({ ob in
+        return roomDetail.value == nil ? (roomFromPreviousScreen?.languages ?? []) :  (roomDetail.value?.language?.items.compactMap({ ob in
             ob.uRLFLag
         }) ?? [])
     }

@@ -48,7 +48,7 @@ A directive to indicate the type maps to a storable entity not a nested entity.
 directive @model(
   """Underlying name of the database entity."""
   name: String
-) on OBJECT
+) on OBJECT | FIELD_DEFINITION
 
 """A directive to indicate the relationship between two tables"""
 directive @relationship(
@@ -64,6 +64,11 @@ directive @primaryKey(
   """The underlying database type."""
   databaseType: String
 ) on FIELD_DEFINITION
+
+"""
+When present on a field in a database table, indicates that the field is a referencing field to some field in the same/another database table.
+"""
+directive @dab_referencingField on FIELD_DEFINITION
 
 """The default value to be used when creating an item."""
 directive @defaultValue(value: DefaultValue) on FIELD_DEFINITION
@@ -136,7 +141,7 @@ type company {
 
     """Ordering options for query"""
     orderBy: roomOrderByInput
-  ): roomConnection!
+  ): roomConnection
   companyMedia(
     """The number of items to return from the page start point"""
     first: Int
@@ -151,7 +156,7 @@ type company {
 
     """Ordering options for query"""
     orderBy: companyMediaOrderByInput
-  ): companyMediaConnection!
+  ): companyMediaConnection
 }
 
 type language {
@@ -205,7 +210,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: categoryOrderByInput
-  ): categoryConnection!
+  ): categoryConnection
   theme(
     """The number of items to return from the page start point"""
     first: Int
@@ -220,7 +225,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: themeOrderByInput
-  ): themeConnection!
+  ): themeConnection
   language(
     """The number of items to return from the page start point"""
     first: Int
@@ -235,7 +240,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: languageOrderByInput
-  ): languageConnection!
+  ): languageConnection
   tag(
     """The number of items to return from the page start point"""
     first: Int
@@ -250,7 +255,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: tagOrderByInput
-  ): tagConnection!
+  ): tagConnection
   company: company
   roomUser(
     """The number of items to return from the page start point"""
@@ -266,7 +271,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: roomUserOrderByInput
-  ): roomUserConnection!
+  ): roomUserConnection
   roomMedia(
     """The number of items to return from the page start point"""
     first: Int
@@ -281,7 +286,7 @@ type room {
 
     """Ordering options for query"""
     orderBy: roomMediaOrderByInput
-  ): roomMediaConnection!
+  ): roomMediaConnection
 }
 
 type category {
@@ -337,7 +342,7 @@ type user {
 
     """Ordering options for query"""
     orderBy: roomUserOrderByInput
-  ): roomUserConnection!
+  ): roomUserConnection
 }
 
 type roomUser {
@@ -400,6 +405,15 @@ type getRecommendation {
   latitude: String
   longitude: String
   GPS: String
+}
+
+type stats {
+  json_column: String
+}
+
+type DbOperationResult {
+  """Contains result for mutation execution"""
+  result: String
 }
 
 """Order by input for company GraphQL type"""
@@ -1656,6 +1670,12 @@ type Query {
     """parameters for getRecommendation stored-procedure"""
     auth0ID: String = "string"
   ): [getRecommendation!]!
+
+  """Execute Stored-Procedure stats and get results from the database"""
+  executestats(
+    """parameters for stats stored-procedure"""
+    auth0ID: String = "string"
+  ): [stats!]!
 }
 
 """
@@ -2064,10 +2084,10 @@ type Mutation {
     auth0ID: String = "string"
 
     """parameters for upsertFavouriteRoom stored-procedure"""
-    roomID: String = "string"
+    isFavourite: Int = 0
 
     """parameters for upsertFavouriteRoom stored-procedure"""
-    isFavourite: Int = 0
+    roomID: String = "string"
   ): [upsertFavouriteRoom!]!
 
   """
@@ -2078,25 +2098,25 @@ type Mutation {
     auth0ID: String = "string"
 
     """parameters for upsertRoomPlayed stored-procedure"""
-    roomID: String = "string"
-
-    """parameters for upsertRoomPlayed stored-procedure"""
-    isPlayed: Int = 0
-
-    """parameters for upsertRoomPlayed stored-procedure"""
-    gameResult: String = "string"
-
-    """parameters for upsertRoomPlayed stored-procedure"""
     gameDate: String = "string"
 
     """parameters for upsertRoomPlayed stored-procedure"""
     gameDuration: Int = 60
 
     """parameters for upsertRoomPlayed stored-procedure"""
+    gameImage: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
     gameRating: Int = 3
 
     """parameters for upsertRoomPlayed stored-procedure"""
-    gameImage: String = "string"
+    gameResult: String = "string"
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    isPlayed: Int = 0
+
+    """parameters for upsertRoomPlayed stored-procedure"""
+    roomID: String = "string"
   ): [upsertRoomPlayed!]!
 
   """

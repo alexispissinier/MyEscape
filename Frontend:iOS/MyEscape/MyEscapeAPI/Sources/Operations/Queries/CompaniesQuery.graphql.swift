@@ -16,7 +16,7 @@ public class CompaniesQuery: GraphQLQuery {
     public let __data: DataDict
     public init(_dataDict: DataDict) { __data = _dataDict }
 
-    public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
+    public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
     public static var __selections: [ApolloAPI.Selection] { [
       .field("companies", Companies.self),
     ] }
@@ -31,7 +31,7 @@ public class CompaniesQuery: GraphQLQuery {
       public let __data: DataDict
       public init(_dataDict: DataDict) { __data = _dataDict }
 
-      public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.CompanyConnection }
+      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.CompanyConnection }
       public static var __selections: [ApolloAPI.Selection] { [
         .field("__typename", String.self),
         .field("items", [Item].self),
@@ -47,7 +47,7 @@ public class CompaniesQuery: GraphQLQuery {
         public let __data: DataDict
         public init(_dataDict: DataDict) { __data = _dataDict }
 
-        public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Company }
+        public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Company }
         public static var __selections: [ApolloAPI.Selection] { [
           .field("__typename", String.self),
           .field("ID", MyEscapeAPI.UUID.self),
@@ -63,7 +63,7 @@ public class CompaniesQuery: GraphQLQuery {
           .field("TripadvisorURL", String?.self),
           .field("YoutubeURL", String?.self),
           .field("TwitterURL", String?.self),
-          .field("room", Room.self),
+          .field("room", Room?.self),
         ] }
 
         public var id: MyEscapeAPI.UUID { __data["ID"] }
@@ -79,7 +79,7 @@ public class CompaniesQuery: GraphQLQuery {
         public var tripadvisorURL: String? { __data["TripadvisorURL"] }
         public var youtubeURL: String? { __data["YoutubeURL"] }
         public var twitterURL: String? { __data["TwitterURL"] }
-        public var room: Room { __data["room"] }
+        public var room: Room? { __data["room"] }
 
         /// Companies.Item.Room
         ///
@@ -88,7 +88,7 @@ public class CompaniesQuery: GraphQLQuery {
           public let __data: DataDict
           public init(_dataDict: DataDict) { __data = _dataDict }
 
-          public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomConnection }
+          public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomConnection }
           public static var __selections: [ApolloAPI.Selection] { [
             .field("__typename", String.self),
             .field("items", [Item].self),
@@ -104,22 +104,22 @@ public class CompaniesQuery: GraphQLQuery {
             public let __data: DataDict
             public init(_dataDict: DataDict) { __data = _dataDict }
 
-            public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Room }
+            public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Room }
             public static var __selections: [ApolloAPI.Selection] { [
               .field("__typename", String.self),
               .field("RoomName", String?.self),
-              .field("category", Category.self),
-              .field("theme", Theme.self),
-              .field("language", Language.self),
-              .field("tag", Tag.self),
+              .field("category", Category?.self),
+              .field("theme", Theme?.self),
+              .field("language", Language?.self),
+              .field("tag", Tag?.self),
               .field("location", Location?.self),
             ] }
 
             public var roomName: String? { __data["RoomName"] }
-            public var category: Category { __data["category"] }
-            public var theme: Theme { __data["theme"] }
-            public var language: Language { __data["language"] }
-            public var tag: Tag { __data["tag"] }
+            public var category: Category? { __data["category"] }
+            public var theme: Theme? { __data["theme"] }
+            public var language: Language? { __data["language"] }
+            public var tag: Tag? { __data["tag"] }
             public var location: Location? { __data["location"] }
 
             /// Companies.Item.Room.Item.Category
@@ -129,7 +129,7 @@ public class CompaniesQuery: GraphQLQuery {
               public let __data: DataDict
               public init(_dataDict: DataDict) { __data = _dataDict }
 
-              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.CategoryConnection }
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.CategoryConnection }
               public static var __selections: [ApolloAPI.Selection] { [
                 .field("__typename", String.self),
                 .field("items", [Item].self),
@@ -145,7 +145,7 @@ public class CompaniesQuery: GraphQLQuery {
                 public let __data: DataDict
                 public init(_dataDict: DataDict) { __data = _dataDict }
 
-                public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Category }
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Category }
                 public static var __selections: [ApolloAPI.Selection] { [
                   .field("__typename", String.self),
                   .field("Name", String?.self),
@@ -162,7 +162,7 @@ public class CompaniesQuery: GraphQLQuery {
               public let __data: DataDict
               public init(_dataDict: DataDict) { __data = _dataDict }
 
-              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.ThemeConnection }
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.ThemeConnection }
               public static var __selections: [ApolloAPI.Selection] { [
                 .field("__typename", String.self),
                 .field("items", [Item].self),
@@ -178,7 +178,7 @@ public class CompaniesQuery: GraphQLQuery {
                 public let __data: DataDict
                 public init(_dataDict: DataDict) { __data = _dataDict }
 
-                public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Theme }
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Theme }
                 public static var __selections: [ApolloAPI.Selection] { [
                   .field("__typename", String.self),
                   .field("Theme", String?.self),
@@ -195,7 +195,7 @@ public class CompaniesQuery: GraphQLQuery {
               public let __data: DataDict
               public init(_dataDict: DataDict) { __data = _dataDict }
 
-              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.LanguageConnection }
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.LanguageConnection }
               public static var __selections: [ApolloAPI.Selection] { [
                 .field("__typename", String.self),
                 .field("items", [Item].self),
@@ -211,7 +211,7 @@ public class CompaniesQuery: GraphQLQuery {
                 public let __data: DataDict
                 public init(_dataDict: DataDict) { __data = _dataDict }
 
-                public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Language }
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Language }
                 public static var __selections: [ApolloAPI.Selection] { [
                   .field("__typename", String.self),
                   .field("language", String?.self),
@@ -228,7 +228,7 @@ public class CompaniesQuery: GraphQLQuery {
               public let __data: DataDict
               public init(_dataDict: DataDict) { __data = _dataDict }
 
-              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.TagConnection }
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.TagConnection }
               public static var __selections: [ApolloAPI.Selection] { [
                 .field("__typename", String.self),
                 .field("items", [Item].self),
@@ -244,7 +244,7 @@ public class CompaniesQuery: GraphQLQuery {
                 public let __data: DataDict
                 public init(_dataDict: DataDict) { __data = _dataDict }
 
-                public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Tag }
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Tag }
                 public static var __selections: [ApolloAPI.Selection] { [
                   .field("__typename", String.self),
                   .field("tag", String?.self),
@@ -261,7 +261,7 @@ public class CompaniesQuery: GraphQLQuery {
               public let __data: DataDict
               public init(_dataDict: DataDict) { __data = _dataDict }
 
-              public static var __parentType: ApolloAPI.ParentType { MyEscapeAPI.Objects.Location }
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Location }
               public static var __selections: [ApolloAPI.Selection] { [
                 .field("__typename", String.self),
                 .field("ID", MyEscapeAPI.UUID.self),

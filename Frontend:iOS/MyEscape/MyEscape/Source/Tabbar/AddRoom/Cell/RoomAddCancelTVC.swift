@@ -38,6 +38,15 @@ class RoomAddCancelTVC: UITableViewCell, CardTableViewCell {
         
         self.submitTapped = uiModel.submitTapped
         self.cancelTapped = uiModel.cancelTapped
+        
+        
+        if uiModel.isValid ?? false {
+            self.submitBtn.alpha = 1.0
+            self.submitBtn.isUserInteractionEnabled = true
+        } else {
+            self.submitBtn.alpha = 0.5
+            self.submitBtn.isUserInteractionEnabled = false
+        }
     }
 }
 extension RoomAddCancelTVC {

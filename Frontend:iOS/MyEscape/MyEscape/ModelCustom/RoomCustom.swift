@@ -42,10 +42,10 @@ struct RoomCustom {
         
         self.locationLatitude = obj.location?.latitude
         self.locationLongitude = obj.location?.longitude
-        self.theme = obj.theme.items.compactMap({ ob in
+        self.theme = obj.theme?.items.compactMap({ ob in
             ob.theme
         })
-        self.roomMainImage = obj.roomMedia.items.compactMap({ ob in
+        self.roomMainImage = obj.roomMedia?.items.compactMap({ ob in
             ob.uRLmedia
         })
         self.roomAddress = obj.location?.address
@@ -67,17 +67,17 @@ struct RoomCustom {
         self.manipulation = obj.manipulation
         self.reflexion = obj.reflexion
         self.company = CompanyCustom(obj: obj.company)
-        self.languages = obj.language.items.compactMap({ ob in
+        self.languages = obj.language?.items.compactMap({ ob in
             ob.language
         })
         
         
         self.locationLatitude = obj.location?.latitude
         self.locationLongitude = obj.location?.longitude
-        self.theme = obj.theme.items.compactMap({ ob in
+        self.theme = obj.theme?.items.compactMap({ ob in
             ob.theme
         })
-        self.roomMainImage = obj.roomMedia.items.compactMap({ ob in
+        self.roomMainImage = obj.roomMedia?.items.compactMap({ ob in
             ob.uRLmedia
         })
         self.roomAddress = obj.location?.address
@@ -90,10 +90,10 @@ struct RoomCustom {
         
         self.locationLatitude = obj.location?.latitude
         self.locationLongitude = obj.location?.longitude
-        self.theme = obj.theme.items.compactMap({ ob in
+        self.theme = obj.theme?.items.compactMap({ ob in
             ob.theme
         })
-        self.roomMainImage = obj.roomMedia.items.compactMap({ ob in
+        self.roomMainImage = obj.roomMedia?.items.compactMap({ ob in
             ob.uRLmedia
         })
         self.roomAddress = obj.location?.address
