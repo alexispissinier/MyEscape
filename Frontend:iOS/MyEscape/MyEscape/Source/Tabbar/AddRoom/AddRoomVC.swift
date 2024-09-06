@@ -8,13 +8,14 @@
 import UIKit
 import Loaf
 import ProgressHUD
+import CommonData
 
 class AddRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     private var viewModel: AddRoomVCViewModelProtocol!
     
     var roomName: String = ""
-    var roomObj: RoomCustom?
+    var roomObj: Value?
     
     var winStatus: WinLooseEnum = .win
     
@@ -106,9 +107,9 @@ class AddRoomVC: UIViewController {
         }
     }
     
-    func btnSavePressed() {
+    func  btnSavePressed() {
         if isValidInputFields() {
-            self.viewModel.addRoomToPlayed(roomId: "3886e3e0-5ddd-ee11-85f9-00224838aa61", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameImage: "")
+            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameImage: "")
         } else {
             
         }
@@ -154,6 +155,16 @@ class AddRoomVC: UIViewController {
             }
         }
         
+        viewModel?.roomUpdated.bind {[weak self]  update in
+            if update{
+                self?.dismiss(animated: true) {
+                    
+                }
+            }else{
+                // self?.loadCards()
+                ProgressHUD.dismiss()
+            }
+        }
     }
 }
 extension AddRoomVC{
@@ -169,8 +180,12 @@ extension AddRoomVC{
         
         sections.append(CardTableViewSection(
             AddRoomNameTVC.self,
-            item: AddRoomNameTVC.UiModel(pickRoomTapped: {
-                
+            item: AddRoomNameTVC.UiModel(name: self.roomName, pickRoomTapped: {
+                Router.showSearchRoom(fromVc: self) { room in
+                    self.roomObj = room
+                    self.roomName = room?.roomName ?? ""
+                    self.loadCards()
+                }
             })
         ))
         

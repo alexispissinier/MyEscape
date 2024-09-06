@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CommonData
 
 class SearchRoomTVC: UITableViewCell {
     @IBOutlet weak var lblTitle: UILabel!
@@ -21,9 +22,9 @@ class SearchRoomTVC: UITableViewCell {
         // Configure the view for the selected state
     }
     
-    func setupWith(room: RoomCustom) {
+    func setupWith(room: Value) {
         lblTitle.text = room.roomName
-        lblCompany.text = room.company?.companyName
+        lblCompany.text = room.companyName
     }
     
 }

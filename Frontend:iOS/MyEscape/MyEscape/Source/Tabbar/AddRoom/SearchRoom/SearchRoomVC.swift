@@ -6,18 +6,18 @@
 //
 
 import UIKit
+import CommonData
 
 class SearchRoomVC: UIViewController {
     
+    var handlerDismiss: ((Value?) -> Void)?
     @IBOutlet weak var tblView: UITableView!
-    @IBOutlet weak var vwBg: UIView!
     @IBOutlet weak var searchTextField: PaddedTextField!
-    @IBOutlet weak var vwLottieLoader: UIView!
     
-    private var viewModel: SearchRoomViewModelProtocol!
+    private var viewModel: SearchRoomViewModel!
     private var searchWorkItem: DispatchWorkItem?
     private let queue = DispatchQueue.global(qos: .userInteractive)
-    private var arrRoom: [RoomCustom] = []
+    private var arrRoom: [Value] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,9 +31,10 @@ class SearchRoomVC: UIViewController {
         super.viewDidAppear(animated)
         searchTextField.becomeFirstResponder()
     }
-    func setDependancy(viewModel: SearchRoomViewModelProtocol) {
+    func setDependency(viewModel: SearchRoomViewModel) {
         self.viewModel = viewModel
     }
+    
     private func initializeUi() {
         if #available(iOS 15.0, *) {
             tblView.sectionHeaderTopPadding = 0
@@ -44,15 +45,13 @@ class SearchRoomVC: UIViewController {
             automaticallyAdjustsScrollViewInsets = false
         }
         searchTextField.setLeftImage(image: UIImage(named: "SearchGray"))
-        searchTextField.setRightImage(image: UIImage(named: "cross"))
-        vwBg.clipsToBounds = true
-        vwBg.layer.cornerRadius = 8
+//        searchTextField.setRightImage(image: UIImage(named: "searchIcon"))
         view.layer.cornerRadius = 8
         view.clipsToBounds = true
-        searchTextField.roundedCorner(radius: 0)
         tblView.registerCell(type: SearchRoomTVC.self)
         tblView.delegate = self
         tblView.dataSource = self
+        searchTextField.bgColor = .lightGray
         searchTextField.onRightViewAction = { [weak self] in
 //            if let parent = self?.parent as? ExperienceListViewController {
 //                parent.searchContainerView.isHidden = true
@@ -66,23 +65,21 @@ class SearchRoomVC: UIViewController {
         viewModel.isLoading.bind { [weak self] isLoading in
             isLoading ? self?.addLoaderView() : self?.removeLoaderView()
         }
-//        viewModel.arr.bind { [weak self] rooms in
-//            self?.arrRoom = rooms
-//            self?.tblView.isHidden = false
-//            self?.tblView.reloadData()
-//        }
+        viewModel.locationList.bind { [weak self] rooms in
+            self?.arrRoom = rooms
+            self?.tblView.isHidden = false
+            self?.tblView.reloadData()
+        }
     }
     
     private func addLoaderView() {
         tblView.isHidden = true
-        vwLottieLoader.isHidden = false
 //        animateVw?.play()
     }
     private func removeLoaderView() {
         if arrRoom.count > 0 {
             tblView.isHidden = false
         }
-        vwLottieLoader.isHidden = true
 //        animateVw?.pause()
     }
 
@@ -100,6 +97,8 @@ extension SearchRoomVC: UITableViewDataSource, UITableViewDelegate {
         return cell
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        self.handlerDismiss?(arrRoom[indexPath.row])
+        self.dismiss(animated: true)
         //viewModel.selectTourAt(index: indexPath.item)
     }
 }
@@ -121,7 +120,7 @@ extension SearchRoomVC: UITextFieldDelegate{
             return
         }
         searchWorkItem = DispatchWorkItem { [weak self] in
-           // self?.viewModel.searchByName(text)
+            self?.viewModel.searchByName(str: text)
         }
         if let workItem = searchWorkItem {
             queue.asyncAfter(deadline: .now() + 1, execute: workItem)

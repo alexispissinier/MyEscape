@@ -7,6 +7,8 @@ extension APIService {
             return .init(method: .POST, endPoint: "/auth/sendVerificationCode")
         case .initMap:
             return .init(method: .POST, endPoint: "/search")
+        case .getSuggestion:
+            return .init(method: .POST, endPoint: "/suggest")
         }
     }
 }

@@ -24,3 +24,19 @@ public struct SearchRequestModel: Codable {
         self.filter = filter
     }
 }
+
+public struct SuggestRequestModel: Codable {
+    public var search: String?
+    public var select: String?
+    public var top: Int?
+    public var suggesterName: String?
+    public var fuzzy: Bool?
+    
+    public init(search: String?, select: String, top: Int?, suggesterName: String, fuzzy: Bool) {
+        self.search = search
+        self.select = select
+        self.top = top
+        self.suggesterName = suggesterName
+        self.fuzzy = fuzzy
+    }
+}

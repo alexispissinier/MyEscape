@@ -25,4 +25,13 @@ extension Router {
         searchFilter.searchResponseModel = searchResponseModel
         present(searchFilter)
     }
+    
+    static func showSearchRoom(fromVc: UIViewController, handlerDismiss: ((Value?) -> Void)?) {
+        
+        let searchRoom: SearchRoomVC = .create(with: .search, identifier: "SearchRoomVC")
+        searchRoom.setDependency(viewModel: SearchRoomViewModel())
+//        searchFilter.modalPresentationStyle = .overFullScreen
+        searchRoom.handlerDismiss = handlerDismiss
+        fromVc.present(searchRoom, animated: true)
+    }
 }
