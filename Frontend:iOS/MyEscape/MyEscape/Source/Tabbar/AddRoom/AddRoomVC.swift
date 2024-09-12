@@ -109,7 +109,7 @@ class AddRoomVC: UIViewController {
     
     func  btnSavePressed() {
         if isValidInputFields() {
-            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameImage: "")
+            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: "", arrFriends: arrNameStr)
         } else {
             
         }

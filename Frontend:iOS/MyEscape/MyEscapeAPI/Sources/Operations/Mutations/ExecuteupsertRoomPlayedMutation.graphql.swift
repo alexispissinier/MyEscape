@@ -7,7 +7,7 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
   public static let operationName: String = "ExecuteupsertRoomPlayed"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameImageStr: String) { executeupsertRoomPlayed( auth0ID: $userId roomID: $roomId gameDate: $gameDateStr gameDuration: $gameDurationInt gameResult: $gameResultStr isPlayed: $isPlayedInt gameImage: $gameImageStr ) { __typename result } }"#
+      #"mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) { executeupsertRoomPlayed( auth0ID: $userId roomID: $roomId gameDate: $gameDateStr gameDuration: $gameDurationInt gameResult: $gameResultStr isPlayed: $isPlayedInt gameRating: $gameRatingInt gameImage: $gameImageStr friends: $friendsStr ) { __typename result } }"#
     ))
 
   public var userId: String
@@ -16,7 +16,9 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
   public var gameDurationInt: GraphQLNullable<Int>
   public var gameResultStr: GraphQLNullable<String>
   public var isPlayedInt: GraphQLNullable<Int>
+  public var gameRatingInt: GraphQLNullable<Int>
   public var gameImageStr: GraphQLNullable<String>
+  public var friendsStr: GraphQLNullable<String>
 
   public init(
     userId: String,
@@ -25,7 +27,9 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
     gameDurationInt: GraphQLNullable<Int>,
     gameResultStr: GraphQLNullable<String>,
     isPlayedInt: GraphQLNullable<Int>,
-    gameImageStr: GraphQLNullable<String>
+    gameRatingInt: GraphQLNullable<Int>,
+    gameImageStr: GraphQLNullable<String>,
+    friendsStr: GraphQLNullable<String>
   ) {
     self.userId = userId
     self.roomId = roomId
@@ -33,7 +37,9 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
     self.gameDurationInt = gameDurationInt
     self.gameResultStr = gameResultStr
     self.isPlayedInt = isPlayedInt
+    self.gameRatingInt = gameRatingInt
     self.gameImageStr = gameImageStr
+    self.friendsStr = friendsStr
   }
 
   public var __variables: Variables? { [
@@ -43,7 +49,9 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
     "gameDurationInt": gameDurationInt,
     "gameResultStr": gameResultStr,
     "isPlayedInt": isPlayedInt,
-    "gameImageStr": gameImageStr
+    "gameRatingInt": gameRatingInt,
+    "gameImageStr": gameImageStr,
+    "friendsStr": friendsStr
   ] }
 
   public struct Data: MyEscapeAPI.SelectionSet {
@@ -59,7 +67,9 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
         "gameDuration": .variable("gameDurationInt"),
         "gameResult": .variable("gameResultStr"),
         "isPlayed": .variable("isPlayedInt"),
-        "gameImage": .variable("gameImageStr")
+        "gameRating": .variable("gameRatingInt"),
+        "gameImage": .variable("gameImageStr"),
+        "friends": .variable("friendsStr")
       ]),
     ] }
 

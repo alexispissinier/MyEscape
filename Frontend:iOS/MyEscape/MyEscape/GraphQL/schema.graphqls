@@ -358,6 +358,7 @@ type roomUser {
   gameDuration: Int
   gameRating: Int
   gameImage: String
+  friends: String
   user: user!
   room: room!
 }
@@ -1258,6 +1259,9 @@ input roomUserOrderByInput {
   """Order by options for gameImage"""
   gameImage: OrderBy
 
+  """Order by options for friends"""
+  friends: OrderBy
+
   """Order by options for user"""
   user: userOrderByInput
 
@@ -1332,6 +1336,9 @@ input roomUserFilterInput {
 
   """Filter options for gameImage"""
   gameImage: StringFilterInput
+
+  """Filter options for friends"""
+  friends: StringFilterInput
 
   """Filter options for user"""
   user: userFilterInput
@@ -2098,6 +2105,9 @@ type Mutation {
     auth0ID: String = "string"
 
     """parameters for upsertRoomPlayed stored-procedure"""
+    friends: String
+
+    """parameters for upsertRoomPlayed stored-procedure"""
     gameDate: String = "string"
 
     """parameters for upsertRoomPlayed stored-procedure"""
@@ -2537,6 +2547,9 @@ input CreateroomUserInput {
 
   """Input for field gameImage on type CreateroomUserInput"""
   gameImage: String
+
+  """Input for field friends on type CreateroomUserInput"""
+  friends: String
 }
 
 """Input type for updating roomUser"""
@@ -2570,6 +2583,9 @@ input UpdateroomUserInput {
 
   """Input for field gameImage on type UpdateroomUserInput"""
   gameImage: String
+
+  """Input for field friends on type UpdateroomUserInput"""
+  friends: String
 }
 
 """Input type for creating companyMedia"""

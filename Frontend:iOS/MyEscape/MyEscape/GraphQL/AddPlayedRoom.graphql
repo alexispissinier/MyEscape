@@ -1,4 +1,4 @@
-mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameImageStr: String) {
+mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) {
     executeupsertRoomPlayed(
         auth0ID: $userId
         roomID: $roomId
@@ -6,7 +6,9 @@ mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateSt
         gameDuration: $gameDurationInt
         gameResult: $gameResultStr
         isPlayed: $isPlayedInt
+        gameRating: $gameRatingInt
         gameImage: $gameImageStr
+        friends: $friendsStr
     ) {
         result
     }
