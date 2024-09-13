@@ -48,6 +48,7 @@
 		3375BA6C2B5A7A2A009EEC04 /* CommonData in Frameworks */ = {isa = PBXBuildFile; productRef = 3375BA6B2B5A7A2A009EEC04 /* CommonData */; };
 		3375BA6F2B5A7AD2009EEC04 /* CommonData in Frameworks */ = {isa = PBXBuildFile; productRef = 3375BA6E2B5A7AD2009EEC04 /* CommonData */; };
 		3375BA722B5A7B05009EEC04 /* CommonData in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA712B5A7B05009EEC04 /* CommonData */; };
+		338E23672C93FBE4000CD0EB /* MKMagneticProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */; };
 		339B0CEF2B67A15100EC34E4 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */; };
 		33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */ = {isa = PBXBuildFile; fileRef = 33A96BA52BD7AB1A008049BC /* splashTxt.png */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
@@ -165,6 +166,7 @@
 		8E9771EC2B5FA7FA0056E825 /* CompanyDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */; };
 		8E9771EE2B5FA82A0056E825 /* RoomDetailVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */; };
 		8E9771F02B5FA8CD0056E825 /* Company.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E9771EF2B5FA8CD0056E825 /* Company.storyboard */; };
+		8EA81C6A2C93F31D00E06B78 /* GetUserStats.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EA81C692C93F31D00E06B78 /* GetUserStats.graphql */; };
 		8EAEAD2E2BD9297200FF6265 /* GetThemes.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */; };
 		8EAEAD302BD92BD300FF6265 /* GetRecomendedRooms.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */; };
 		8EAFED632B79FF8C00F10237 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 8EAFED622B79FF8C00F10237 /* Apollo */; };
@@ -274,6 +276,7 @@
 		3375BA622B5A5943009EEC04 /* ProfileTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTVC.swift; sourceTree = "<group>"; };
 		3375BA632B5A5943009EEC04 /* ProfileTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileTVC.xib; sourceTree = "<group>"; };
 		3375BA712B5A7B05009EEC04 /* CommonData */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = CommonData; sourceTree = "<group>"; };
+		338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MKMagneticProgress.swift; sourceTree = "<group>"; };
 		339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
 		33A96BA52BD7AB1A008049BC /* splashTxt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = splashTxt.png; sourceTree = "<group>"; };
 		33EE26FE2B50031500F6FF61 /* Auth0.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auth0.plist; sourceTree = "<group>"; };
@@ -395,6 +398,7 @@
 		8E9771EB2B5FA7FA0056E825 /* CompanyDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDetailVC.swift; sourceTree = "<group>"; };
 		8E9771ED2B5FA82A0056E825 /* RoomDetailVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomDetailVC.swift; sourceTree = "<group>"; };
 		8E9771EF2B5FA8CD0056E825 /* Company.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Company.storyboard; sourceTree = "<group>"; };
+		8EA81C692C93F31D00E06B78 /* GetUserStats.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetUserStats.graphql; sourceTree = "<group>"; };
 		8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetThemes.graphql; sourceTree = "<group>"; };
 		8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetRecomendedRooms.graphql; sourceTree = "<group>"; };
 		8EAFED652B7A012800F10237 /* schema.graphqls */ = {isa = PBXFileReference; lastKnownFileType = text; path = schema.graphqls; sourceTree = "<group>"; };
@@ -710,6 +714,7 @@
 		8E05930E2B4EC4BE001F8AFA /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1015,6 +1020,7 @@
 				8EAEAD2D2BD9297200FF6265 /* GetThemes.graphql */,
 				8EAEAD2F2BD92BD300FF6265 /* GetRecomendedRooms.graphql */,
 				8E40A4292C6F160E00CFF73F /* AddPlayedRoom.graphql */,
+				8EA81C692C93F31D00E06B78 /* GetUserStats.graphql */,
 			);
 			path = GraphQL;
 			sourceTree = "<group>";
@@ -1293,6 +1299,7 @@
 				8E7D0E0C2B67C93B00C1132E /* RoomAddCancelTVC.xib in Resources */,
 				8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */,
 				33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */,
+				8EA81C6A2C93F31D00E06B78 /* GetUserStats.graphql in Resources */,
 				3375BA652B5A5943009EEC04 /* ProfileTVC.xib in Resources */,
 				8EE722C92BA4739E00EBBD41 /* MutateFavoriteRoom.graphql in Resources */,
 				8E28CC282BAB119D00CD3BF0 /* SearchHeadingTVC.xib in Resources */,
@@ -1513,6 +1520,7 @@
 				8E4B4CDD2BE24F1900FFAC09 /* TagCollectionViewCell.swift in Sources */,
 				8EFDA97E2B62652200C2159C /* RoomLanguageTVC.swift in Sources */,
 				8E853A0E2C371E3100A18A6D /* GuestDetailTVC.swift in Sources */,
+				338E23672C93FBE4000CD0EB /* MKMagneticProgress.swift in Sources */,
 				8E05932A2B4EC56D001F8AFA /* SkeletonContainerView.swift in Sources */,
 				3306981A2B5902AC0083E353 /* ProfileBaseVC.swift in Sources */,
 				8E0593382B4FD67E001F8AFA /* LoginBaseVC.swift in Sources */,
@@ -1958,7 +1966,7 @@
 			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.9.0;
+				minimumVersion = 1.14.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
