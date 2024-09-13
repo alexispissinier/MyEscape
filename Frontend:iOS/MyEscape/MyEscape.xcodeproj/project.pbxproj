@@ -57,6 +57,8 @@
 		33BD6BE22C940CAD003A72C5 /* GameStatsTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BD6BE02C940CAD003A72C5 /* GameStatsTVC.swift */; };
 		33BD6BE52C94128D003A72C5 /* DisoveryStatsTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BD6BE32C94128D003A72C5 /* DisoveryStatsTVC.swift */; };
 		33BD6BE62C94128D003A72C5 /* DisoveryStatsTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33BD6BE42C94128D003A72C5 /* DisoveryStatsTVC.xib */; };
+		33D9A7E62C94289D00B53022 /* GamePlayedChartTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */; };
+		33D9A7E72C94289D00B53022 /* GamePlayedChartTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
 		33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33EE27002B50196400F6FF61 /* AddRoom.storyboard */; };
 		8E0592FB2B4EC44D001F8AFA /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EB2B4EC44D001F8AFA /* UITableView.swift */; };
@@ -291,6 +293,8 @@
 		33BD6BE02C940CAD003A72C5 /* GameStatsTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameStatsTVC.swift; sourceTree = "<group>"; };
 		33BD6BE32C94128D003A72C5 /* DisoveryStatsTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisoveryStatsTVC.swift; sourceTree = "<group>"; };
 		33BD6BE42C94128D003A72C5 /* DisoveryStatsTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = DisoveryStatsTVC.xib; sourceTree = "<group>"; };
+		33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePlayedChartTVC.swift; sourceTree = "<group>"; };
+		33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GamePlayedChartTVC.xib; sourceTree = "<group>"; };
 		33EE26FE2B50031500F6FF61 /* Auth0.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auth0.plist; sourceTree = "<group>"; };
 		33EE27002B50196400F6FF61 /* AddRoom.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = AddRoom.storyboard; sourceTree = "<group>"; };
 		51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -641,6 +645,8 @@
 				33BD6BE42C94128D003A72C5 /* DisoveryStatsTVC.xib */,
 				3377F9C02C94217B004ABFDB /* HistoryTVC.swift */,
 				3377F9C12C94217B004ABFDB /* HistoryTVC.xib */,
+				33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */,
+				33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -1292,6 +1298,7 @@
 				33BD6BE12C940CAD003A72C5 /* GameStatsTVC.xib in Resources */,
 				8EE3EA092BA1BBFF004B90F0 /* RoomById.graphql in Resources */,
 				8E2F1C132B84A42500561D0D /* CompanyById.graphql in Resources */,
+				33D9A7E72C94289D00B53022 /* GamePlayedChartTVC.xib in Resources */,
 				8E7D0E002B67C7C100C1132E /* RoomAddDateTVC.xib in Resources */,
 				8E0593362B4FD643001F8AFA /* Home.storyboard in Resources */,
 				8E7D0DEA2B67943C00C1132E /* HeaderTVC.xib in Resources */,
@@ -1610,6 +1617,7 @@
 				8EE722CC2BA4881200EBBD41 /* MessageToast.swift in Sources */,
 				8EFCCF1C2BE3588800D8871C /* ThemeCustom.swift in Sources */,
 				8E4A0D7C2B63D93800D017F6 /* CompanyDescriptionTVC.swift in Sources */,
+				33D9A7E62C94289D00B53022 /* GamePlayedChartTVC.swift in Sources */,
 				8EFDA9762B6263E800C2159C /* RoomDetailTagsTVC.swift in Sources */,
 				333144792B51428100450AC2 /* CategoryDetailCVC.swift in Sources */,
 				8E0593072B4EC44D001F8AFA /* UIView+corner.swift in Sources */,
