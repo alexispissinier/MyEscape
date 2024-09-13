@@ -1,0 +1,55 @@
+//
+//  AddRoomNameTVC.swift
+//  MyEscape
+//
+//  Created by Kshitij on 29/01/24.
+//
+
+import UIKit
+
+class GameStatsTVC: UITableViewCell, CardTableViewCell {
+    @IBOutlet private weak var lblTotalTime: UILabel!
+    @IBOutlet private weak var lblFavTheme: UILabel!
+    @IBOutlet private weak var lblWinSeries: UILabel!
+    @IBOutlet private weak var lblCurrentWinSeries: UILabel!
+    @IBOutlet private weak var lblNbTeammate: UILabel!
+    @IBOutlet private weak var lblDifficulty: UILabel!
+
+    @IBOutlet private weak var lblTotalTimeHeader: UILabel!
+    @IBOutlet private weak var lblFavThemeHeader: UILabel!
+    @IBOutlet private weak var lblWinSeriesHeader: UILabel!
+    @IBOutlet private weak var lblCurrentWinSeriesHeader: UILabel!
+    @IBOutlet private weak var lblNbTeammateHeader: UILabel!
+    @IBOutlet private weak var lblDifficultyHeader: UILabel!
+    
+    @IBOutlet private weak var lblMainHeader: UILabel!
+
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        // Initialization code
+    }
+
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+
+        // Configure the view for the selected state
+    }
+    
+    func setup(with model: Any?) {
+        guard let uiModel = model as? GameStatsTVC.UiModel else { return }
+        
+    
+    }
+    
+}
+extension GameStatsTVC {
+    struct UiModel {
+        var totalTime: String?
+        var favTheme: String?
+        var winSeries: String?
+        var currentWinSeries: String?
+        var nbTeammate: String?
+        var difficulty: String?
+    }
+}
+

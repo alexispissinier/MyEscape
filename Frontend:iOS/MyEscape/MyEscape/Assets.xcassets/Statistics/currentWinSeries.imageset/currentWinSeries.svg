@@ -1,0 +1,15 @@
+<svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="17.3398" cy="17.3398" r="17.3398" fill="url(#paint0_linear_2683_411)" fill-opacity="0.15"/>
+<path d="M21.5 25.5H12.5" stroke="#E0720C" stroke-width="2" stroke-linecap="round"/>
+<path d="M18 23.5C18 24.0523 17.5523 24.5 17 24.5C16.4477 24.5 16 24.0523 16 23.5H18ZM16 23.5V21H18V23.5H16Z" fill="#E0720C"/>
+<path d="M15.5 14.5H18.5" stroke="#E0720C" stroke-width="2" stroke-linecap="round"/>
+<path d="M10.5 19.5C10.5 19.5 8.5 18 8.5 15.5C8.5 14.7346 8.5 14.063 8.5 13.4995C8.5 12.3949 9.39543 11.5 10.5 11.5V11.5C11.6046 11.5 12.5 12.3954 12.5 13.5V14.5" stroke="#E0720C" stroke-width="2" stroke-linecap="round"/>
+<path d="M23.5 19.5C23.5 19.5 25.5 18 25.5 15.5C25.5 14.7346 25.5 14.063 25.5 13.4995C25.5 12.3949 24.6046 11.5 23.5 11.5V11.5C22.3954 11.5 21.5 12.3954 21.5 13.5V14.5" stroke="#E0720C" stroke-width="2" stroke-linecap="round"/>
+<path d="M21.5 16.3593V12.5C21.5 11.3954 20.6046 10.5 19.5 10.5H14.5C13.3954 10.5 12.5 11.3954 12.5 12.5V16.3593C12.5 17.6967 13.1684 18.9456 14.2812 19.6875L16.4453 21.1302C16.7812 21.3541 17.2188 21.3541 17.5547 21.1302L19.7188 19.6875C20.8316 18.9456 21.5 17.6967 21.5 16.3593Z" stroke="#E0720C" stroke-width="2"/>
+<defs>
+<linearGradient id="paint0_linear_2683_411" x1="29.3043" y1="18.7848" x2="5.02855" y2="18.7848" gradientUnits="userSpaceOnUse">
+<stop stop-color="#914500"/>
+<stop offset="1" stop-color="#A83C00"/>
+</linearGradient>
+</defs>
+</svg>

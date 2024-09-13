@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "lossIcon.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

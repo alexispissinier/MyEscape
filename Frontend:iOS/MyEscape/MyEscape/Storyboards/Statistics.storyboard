@@ -31,7 +31,7 @@
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="8aY-Mf-Y5R">
                                         <rect key="frame" x="20" y="64" width="353" height="25"/>
                                         <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GlF-3h-jM5">
+                                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GlF-3h-jM5">
                                                 <rect key="frame" x="0.0" y="0.0" width="90" height="25"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="90" id="nbu-3I-Miq"/>
@@ -39,27 +39,45 @@
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="16"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" title="STATS"/>
-                                                <state key="selected">
-                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="btnStatsTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="frx-zd-0g1"/>
+                                                </connections>
                                             </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Rd-Sw-925">
-                                                <rect key="frame" x="126.66666666666666" y="0.0" width="89" height="25"/>
+                                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Rd-Sw-925">
+                                                <rect key="frame" x="116" y="0.0" width="110" height="25"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="110" id="c2q-rl-W3K"/>
+                                                </constraints>
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="16"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" title="HISTORIQUE"/>
-                                                <state key="selected">
-                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="btnHistoriqueTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="FHt-Cj-Q23"/>
+                                                </connections>
                                             </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6mM-Hf-OZx">
+                                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6mM-Hf-OZx">
                                                 <rect key="frame" x="252" y="0.0" width="101" height="25"/>
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="16"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" title="ACHIEVEMENT"/>
-                                                <state key="selected">
-                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="btnAchievementsTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="a9G-Pv-5LX"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                         <constraints>
@@ -258,9 +276,9 @@
                                     <constraint firstItem="xOi-bS-wLy" firstAttribute="leading" secondItem="Tjp-3n-ZDi" secondAttribute="leading" id="yrR-QB-3ZA"/>
                                 </constraints>
                             </view>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="82l-jG-lQW">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="82l-jG-lQW" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="263" width="393" height="589"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" red="0.89803921568627454" green="0.89803921568627454" blue="0.89803921568627454" alpha="1" colorSpace="calibratedRGB"/>
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
@@ -275,6 +293,22 @@
                             <constraint firstItem="Tjp-3n-ZDi" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="yN2-ZR-Exd"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="btnAchievement" destination="6mM-Hf-OZx" id="d4p-E5-rrW"/>
+                        <outlet property="btnHistorique" destination="5Rd-Sw-925" id="gfR-S2-mwm"/>
+                        <outlet property="btnStats" destination="GlF-3h-jM5" id="xN1-wK-qEe"/>
+                        <outlet property="lblBestTime" destination="aQh-EP-tw3" id="8ad-09-pgW"/>
+                        <outlet property="lblBestTimeHeader" destination="FCb-eE-2TU" id="f85-KB-kAP"/>
+                        <outlet property="lblLastGame" destination="5ja-rz-87i" id="7Ui-KG-DHu"/>
+                        <outlet property="lblLastGameHeader" destination="lpP-zu-X7P" id="s6d-gE-idD"/>
+                        <outlet property="lblNbGame" destination="3A3-Ui-Zvz" id="xdL-1Q-b2x"/>
+                        <outlet property="lblNbGameHeader" destination="CWG-pS-1PT" id="ASk-74-uf2"/>
+                        <outlet property="lblNbLoss" destination="Nyp-Wa-cha" id="rt6-fq-e9r"/>
+                        <outlet property="lblNbLossHeader" destination="ZCN-1J-8hY" id="Zb1-Vt-0BY"/>
+                        <outlet property="lblNbWin" destination="7LK-cX-NM9" id="dWq-se-YPA"/>
+                        <outlet property="lblNbWinHeader" destination="hNi-H6-2wK" id="Mwo-vr-4hz"/>
+                        <outlet property="tblView" destination="82l-jG-lQW" id="YoQ-ll-uQr"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
