@@ -18,6 +18,7 @@ target 'MyEscape' do
   pod 'Loaf'
   pod 'ProgressHUD'
   pod 'iLabeledSeekSlider', '~> 1.0.2'
+  pod 'MKMagneticProgress'
 
   target 'MyEscapeTests' do
     inherit! :search_paths
