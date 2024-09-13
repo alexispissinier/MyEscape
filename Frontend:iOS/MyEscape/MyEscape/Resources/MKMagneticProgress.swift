@@ -167,7 +167,7 @@ open class MKMagneticProgress: UIView {
     }
     
     private func setup() {
-        titleLabel.font = UIFont.SourceSansProRegular(ofSize: 16)
+        titleLabel.font = UIFont.SourceSansProRegular(ofSize: 14)
         percentLabel.font = UIFont.SourceSansProBold(ofSize: 30)
         
         backgroundShape = CAShapeLayer()
@@ -183,14 +183,14 @@ open class MKMagneticProgress: UIView {
         
         progressAnimation = CABasicAnimation(keyPath: "strokeEnd")
         
-        percentLabel.frame = self.bounds
+        percentLabel.frame = CGRect(x: (self.bounds.size.width - 100)/2, y: 5, width: 100, height: 100)
         percentLabel.textAlignment = .center
 //        percentLabel.textColor = self.progressShapeColor
         self.addSubview(percentLabel)
         percentLabel.text = String(format: "%.0f%%", progress * 100)
         
         
-        titleLabel.frame = CGRect(x: (self.bounds.size.width-titleLabelWidth)/2, y: self.bounds.size.height-21, width: titleLabelWidth, height: 21)
+        titleLabel.frame = CGRect(x: (self.bounds.size.width-titleLabelWidth)/2, y: self.percentLabel.frame.origin.y + 55, width: titleLabelWidth, height: 21)
         
         titleLabel.textAlignment = .center
 //        titleLabel.textColor = self.progressShapeColor
@@ -244,11 +244,11 @@ open class MKMagneticProgress: UIView {
         backgroundShape.path = pathForShape(rect: rect).cgPath
         progressShape.path   = pathForShape(rect: rect).cgPath
         
-        self.titleLabel.frame = CGRect(x: (self.bounds.size.width - titleLabelWidth)/2, y: self.bounds.size.height-50, width: titleLabelWidth, height: 42)
+        self.titleLabel.frame = CGRect(x: (self.bounds.size.width - titleLabelWidth)/2, y: self.percentLabel.frame.origin.y + 55, width: titleLabelWidth, height: 42)
         
         updateShapes()
         
-        percentLabel.frame = self.bounds
+        percentLabel.frame = CGRect(x: (self.bounds.size.width - 100)/2, y: 5, width: 100, height: 100)
     }
     
     private func updateShapes() {
@@ -273,7 +273,7 @@ open class MKMagneticProgress: UIView {
             titleLabel.isHidden = false
             UIView.animate(withDuration: 0.3, delay: 0.0, usingSpringWithDamping: 0.9, initialSpringVelocity: 0.0, options: [] , animations: { [weak self] in
                 if let temp = self{
-                    temp.titleLabel.frame = CGRect(x: (temp.bounds.size.width - temp.titleLabelWidth)/2, y: temp.bounds.size.height-50, width: temp.titleLabelWidth, height: 42)
+                    temp.titleLabel.frame = CGRect(x: (temp.bounds.size.width - temp.titleLabelWidth)/2, y: (self?.percentLabel.frame.origin.y ?? 0) + 55, width: temp.titleLabelWidth, height: 42)
                 }
 
             }, completion: nil)
