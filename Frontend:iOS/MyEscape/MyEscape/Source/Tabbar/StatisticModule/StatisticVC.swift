@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import MyEscapeAPI
 
 class StatisticVC: UIViewController {
     @IBOutlet weak var tblView: CardTableView!
@@ -32,14 +33,20 @@ class StatisticVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.setDependency()
         self.bind()
         self.loadCards()
         self.setup()
         // Do any additional setup after loading the view.
+        
+        self.viewModel.getPlayedHistoryData()
     }
     func bind() {
         
     }
+    func setDependency() {
+        self.viewModel = StatisticsViewModel.init()
+      }
     func setup(){
         self.setSelectedButton(btn: btnStats)
     }
@@ -90,6 +97,10 @@ extension StatisticVC{
             print("unknown btn")
         }
         self.loadCards()
+    }
+    
+    private func goToPlayedRoomDetailScreen(room : UsersQuery.Data.Users.Item.RoomUser.Item) {
+        
     }
 }
 extension StatisticVC{
