@@ -362,7 +362,7 @@ extension SearchEscapeRoomVC{
 ////                Router.showRoomDetail(room: nil)
 //            } )
             arrLocList.append(RoomListTVC.UiModel(
-                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? "0") "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? "0"), selectRowTapped: {
+                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
                     Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
                 }
         ))
@@ -391,7 +391,7 @@ extension SearchEscapeRoomVC{
             let distance = myLocation.distance(from: roomLocation) / 1000
         
             arrLocList.append(RoomListTVC.UiModel(
-                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? "0") "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? "0"), selectRowTapped: {
+                title: room.roomName, theme: room.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: room.difficulty ?? "1")?.displayTitle, distance: LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance), imgUrl: room.urLmedia ?? "", review: "\(room.nbOfRating ?? 0) "+"Reviews"~, companyName: room.companyName, reviewValue: Float(room.avgRating ?? 0), selectRowTapped: {
                     Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
                 }
         ))

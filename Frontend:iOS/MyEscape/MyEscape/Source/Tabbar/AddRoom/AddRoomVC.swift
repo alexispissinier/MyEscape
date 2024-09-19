@@ -14,6 +14,7 @@ class AddRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     private var viewModel: AddRoomVCViewModelProtocol!
     
+    var isEdit: Bool = true
     var roomName: String = ""
     var roomObj: Value?
     
@@ -171,82 +172,155 @@ extension AddRoomVC{
     private func loadCards() {
         var sections = [CardTableViewSection]()
         
-        sections.append(CardTableViewSection(
-            RoomWinLoseTVC.self,
-            item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
-                self.winStatus = winStatus
-            })
-        ))
-        
-        sections.append(CardTableViewSection(
-            AddRoomNameTVC.self,
-            item: AddRoomNameTVC.UiModel(name: self.roomName, pickRoomTapped: {
-                Router.showSearchRoom(fromVc: self) { room in
-                    self.roomObj = room
-                    self.roomName = room?.roomName ?? ""
-                    self.loadCards()
-                }
-            })
-        ))
-        
-        sections.append(CardTableViewSection(
-            RoomAddTimeTVC.self,
-            item: RoomAddTimeTVC.UiModel(timeInMins: self.timeMins, timeInMinsUpdated: { str in
-                self.timeMins = str
-            })
-        ))
-        sections.append(CardTableViewSection(
-            RoomAddDateTVC.self,
-            item: RoomAddDateTVC.UiModel(dateStr: self.datePicked?.convertToString(dateformat: "dd MMM, yyyy"), pickDateTapped: {
-                var dp = DatePickerViewController()
-                dp.onDateSelected = { dateSelected in
-                    self.datePicked = dateSelected
-                    self.loadCards()
-                }
-                dp.modalPresentationStyle = .overCurrentContext
-                dp.modalTransitionStyle = .crossDissolve
-                self.present(dp, animated: true)
-            })
-        ))
-        sections.append(CardTableViewSection(
-            RoomAddRateTVC.self,
-            item: RoomAddRateTVC.UiModel(starValue: self.ratingValue, onStarValueChanged: { rating in
-                self.ratingValue = rating
-            })
-        ))
-        sections.append(CardTableViewSection(
-            RoomUploadImageTVC.self,
-            item: RoomUploadImageTVC.UiModel(image: nil, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
-                self.imagePicker?.openImagePicker()
-            })
-        ))
-        
-        sections.append(CardTableViewSection(
-            AddGuestTVC.self,
-            item: AddGuestTVC.UiModel(addNamePressed: { str in
-                self.arrNameStr.append(str ?? "")
-                self.loadCards()
-            })
-        ))
-        
-        for (index, name) in self.arrNameStr.enumerated() {
+        if isEdit {
             sections.append(CardTableViewSection(
-                GuestDetailTVC.self,
-                item: GuestDetailTVC.UiModel(strName: name, addCrossPressed: {
-                    self.arrNameStr.remove(at: index)
+                RoomWinLoseTVC.self,
+                item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
+                    self.winStatus = winStatus
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                RoomAddTimeTVC.self,
+                item: RoomAddTimeTVC.UiModel(timeInMins: self.timeMins, timeInMinsUpdated: { str in
+                    self.timeMins = str
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                RoomAddDateTVC.self,
+                item: RoomAddDateTVC.UiModel(dateStr: self.datePicked?.convertToString(dateformat: "dd MMM, yyyy"), pickDateTapped: {
+                    var dp = DatePickerViewController()
+                    dp.onDateSelected = { dateSelected in
+                        self.datePicked = dateSelected
+                        self.loadCards()
+                    }
+                    dp.modalPresentationStyle = .overCurrentContext
+                    dp.modalTransitionStyle = .crossDissolve
+                    self.present(dp, animated: true)
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                RoomAddRateTVC.self,
+                item: RoomAddRateTVC.UiModel(starValue: self.ratingValue, onStarValueChanged: { rating in
+                    self.ratingValue = rating
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                RoomUploadImageTVC.self,
+                item: RoomUploadImageTVC.UiModel(image: nil, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                    self.imagePicker?.openImagePicker()
+                })
+            ))
+            
+            RoomListTVC.UiModel(
+                title: self.roomObj?.roomName, theme: self.roomObj?.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: self.roomObj?.difficulty ?? "1")?.displayTitle, distance: "", imgUrl: self.roomObj?.urLmedia ?? "", review: "\(self.roomObj?.nbOfRating ?? 0) "+"Reviews"~, companyName: self.roomObj?.companyName, reviewValue: Float(self.roomObj?.avgRating ?? 0), selectRowTapped: {
+                    if let room = self.roomObj {
+                        Router.showRoomDetail(room: RoomCustom(obj: self.roomObj!), navController: self.navigationController)
+                    }
+                    
+                }
+        )
+            
+            for (index, name) in self.arrNameStr.enumerated() {
+                sections.append(CardTableViewSection(
+                    GuestDetailTVC.self,
+                    item: GuestDetailTVC.UiModel(strName: name, addCrossPressed: {
+                        self.arrNameStr.remove(at: index)
+                        self.loadCards()
+                    })
+                ))
+            }
+            
+            sections.append(CardTableViewSection(
+                RoomAddCancelTVC.self,
+                item: RoomModifyDeleteTVC.UiModel(isValid: self.isValidInputFields(), editTapped: {
+                    self.btnSavePressed()
+                }, deleteTapped: {
+                    self.btnCancelPressed()
+                })
+            ))
+        } else {
+            sections.append(CardTableViewSection(
+                RoomWinLoseTVC.self,
+                item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
+                    self.winStatus = winStatus
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                AddRoomNameTVC.self,
+                item: AddRoomNameTVC.UiModel(name: self.roomName, pickRoomTapped: {
+                    Router.showSearchRoom(fromVc: self) { room in
+                        self.roomObj = room
+                        self.roomName = room?.roomName ?? ""
+                        self.loadCards()
+                    }
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                RoomAddTimeTVC.self,
+                item: RoomAddTimeTVC.UiModel(timeInMins: self.timeMins, timeInMinsUpdated: { str in
+                    self.timeMins = str
+                })
+            ))
+            sections.append(CardTableViewSection(
+                RoomAddDateTVC.self,
+                item: RoomAddDateTVC.UiModel(dateStr: self.datePicked?.convertToString(dateformat: "dd MMM, yyyy"), pickDateTapped: {
+                    var dp = DatePickerViewController()
+                    dp.onDateSelected = { dateSelected in
+                        self.datePicked = dateSelected
+                        self.loadCards()
+                    }
+                    dp.modalPresentationStyle = .overCurrentContext
+                    dp.modalTransitionStyle = .crossDissolve
+                    self.present(dp, animated: true)
+                })
+            ))
+            sections.append(CardTableViewSection(
+                RoomAddRateTVC.self,
+                item: RoomAddRateTVC.UiModel(starValue: self.ratingValue, onStarValueChanged: { rating in
+                    self.ratingValue = rating
+                })
+            ))
+            sections.append(CardTableViewSection(
+                RoomUploadImageTVC.self,
+                item: RoomUploadImageTVC.UiModel(image: nil, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                    self.imagePicker?.openImagePicker()
+                })
+            ))
+            
+            sections.append(CardTableViewSection(
+                AddGuestTVC.self,
+                item: AddGuestTVC.UiModel(addNamePressed: { str in
+                    self.arrNameStr.append(str ?? "")
                     self.loadCards()
+                })
+            ))
+            
+            for (index, name) in self.arrNameStr.enumerated() {
+                sections.append(CardTableViewSection(
+                    GuestDetailTVC.self,
+                    item: GuestDetailTVC.UiModel(strName: name, addCrossPressed: {
+                        self.arrNameStr.remove(at: index)
+                        self.loadCards()
+                    })
+                ))
+            }
+            
+            sections.append(CardTableViewSection(
+                RoomAddCancelTVC.self,
+                item: RoomAddCancelTVC.UiModel(isValid: self.isValidInputFields(), submitTapped: {
+                    self.btnSavePressed()
+                }, cancelTapped: {
+                    self.btnCancelPressed()
                 })
             ))
         }
         
-        sections.append(CardTableViewSection(
-            RoomAddCancelTVC.self,
-            item: RoomAddCancelTVC.UiModel(isValid: self.isValidInputFields(), submitTapped: {
-                self.btnSavePressed()
-            }, cancelTapped: {
-                self.btnCancelPressed()
-            })
-        ))
         
         tableView.reloadCards(for: sections)
     }

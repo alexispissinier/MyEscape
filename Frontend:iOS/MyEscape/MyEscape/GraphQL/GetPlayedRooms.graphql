@@ -1,0 +1,28 @@
+query Users($userId: String!) {
+    users(filter: { auth0ID: { eq: $userId } }) {
+        endCursor
+        hasNextPage
+        items {
+            roomUser(filter: { isPlayed: { eq: true } }) {
+                items {
+                    roomID
+                    ID
+                    room {
+                        RoomName
+                        company {
+                            CompanyName
+                        }
+                        location {
+                            address
+                        }
+                    }
+                    gameDate
+                    gameResult
+                    isPlayed
+                }
+            }
+            ID
+        }
+    }
+}
+

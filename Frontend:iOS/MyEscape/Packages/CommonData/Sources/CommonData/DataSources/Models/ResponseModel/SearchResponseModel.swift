@@ -38,7 +38,7 @@ public struct Value: Codable {
     public let id, latitude, longitude, roomName: String?
     public let urLmedia: String?
     public let difficulty: String?
-    public let avgRating, nbOfRating: String?
+    public let avgRating, nbOfRating: Int?
     public let companyName: String?
     public let companyID: String?
     public let themes: [Theme]?

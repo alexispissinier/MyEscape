@@ -1,0 +1,169 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+@_exported import ApolloAPI
+
+public class UsersQuery: GraphQLQuery {
+  public static let operationName: String = "Users"
+  public static let operationDocument: ApolloAPI.OperationDocument = .init(
+    definition: .init(
+      #"query Users($userId: String!) { users(filter: { auth0ID: { eq: $userId } }) { __typename endCursor hasNextPage items { __typename roomUser(filter: { isPlayed: { eq: true } }) { __typename items { __typename roomID ID room { __typename RoomName company { __typename CompanyName } location { __typename address } } gameDate gameResult isPlayed } } ID } } }"#
+    ))
+
+  public var userId: String
+
+  public init(userId: String) {
+    self.userId = userId
+  }
+
+  public var __variables: Variables? { ["userId": userId] }
+
+  public struct Data: MyEscapeAPI.SelectionSet {
+    public let __data: DataDict
+    public init(_dataDict: DataDict) { __data = _dataDict }
+
+    public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Query }
+    public static var __selections: [ApolloAPI.Selection] { [
+      .field("users", Users.self, arguments: ["filter": ["auth0ID": ["eq": .variable("userId")]]]),
+    ] }
+
+    /// Get a list of all the user items from the database
+    public var users: Users { __data["users"] }
+
+    /// Users
+    ///
+    /// Parent Type: `UserConnection`
+    public struct Users: MyEscapeAPI.SelectionSet {
+      public let __data: DataDict
+      public init(_dataDict: DataDict) { __data = _dataDict }
+
+      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.UserConnection }
+      public static var __selections: [ApolloAPI.Selection] { [
+        .field("__typename", String.self),
+        .field("endCursor", String?.self),
+        .field("hasNextPage", Bool.self),
+        .field("items", [Item].self),
+      ] }
+
+      /// A pagination token to provide to subsequent pages of a query
+      public var endCursor: String? { __data["endCursor"] }
+      /// Indicates if there are more pages of items to return
+      public var hasNextPage: Bool { __data["hasNextPage"] }
+      /// The list of items that matched the filter
+      public var items: [Item] { __data["items"] }
+
+      /// Users.Item
+      ///
+      /// Parent Type: `User`
+      public struct Item: MyEscapeAPI.SelectionSet {
+        public let __data: DataDict
+        public init(_dataDict: DataDict) { __data = _dataDict }
+
+        public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.User }
+        public static var __selections: [ApolloAPI.Selection] { [
+          .field("__typename", String.self),
+          .field("roomUser", RoomUser?.self, arguments: ["filter": ["isPlayed": ["eq": true]]]),
+          .field("ID", MyEscapeAPI.UUID.self),
+        ] }
+
+        public var roomUser: RoomUser? { __data["roomUser"] }
+        public var id: MyEscapeAPI.UUID { __data["ID"] }
+
+        /// Users.Item.RoomUser
+        ///
+        /// Parent Type: `RoomUserConnection`
+        public struct RoomUser: MyEscapeAPI.SelectionSet {
+          public let __data: DataDict
+          public init(_dataDict: DataDict) { __data = _dataDict }
+
+          public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomUserConnection }
+          public static var __selections: [ApolloAPI.Selection] { [
+            .field("__typename", String.self),
+            .field("items", [Item].self),
+          ] }
+
+          /// The list of items that matched the filter
+          public var items: [Item] { __data["items"] }
+
+          /// Users.Item.RoomUser.Item
+          ///
+          /// Parent Type: `RoomUser`
+          public struct Item: MyEscapeAPI.SelectionSet {
+            public let __data: DataDict
+            public init(_dataDict: DataDict) { __data = _dataDict }
+
+            public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.RoomUser }
+            public static var __selections: [ApolloAPI.Selection] { [
+              .field("__typename", String.self),
+              .field("roomID", MyEscapeAPI.UUID.self),
+              .field("ID", MyEscapeAPI.UUID.self),
+              .field("room", Room.self),
+              .field("gameDate", MyEscapeAPI.DateTime?.self),
+              .field("gameResult", String?.self),
+              .field("isPlayed", Bool?.self),
+            ] }
+
+            public var roomID: MyEscapeAPI.UUID { __data["roomID"] }
+            public var id: MyEscapeAPI.UUID { __data["ID"] }
+            public var room: Room { __data["room"] }
+            public var gameDate: MyEscapeAPI.DateTime? { __data["gameDate"] }
+            public var gameResult: String? { __data["gameResult"] }
+            public var isPlayed: Bool? { __data["isPlayed"] }
+
+            /// Users.Item.RoomUser.Item.Room
+            ///
+            /// Parent Type: `Room`
+            public struct Room: MyEscapeAPI.SelectionSet {
+              public let __data: DataDict
+              public init(_dataDict: DataDict) { __data = _dataDict }
+
+              public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Room }
+              public static var __selections: [ApolloAPI.Selection] { [
+                .field("__typename", String.self),
+                .field("RoomName", String?.self),
+                .field("company", Company?.self),
+                .field("location", Location?.self),
+              ] }
+
+              public var roomName: String? { __data["RoomName"] }
+              public var company: Company? { __data["company"] }
+              public var location: Location? { __data["location"] }
+
+              /// Users.Item.RoomUser.Item.Room.Company
+              ///
+              /// Parent Type: `Company`
+              public struct Company: MyEscapeAPI.SelectionSet {
+                public let __data: DataDict
+                public init(_dataDict: DataDict) { __data = _dataDict }
+
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Company }
+                public static var __selections: [ApolloAPI.Selection] { [
+                  .field("__typename", String.self),
+                  .field("CompanyName", String?.self),
+                ] }
+
+                public var companyName: String? { __data["CompanyName"] }
+              }
+
+              /// Users.Item.RoomUser.Item.Room.Location
+              ///
+              /// Parent Type: `Location`
+              public struct Location: MyEscapeAPI.SelectionSet {
+                public let __data: DataDict
+                public init(_dataDict: DataDict) { __data = _dataDict }
+
+                public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Location }
+                public static var __selections: [ApolloAPI.Selection] { [
+                  .field("__typename", String.self),
+                  .field("address", String?.self),
+                ] }
+
+                public var address: String? { __data["address"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
