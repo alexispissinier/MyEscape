@@ -97,10 +97,18 @@ extension StatisticVC{
             print("unknown btn")
         }
         self.loadCards()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
+               //call any function
+            if let rm = self.viewModel.arrItems?.first {
+                self.goToPlayedRoomDetailScreen(room: rm)
+            }
+            
+        }
     }
     
     private func goToPlayedRoomDetailScreen(room : UsersQuery.Data.Users.Item.RoomUser.Item) {
-        
+        Router.addEscapeRoom(roomPLayed: room)
     }
 }
 extension StatisticVC{

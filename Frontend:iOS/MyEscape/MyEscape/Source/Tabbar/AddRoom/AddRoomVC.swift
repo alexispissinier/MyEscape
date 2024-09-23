@@ -9,12 +9,12 @@ import UIKit
 import Loaf
 import ProgressHUD
 import CommonData
+import MyEscapeAPI
 
 class AddRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     private var viewModel: AddRoomVCViewModelProtocol!
-    
-    var isEdit: Bool = true
+    var roomPLayed : UsersQuery.Data.Users.Item.RoomUser.Item?
     var roomName: String = ""
     var roomObj: Value?
     
@@ -35,9 +35,21 @@ class AddRoomVC: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        if self.roomPLayed != nil {
+            self.populateFields()
+        }
         self.bind()
         self.loadCards()
         self.setup()
+    }
+    
+    func populateFields() {
+        winStatus = WinLooseEnum(rawValue: self.roomPLayed?.gameResult?.lowercased() ?? "win") ?? .win
+        
+        timeMins = String(self.roomPLayed?.gameDuration ?? 0)
+        datePicked = self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
+        arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
+        ratingValue = Double(self.roomPLayed?.gameRating ?? 0)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -118,6 +130,16 @@ class AddRoomVC: UIViewController {
         
     }
     
+    func  btnEditPressed() {
+        if isValidInputFieldsForEdit() {
+            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: "", arrFriends: arrNameStr)
+        } else {
+            
+        }
+       
+        
+    }
+    
     func isValidInputFields() -> Bool {
         var isValid = true
         
@@ -129,6 +151,34 @@ class AddRoomVC: UIViewController {
             isValid = false
         }
         
+        return isValid
+    }
+    func isValidInputFieldsForEdit() -> Bool {
+        var isValid = true
+        
+        if self.datePicked == nil {
+            isValid = false
+        }
+        
+        if (((self.timeMins?.trim().isEmpty) ?? false) || ((self.timeMins?.trim().isEmpty) ?? false)) {
+            isValid = false
+        }
+        
+        
+        if self.datePicked == self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ") &&
+            timeMins == String(self.roomPLayed?.gameDuration ?? 0) &&
+            winStatus == WinLooseEnum(rawValue: self.roomPLayed?.gameResult?.lowercased() ?? "win") ?? .win &&
+            arrNameStr == self.roomPLayed?.friends?.components(separatedBy: ";") ?? [] &&
+            ratingValue == Double(self.roomPLayed?.gameRating ?? 0) {
+            isValid = false
+        }
+        
+            winStatus = WinLooseEnum(rawValue: self.roomPLayed?.gameResult?.lowercased() ?? "win") ?? .win
+            
+            timeMins = String(self.roomPLayed?.gameDuration ?? 0)
+            datePicked = self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
+            arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
+            ratingValue = Double(self.roomPLayed?.gameRating ?? 0)
         return isValid
     }
     
@@ -172,11 +222,12 @@ extension AddRoomVC{
     private func loadCards() {
         var sections = [CardTableViewSection]()
         
-        if isEdit {
+        if self.roomPLayed != nil {
             sections.append(CardTableViewSection(
                 RoomWinLoseTVC.self,
-                item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
+                item: RoomWinLoseTVC.UiModel(currentState: winStatus, onWinLooseSelected: { winStatus in
                     self.winStatus = winStatus
+                    self.loadCards()
                 })
             ))
             
@@ -184,6 +235,8 @@ extension AddRoomVC{
                 RoomAddTimeTVC.self,
                 item: RoomAddTimeTVC.UiModel(timeInMins: self.timeMins, timeInMinsUpdated: { str in
                     self.timeMins = str
+                }, timeInMinsUpdatedFinished: { str in
+                    self.loadCards()
                 })
             ))
             
@@ -191,6 +244,7 @@ extension AddRoomVC{
                 RoomAddDateTVC.self,
                 item: RoomAddDateTVC.UiModel(dateStr: self.datePicked?.convertToString(dateformat: "dd MMM, yyyy"), pickDateTapped: {
                     var dp = DatePickerViewController()
+                    dp.datePicker?.date = self.datePicked ?? Date()
                     dp.onDateSelected = { dateSelected in
                         self.datePicked = dateSelected
                         self.loadCards()
@@ -223,6 +277,13 @@ extension AddRoomVC{
                     
                 }
         )
+            sections.append(CardTableViewSection(
+                AddGuestTVC.self,
+                item: AddGuestTVC.UiModel(addNamePressed: { str in
+                    self.arrNameStr.append(str ?? "")
+                    self.loadCards()
+                })
+            ))
             
             for (index, name) in self.arrNameStr.enumerated() {
                 sections.append(CardTableViewSection(
@@ -235,8 +296,8 @@ extension AddRoomVC{
             }
             
             sections.append(CardTableViewSection(
-                RoomAddCancelTVC.self,
-                item: RoomModifyDeleteTVC.UiModel(isValid: self.isValidInputFields(), editTapped: {
+                RoomModifyDeleteTVC.self,
+                item: RoomModifyDeleteTVC.UiModel(isValid: self.isValidInputFieldsForEdit(), editTapped: {
                     self.btnSavePressed()
                 }, deleteTapped: {
                     self.btnCancelPressed()
@@ -245,7 +306,7 @@ extension AddRoomVC{
         } else {
             sections.append(CardTableViewSection(
                 RoomWinLoseTVC.self,
-                item: RoomWinLoseTVC.UiModel(currentState: .win, onWinLooseSelected: { winStatus in
+                item: RoomWinLoseTVC.UiModel(currentState: winStatus, onWinLooseSelected: { winStatus in
                     self.winStatus = winStatus
                 })
             ))

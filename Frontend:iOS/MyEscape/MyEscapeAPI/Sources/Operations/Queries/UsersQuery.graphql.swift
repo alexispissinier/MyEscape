@@ -7,7 +7,7 @@ public class UsersQuery: GraphQLQuery {
   public static let operationName: String = "Users"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query Users($userId: String!) { users(filter: { auth0ID: { eq: $userId } }) { __typename endCursor hasNextPage items { __typename roomUser(filter: { isPlayed: { eq: true } }) { __typename items { __typename roomID ID room { __typename RoomName company { __typename CompanyName } location { __typename address } } gameDate gameResult isPlayed } } ID } } }"#
+      #"query Users($userId: String!) { users(filter: { auth0ID: { eq: $userId } }) { __typename endCursor hasNextPage items { __typename roomUser(filter: { isPlayed: { eq: true } }) { __typename items { __typename roomID ID room { __typename RoomName company { __typename CompanyName } location { __typename address } } gameDate gameResult isPlayed gameDuration gameRating gameImage friends } } ID } } }"#
     ))
 
   public var userId: String
@@ -101,6 +101,10 @@ public class UsersQuery: GraphQLQuery {
               .field("gameDate", MyEscapeAPI.DateTime?.self),
               .field("gameResult", String?.self),
               .field("isPlayed", Bool?.self),
+              .field("gameDuration", Int?.self),
+              .field("gameRating", Int?.self),
+              .field("gameImage", String?.self),
+              .field("friends", String?.self),
             ] }
 
             public var roomID: MyEscapeAPI.UUID { __data["roomID"] }
@@ -109,6 +113,10 @@ public class UsersQuery: GraphQLQuery {
             public var gameDate: MyEscapeAPI.DateTime? { __data["gameDate"] }
             public var gameResult: String? { __data["gameResult"] }
             public var isPlayed: Bool? { __data["isPlayed"] }
+            public var gameDuration: Int? { __data["gameDuration"] }
+            public var gameRating: Int? { __data["gameRating"] }
+            public var gameImage: String? { __data["gameImage"] }
+            public var friends: String? { __data["friends"] }
 
             /// Users.Item.RoomUser.Item.Room
             ///

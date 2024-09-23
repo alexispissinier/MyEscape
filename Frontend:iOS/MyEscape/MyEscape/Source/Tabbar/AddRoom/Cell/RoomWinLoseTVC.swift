@@ -54,12 +54,12 @@ class RoomWinLoseTVC: UITableViewCell, CardTableViewCell {
     @IBAction func winSelected(_ sender: UIButton) {
         self.onWinLooseSelected?(.win)
         self.currentState = .win
-        self.designButtons()
+        //self.designButtons()
     }
     @IBAction func looseSelected(_ sender: UIButton) {
         self.onWinLooseSelected?(.lose)
         self.currentState = .lose
-        self.designButtons()
+        //self.designButtons()
     }
 }
 extension RoomWinLoseTVC {
