@@ -7,6 +7,7 @@
 
 import UIKit
 import MyEscapeAPI
+import ProgressHUD
 
 class StatisticVC: UIViewController {
     @IBOutlet weak var tblView: CardTableView!
@@ -38,11 +39,25 @@ class StatisticVC: UIViewController {
         self.loadCards()
         self.setup()
         // Do any additional setup after loading the view.
-        
+        self.viewModel.getStatisticsData()
         self.viewModel.getPlayedHistoryData()
     }
     func bind() {
-        
+        viewModel?.isLoading.bind {[weak self]  loading in
+            if loading{
+                ProgressHUD.animate()
+//                self?.btnContinue.showLoader(userInteraction: false)
+            }else{
+                ProgressHUD.dismiss()
+                // self?.loadCards()
+            }
+        }
+        viewModel?.objGameStats.bind {[weak self] objStats in
+            self?.loadCards()
+        }
+        viewModel?.arrItems.bind {[weak self] arr in
+            self?.loadCards()
+        }
     }
     func setDependency() {
         self.viewModel = StatisticsViewModel.init()
@@ -115,6 +130,10 @@ extension StatisticVC{
             sections.append(CardTableViewSection(
                 DisoveryStatsTVC.self,
                 item: DisoveryStatsTVC.UiModel()
+            ))
+            sections.append(CardTableViewSection(
+                GamePlayedChartTVC.self,
+                item: GamePlayedChartTVC.UiModel()
             ))
         } else if self.btnHistorique.isSelected{
             sections.append(CardTableViewSection(

@@ -30,6 +30,7 @@
 		334AD72F2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD72E2B4E6E3200C45F64 /* MyEscapeUITestsLaunchTests.swift */; };
 		33533F672B63AFDD00C05DAC /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */; };
 		33533F692B63B4B400C05DAC /* HomeBaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */; };
+		336B98722CA15E890080A096 /* GameData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336B98712CA15E890080A096 /* GameData.swift */; };
 		336F9A3B2B60E6E800188D03 /* UserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336F9A3A2B60E6E800188D03 /* UserModel.swift */; };
 		3375BA552B5A5464009EEC04 /* SourceSansPro-BoldIt.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA492B5A5463009EEC04 /* SourceSansPro-BoldIt.otf */; };
 		3375BA562B5A5464009EEC04 /* SourceSansPro-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3375BA4A2B5A5463009EEC04 /* SourceSansPro-Regular.otf */; };
@@ -271,6 +272,7 @@
 		33533F662B63AFDD00C05DAC /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		33533F682B63B4B400C05DAC /* HomeBaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeBaseViewModel.swift; sourceTree = "<group>"; };
 		3364D4A12BD11267007C0700 /* MyEscape.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyEscape.entitlements; sourceTree = "<group>"; };
+		336B98712CA15E890080A096 /* GameData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameData.swift; sourceTree = "<group>"; };
 		336F9A3A2B60E6E800188D03 /* UserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserModel.swift; path = Packages/UserModel.swift; sourceTree = SOURCE_ROOT; };
 		3375BA492B5A5463009EEC04 /* SourceSansPro-BoldIt.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-BoldIt.otf"; sourceTree = "<group>"; };
 		3375BA4A2B5A5463009EEC04 /* SourceSansPro-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSansPro-Regular.otf"; sourceTree = "<group>"; };
@@ -1072,6 +1074,7 @@
 				8E7D09722BA07F84003B1DA6 /* CompanyCustom.swift */,
 				8E7D09742BA08017003B1DA6 /* RoomCustom.swift */,
 				8EFCCF1B2BE3588800D8871C /* ThemeCustom.swift */,
+				336B98712CA15E890080A096 /* GameData.swift */,
 			);
 			path = ModelCustom;
 			sourceTree = "<group>";
@@ -1626,6 +1629,7 @@
 				8ECE2D622B6CDB4300BFD19E /* ImagePicker.swift in Sources */,
 				8EFDA98E2B629F5600C2159C /* RoomTagsCVC.swift in Sources */,
 				8E7D0DEF2B67B95300C1132E /* Router+AddRoom.swift in Sources */,
+				336B98722CA15E890080A096 /* GameData.swift in Sources */,
 				8EE722CC2BA4881200EBBD41 /* MessageToast.swift in Sources */,
 				8EFCCF1C2BE3588800D8871C /* ThemeCustom.swift in Sources */,
 				8E4A0D7C2B63D93800D017F6 /* CompanyDescriptionTVC.swift in Sources */,
