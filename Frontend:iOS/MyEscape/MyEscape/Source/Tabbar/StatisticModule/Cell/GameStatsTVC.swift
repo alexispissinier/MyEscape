@@ -37,19 +37,24 @@ class GameStatsTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? GameStatsTVC.UiModel else { return }
-        
+        lblTotalTime.text = "\(uiModel.totalTime)min"
+        lblFavTheme.text = uiModel.favTheme
+        lblWinSeries.text = uiModel.winSeries
+        lblCurrentWinSeries.text = uiModel.currentWinSeries
+        lblNbTeammate.text = uiModel.nbTeammate
+        lblDifficulty.text = (DifficultyEnum(rawValue: uiModel.difficulty)?.displayTitle ) 
     
     }
     
 }
 extension GameStatsTVC {
     struct UiModel {
-        var totalTime: String?
-        var favTheme: String?
-        var winSeries: String?
-        var currentWinSeries: String?
-        var nbTeammate: String?
-        var difficulty: String?
+        var totalTime: String
+        var favTheme: String
+        var winSeries: String
+        var currentWinSeries: String
+        var nbTeammate: String
+        var difficulty: String
     }
 }
 

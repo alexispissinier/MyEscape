@@ -308,6 +308,7 @@
                         <outlet property="lblNbWin" destination="7LK-cX-NM9" id="dWq-se-YPA"/>
                         <outlet property="lblNbWinHeader" destination="hNi-H6-2wK" id="Mwo-vr-4hz"/>
                         <outlet property="tblView" destination="82l-jG-lQW" id="YoQ-ll-uQr"/>
+                        <outlet property="vwProgress" destination="IFM-Rc-vIK" id="zYX-U4-XTL"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

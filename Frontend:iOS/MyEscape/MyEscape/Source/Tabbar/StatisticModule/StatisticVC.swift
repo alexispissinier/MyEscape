@@ -28,7 +28,8 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var lblNbLoss: UILabel!
     @IBOutlet weak var lblBestTime: UILabel!
     @IBOutlet weak var lblLastGame: UILabel!
-    
+    @IBOutlet weak var vwProgress: MKMagneticProgress!
+
     
     private var viewModel: StatisticsViewModelProtocol!//Find a room near you
     
@@ -53,17 +54,27 @@ class StatisticVC: UIViewController {
             }
         }
         viewModel?.objGameStats.bind {[weak self] objStats in
+            self?.setupHeader()
             self?.loadCards()
         }
         viewModel?.arrItems.bind {[weak self] arr in
             self?.loadCards()
         }
     }
-    func setDependency() {
+    private func setDependency() {
         self.viewModel = StatisticsViewModel.init()
       }
-    func setup(){
+    private func setup(){
         self.setSelectedButton(btn: btnStats)
+    }
+    private func setupHeader(){
+        self.lblNbGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.nbGame ?? 0)"
+        self.lblNbWin.text =  "\(self.viewModel.objGameStats.value?.KPIs?.nbGameWin ?? 0)"
+        self.lblNbLoss.text = "\(self.viewModel.objGameStats.value?.KPIs?.nbGameLost ?? 0)"
+        self.lblBestTime.text = "\(self.viewModel.objGameStats.value?.KPIs?.bestTime ?? 0)"
+        self.lblLastGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.lastGameDate ?? "")"
+        vwProgress.setProgress(progress: (Double(self.viewModel.objGameStats.value?.KPIs?.sucessRate ?? 0)/100.0))
+        
     }
 }
 extension StatisticVC{
@@ -113,13 +124,7 @@ extension StatisticVC{
         }
         self.loadCards()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
-               //call any function
-            if let rm = self.viewModel.arrItems?.first {
-                self.goToPlayedRoomDetailScreen(room: rm)
-            }
-            
-        }
+
     }
     
     private func goToPlayedRoomDetailScreen(room : UsersQuery.Data.Users.Item.RoomUser.Item) {
@@ -132,36 +137,34 @@ extension StatisticVC{
         if self.btnStats.isSelected{
             sections.append(CardTableViewSection(
                 GameStatsTVC.self,
-                item: GameStatsTVC.UiModel()
+                item: GameStatsTVC.UiModel(totalTime: "\(self.viewModel.objGameStats.value?.KPIs?.totalTime ?? 0)", favTheme: self.viewModel.objGameStats.value?.KPIs?.favoriteTheme ?? "", winSeries: "\(self.viewModel.objGameStats.value?.KPIs?.winSerie ?? 0)", currentWinSeries: "\(self.viewModel.objGameStats.value?.KPIs?.currentWInSerie ?? 0)", nbTeammate: "\(self.viewModel.objGameStats.value?.KPIs?.nbTeammate ?? 0)", difficulty: "\(self.viewModel.objGameStats.value?.KPIs?.difficulty ?? "")")
             ))
             
             sections.append(CardTableViewSection(
                 DisoveryStatsTVC.self,
-                item: DisoveryStatsTVC.UiModel()
+                item: DisoveryStatsTVC.UiModel(nbCompany: "\(self.viewModel.objGameStats.value?.KPIs?.nbCompany ?? 0)", territoryRate: "\(self.viewModel.objGameStats.value?.KPIs?.territoryRate ?? 0)", nbDept: "\(self.viewModel.objGameStats.value?.KPIs?.nbDepartment ?? 0)", nbCity: "\(self.viewModel.objGameStats.value?.KPIs?.city ?? 0)")
             ))
             sections.append(CardTableViewSection(
                 GamePlayedChartTVC.self,
                 item: GamePlayedChartTVC.UiModel()
             ))
+            sections.append(CardTableViewSection(
+                GameDifficultyTVC.self,
+                item: GameDifficultyTVC.UiModel()
+            ))
         } else if self.btnHistorique.isSelected{
-            sections.append(CardTableViewSection(
-                HistoryTVC.self,
-                item: HistoryTVC.UiModel(isLoss: false)
-            ))
-            sections.append(CardTableViewSection(
-                HistoryTVC.self,
-                item: HistoryTVC.UiModel(isLoss: true)
-            ))
-            sections.append(CardTableViewSection(
-                HistoryTVC.self,
-                item: HistoryTVC.UiModel(isLoss: false)
-            ))
-            sections.append(CardTableViewSection(
-                HistoryTVC.self,
-                item: HistoryTVC.UiModel(isLoss: true)
-            ))
+            if let arrVal = self.viewModel.arrItems.value, arrVal.count > 0{
+                for obj in arrVal{
+                    print(obj)
+                    sections.append(CardTableViewSection(
+                        HistoryTVC.self,
+                        item: HistoryTVC.UiModel(isLoss: (obj.gameResult == "WIN") ? false : true, companyName: obj.room.company?.companyName ?? "", gameName: obj.room.roomName ?? "", gameDate: obj.gameDate ?? "", address: obj.room.location?.address ?? "", historyTapped: {
+                                self.goToPlayedRoomDetailScreen(room: obj)
+                        })
+                    ))
+                }
+            }
         }
-       
         tblView.reloadCards(for: sections)
     }
 }

@@ -14,6 +14,7 @@ class HistoryTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet private weak var lblCompanyName: UILabel!
     @IBOutlet private weak var lblDate: UILabel!
     @IBOutlet private weak var lblAddress: UILabel!
+    var historyTapped: (() -> Void)?
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -34,15 +35,24 @@ class HistoryTVC: UITableViewCell, CardTableViewCell {
             imgResult.image = UIImage(named: "winIcon")
             viewResult.backgroundColor = UIColor.hexStringToUIColor(hexStr: "2F6926")
         }
+        lblCompanyName.text = uiModel.companyName
+        lblGameName.text = uiModel.gameName
+        lblDate.text = uiModel.gameDate
+        lblAddress.text = uiModel.address
     
+    }
+    @IBAction func selectRowTapped(_ sender: UIButton) {
+        self.historyTapped?()
     }
 }
 extension HistoryTVC {
     struct UiModel {
         var isLoss: Bool
-        var companyName: String?
-        var gameName: String?
-        var gameDate: String?
-        var address: String?
+        var companyName: String
+        var gameName: String
+        var gameDate: String
+        var address: String
+        var historyTapped : (() -> Void)?
+
     }
 }

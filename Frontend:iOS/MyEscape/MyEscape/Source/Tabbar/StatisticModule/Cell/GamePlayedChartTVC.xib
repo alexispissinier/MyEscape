@@ -30,18 +30,18 @@
                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qTq-vd-H8S">
                         <rect key="frame" x="24" y="66" width="419" height="305"/>
                         <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nko-8n-qgD" customClass="LineChartView" customModule="DGCharts">
-                                <rect key="frame" x="14" y="50" width="391" height="225"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nko-8n-qgD" customClass="DPLineChartView" customModule="DPCharts">
+                                <rect key="frame" x="14" y="49.333333333333329" width="391" height="225.66666666666669"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cette année" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cta-NI-bpo">
-                                <rect key="frame" x="14" y="14" width="82" height="21"/>
+                                <rect key="frame" x="14" y="13.999999999999998" width="82" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oM6-G6-p4W">
-                                <rect key="frame" x="269.66666666666669" y="21.666666666666671" width="21" height="6"/>
+                                <rect key="frame" x="269.66666666666669" y="21.333333333333329" width="21" height="6"/>
                                 <color key="backgroundColor" red="0.9882352941176471" green="0.8666666666666667" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="21" id="A5c-15-chB"/>
@@ -54,13 +54,13 @@
                                 </userDefinedRuntimeAttributes>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Année dernière" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oWj-nh-Nul">
-                                <rect key="frame" x="149" y="14" width="104.66666666666669" height="21"/>
+                                <rect key="frame" x="149" y="13.999999999999998" width="104.66666666666669" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9gW-mE-DnF">
-                                <rect key="frame" x="112" y="21.666666666666671" width="21" height="6"/>
+                                <rect key="frame" x="112" y="21.333333333333329" width="21" height="6"/>
                                 <color key="backgroundColor" name="AppRedColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="6" id="D1i-Ai-of0"/>
@@ -114,7 +114,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="chartView" destination="Nko-8n-qgD" id="DRH-CB-0P3"/>
+                <outlet property="lineChartView" destination="Nko-8n-qgD" id="js8-jZ-4zh"/>
                 <outlet property="outerView" destination="qTq-vd-H8S" id="Q4d-VV-OCF"/>
             </connections>
             <point key="canvasLocation" x="196.18320610687022" y="82.74647887323944"/>

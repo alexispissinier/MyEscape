@@ -60,6 +60,11 @@
 		33BD6BE62C94128D003A72C5 /* DisoveryStatsTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33BD6BE42C94128D003A72C5 /* DisoveryStatsTVC.xib */; };
 		33D9A7E62C94289D00B53022 /* GamePlayedChartTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */; };
 		33D9A7E72C94289D00B53022 /* GamePlayedChartTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */; };
+		33E624412CA67AEB00426BEF /* GameDifficultyTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E6243F2CA67AEB00426BEF /* GameDifficultyTVC.swift */; };
+		33E624422CA67AEB00426BEF /* GameDifficultyTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33E624402CA67AEB00426BEF /* GameDifficultyTVC.xib */; };
+		33E624472CA67AFF00426BEF /* LambdaPieChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E624432CA67AFF00426BEF /* LambdaPieChart.swift */; };
+		33E624482CA67AFF00426BEF /* PieChartDataSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E624442CA67AFF00426BEF /* PieChartDataSet.swift */; };
+		33E624492CA67AFF00426BEF /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E624452CA67AFF00426BEF /* UIColor+Extension.swift */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
 		33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33EE27002B50196400F6FF61 /* AddRoom.storyboard */; };
 		8E0592FB2B4EC44D001F8AFA /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EB2B4EC44D001F8AFA /* UITableView.swift */; };
@@ -300,6 +305,11 @@
 		33BD6BE42C94128D003A72C5 /* DisoveryStatsTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = DisoveryStatsTVC.xib; sourceTree = "<group>"; };
 		33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePlayedChartTVC.swift; sourceTree = "<group>"; };
 		33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GamePlayedChartTVC.xib; sourceTree = "<group>"; };
+		33E6243F2CA67AEB00426BEF /* GameDifficultyTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDifficultyTVC.swift; sourceTree = "<group>"; };
+		33E624402CA67AEB00426BEF /* GameDifficultyTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GameDifficultyTVC.xib; sourceTree = "<group>"; };
+		33E624432CA67AFF00426BEF /* LambdaPieChart.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LambdaPieChart.swift; sourceTree = "<group>"; };
+		33E624442CA67AFF00426BEF /* PieChartDataSet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PieChartDataSet.swift; sourceTree = "<group>"; };
+		33E624452CA67AFF00426BEF /* UIColor+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		33EE26FE2B50031500F6FF61 /* Auth0.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auth0.plist; sourceTree = "<group>"; };
 		33EE27002B50196400F6FF61 /* AddRoom.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = AddRoom.storyboard; sourceTree = "<group>"; };
 		51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -655,8 +665,20 @@
 				3377F9C12C94217B004ABFDB /* HistoryTVC.xib */,
 				33D9A7E42C94289D00B53022 /* GamePlayedChartTVC.swift */,
 				33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */,
+				33E6243F2CA67AEB00426BEF /* GameDifficultyTVC.swift */,
+				33E624402CA67AEB00426BEF /* GameDifficultyTVC.xib */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		33E624462CA67AFF00426BEF /* Chart */ = {
+			isa = PBXGroup;
+			children = (
+				33E624432CA67AFF00426BEF /* LambdaPieChart.swift */,
+				33E624442CA67AFF00426BEF /* PieChartDataSet.swift */,
+				33E624452CA67AFF00426BEF /* UIColor+Extension.swift */,
+			);
+			path = Chart;
 			sourceTree = "<group>";
 		};
 		33EE26FD2B5002DD00F6FF61 /* Auth0 */ = {
@@ -754,6 +776,7 @@
 			isa = PBXGroup;
 			children = (
 				338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */,
+				33E624462CA67AFF00426BEF /* Chart */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1311,6 +1334,7 @@
 				8EE3EA092BA1BBFF004B90F0 /* RoomById.graphql in Resources */,
 				8E2F1C132B84A42500561D0D /* CompanyById.graphql in Resources */,
 				33D9A7E72C94289D00B53022 /* GamePlayedChartTVC.xib in Resources */,
+				33E624422CA67AEB00426BEF /* GameDifficultyTVC.xib in Resources */,
 				8E7D0E002B67C7C100C1132E /* RoomAddDateTVC.xib in Resources */,
 				8E0593362B4FD643001F8AFA /* Home.storyboard in Resources */,
 				8E7D0DEA2B67943C00C1132E /* HeaderTVC.xib in Resources */,
@@ -1547,6 +1571,7 @@
 				8E0593002B4EC44D001F8AFA /* Utility.swift in Sources */,
 				8E05930A2B4EC44D001F8AFA /* UIButton+addition.swift in Sources */,
 				8E9771EC2B5FA7FA0056E825 /* CompanyDetailVC.swift in Sources */,
+				33E624412CA67AEB00426BEF /* GameDifficultyTVC.swift in Sources */,
 				8E0593052B4EC44D001F8AFA /* UITextView+Addition.swift in Sources */,
 				8E4A42632C94592500EFC321 /* RoomModifyDeleteTVC.swift in Sources */,
 				8EFDA97A2B62644100C2159C /* RoomProgressTVC.swift in Sources */,
@@ -1560,6 +1585,7 @@
 				8EDF94F32BE10BD000C39D11 /* FilterSliderTVC.swift in Sources */,
 				8E0593082B4EC44D001F8AFA /* Date+Addition.swift in Sources */,
 				8EED16F52BE4BFA500FF0210 /* MaterialLoadingIndicator.swift in Sources */,
+				33E624482CA67AFF00426BEF /* PieChartDataSet.swift in Sources */,
 				8E7D0DF72B67C59E00C1132E /* RoomWinLoseTVC.swift in Sources */,
 				8E7D0DFB2B67C6AC00C1132E /* RoomAddTimeTVC.swift in Sources */,
 				8E7D0E072B67C8CF00C1132E /* RoomUploadImageTVC.swift in Sources */,
@@ -1623,6 +1649,7 @@
 				8E0593012B4EC44D001F8AFA /* Notification+addition.swift in Sources */,
 				8EAFED6D2B7A2C4200F10237 /* NetworkService.swift in Sources */,
 				8E0593522B4FDCBE001F8AFA /* Router+Tabbar.swift in Sources */,
+				33E624492CA67AFF00426BEF /* UIColor+Extension.swift in Sources */,
 				8E761AD52B6117AF003B5D52 /* CompanyDetailTopTVC.swift in Sources */,
 				8E4C78AB2B8DD0F7009CD2DA /* RoomRatingTVC.swift in Sources */,
 				334AD70E2B4E6E3000C45F64 /* SceneDelegate.swift in Sources */,
@@ -1641,6 +1668,7 @@
 				8E0593032B4EC44D001F8AFA /* UIColor+Helper.swift in Sources */,
 				8E0593092B4EC44D001F8AFA /* Font.swift in Sources */,
 				8E0592FF2B4EC44D001F8AFA /* UIViewController+Addition.swift in Sources */,
+				33E624472CA67AFF00426BEF /* LambdaPieChart.swift in Sources */,
 				8EE722C52BA46E1D00EBBD41 /* FavoriteManager.swift in Sources */,
 				8E853A0A2C371DDE00A18A6D /* AddGuestTVC.swift in Sources */,
 				8E4C78AF2B8DD132009CD2DA /* RoomDifficultyInfo.swift in Sources */,
