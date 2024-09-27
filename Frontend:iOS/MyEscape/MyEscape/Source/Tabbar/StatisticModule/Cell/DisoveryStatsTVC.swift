@@ -34,17 +34,20 @@ class DisoveryStatsTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? DisoveryStatsTVC.UiModel else { return }
-        
+        lblNbCompany.text = uiModel.nbCompany
+        lblTerritoryRate.text = "\(uiModel.territoryRate)%"
+        lblNbDept.text = uiModel.nbDept
+        lblNbCity.text = uiModel.nbCity
     
     }
     
 }
 extension DisoveryStatsTVC {
     struct UiModel {
-        var nbCompany: String?
-        var territoryRate: String?
-        var nbDept: String?
-        var nbCity: String?
+        var nbCompany: String
+        var territoryRate: String
+        var nbDept: String
+        var nbCity: String
     }
 }
 
