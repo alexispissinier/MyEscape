@@ -37,8 +37,29 @@ class HistoryTVC: UITableViewCell, CardTableViewCell {
         }
         lblCompanyName.text = uiModel.companyName
         lblGameName.text = uiModel.gameName
-        lblDate.text = uiModel.gameDate
+        print(uiModel.gameDate)
+        // Create a DateFormatter for the ISO 8601 format
+        let isoFormatter = DateFormatter()
+        isoFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
+
+        // Convert the string to a Date
+        if let date = isoFormatter.date(from: uiModel.gameDate) {
+            // Create a new DateFormatter for the desired output format
+            let outputFormatter = DateFormatter()
+            outputFormatter.dateFormat = "yyyy-MM-dd"
+            
+            // Convert the Date back to a string in the desired format
+            let formattedDateString = outputFormatter.string(from: date)
+            print(formattedDateString) // Output: 2024-09-10
+            lblDate.text = formattedDateString
+
+        } else {
+            print("Invalid date format")
+            lblDate.text = "N/A"
+
+        }
         lblAddress.text = uiModel.address
+        self.historyTapped = uiModel.historyTapped
     
     }
     @IBAction func selectRowTapped(_ sender: UIButton) {

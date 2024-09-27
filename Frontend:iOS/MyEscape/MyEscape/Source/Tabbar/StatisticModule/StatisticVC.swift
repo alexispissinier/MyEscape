@@ -155,7 +155,6 @@ extension StatisticVC{
         } else if self.btnHistorique.isSelected{
             if let arrVal = self.viewModel.arrItems.value, arrVal.count > 0{
                 for obj in arrVal{
-                    print(obj)
                     sections.append(CardTableViewSection(
                         HistoryTVC.self,
                         item: HistoryTVC.UiModel(isLoss: (obj.gameResult == "WIN") ? false : true, companyName: obj.room.company?.companyName ?? "", gameName: obj.room.roomName ?? "", gameDate: obj.gameDate ?? "", address: obj.room.location?.address ?? "", historyTapped: {
