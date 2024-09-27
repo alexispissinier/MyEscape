@@ -48,6 +48,7 @@
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
                                         <connections>
+                                            <action selector="editingEnded:" destination="KGk-i7-Jjw" eventType="editingDidEnd" id="tco-nY-EMR"/>
                                             <action selector="timeUpdated:" destination="KGk-i7-Jjw" eventType="editingChanged" id="rY6-Iy-sGq"/>
                                         </connections>
                                     </textField>

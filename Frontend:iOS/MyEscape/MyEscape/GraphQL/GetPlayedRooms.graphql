@@ -19,6 +19,10 @@ query Users($userId: String!) {
                     gameDate
                     gameResult
                     isPlayed
+                    gameDuration
+                    gameRating
+                    gameImage
+                    friends
                 }
             }
             ID

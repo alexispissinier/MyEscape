@@ -10,6 +10,7 @@ import UIKit
 class RoomAddTimeTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var txtTime: UITextField!
     private var timeInMinsUpdated:((_ str: String?)->())?
+    private var timeInMinsUpdatedFinished:((_ str: String?)->())?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -26,9 +27,13 @@ class RoomAddTimeTVC: UITableViewCell, CardTableViewCell {
     @IBAction func timeUpdated(_ sender: UITextField) {
         timeInMinsUpdated?(sender.text)
     }
+    @IBAction func editingEnded(_ sender: UITextField) {
+        timeInMinsUpdatedFinished?(sender.text)
+    }
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomAddTimeTVC.UiModel else { return }
         self.timeInMinsUpdated = uiModel.timeInMinsUpdated
+        self.timeInMinsUpdatedFinished = uiModel.timeInMinsUpdatedFinished
         
         if let timeInMins = uiModel.timeInMins{
             self.txtTime.text = timeInMins
@@ -39,6 +44,7 @@ extension RoomAddTimeTVC{
     struct UiModel {
         let timeInMins: String?
         var timeInMinsUpdated:((_ str: String?)->())?
+        var timeInMinsUpdatedFinished:((_ str: String?)->())?
     }
 }
 
