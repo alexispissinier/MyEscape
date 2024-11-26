@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -25,7 +25,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nla-Me-otq">
-                        <rect key="frame" x="46" y="0.0" width="425" height="35"/>
+                        <rect key="frame" x="24" y="0.0" width="469" height="35"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="User_cicrle" translatesAutoresizingMaskIntoConstraints="NO" id="uGC-wk-6hZ">
                                 <rect key="frame" x="0.0" y="2.6666666666666679" width="30" height="30.000000000000004"/>
@@ -35,7 +35,7 @@
                                 </constraints>
                             </imageView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="noN-65-kvf">
-                                <rect key="frame" x="380" y="0.0" width="45" height="35"/>
+                                <rect key="frame" x="424" y="0.0" width="45" height="35"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="45" id="Qxt-pc-a44"/>
                                     <constraint firstAttribute="height" constant="35" id="x8x-Ua-307"/>
@@ -47,7 +47,7 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teammate(s)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kwK-KQ-Sz8">
-                                <rect key="frame" x="38" y="7.3333333333333339" width="322" height="20.333333333333329"/>
+                                <rect key="frame" x="38" y="7.3333333333333339" width="366" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
                                 <color key="textColor" name="Text2C3A4BColor"/>
                                 <nil key="highlightedColor"/>
@@ -68,9 +68,9 @@
                 </subviews>
                 <constraints>
                     <constraint firstAttribute="bottom" secondItem="Nla-Me-otq" secondAttribute="bottom" id="28h-9h-xS8"/>
-                    <constraint firstAttribute="trailing" secondItem="Nla-Me-otq" secondAttribute="trailing" constant="46" id="2Ni-G0-d4V"/>
+                    <constraint firstAttribute="trailing" secondItem="Nla-Me-otq" secondAttribute="trailing" constant="24" id="2Ni-G0-d4V"/>
                     <constraint firstItem="Nla-Me-otq" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="4At-Ja-pqp"/>
-                    <constraint firstItem="Nla-Me-otq" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="VaM-7B-wth"/>
+                    <constraint firstItem="Nla-Me-otq" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="VaM-7B-wth"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>

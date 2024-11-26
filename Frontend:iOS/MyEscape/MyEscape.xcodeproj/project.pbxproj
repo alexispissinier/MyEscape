@@ -67,6 +67,8 @@
 		33E624492CA67AFF00426BEF /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E624452CA67AFF00426BEF /* UIColor+Extension.swift */; };
 		33EE26FF2B50031500F6FF61 /* Auth0.plist in Resources */ = {isa = PBXBuildFile; fileRef = 33EE26FE2B50031500F6FF61 /* Auth0.plist */; };
 		33EE27012B50196400F6FF61 /* AddRoom.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33EE27002B50196400F6FF61 /* AddRoom.storyboard */; };
+		8E00B8682CF4A533008C7EA6 /* DeletePlayedRoom.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8E00B8672CF4A533008C7EA6 /* DeletePlayedRoom.graphql */; };
+		8E00B86A2CF4A555008C7EA6 /* UpdatePlayedRoom.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 8E00B8692CF4A555008C7EA6 /* UpdatePlayedRoom.graphql */; };
 		8E0592FB2B4EC44D001F8AFA /* UITableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EB2B4EC44D001F8AFA /* UITableView.swift */; };
 		8E0592FC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592EC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift */; };
 		8E0592FD2B4EC44D001F8AFA /* UICollectionView+Additions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0592ED2B4EC44D001F8AFA /* UICollectionView+Additions.swift */; };
@@ -314,6 +316,8 @@
 		33EE27002B50196400F6FF61 /* AddRoom.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = AddRoom.storyboard; sourceTree = "<group>"; };
 		51648BD6BA38FD0D0FEE33AD /* Pods-MyEscapeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MyEscapeTests.debug.xcconfig"; path = "Target Support Files/Pods-MyEscapeTests/Pods-MyEscapeTests.debug.xcconfig"; sourceTree = "<group>"; };
 		74E68A8C3243903BD7C2697A /* Pods_MyEscape_MyEscapeUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyEscape_MyEscapeUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E00B8672CF4A533008C7EA6 /* DeletePlayedRoom.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = DeletePlayedRoom.graphql; sourceTree = "<group>"; };
+		8E00B8692CF4A555008C7EA6 /* UpdatePlayedRoom.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = UpdatePlayedRoom.graphql; sourceTree = "<group>"; };
 		8E0592EB2B4EC44D001F8AFA /* UITableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UITableView.swift; sourceTree = "<group>"; };
 		8E0592EC2B4EC44D001F8AFA /* UIStoryboard+NavigationHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIStoryboard+NavigationHelper.swift"; sourceTree = "<group>"; };
 		8E0592ED2B4EC44D001F8AFA /* UICollectionView+Additions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Additions.swift"; sourceTree = "<group>"; };
@@ -1087,6 +1091,8 @@
 				8E40A4292C6F160E00CFF73F /* AddPlayedRoom.graphql */,
 				8EA81C692C93F31D00E06B78 /* GetUserStats.graphql */,
 				8EBA59E32C9C46380072B73E /* GetPlayedRooms.graphql */,
+				8E00B8672CF4A533008C7EA6 /* DeletePlayedRoom.graphql */,
+				8E00B8692CF4A555008C7EA6 /* UpdatePlayedRoom.graphql */,
 			);
 			path = GraphQL;
 			sourceTree = "<group>";
@@ -1341,6 +1347,7 @@
 				8E4A0D7D2B63D93800D017F6 /* CompanyDescriptionTVC.xib in Resources */,
 				3375BA5F2B5A5464009EEC04 /* SourceSansPro-SemiboldIt.otf in Resources */,
 				8E853A0F2C371E3100A18A6D /* GuestDetailTVC.xib in Resources */,
+				8E00B8682CF4A533008C7EA6 /* DeletePlayedRoom.graphql in Resources */,
 				8EFDA97F2B62652200C2159C /* RoomLanguageTVC.xib in Resources */,
 				8EBA59E42C9C46380072B73E /* GetPlayedRooms.graphql in Resources */,
 				3375BA602B5A5464009EEC04 /* SourceSansPro-Black.otf in Resources */,
@@ -1365,6 +1372,7 @@
 				3375BA5A2B5A5464009EEC04 /* SourceSansPro-LightIt.otf in Resources */,
 				8E4B4CDC2BE24F1900FFAC09 /* TagCollectionViewCell.xib in Resources */,
 				8E4A0D852B63D9A700D017F6 /* MailTVC.xib in Resources */,
+				8E00B86A2CF4A555008C7EA6 /* UpdatePlayedRoom.graphql in Resources */,
 				3375BA572B5A5464009EEC04 /* SourceSansPro-ExtraLightIt.otf in Resources */,
 				8E40A4312C6F775E00CFF73F /* SearchRoomTVC.xib in Resources */,
 				3310F9322B5A44D200DBBC18 /* Profile.storyboard in Resources */,

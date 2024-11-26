@@ -25,13 +25,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tji-S5-IUw">
-                        <rect key="frame" x="46" y="15" width="450" height="95"/>
+                        <rect key="frame" x="24" y="15" width="494" height="95"/>
                         <subviews>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="13m-s3-bVq">
-                                <rect key="frame" x="0.0" y="51" width="450" height="44"/>
+                                <rect key="frame" x="0.0" y="51" width="494" height="44"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Find a room" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="gok-C2-YQb">
-                                        <rect key="frame" x="0.0" y="0.0" width="450" height="44"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="494" height="44"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="PK5-7v-Vic"/>
@@ -49,7 +49,7 @@
                                         </userDefinedRuntimeAttributes>
                                     </textField>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rR0-nZ-FeU">
-                                        <rect key="frame" x="0.0" y="0.0" width="450" height="44"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="494" height="44"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                         <connections>
                                             <action selector="selectRowTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="nkB-5V-cf8"/>
@@ -92,8 +92,8 @@
                     </view>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="trailing" secondItem="tji-S5-IUw" secondAttribute="trailing" constant="46" id="Kbk-GI-vIu"/>
-                    <constraint firstItem="tji-S5-IUw" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="WEI-5n-ncS"/>
+                    <constraint firstAttribute="trailing" secondItem="tji-S5-IUw" secondAttribute="trailing" constant="24" id="Kbk-GI-vIu"/>
+                    <constraint firstItem="tji-S5-IUw" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="WEI-5n-ncS"/>
                     <constraint firstAttribute="bottom" secondItem="tji-S5-IUw" secondAttribute="bottom" id="imJ-su-jg7"/>
                     <constraint firstItem="tji-S5-IUw" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="tsl-ga-tuN"/>
                 </constraints>

@@ -4,8 +4,8 @@
 import ApolloAPI
 
 public extension Objects {
-  static let UpsertRoomPlayed = ApolloAPI.Object(
-    typename: "upsertRoomPlayed",
+  static let UpdateRoomPlayed = ApolloAPI.Object(
+    typename: "updateRoomPlayed",
     implementedInterfaces: []
   )
 }

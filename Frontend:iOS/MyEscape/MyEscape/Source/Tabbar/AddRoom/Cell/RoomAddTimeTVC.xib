@@ -25,13 +25,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DeJ-N1-jbt">
-                        <rect key="frame" x="46" y="15" width="379" height="90"/>
+                        <rect key="frame" x="24" y="15" width="423" height="90"/>
                         <subviews>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PvK-6w-7Ig">
-                                <rect key="frame" x="0.0" y="46" width="379" height="44"/>
+                                <rect key="frame" x="0.0" y="46" width="423" height="44"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Indicate your time (min)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Kck-HC-aHd">
-                                        <rect key="frame" x="0.0" y="0.0" width="379" height="44"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="423" height="44"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="adl-7r-Z4k"/>
@@ -86,9 +86,9 @@
                 </subviews>
                 <constraints>
                     <constraint firstAttribute="bottom" secondItem="DeJ-N1-jbt" secondAttribute="bottom" id="0dq-fr-umq"/>
-                    <constraint firstItem="DeJ-N1-jbt" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="3UF-fC-YEa"/>
+                    <constraint firstItem="DeJ-N1-jbt" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="3UF-fC-YEa"/>
                     <constraint firstItem="DeJ-N1-jbt" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="4wl-bC-Zdb"/>
-                    <constraint firstAttribute="trailing" secondItem="DeJ-N1-jbt" secondAttribute="trailing" constant="46" id="ATu-Dn-PKf"/>
+                    <constraint firstAttribute="trailing" secondItem="DeJ-N1-jbt" secondAttribute="trailing" constant="24" id="ATu-Dn-PKf"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>

@@ -41,11 +41,13 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
     case "tag": return MyEscapeAPI.Objects.Tag
     case "Mutation": return MyEscapeAPI.Objects.Mutation
     case "upsertFavouriteRoom": return MyEscapeAPI.Objects.UpsertFavouriteRoom
-    case "upsertRoomPlayed": return MyEscapeAPI.Objects.UpsertRoomPlayed
+    case "deleteRoomPlayed": return MyEscapeAPI.Objects.DeleteRoomPlayed
+    case "insertRoomPlayed": return MyEscapeAPI.Objects.InsertRoomPlayed
     case "userConnection": return MyEscapeAPI.Objects.UserConnection
     case "user": return MyEscapeAPI.Objects.User
     case "roomUserConnection": return MyEscapeAPI.Objects.RoomUserConnection
     case "roomUser": return MyEscapeAPI.Objects.RoomUser
+    case "updateRoomPlayed": return MyEscapeAPI.Objects.UpdateRoomPlayed
     case "stats": return MyEscapeAPI.Objects.Stats
     default: return nil
     }

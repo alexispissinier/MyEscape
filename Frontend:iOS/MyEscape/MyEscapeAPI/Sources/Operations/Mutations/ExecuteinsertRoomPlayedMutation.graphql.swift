@@ -3,11 +3,11 @@
 
 @_exported import ApolloAPI
 
-public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
-  public static let operationName: String = "ExecuteupsertRoomPlayed"
+public class ExecuteinsertRoomPlayedMutation: GraphQLMutation {
+  public static let operationName: String = "ExecuteinsertRoomPlayed"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"mutation ExecuteupsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) { executeupsertRoomPlayed( auth0ID: $userId roomID: $roomId gameDate: $gameDateStr gameDuration: $gameDurationInt gameResult: $gameResultStr isPlayed: $isPlayedInt gameRating: $gameRatingInt gameImage: $gameImageStr friends: $friendsStr ) { __typename result } }"#
+      #"mutation ExecuteinsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) { executeinsertRoomPlayed( auth0ID: $userId roomID: $roomId gameDate: $gameDateStr gameDuration: $gameDurationInt gameResult: $gameResultStr isPlayed: $isPlayedInt gameRating: $gameRatingInt gameImage: $gameImageStr friends: $friendsStr ) { __typename result } }"#
     ))
 
   public var userId: String
@@ -60,7 +60,7 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
 
     public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.Mutation }
     public static var __selections: [ApolloAPI.Selection] { [
-      .field("executeupsertRoomPlayed", [ExecuteupsertRoomPlayed].self, arguments: [
+      .field("executeinsertRoomPlayed", [ExecuteinsertRoomPlayed].self, arguments: [
         "auth0ID": .variable("userId"),
         "roomID": .variable("roomId"),
         "gameDate": .variable("gameDateStr"),
@@ -73,17 +73,17 @@ public class ExecuteupsertRoomPlayedMutation: GraphQLMutation {
       ]),
     ] }
 
-    /// Execute Stored-Procedure upsertRoomPlayed and get results from the database
-    public var executeupsertRoomPlayed: [ExecuteupsertRoomPlayed] { __data["executeupsertRoomPlayed"] }
+    /// Execute Stored-Procedure insertRoomPlayed and get results from the database
+    public var executeinsertRoomPlayed: [ExecuteinsertRoomPlayed] { __data["executeinsertRoomPlayed"] }
 
-    /// ExecuteupsertRoomPlayed
+    /// ExecuteinsertRoomPlayed
     ///
-    /// Parent Type: `UpsertRoomPlayed`
-    public struct ExecuteupsertRoomPlayed: MyEscapeAPI.SelectionSet {
+    /// Parent Type: `InsertRoomPlayed`
+    public struct ExecuteinsertRoomPlayed: MyEscapeAPI.SelectionSet {
       public let __data: DataDict
       public init(_dataDict: DataDict) { __data = _dataDict }
 
-      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.UpsertRoomPlayed }
+      public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.InsertRoomPlayed }
       public static var __selections: [ApolloAPI.Selection] { [
         .field("__typename", String.self),
         .field("result", String?.self),

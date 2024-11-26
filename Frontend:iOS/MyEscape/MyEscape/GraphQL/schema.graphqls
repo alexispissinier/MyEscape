@@ -384,7 +384,17 @@ type upsertFavouriteRoom {
   result: String
 }
 
-type upsertRoomPlayed {
+type insertRoomPlayed {
+  """Contains output of stored-procedure execution"""
+  result: String
+}
+
+type updateRoomPlayed {
+  """Contains output of stored-procedure execution"""
+  result: String
+}
+
+type deleteRoomPlayed {
   """Contains output of stored-procedure execution"""
   result: String
 }
@@ -2098,36 +2108,73 @@ type Mutation {
   ): [upsertFavouriteRoom!]!
 
   """
-  Execute Stored-Procedure upsertRoomPlayed and get results from the database
+  Execute Stored-Procedure insertRoomPlayed and get results from the database
   """
-  executeupsertRoomPlayed(
-    """parameters for upsertRoomPlayed stored-procedure"""
+  executeinsertRoomPlayed(
+    """parameters for insertRoomPlayed stored-procedure"""
     auth0ID: String = "string"
 
-    """parameters for upsertRoomPlayed stored-procedure"""
-    friends: String
+    """parameters for insertRoomPlayed stored-procedure"""
+    friends: String = "string"
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     gameDate: String = "string"
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     gameDuration: Int = 60
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     gameImage: String = "string"
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     gameRating: Int = 3
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     gameResult: String = "string"
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     isPlayed: Int = 0
 
-    """parameters for upsertRoomPlayed stored-procedure"""
+    """parameters for insertRoomPlayed stored-procedure"""
     roomID: String = "string"
-  ): [upsertRoomPlayed!]!
+  ): [insertRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure updateRoomPlayed and get results from the database
+  """
+  executeupdateRoomPlayed(
+    """parameters for updateRoomPlayed stored-procedure"""
+    friends: String = "string"
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    gameDate: String = "string"
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    gameDuration: Int = 60
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    gameImage: String = "string"
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    gameRating: Int = 3
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    gameResult: String = "string"
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    idRoomUser: String = "string"
+
+    """parameters for updateRoomPlayed stored-procedure"""
+    isPlayed: Int = 0
+  ): [updateRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure deleteRoomPlayed and get results from the database
+  """
+  executedeleteRoomPlayed(
+    """parameters for deleteRoomPlayed stored-procedure"""
+    idRoomUser: String = "string"
+  ): [deleteRoomPlayed!]!
 
   """
   Execute Stored-Procedure upsertLocation and get results from the database

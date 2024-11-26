@@ -14,22 +14,24 @@ import MyEscapeAPI
 class AddRoomVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     private var viewModel: AddRoomVCViewModelProtocol!
-    var roomPLayed : UsersQuery.Data.Users.Item.RoomUser.Item?
-    var roomName: String = ""
-    var roomObj: Value?
+    public var roomPLayed : UsersQuery.Data.Users.Item.RoomUser.Item?
+    private var roomName: String = ""
+    private var roomObj: Value?
+    private var roomImageName: String = "" //NSUUID().uuidString
+    private var isPhotoUpdated = false
     
-    var winStatus: WinLooseEnum = .win
+    private var winStatus: WinLooseEnum = .win
     
-    var timeMins: String?
+    private var timeMins: String?
     
-    var datePicked: Date?
+    private var datePicked: Date?
     
     private var imagePicker: ImagePicker?
-    var arrNameStr = [String]()
+    private var arrNameStr = [String]()
     
-    var ratingValue: Double = 5.0
-    var datePicker: UIDatePicker?
-    var datePickerConstraints = [NSLayoutConstraint]()
+    private var ratingValue: Double = 5.0
+    private var datePicker: UIDatePicker?
+    private var datePickerConstraints = [NSLayoutConstraint]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,8 +50,12 @@ class AddRoomVC: UIViewController {
         
         timeMins = String(self.roomPLayed?.gameDuration ?? 0)
         datePicked = self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
-        arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
+        if !(self.roomPLayed?.friends?.isEmpty ?? false) {
+            arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
+        }
         ratingValue = Double(self.roomPLayed?.gameRating ?? 0)
+        
+        roomImageName = self.roomPLayed?.gameImage ?? ""
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -105,6 +111,7 @@ class AddRoomVC: UIViewController {
         
         imagePicker = .init(onController: self, completion: { [weak self] image in
             //self?.uploadSelectedPhoto(image: image)
+            self?.isPhotoUpdated = true
              self?.loadCards()
         })
     }
@@ -122,7 +129,15 @@ class AddRoomVC: UIViewController {
     
     func  btnSavePressed() {
         if isValidInputFields() {
-            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: "", arrFriends: arrNameStr)
+            
+            if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
+                let imgUrl = NSUUID().uuidString
+                self.roomImageName = "https://myescapedevstorage.blob.core.windows.net/media-private/\(imgUrl).png"
+                self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
+            } else {
+                self.saveRoomDetails()
+            }
+            
         } else {
             
         }
@@ -130,9 +145,26 @@ class AddRoomVC: UIViewController {
         
     }
     
+    func saveRoomDetails() {
+        if self.roomPLayed != nil, let id = roomPLayed?.id {
+            self.viewModel.updateRoomToPlayed(idRoomUser: id, gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: self.roomImageName, arrFriends: arrNameStr)
+        } else {
+            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: self.roomImageName, arrFriends: arrNameStr)
+        }
+        
+    }
+    
     func  btnEditPressed() {
         if isValidInputFieldsForEdit() {
-            self.viewModel.addRoomToPlayed(roomId: self.roomObj?.id ?? "", gameDate: self.datePicked?.convertToString(dateformat: "yyyy-MM-dd") ?? "", gameDuration: Int(self.timeMins ?? "") ?? 0, gameResult: self.winStatus.apiParam, isPlayed: 1, gameRating: Int(ratingValue), gameImage: "", arrFriends: arrNameStr)
+            if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
+                let imgUrl = NSUUID().uuidString
+                self.roomImageName = "https://myescapedevstorage.blob.core.windows.net/media-private/\(imgUrl).png"
+                self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
+                
+            } else {
+                self.saveRoomDetails()
+            }
+            
         } else {
             
         }
@@ -173,18 +205,24 @@ class AddRoomVC: UIViewController {
             isValid = false
         }
         
-            winStatus = WinLooseEnum(rawValue: self.roomPLayed?.gameResult?.lowercased() ?? "win") ?? .win
-            
-            timeMins = String(self.roomPLayed?.gameDuration ?? 0)
-            datePicked = self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
-            arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
-            ratingValue = Double(self.roomPLayed?.gameRating ?? 0)
+//            winStatus = WinLooseEnum(rawValue: self.roomPLayed?.gameResult?.lowercased() ?? "win") ?? .win
+//            
+//            timeMins = String(self.roomPLayed?.gameDuration ?? 0)
+//            datePicked = self.roomPLayed?.gameDate?.convertStringToDate(fromFormat: "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
+//            arrNameStr = self.roomPLayed?.friends?.components(separatedBy: ";") ?? []
+//            ratingValue = Double(self.roomPLayed?.gameRating ?? 0)
         return isValid
     }
     
     func btnCancelPressed() {
         self.dismiss(animated: true) {
             
+        }
+    }
+    
+    func btnDeletePressed() {
+        if let id = roomPLayed?.id {
+            self.viewModel.deleteRoomPlayed(idRoomUser: id)
         }
     }
     
@@ -203,6 +241,12 @@ class AddRoomVC: UIViewController {
             }else{
                 // self?.loadCards()
                 ProgressHUD.dismiss()
+            }
+        }
+        
+        viewModel.isImageUploaded.bind {[weak self] isImageDoneUploading in
+            if isImageDoneUploading {
+                self?.saveRoomDetails()
             }
         }
         
@@ -264,19 +308,19 @@ extension AddRoomVC{
             
             sections.append(CardTableViewSection(
                 RoomUploadImageTVC.self,
-                item: RoomUploadImageTVC.UiModel(image: nil, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName+RemoteDataSource.urlPostFixForMedia, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
                     self.imagePicker?.openImagePicker()
                 })
             ))
             
-            RoomListTVC.UiModel(
-                title: self.roomObj?.roomName, theme: self.roomObj?.themes?.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: self.roomObj?.difficulty ?? "1")?.displayTitle, distance: "", imgUrl: self.roomObj?.urLmedia ?? "", review: "\(self.roomObj?.nbOfRating ?? 0) "+"Reviews"~, companyName: self.roomObj?.companyName, reviewValue: Float(self.roomObj?.avgRating ?? 0), selectRowTapped: {
-                    if let room = self.roomObj {
-                        Router.showRoomDetail(room: RoomCustom(obj: self.roomObj!), navController: self.navigationController)
+            sections.append(CardTableViewSection( RoomListTVC.self, item: RoomListTVC.UiModel(
+                title: self.roomPLayed?.room.roomName, theme: self.roomPLayed?.room.theme?.items.compactMap({ theme in theme.theme }).joined(separator: " | "), difficulty: DifficultyEnum(rawValue: self.roomPLayed?.room.difficulty ?? "1")?.displayTitle, distance: "", imgUrl: self.roomPLayed?.room.roomMedia?.items.first?.uRLmedia ?? "", review: "\(self.roomPLayed?.room.nbOfRating ?? 0) "+"Reviews"~, companyName: self.roomPLayed?.room.company?.companyName, reviewValue: Float(self.roomPLayed?.room.avgRating ?? 0), selectRowTapped: {
+                    if let room = self.roomPLayed?.room {
+                       // Router.showRoomDetail(room: RoomCustom(obj: room), navController: self.navigationController)
                     }
                     
-                }
-        )
+                })
+        ))
             sections.append(CardTableViewSection(
                 AddGuestTVC.self,
                 item: AddGuestTVC.UiModel(addNamePressed: { str in
@@ -298,9 +342,9 @@ extension AddRoomVC{
             sections.append(CardTableViewSection(
                 RoomModifyDeleteTVC.self,
                 item: RoomModifyDeleteTVC.UiModel(isValid: self.isValidInputFieldsForEdit(), editTapped: {
-                    self.btnSavePressed()
+                    self.btnEditPressed()
                 }, deleteTapped: {
-                    self.btnCancelPressed()
+                    self.btnDeletePressed()
                 })
             ))
         } else {
@@ -350,7 +394,7 @@ extension AddRoomVC{
             ))
             sections.append(CardTableViewSection(
                 RoomUploadImageTVC.self,
-                item: RoomUploadImageTVC.UiModel(image: nil, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName+RemoteDataSource.urlPostFixForMedia, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
                     self.imagePicker?.openImagePicker()
                 })
             ))

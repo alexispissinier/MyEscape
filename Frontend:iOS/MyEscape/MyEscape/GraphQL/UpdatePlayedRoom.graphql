@@ -1,0 +1,14 @@
+mutation ExecuteupdateRoomPlayed($idRoomUser: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) {
+    executeupdateRoomPlayed(
+        idRoomUser: $idRoomUser
+        gameDate: $gameDateStr
+        gameDuration: $gameDurationInt
+        gameResult: $gameResultStr
+        isPlayed: $isPlayedInt
+        gameRating: $gameRatingInt
+        gameImage: $gameImageStr
+        friends: $friendsStr
+    ) {
+        result
+    }
+}

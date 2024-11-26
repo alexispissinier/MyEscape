@@ -12,8 +12,29 @@ query Users($userId: String!) {
                         company {
                             CompanyName
                         }
+                        roomMedia {
+                            items {
+                                roomID
+                                URLmedia
+                                displayOrder
+                                rowNumber
+                                versionRow
+                            }
+                        }
+                        NbOfRating
+                        AvgRating
+                        Difficulty
+                        theme {
+                            items {
+                                ID
+                                Theme
+                                rowNumber
+                                versionRow
+                            }
+                        }
                         location {
                             address
+                            city
                         }
                     }
                     gameDate

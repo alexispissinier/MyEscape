@@ -1,0 +1,5 @@
+mutation ExecutedeleteRoomPlayed($idRoomUser: String!) {
+    executedeleteRoomPlayed(idRoomUser: $idRoomUser) {
+        result
+    }
+}

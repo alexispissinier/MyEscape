@@ -25,13 +25,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cB2-Yl-i2f">
-                        <rect key="frame" x="46" y="30" width="228" height="83"/>
+                        <rect key="frame" x="24" y="30" width="272" height="83"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ZIT-Pw-NeC">
-                                <rect key="frame" x="0.0" y="0.0" width="228" height="83"/>
+                                <rect key="frame" x="0.0" y="0.0" width="272" height="83"/>
                                 <subviews>
                                     <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3U3-v6-KKJ">
-                                        <rect key="frame" x="0.0" y="0.0" width="228" height="52"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="272" height="52"/>
                                         <color key="backgroundColor" name="AppRedColor"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="52" id="j4a-zA-kJy"/>
@@ -57,7 +57,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YRf-4G-Wof">
-                                        <rect key="frame" x="0.0" y="62" width="228" height="21"/>
+                                        <rect key="frame" x="0.0" y="62" width="272" height="21"/>
                                         <color key="backgroundColor" red="0.50980392156862742" green="0.50980392156862742" blue="0.50980392156862742" alpha="1" colorSpace="calibratedRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="52" id="apO-3q-27X"/>
@@ -90,9 +90,9 @@
                 </subviews>
                 <constraints>
                     <constraint firstItem="cB2-Yl-i2f" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="30" id="05r-ME-3te"/>
-                    <constraint firstItem="cB2-Yl-i2f" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="46" id="EW1-aV-4Y3"/>
+                    <constraint firstItem="cB2-Yl-i2f" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="EW1-aV-4Y3"/>
                     <constraint firstAttribute="bottom" secondItem="cB2-Yl-i2f" secondAttribute="bottom" constant="30" id="jjG-Bq-U6a"/>
-                    <constraint firstAttribute="trailing" secondItem="cB2-Yl-i2f" secondAttribute="trailing" constant="46" id="mx9-Vb-rPl"/>
+                    <constraint firstAttribute="trailing" secondItem="cB2-Yl-i2f" secondAttribute="trailing" constant="24" id="mx9-Vb-rPl"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
