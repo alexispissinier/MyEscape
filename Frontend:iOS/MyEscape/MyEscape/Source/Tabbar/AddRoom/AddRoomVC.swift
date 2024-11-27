@@ -31,6 +31,7 @@ class AddRoomVC: UIViewController {
     
     private var ratingValue: Double = 5.0
     private var datePicker: UIDatePicker?
+    @IBOutlet weak var lblAddPart: UILabel?
     private var datePickerConstraints = [NSLayoutConstraint]()
     
     override func viewDidLoad() {
@@ -108,7 +109,7 @@ class AddRoomVC: UIViewController {
     }
     
     private func setup() {
-        
+        self.lblAddPart?.text = "Add a part"~
         imagePicker = .init(onController: self, completion: { [weak self] image in
             //self?.uploadSelectedPhoto(image: image)
             self?.isPhotoUpdated = true
@@ -221,8 +222,11 @@ class AddRoomVC: UIViewController {
     }
     
     func btnDeletePressed() {
-        if let id = roomPLayed?.id {
-            self.viewModel.deleteRoomPlayed(idRoomUser: id)
+        
+        Router.showPopup(fromVc: self, imgName: "Info-triangle", heading: "DELETE"~, message: "Are you sure you want to delete this part?"~, accept: "OK"~) {
+            if let id = self.roomPLayed?.id {
+                self.viewModel.deleteRoomPlayed(idRoomUser: id)
+            }
         }
     }
     

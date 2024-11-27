@@ -19,6 +19,9 @@ class RoomAddCancelTVC: UITableViewCell, CardTableViewCell {
         // Initialization code
         self.cancelBtn.borderWidth = 1
         self.cancelBtn.borderColor = .appRed
+        
+        self.submitBtn.setTitle("Enregistrer", for: .normal)
+        self.cancelBtn.setTitle("Annuler", for: .normal)
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

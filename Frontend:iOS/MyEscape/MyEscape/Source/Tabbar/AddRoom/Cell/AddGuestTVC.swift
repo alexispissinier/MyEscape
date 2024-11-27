@@ -10,11 +10,14 @@ import UIKit
 class AddGuestTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var btnAdd: UIButton!
     @IBOutlet weak var txtName: UITextField!
+    @IBOutlet weak var lblHeading: UILabel!
     private var addNamePressed:((_ str: String?)->())?
 
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.lblHeading.text = "Teammate(s)"~
+        self.txtName.placeholder = "Teammate Name"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

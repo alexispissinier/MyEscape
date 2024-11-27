@@ -9,11 +9,14 @@ import UIKit
 
 class RoomAddDateTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var txtDate: UITextField!
+    @IBOutlet weak var lblHeading: UILabel!
     var pickDateTapped: (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.lblHeading.text = "Date"~
+        self.txtDate.placeholder = "dd/mm/yyyy"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

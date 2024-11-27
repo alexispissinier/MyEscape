@@ -10,6 +10,7 @@ import UIKit
 class RoomWinLoseTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var winBtn: UIButton!
     @IBOutlet weak var looseBtn: UIButton!
+    @IBOutlet weak var lblHeading: UILabel!
     var currentState : WinLooseEnum = .win
     private var onWinLooseSelected: ((WinLooseEnum) -> Void)?
 
@@ -21,6 +22,10 @@ class RoomWinLoseTVC: UITableViewCell, CardTableViewCell {
         
         self.looseBtn.borderWidth = 1
         self.looseBtn.borderColor = .appRed
+        
+        self.lblHeading.text = "Escape Game successful?"~
+        self.winBtn.setTitle("Yes"~, for: .normal)
+        self.looseBtn.setTitle("No"~, for: .normal)
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

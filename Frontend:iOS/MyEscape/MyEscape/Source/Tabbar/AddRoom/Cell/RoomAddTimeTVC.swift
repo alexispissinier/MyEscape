@@ -9,12 +9,15 @@ import UIKit
 
 class RoomAddTimeTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var txtTime: UITextField!
+    @IBOutlet weak var lblHeading: UILabel!
     private var timeInMinsUpdated:((_ str: String?)->())?
     private var timeInMinsUpdatedFinished:((_ str: String?)->())?
     
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.lblHeading.text = "Temps"~
+        self.txtTime.placeholder = "Indiquez votre temps (min)"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

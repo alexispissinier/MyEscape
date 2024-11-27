@@ -25,13 +25,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FG4-sQ-9ry">
-                        <rect key="frame" x="24" y="30" width="272" height="98"/>
+                        <rect key="frame" x="24" y="29.999999999999993" width="272" height="99.333333333333314"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="OCx-lw-TOo">
-                                <rect key="frame" x="0.0" y="0.0" width="272" height="98"/>
+                                <rect key="frame" x="0.0" y="0.0" width="272" height="99.333333333333329"/>
                                 <subviews>
                                     <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BPL-xy-qW8">
-                                        <rect key="frame" x="0.0" y="0.0" width="272" height="55"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="272" height="34.333333333333336"/>
                                         <color key="backgroundColor" name="AppRedColor"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="55" id="eYx-kg-iPq"/>
@@ -57,7 +57,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cup-iw-ei4">
-                                        <rect key="frame" x="0.0" y="65" width="272" height="33"/>
+                                        <rect key="frame" x="0.0" y="44.333333333333329" width="272" height="55"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="55" id="UGx-pA-0uv"/>
                                         </constraints>

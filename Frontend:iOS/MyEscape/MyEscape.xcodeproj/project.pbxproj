@@ -195,6 +195,7 @@
 		8EBA85D42B6B7BF10070A3BC /* UITextField+Addition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBA85D32B6B7BF10070A3BC /* UITextField+Addition.swift */; };
 		8EBA85D62B6B94490070A3BC /* AddRoomVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBA85D52B6B94490070A3BC /* AddRoomVCViewModel.swift */; };
 		8EBA9C4C2B7CD55B00E581D1 /* SearchEscapeRoomVCViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBA9C4B2B7CD55B00E581D1 /* SearchEscapeRoomVCViewModel.swift */; };
+		8EBDEE682CF5E46100DCDFDB /* PopUpVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBDEE672CF5E46100DCDFDB /* PopUpVC.swift */; };
 		8ECE2D622B6CDB4300BFD19E /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */; };
 		8EDF94EF2BE10AEF00C39D11 /* FilterStepperTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDF94ED2BE10AEF00C39D11 /* FilterStepperTVC.swift */; };
 		8EDF94F02BE10AEF00C39D11 /* FilterStepperTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8EDF94EE2BE10AEF00C39D11 /* FilterStepperTVC.xib */; };
@@ -445,6 +446,7 @@
 		8EBA85D52B6B94490070A3BC /* AddRoomVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRoomVCViewModel.swift; sourceTree = "<group>"; };
 		8EBA9C4B2B7CD55B00E581D1 /* SearchEscapeRoomVCViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEscapeRoomVCViewModel.swift; sourceTree = "<group>"; };
 		8EBA9C4D2B7CDEBE00E581D1 /* CompanyList.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = CompanyList.graphql; sourceTree = "<group>"; };
+		8EBDEE672CF5E46100DCDFDB /* PopUpVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopUpVC.swift; sourceTree = "<group>"; };
 		8ECE2D612B6CDB4300BFD19E /* ImagePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		8EDF94ED2BE10AEF00C39D11 /* FilterStepperTVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterStepperTVC.swift; sourceTree = "<group>"; };
 		8EDF94EE2BE10AEF00C39D11 /* FilterStepperTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FilterStepperTVC.xib; sourceTree = "<group>"; };
@@ -1002,6 +1004,7 @@
 		8E7D0DEB2B67AED200C1132E /* AddRoom */ = {
 			isa = PBXGroup;
 			children = (
+				8EBDEE662CF5E43200DCDFDB /* NewPopup */,
 				8E40A42B2C6F712F00CFF73F /* SearchRoom */,
 				8E7D0DF02B67BF8200C1132E /* Cell */,
 				8E7D0DEC2B67AEFF00C1132E /* AddRoomVC.swift */,
@@ -1095,6 +1098,14 @@
 				8E00B8692CF4A555008C7EA6 /* UpdatePlayedRoom.graphql */,
 			);
 			path = GraphQL;
+			sourceTree = "<group>";
+		};
+		8EBDEE662CF5E43200DCDFDB /* NewPopup */ = {
+			isa = PBXGroup;
+			children = (
+				8EBDEE672CF5E46100DCDFDB /* PopUpVC.swift */,
+			);
+			path = NewPopup;
 			sourceTree = "<group>";
 		};
 		8EE23B6D2B9AEDDE006E1350 /* ModelCustom */ = {
@@ -1582,6 +1593,7 @@
 				33E624412CA67AEB00426BEF /* GameDifficultyTVC.swift in Sources */,
 				8E0593052B4EC44D001F8AFA /* UITextView+Addition.swift in Sources */,
 				8E4A42632C94592500EFC321 /* RoomModifyDeleteTVC.swift in Sources */,
+				8EBDEE682CF5E46100DCDFDB /* PopUpVC.swift in Sources */,
 				8EFDA97A2B62644100C2159C /* RoomProgressTVC.swift in Sources */,
 				8E4A0D802B63D98600D017F6 /* PhoneNumberTVC.swift in Sources */,
 				8E0592FD2B4EC44D001F8AFA /* UICollectionView+Additions.swift in Sources */,

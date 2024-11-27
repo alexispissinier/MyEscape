@@ -107,6 +107,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="btnAdd" destination="NRe-Pp-p6M" id="3jW-lC-ty1"/>
+                <outlet property="lblHeading" destination="5dv-4v-3Mc" id="O44-WX-i2k"/>
                 <outlet property="txtName" destination="mp3-M6-sBe" id="8KG-Za-W1o"/>
             </connections>
             <point key="canvasLocation" x="233.58778625954199" y="20.070422535211268"/>

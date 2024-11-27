@@ -99,6 +99,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="lblHeading" destination="iig-wr-paK" id="rTS-hV-bxu"/>
                 <outlet property="starView" destination="53I-Yk-7qe" id="SjH-Ep-DOj"/>
             </connections>
             <point key="canvasLocation" x="235.87786259541983" y="-0.35211267605633806"/>

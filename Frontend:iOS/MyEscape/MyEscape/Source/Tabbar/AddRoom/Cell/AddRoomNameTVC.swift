@@ -9,11 +9,15 @@ import UIKit
 
 class AddRoomNameTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var txtName: UITextField!
+    @IBOutlet weak var lblHeading: UILabel!
+    
     var pickRoomTapped: (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.lblHeading.text = "Room"~
+        self.txtName.placeholder = "Rechercher une salle"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

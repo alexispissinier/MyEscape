@@ -17,4 +17,18 @@ extension Router {
         addRoomVC.roomPLayed = roomPLayed
         present(addRoomVC)
     }
+    
+    static func showPopup(fromVc: UIViewController, imgName: String = "", heading: String = "", message: String = "", accept: String = "",  handlerOkDismiss: (() -> Void)?) {
+        let popUp: PopUpVC = .create(with: .addRoom, identifier: "PopUpVC")
+        
+        popUp.imgName = imgName
+        popUp.heading = heading
+        popUp.message = message
+        popUp.accept = accept
+        
+        popUp.modalPresentationStyle = .overFullScreen
+        popUp.modalTransitionStyle = .crossDissolve
+        popUp.handlerOkDismiss = handlerOkDismiss
+        fromVc.present(popUp, animated: true)
+    }
 }

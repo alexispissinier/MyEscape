@@ -4,11 +4,18 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="SourceSansPro-Bold.otf">
+            <string>SourceSansPro-Bold</string>
+        </array>
+        <array key="SourceSansPro-Regular.otf">
+            <string>SourceSansPro-Regular</string>
+        </array>
         <array key="SourceSansPro-Semibold.otf">
             <string>SourceSansPro-Semibold</string>
         </array>
@@ -98,6 +105,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="lblAddPart" destination="RZU-3L-Osg" id="LNJ-FG-fMH"/>
                         <outlet property="tableView" destination="7YK-qi-Adk" id="bdE-YJ-cUV"/>
                     </connections>
                 </viewController>
@@ -105,9 +113,127 @@
             </objects>
             <point key="canvasLocation" x="130.53435114503816" y="-55.633802816901408"/>
         </scene>
+        <!--Pop UpVC-->
+        <scene sceneID="QOo-WM-nrb">
+            <objects>
+                <viewController storyboardIdentifier="PopUpVC" id="6fO-Zy-Cct" customClass="PopUpVC" customModule="MyEscape" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hM0-7F-F7X">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CLN-lu-XsZ">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="20"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="8"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                        <real key="value" value="23"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="btnCancelPressed:" destination="6fO-Zy-Cct" eventType="touchUpInside" id="bt3-3m-JpC"/>
+                                </connections>
+                            </button>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D2A-LE-6qs">
+                                <rect key="frame" x="50" y="188.33333333333334" width="293" height="475.33333333333326"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Localisation" translatesAutoresizingMaskIntoConstraints="NO" id="raA-n0-MGe">
+                                        <rect key="frame" x="81.666666666666657" y="48" width="130" height="130"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="130" id="V3W-u5-kcH"/>
+                                            <constraint firstAttribute="height" constant="130" id="x61-Jg-zSz"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Activer votre localisation" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nMl-mq-HSz">
+                                        <rect key="frame" x="24" y="222.99999999999997" width="245" height="60.666666666666657"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="24"/>
+                                        <color key="textColor" name="Text2C3A4BColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Veuillez autoriser l'utilisation de votre position pour afficher les escapes proches sur la carte." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1fe-e3-t29">
+                                        <rect key="frame" x="24" y="298.66666666666663" width="245" height="60.666666666666686"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="16"/>
+                                        <color key="textColor" red="0.039215686270000001" green="0.1215686275" blue="0.2666666667" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8cK-SD-QH9">
+                                        <rect key="frame" x="40" y="379.33333333333326" width="213" height="56"/>
+                                        <color key="backgroundColor" red="0.36470588240000001" green="0.0078431372550000003" blue="0.0078431372550000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="b0J-2Y-jKj"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="20"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="OK"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                <real key="value" value="23"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="btnOkPressed:" destination="6fO-Zy-Cct" eventType="touchUpInside" id="kqe-EE-gBv"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="nMl-mq-HSz" firstAttribute="leading" secondItem="D2A-LE-6qs" secondAttribute="leading" constant="24" id="2nL-gd-ghs"/>
+                                    <constraint firstAttribute="trailing" secondItem="8cK-SD-QH9" secondAttribute="trailing" constant="40" id="6ki-Yv-wrr"/>
+                                    <constraint firstAttribute="trailing" secondItem="1fe-e3-t29" secondAttribute="trailing" constant="24" id="EDk-oX-oi6"/>
+                                    <constraint firstItem="raA-n0-MGe" firstAttribute="centerX" secondItem="D2A-LE-6qs" secondAttribute="centerX" id="OqE-aI-edc"/>
+                                    <constraint firstAttribute="trailing" secondItem="nMl-mq-HSz" secondAttribute="trailing" constant="24" id="QFu-ml-sVa"/>
+                                    <constraint firstAttribute="bottom" secondItem="8cK-SD-QH9" secondAttribute="bottom" constant="40" id="VD2-aV-iZh"/>
+                                    <constraint firstItem="raA-n0-MGe" firstAttribute="top" secondItem="D2A-LE-6qs" secondAttribute="top" constant="48" id="VOI-J2-pwI"/>
+                                    <constraint firstItem="1fe-e3-t29" firstAttribute="top" secondItem="nMl-mq-HSz" secondAttribute="bottom" constant="15" id="Y5h-wz-Ukg"/>
+                                    <constraint firstItem="1fe-e3-t29" firstAttribute="leading" secondItem="D2A-LE-6qs" secondAttribute="leading" constant="24" id="gQA-Jg-Xx1"/>
+                                    <constraint firstItem="nMl-mq-HSz" firstAttribute="top" secondItem="raA-n0-MGe" secondAttribute="bottom" constant="45" id="glN-Hz-o4g"/>
+                                    <constraint firstItem="8cK-SD-QH9" firstAttribute="top" secondItem="1fe-e3-t29" secondAttribute="bottom" constant="20" id="pQQ-0Z-rtV"/>
+                                    <constraint firstItem="8cK-SD-QH9" firstAttribute="leading" secondItem="D2A-LE-6qs" secondAttribute="leading" constant="40" id="wt6-ps-TD8"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                        <real key="value" value="24"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="EQh-P6-Z2V"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.4026412459" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="EQh-P6-Z2V" firstAttribute="trailing" secondItem="CLN-lu-XsZ" secondAttribute="trailing" id="ABv-Lp-Tsp"/>
+                            <constraint firstItem="EQh-P6-Z2V" firstAttribute="trailing" secondItem="D2A-LE-6qs" secondAttribute="trailing" constant="50" id="P83-4B-yGC"/>
+                            <constraint firstItem="CLN-lu-XsZ" firstAttribute="leading" secondItem="EQh-P6-Z2V" secondAttribute="leading" id="jz3-2w-HXb"/>
+                            <constraint firstItem="D2A-LE-6qs" firstAttribute="leading" secondItem="EQh-P6-Z2V" secondAttribute="leading" constant="50" id="m7j-UC-SK9"/>
+                            <constraint firstItem="D2A-LE-6qs" firstAttribute="centerY" secondItem="hM0-7F-F7X" secondAttribute="centerY" id="pOb-hD-Di0"/>
+                            <constraint firstItem="CLN-lu-XsZ" firstAttribute="top" secondItem="EQh-P6-Z2V" secondAttribute="top" id="utL-s7-wEV"/>
+                            <constraint firstItem="EQh-P6-Z2V" firstAttribute="bottom" secondItem="CLN-lu-XsZ" secondAttribute="bottom" id="xbc-fg-mIi"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="btnAccept" destination="8cK-SD-QH9" id="cBD-VP-VAV"/>
+                        <outlet property="imgTop" destination="raA-n0-MGe" id="0lj-FG-EP1"/>
+                        <outlet property="lblMessage" destination="1fe-e3-t29" id="393-vb-prR"/>
+                        <outlet property="lblTitle" destination="nMl-mq-HSz" id="HcW-bS-faf"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5Dp-Zm-ZH4" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-978" y="-35"/>
+        </scene>
     </scenes>
     <resources>
         <image name="CloseCircle" width="15" height="16"/>
+        <image name="Localisation" width="130" height="130"/>
+        <namedColor name="Text2C3A4BColor">
+            <color red="0.17254901960784313" green="0.22745098039215686" blue="0.29411764705882354" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

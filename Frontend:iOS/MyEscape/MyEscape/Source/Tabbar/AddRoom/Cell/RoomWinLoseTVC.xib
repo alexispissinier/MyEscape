@@ -103,6 +103,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="lblHeading" destination="AT2-e5-4NF" id="cVG-c8-0ZE"/>
                 <outlet property="looseBtn" destination="76N-gM-q8h" id="Y7j-71-CAy"/>
                 <outlet property="winBtn" destination="Djv-6L-5uR" id="QxL-RS-3yB"/>
             </connections>

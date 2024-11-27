@@ -93,6 +93,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="lblHeading" destination="D8Y-h9-kja" id="qFn-Nj-gl4"/>
                 <outlet property="txtTime" destination="Kck-HC-aHd" id="eXA-SC-l8w"/>
             </connections>
             <point key="canvasLocation" x="245.03816793893128" y="-17.95774647887324"/>

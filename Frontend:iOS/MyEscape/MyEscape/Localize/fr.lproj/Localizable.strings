@@ -58,3 +58,24 @@
 "Research" = "Recherche";
 "Search results" = "Résultats de recherche";
 
+"Room" = "Salle";
+"Escape Game successful?" = "Escape Game réussi ?";
+"Time" = "Temps";
+"Indicate your time (min)" = "Indiquez votre temps (min)";
+"Date" = "Date";
+"Your opinion" = "Votre avis";
+"Submit" = "Enregistrer";
+"Cancel" = "Annuler";
+"Teammate(s)" = "Coéquipier(s)";
+"Teammate Name" = "Nom  du coéquipier";
+"Modify" = "Modifier";
+"Delete" = "Supprimer";
+"Add a part" = "Partie jouée";
+"Yes" = "Oui";
+"No" = "Non";
+"Find a room" = "Rechercher une salle";
+"dd/mm/yyyy" = "jj/mm/aaaa";
+
+"DELETE" = "Supprimer";
+"Are you sure you want to delete this part?" = "Etes vous sur de vouloir supprimer cette partie ?";
+"OK" = "OK";

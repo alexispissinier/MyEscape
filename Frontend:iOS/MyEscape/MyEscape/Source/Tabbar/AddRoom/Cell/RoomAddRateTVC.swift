@@ -10,6 +10,7 @@ import Cosmos
 class RoomAddRateTVC: UITableViewCell, CardTableViewCell {
     private var onStarValueChanged: ((Double) -> Void)?
     @IBOutlet weak var starView: CosmosView!
+    @IBOutlet weak var lblHeading: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -17,6 +18,7 @@ class RoomAddRateTVC: UITableViewCell, CardTableViewCell {
         starView.didFinishTouchingCosmos = { rating in
             self.onStarValueChanged?(rating)
         }
+        self.lblHeading.text = "Your opinion"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

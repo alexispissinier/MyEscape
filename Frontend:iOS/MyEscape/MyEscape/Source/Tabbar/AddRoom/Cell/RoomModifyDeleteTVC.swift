@@ -17,7 +17,8 @@ class RoomModifyDeleteTVC: UITableViewCell, CardTableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        
+        self.editBtn.setTitle("Modify"~, for: .normal)
+        self.deleteBtn.setTitle("Delete"~, for: .normal)
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
