@@ -64,6 +64,20 @@ enum DifficultyEnum: String {
             return "Unrated"~
         }
     }
+    var difficultyColor: UIColor {
+        switch self {
+        case .Easy:
+            return UIColor.hexStringToUIColor(hexStr: "2F6926")
+        case .Medium:
+            return UIColor.hexStringToUIColor(hexStr: "008425")
+        case .Hard:
+            return UIColor(red: 145/255.0, green: 57/255.0, blue: 57/255.0, alpha: 1.0)
+        case .Expert:
+            return UIColor.appRed
+        case .unrated:
+            return UIColor.lightGray
+        }
+    }
 }
 
 postfix operator ~

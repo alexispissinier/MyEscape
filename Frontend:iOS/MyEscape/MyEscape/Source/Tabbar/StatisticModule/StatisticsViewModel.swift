@@ -27,7 +27,7 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
     var profileFetchSuccess: Bindable<Bool> = .init(false)
     func getPlayedHistoryData(){
         let query = UsersQuery(userId: FavoriteManager.sharedInstance.user.userId ?? "")//getPlayedHistoryData()//RoomUsersQuery(userId: user.userId ?? "")
-        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
+        NetworkService.shared.apollo.fetch(query: query, cachePolicy: .fetchIgnoringCacheCompletely) { [weak self] result in
             switch result {
             case .success(let value):
                 if let rooms = value.data {
@@ -44,7 +44,7 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
     func getStatisticsData(){
         let query = ExecutestatsQuery(userId: FavoriteManager.sharedInstance.user.userId ?? "")
         self.isLoading.update(with: true)
-        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
+        NetworkService.shared.apollo.fetch(query: query, cachePolicy: .fetchIgnoringCacheCompletely) { [weak self] result in
             self?.isLoading.update(with: false)
             switch result {
             case .success(let value):

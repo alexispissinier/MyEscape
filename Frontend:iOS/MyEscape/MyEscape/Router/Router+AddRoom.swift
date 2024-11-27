@@ -13,7 +13,7 @@ extension Router {
     static func addEscapeRoom(roomPLayed : UsersQuery.Data.Users.Item.RoomUser.Item? = nil) {
         let addRoomVC: AddRoomVC = .create(with: .addRoom)
         addRoomVC.setDependancy(viewModel: AddRoomVCViewModel())
-        addRoomVC.modalPresentationStyle = .overFullScreen
+        addRoomVC.modalPresentationStyle = .fullScreen
         addRoomVC.roomPLayed = roomPLayed
         present(addRoomVC)
     }

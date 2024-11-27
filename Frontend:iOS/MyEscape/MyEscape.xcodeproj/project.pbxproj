@@ -54,6 +54,8 @@
 		338E23672C93FBE4000CD0EB /* MKMagneticProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */; };
 		339B0CEF2B67A15100EC34E4 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */; };
 		33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */ = {isa = PBXBuildFile; fileRef = 33A96BA52BD7AB1A008049BC /* splashTxt.png */; };
+		33AFB2A22CF7161D0014BEBE /* DifficultyGraphColorCVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33AFB2A12CF7161D0014BEBE /* DifficultyGraphColorCVC.xib */; };
+		33AFB2A32CF7161D0014BEBE /* DifficultyGraphColorCVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33AFB2A02CF7161D0014BEBE /* DifficultyGraphColorCVC.swift */; };
 		33BD6BE12C940CAD003A72C5 /* GameStatsTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33BD6BDF2C940CAD003A72C5 /* GameStatsTVC.xib */; };
 		33BD6BE22C940CAD003A72C5 /* GameStatsTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BD6BE02C940CAD003A72C5 /* GameStatsTVC.swift */; };
 		33BD6BE52C94128D003A72C5 /* DisoveryStatsTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BD6BE32C94128D003A72C5 /* DisoveryStatsTVC.swift */; };
@@ -302,6 +304,8 @@
 		338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MKMagneticProgress.swift; sourceTree = "<group>"; };
 		339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
 		33A96BA52BD7AB1A008049BC /* splashTxt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = splashTxt.png; sourceTree = "<group>"; };
+		33AFB2A02CF7161D0014BEBE /* DifficultyGraphColorCVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DifficultyGraphColorCVC.swift; sourceTree = "<group>"; };
+		33AFB2A12CF7161D0014BEBE /* DifficultyGraphColorCVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DifficultyGraphColorCVC.xib; sourceTree = "<group>"; };
 		33BD6BDF2C940CAD003A72C5 /* GameStatsTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = GameStatsTVC.xib; sourceTree = "<group>"; };
 		33BD6BE02C940CAD003A72C5 /* GameStatsTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameStatsTVC.swift; sourceTree = "<group>"; };
 		33BD6BE32C94128D003A72C5 /* DisoveryStatsTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisoveryStatsTVC.swift; sourceTree = "<group>"; };
@@ -673,6 +677,8 @@
 				33D9A7E52C94289D00B53022 /* GamePlayedChartTVC.xib */,
 				33E6243F2CA67AEB00426BEF /* GameDifficultyTVC.swift */,
 				33E624402CA67AEB00426BEF /* GameDifficultyTVC.xib */,
+				33AFB2A02CF7161D0014BEBE /* DifficultyGraphColorCVC.swift */,
+				33AFB2A12CF7161D0014BEBE /* DifficultyGraphColorCVC.xib */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -1319,6 +1325,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				33AFB2A22CF7161D0014BEBE /* DifficultyGraphColorCVC.xib in Resources */,
 				8E4B4CDE2BE24F1900FFAC09 /* AddTagTableViewCell.xib in Resources */,
 				8E761AD22B611462003B5D52 /* RoomListTVC.xib in Resources */,
 				8E7D0DF42B67C50900C1132E /* AddRoomNameTVC.xib in Resources */,
@@ -1574,6 +1581,7 @@
 				8E28CC2C2BAC0BE200CD3BF0 /* SearchItemTVC.swift in Sources */,
 				3331447E2B51428100450AC2 /* CategoryCollectionTVC.swift in Sources */,
 				8EED16F32BE4BFA500FF0210 /* NVActivityIndicatorShape.swift in Sources */,
+				33AFB2A32CF7161D0014BEBE /* DifficultyGraphColorCVC.swift in Sources */,
 				8E05934C2B4FD969001F8AFA /* FavoriteListVC.swift in Sources */,
 				8E0593022B4EC44D001F8AFA /* UILabel+addition.swift in Sources */,
 				8E40A4302C6F775E00CFF73F /* SearchRoomTVC.swift in Sources */,

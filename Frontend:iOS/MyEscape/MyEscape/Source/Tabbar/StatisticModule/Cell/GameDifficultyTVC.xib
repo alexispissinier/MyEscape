@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
-        <capability name="Named colors" minToolsVersion="9.0"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -12,9 +11,6 @@
     <customFonts key="customFonts">
         <array key="SourceSansPro-Regular.otf">
             <string>SourceSansPro-Regular</string>
-        </array>
-        <array key="SourceSansPro-Semibold.otf">
-            <string>SourceSansPro-Semibold</string>
         </array>
     </customFonts>
     <objects>
@@ -31,65 +27,35 @@
                         <rect key="frame" x="24" y="66" width="419" height="305"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="htp-7I-kKe" customClass="LambdaPieChart" customModule="MyEscape" customModuleProvider="target">
-                                <rect key="frame" x="96.666666666666671" y="49.333333333333329" width="225.66666666666669" height="225.66666666666669"/>
+                                <rect key="frame" x="87.666666666666671" y="49.333333333333329" width="243.66666666666663" height="243.66666666666669"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="htp-7I-kKe" secondAttribute="height" id="5re-HE-vBU"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cette année" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFb-dD-8rC">
-                                <rect key="frame" x="14" y="13.999999999999998" width="82" height="20.333333333333329"/>
-                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cel-a0-qi2">
-                                <rect key="frame" x="269.66666666666669" y="21.333333333333329" width="21" height="6"/>
-                                <color key="backgroundColor" red="0.98823529409999999" green="0.86666666670000003" blue="0.92549019610000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="EQ6-eh-zzI">
+                                <rect key="frame" x="0.0" y="0.0" width="419" height="41.333333333333336"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="21" id="2ef-Fm-ZdP"/>
-                                    <constraint firstAttribute="height" constant="6" id="g7v-B7-f5m"/>
+                                    <constraint firstAttribute="height" constant="41.333333333333336" id="vsP-34-S6T"/>
                                 </constraints>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
-                                        <real key="value" value="2"/>
-                                    </userDefinedRuntimeAttribute>
-                                </userDefinedRuntimeAttributes>
-                            </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Année dernière" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="92N-YX-sQr">
-                                <rect key="frame" x="149" y="13.999999999999998" width="104.66666666666669" height="20.333333333333329"/>
-                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ACu-ec-hUF">
-                                <rect key="frame" x="112" y="21.333333333333329" width="21" height="6"/>
-                                <color key="backgroundColor" name="AppRedColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="6" id="63P-gS-SN4"/>
-                                    <constraint firstAttribute="width" constant="21" id="AHn-eL-Rw4"/>
-                                </constraints>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
-                                        <real key="value" value="2"/>
-                                    </userDefinedRuntimeAttribute>
-                                </userDefinedRuntimeAttributes>
-                            </view>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="4kv-YC-dyV">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="10" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="hFb-dD-8rC" firstAttribute="leading" secondItem="c4r-WE-P2i" secondAttribute="leading" constant="14" id="1GO-Im-5io"/>
-                            <constraint firstItem="92N-YX-sQr" firstAttribute="leading" secondItem="ACu-ec-hUF" secondAttribute="trailing" constant="16" id="4ae-t4-XYp"/>
                             <constraint firstAttribute="height" constant="305" id="BQj-hP-ZUk"/>
-                            <constraint firstItem="cel-a0-qi2" firstAttribute="leading" secondItem="92N-YX-sQr" secondAttribute="trailing" constant="16" id="FS7-pY-oAi"/>
-                            <constraint firstAttribute="bottom" secondItem="htp-7I-kKe" secondAttribute="bottom" constant="30" id="OkC-Qi-v7B"/>
-                            <constraint firstItem="ACu-ec-hUF" firstAttribute="centerY" secondItem="hFb-dD-8rC" secondAttribute="centerY" id="SFn-QR-CtR"/>
-                            <constraint firstItem="92N-YX-sQr" firstAttribute="centerY" secondItem="hFb-dD-8rC" secondAttribute="centerY" id="bIr-Wa-GR2"/>
-                            <constraint firstItem="ACu-ec-hUF" firstAttribute="leading" secondItem="hFb-dD-8rC" secondAttribute="trailing" constant="16" id="fPM-3W-d7o"/>
-                            <constraint firstItem="hFb-dD-8rC" firstAttribute="top" secondItem="c4r-WE-P2i" secondAttribute="top" constant="14" id="skd-7Q-ulJ"/>
+                            <constraint firstItem="EQ6-eh-zzI" firstAttribute="top" secondItem="c4r-WE-P2i" secondAttribute="top" id="MmN-fk-48B"/>
+                            <constraint firstAttribute="bottom" secondItem="htp-7I-kKe" secondAttribute="bottom" constant="12" id="OkC-Qi-v7B"/>
+                            <constraint firstItem="EQ6-eh-zzI" firstAttribute="leading" secondItem="c4r-WE-P2i" secondAttribute="leading" id="fZa-Pw-ebQ"/>
+                            <constraint firstAttribute="trailing" secondItem="EQ6-eh-zzI" secondAttribute="trailing" id="lhe-qX-b7R"/>
+                            <constraint firstItem="htp-7I-kKe" firstAttribute="top" secondItem="EQ6-eh-zzI" secondAttribute="bottom" constant="8" id="sJD-hU-4bM"/>
                             <constraint firstItem="htp-7I-kKe" firstAttribute="centerX" secondItem="c4r-WE-P2i" secondAttribute="centerX" id="xQc-gy-7K7"/>
-                            <constraint firstItem="htp-7I-kKe" firstAttribute="top" secondItem="hFb-dD-8rC" secondAttribute="bottom" constant="15" id="y8u-DN-zot"/>
-                            <constraint firstItem="cel-a0-qi2" firstAttribute="centerY" secondItem="92N-YX-sQr" secondAttribute="centerY" id="yIL-tM-dpn"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
@@ -98,7 +64,7 @@
                         </userDefinedRuntimeAttributes>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Parties jouées par difficulté" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="djL-oD-r2X">
-                        <rect key="frame" x="148.66666666666666" y="16" width="169.99999999999997" height="34"/>
+                        <rect key="frame" x="148.66666666666669" y="16" width="169.66666666666669" height="34"/>
                         <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="15"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
@@ -116,6 +82,7 @@
             <viewLayoutGuide key="safeArea" id="8lJ-Q6-BOx"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
+                <outlet property="collView" destination="EQ6-eh-zzI" id="b03-Mp-rNn"/>
                 <outlet property="outerView" destination="c4r-WE-P2i" id="mv6-Yi-n9B"/>
                 <outlet property="pieChart" destination="htp-7I-kKe" id="1QP-R6-sKr"/>
             </connections>
@@ -123,9 +90,6 @@
         </tableViewCell>
     </objects>
     <resources>
-        <namedColor name="AppRedColor">
-            <color red="0.59607843137254901" green="0.027450980392156862" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

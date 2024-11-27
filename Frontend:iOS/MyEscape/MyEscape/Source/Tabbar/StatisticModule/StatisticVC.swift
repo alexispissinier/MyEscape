@@ -39,7 +39,9 @@ class StatisticVC: UIViewController {
         self.bind()
         self.loadCards()
         self.setup()
-        // Do any additional setup after loading the view.
+     
+    }
+    override func viewWillAppear(_ animated: Bool) {
         self.viewModel.getStatisticsData()
         self.viewModel.getPlayedHistoryData()
     }
@@ -150,7 +152,7 @@ extension StatisticVC{
             ))
             sections.append(CardTableViewSection(
                 GameDifficultyTVC.self,
-                item: GameDifficultyTVC.UiModel()
+                item: GameDifficultyTVC.UiModel(arrDiff: self.viewModel.objGameStats.value?.GraphByDifficulty, totalGames: Double(self.viewModel.objGameStats.value?.KPIs?.nbGame ?? 1))
             ))
         } else if self.btnHistorique.isSelected{
             if let arrVal = self.viewModel.arrItems.value, arrVal.count > 0{
