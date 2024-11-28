@@ -30,7 +30,9 @@ extension LoginBaseVC{
                         UserDefaults.standard.setValue(true, forKey: "isLoggedIn")
                         let userCred = UserCred.init(accessToken: credentials.accessToken, tokenType: credentials.tokenType, idToken: credentials.idToken,  refreshToken: credentials.refreshToken, expiresIn: credentials.expiresIn,  scope: credentials.scope, recoveryCode: credentials.recoveryCode)
                         LocalStorage.updateUserCred(userCred)
-                        Router.setInitialController()
+                        DispatchQueue.main.async {
+                            Router.setInitialController()
+                        }
                     case .failure(let error):
 //                        UserDefaults.standard.setValue(true, forKey: "isLoggedIn")
 //                        Router.setInitialController()

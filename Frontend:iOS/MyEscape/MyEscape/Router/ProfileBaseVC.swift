@@ -89,7 +89,9 @@ extension ProfileBaseVC{
                 case .success:
                     UserDefaults.standard.removeObject(forKey: "isLoggedIn")
                     UserDefaults.standard.synchronize()
-                    Router.setInitialController()
+                    DispatchQueue.main.async {
+                        Router.setInitialController()
+                    }
                 case .failure(let error):
                     print("Failed with: \(error)")
                 }
