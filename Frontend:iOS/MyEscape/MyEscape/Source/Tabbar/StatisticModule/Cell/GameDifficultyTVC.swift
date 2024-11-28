@@ -32,7 +32,9 @@ class GameDifficultyTVC: UITableViewCell, CardTableViewCell {
         outerView.borderWidth = 1.0
         outerView.borderColor = UIColor.appRed
         pieChart.lineWidth = 0.65
-        pieChart.addChartData(data: arrOfData)
+        if arrOfData.count > 0{
+            pieChart.addChartData(data: arrOfData)
+        }
 
     }
     func setup(with model: Any?) {
