@@ -8,27 +8,32 @@
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Regular.otf">
+            <string>SourceSansPro-Regular</string>
+        </array>
+    </customFonts>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="" id="gTV-IL-0wX" customClass="DifficultyGraphColorCVC" customModule="MyEscape" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="244" height="32"/>
+            <rect key="frame" x="0.0" y="0.0" width="105" height="32"/>
             <autoresizingMask key="autoresizingMask"/>
             <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                <rect key="frame" x="0.0" y="0.0" width="244" height="32"/>
+                <rect key="frame" x="0.0" y="0.0" width="105" height="32"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="G7J-9N-7s7">
-                        <rect key="frame" x="0.0" y="0.0" width="244" height="32"/>
+                        <rect key="frame" x="0.0" y="0.0" width="105" height="32"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cette année" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yEU-l3-IcO">
-                                <rect key="frame" x="4" y="4" width="207" height="24"/>
-                                <fontDescription key="fontDescription" name="Palatino-Roman" family="Palatino" pointSize="13"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cette année" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yEU-l3-IcO">
+                                <rect key="frame" x="4" y="4" width="72" height="24"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="13"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4ti-zA-W3M">
-                                <rect key="frame" x="219" y="13" width="21" height="6"/>
+                                <rect key="frame" x="80" y="13" width="21" height="6"/>
                                 <color key="backgroundColor" name="AppRedColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="6" id="JbC-Hg-ULk"/>
@@ -47,7 +52,7 @@
                             <constraint firstItem="yEU-l3-IcO" firstAttribute="top" secondItem="G7J-9N-7s7" secondAttribute="top" constant="4" id="OBa-Of-r6g"/>
                             <constraint firstItem="yEU-l3-IcO" firstAttribute="leading" secondItem="G7J-9N-7s7" secondAttribute="leading" constant="4" id="bAz-pm-7jP"/>
                             <constraint firstAttribute="trailing" secondItem="4ti-zA-W3M" secondAttribute="trailing" constant="4" id="fEM-cI-h6H"/>
-                            <constraint firstItem="4ti-zA-W3M" firstAttribute="leading" secondItem="yEU-l3-IcO" secondAttribute="trailing" constant="8" id="pjB-ga-AVU"/>
+                            <constraint firstItem="4ti-zA-W3M" firstAttribute="leading" secondItem="yEU-l3-IcO" secondAttribute="trailing" constant="4" id="pjB-ga-AVU"/>
                             <constraint firstAttribute="bottom" secondItem="yEU-l3-IcO" secondAttribute="bottom" constant="4" id="xlS-sZ-T9I"/>
                             <constraint firstAttribute="height" constant="32" id="yQj-eD-8We"/>
                         </constraints>
@@ -61,12 +66,12 @@
                 <constraint firstItem="G7J-9N-7s7" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="hY5-Wi-Thf"/>
                 <constraint firstAttribute="bottom" secondItem="G7J-9N-7s7" secondAttribute="bottom" id="isF-Py-9GO"/>
             </constraints>
-            <size key="customSize" width="244" height="32"/>
+            <size key="customSize" width="105" height="32"/>
             <connections>
                 <outlet property="lblDifficulty" destination="yEU-l3-IcO" id="2lZ-2F-aL9"/>
                 <outlet property="vwColor" destination="4ti-zA-W3M" id="5JP-kN-jCC"/>
             </connections>
-            <point key="canvasLocation" x="184.73282442748092" y="-39.436619718309863"/>
+            <point key="canvasLocation" x="78.625954198473281" y="-39.436619718309863"/>
         </collectionViewCell>
     </objects>
     <resources>

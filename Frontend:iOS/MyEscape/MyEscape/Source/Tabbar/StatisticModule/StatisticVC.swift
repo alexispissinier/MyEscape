@@ -148,7 +148,7 @@ extension StatisticVC{
             ))
             sections.append(CardTableViewSection(
                 GamePlayedChartTVC.self,
-                item: GamePlayedChartTVC.UiModel()
+                item: GamePlayedChartTVC.UiModel(arrOfRoomByDate: self.viewModel.objGameStats.value?.GraphByDate)
             ))
             sections.append(CardTableViewSection(
                 GameDifficultyTVC.self,
