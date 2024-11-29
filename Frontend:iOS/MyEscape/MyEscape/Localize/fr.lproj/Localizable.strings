@@ -70,7 +70,9 @@
 "Teammate Name" = "Nom  du coéquipier";
 "Modify" = "Modifier";
 "Delete" = "Supprimer";
-"Add a part" = "Partie jouée";
+"Add a part" = "Ajouter une partie";
+"Edit a part" = "Modifier une pièce";
+"No Favorite available" = "Aucun favori disponible";
 "Yes" = "Oui";
 "No" = "Non";
 "Find a room" = "Rechercher une salle";
@@ -79,3 +81,33 @@
 "DELETE" = "Supprimer";
 "Are you sure you want to delete this part?" = "Etes vous sur de vouloir supprimer cette partie ?";
 "OK" = "OK";
+
+
+
+
+
+//Stats controller
+"games_played" = "Parties jouées";
+"victories" = "Réussites";
+"losses" = "Perdues";
+"best_time" = "Meilleur temps";
+"last_game" = "Dernière partie";
+"history" = "HISTORIQUE";
+"game" = "Jeu";
+"time_played" = "Temps joué";
+"favorite_theme" = "Theme favoris";
+"win_streak" = "Série de victoire";
+"current_streak" = "Série actuelle";
+"teammates" = "Coéquipiers";
+"preferred_difficulty" = "Difficulté préférée";
+"discoveries" = "Decouverte";
+"visited_locations" = "Enseignes visitées";
+"escape_games_played" = "Escape game joué";
+"france" = "France";
+"regions" = "Départements";
+"cities_visited" = "Villes visitées";
+"success_rate" = "Tx de réussite";
+"games_played_per_month" = "Parties jouées par mois";
+"games_played_per_difficulty" = "Parties jouées par difficulté";
+"feature_coming_soon_title" = "Fonctionnalité bientôt disponible !";
+"feature_coming_soon_message" = "Nous travaillons dur pour vous apporter cette fonctionnalité. Restez à l'écoute, elle sera bientôt disponible !";

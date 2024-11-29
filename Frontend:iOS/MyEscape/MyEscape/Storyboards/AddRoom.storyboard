@@ -33,30 +33,11 @@
                                 <rect key="frame" x="0.0" y="79" width="393" height="773"/>
                                 <subviews>
                                     <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7YK-qi-Adk" customClass="CardTableView" customModule="MyEscape" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="37" width="393" height="736"/>
+                                        <rect key="frame" x="0.0" y="47" width="393" height="726"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <view key="tableHeaderView" contentMode="scaleToFill" id="g3c-gK-G2q">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="35"/>
-                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                            <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add a part" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RZU-3L-Osg">
-                                                    <rect key="frame" x="146" y="-4.6666666666666661" width="101.33333333333331" height="29.333333333333329"/>
-                                                    <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="23"/>
-                                                    <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                            </subviews>
-                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                            <constraints>
-                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerX" secondItem="g3c-gK-G2q" secondAttribute="centerX" id="20r-di-zue"/>
-                                                <constraint firstAttribute="height" constant="20" id="SHG-0u-XBI"/>
-                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerX" secondItem="g3c-gK-G2q" secondAttribute="centerX" id="Xlb-Mw-SeY"/>
-                                                <constraint firstItem="RZU-3L-Osg" firstAttribute="centerY" secondItem="g3c-gK-G2q" secondAttribute="centerY" id="zeT-0w-dJx"/>
-                                            </constraints>
-                                        </view>
                                         <prototypes>
                                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="OnJ-bU-qXV">
-                                                <rect key="frame" x="0.0" y="85" width="393" height="44"/>
+                                                <rect key="frame" x="0.0" y="50" width="393" height="44"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OnJ-bU-qXV" id="I3O-Tc-DNq">
                                                     <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
@@ -65,6 +46,24 @@
                                             </tableViewCell>
                                         </prototypes>
                                     </tableView>
+                                    <view contentMode="scaleToFill" ambiguous="YES" id="g3c-gK-G2q">
+                                        <rect key="frame" x="0.0" y="19" width="393" height="35"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Add a part" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RZU-3L-Osg">
+                                                <rect key="frame" x="146" y="-4.6666666666666661" width="101.33333333333331" height="29.333333333333329"/>
+                                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="23"/>
+                                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="RZU-3L-Osg" firstAttribute="centerX" secondItem="g3c-gK-G2q" secondAttribute="centerX" id="D2t-Ot-ZTD"/>
+                                            <constraint firstItem="RZU-3L-Osg" firstAttribute="centerY" secondItem="g3c-gK-G2q" secondAttribute="centerY" id="KvM-7t-koH"/>
+                                            <constraint firstAttribute="height" constant="20" id="SHG-0u-XBI"/>
+                                        </constraints>
+                                    </view>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fpX-tc-A83">
                                         <rect key="frame" x="15" y="10" width="39" height="37"/>
                                         <constraints>
@@ -82,8 +81,9 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="bottom" secondItem="7YK-qi-Adk" secondAttribute="bottom" id="0il-Gc-3kh"/>
-                                    <constraint firstItem="7YK-qi-Adk" firstAttribute="top" secondItem="fpX-tc-A83" secondAttribute="bottom" constant="-10" id="L4k-tp-wVn"/>
+                                    <constraint firstItem="7YK-qi-Adk" firstAttribute="top" secondItem="fpX-tc-A83" secondAttribute="bottom" id="L4k-tp-wVn"/>
                                     <constraint firstItem="7YK-qi-Adk" firstAttribute="leading" secondItem="YdH-AO-OhX" secondAttribute="leading" id="QFJ-SU-pPy"/>
+                                    <constraint firstItem="g3c-gK-G2q" firstAttribute="centerY" secondItem="fpX-tc-A83" secondAttribute="centerY" id="UAy-nc-IeH"/>
                                     <constraint firstAttribute="trailing" secondItem="7YK-qi-Adk" secondAttribute="trailing" id="bJk-xY-EHJ"/>
                                     <constraint firstItem="fpX-tc-A83" firstAttribute="top" secondItem="YdH-AO-OhX" secondAttribute="top" constant="10" id="icy-eF-qTa"/>
                                     <constraint firstItem="fpX-tc-A83" firstAttribute="leading" secondItem="YdH-AO-OhX" secondAttribute="leading" constant="15" id="yQ5-bc-pYf"/>

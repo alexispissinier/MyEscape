@@ -9,7 +9,10 @@ import UIKit
 import Charts
 class GamePlayedChartTVC: UITableViewCell, CardTableViewCell {
     
-    
+    @IBOutlet private weak var lblVictoryHeader: UILabel!
+    @IBOutlet private weak var lblLossHeader: UILabel!
+    @IBOutlet private weak var lblHeader: UILabel!
+
     @IBOutlet var chartView: LineChartView!
     @IBOutlet var outerView: UIView!
     
@@ -19,6 +22,9 @@ class GamePlayedChartTVC: UITableViewCell, CardTableViewCell {
     var shouldHideData: Bool = false
     override func awakeFromNib() {
         super.awakeFromNib()
+        self.lblVictoryHeader.text = "victories"~
+        self.lblLossHeader.text = "losses"~
+        self.lblHeader.text = "games_played_per_month"~
         // Initialization code
     }
     override func draw(_ rect: CGRect) {

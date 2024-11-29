@@ -64,7 +64,7 @@
                         </userDefinedRuntimeAttributes>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Parties jouées par difficulté" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="djL-oD-r2X">
-                        <rect key="frame" x="148.66666666666669" y="16" width="169.66666666666669" height="34"/>
+                        <rect key="frame" x="142.66666666666669" y="16" width="181.66666666666669" height="34"/>
                         <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="15"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
@@ -83,6 +83,7 @@
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="collView" destination="EQ6-eh-zzI" id="b03-Mp-rNn"/>
+                <outlet property="lblHeader" destination="djL-oD-r2X" id="VhX-y2-LeZ"/>
                 <outlet property="outerView" destination="c4r-WE-P2i" id="mv6-Yi-n9B"/>
                 <outlet property="pieChart" destination="htp-7I-kKe" id="1QP-R6-sKr"/>
             </connections>

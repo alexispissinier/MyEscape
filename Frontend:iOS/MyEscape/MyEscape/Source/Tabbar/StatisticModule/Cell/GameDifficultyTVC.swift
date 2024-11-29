@@ -10,6 +10,7 @@ import UIKit
 class GameDifficultyTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var pieChart : LambdaPieChart!
     @IBOutlet var collView: UICollectionView!
+    @IBOutlet private weak var lblHeader: UILabel!
 
     @IBOutlet var outerView: UIView!
     var arrDiffs = [GraphByDifficulty]()
@@ -20,7 +21,7 @@ class GameDifficultyTVC: UITableViewCell, CardTableViewCell {
         collView.registerCell(type: DifficultyGraphColorCVC.self)
         collView.delegate = self
         collView.dataSource = self
-
+        self.lblHeader.text = "games_played_per_difficulty"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

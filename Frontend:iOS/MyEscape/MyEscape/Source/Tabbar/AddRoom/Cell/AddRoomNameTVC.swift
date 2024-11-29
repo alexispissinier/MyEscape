@@ -17,7 +17,7 @@ class AddRoomNameTVC: UITableViewCell, CardTableViewCell {
         super.awakeFromNib()
         // Initialization code
         self.lblHeading.text = "Room"~
-        self.txtName.placeholder = "Rechercher une salle"~
+        self.txtName.placeholder = "Find a room"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

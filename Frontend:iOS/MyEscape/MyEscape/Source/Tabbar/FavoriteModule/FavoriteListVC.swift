@@ -53,9 +53,14 @@ extension FavoriteListVC: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         if self.viewModel.getNumberOfRows() == 0 {
             self.lblHeading.text = "My favourites"~
+            
+            self.tableView.setEmptyMessage("No Favorite available"~)
         } else {
             self.lblHeading.text = "My favourites"~
+            
+            self.tableView.restore()
         }
+        
         return self.viewModel.getNumberOfRows()
     }
     

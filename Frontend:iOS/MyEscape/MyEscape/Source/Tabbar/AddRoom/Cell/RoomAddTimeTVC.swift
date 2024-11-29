@@ -16,8 +16,8 @@ class RoomAddTimeTVC: UITableViewCell, CardTableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        self.lblHeading.text = "Temps"~
-        self.txtTime.placeholder = "Indiquez votre temps (min)"~
+        self.lblHeading.text = "Time"~
+        self.txtTime.placeholder = "Indicate your time (min)"~
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

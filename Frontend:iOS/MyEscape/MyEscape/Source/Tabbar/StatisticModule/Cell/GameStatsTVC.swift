@@ -26,6 +26,13 @@ class GameStatsTVC: UITableViewCell, CardTableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
+        self.lblMainHeader.text = "game"~
+        self.lblDifficultyHeader.text = "preferred_difficulty"~
+        self.lblFavThemeHeader.text = "favorite_theme"~
+        self.lblTotalTimeHeader.text = "time_played"~
+        self.lblWinSeriesHeader.text = "win_streak"~
+        self.lblNbTeammateHeader.text = "teammates"~
+        self.lblCurrentWinSeriesHeader.text = "current_streak"~
         // Initialization code
     }
 

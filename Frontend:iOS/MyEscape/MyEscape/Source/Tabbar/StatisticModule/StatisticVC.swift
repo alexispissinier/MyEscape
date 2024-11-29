@@ -15,7 +15,8 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var btnStats: UIButton!
     @IBOutlet weak var btnHistorique: UIButton!
     @IBOutlet weak var btnAchievement: UIButton!
-    
+    @IBOutlet weak var topView: UIView!
+
     @IBOutlet weak var lblNbGameHeader: UILabel!
     @IBOutlet weak var lblNbWinHeader: UILabel!
     @IBOutlet weak var lblNbLossHeader: UILabel!
@@ -48,9 +49,12 @@ class StatisticVC: UIViewController {
     func bind() {
         viewModel?.isLoading.bind {[weak self]  loading in
             if loading{
+                self?.topView.showSkeletonView(configurations: [
+                    .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.topView.frame.width ?? 1.0), height: Int(self?.topView.frame.height ?? 1.0)), cornerRadius: 4)])
                 ProgressHUD.animate()
 //                self?.btnContinue.showLoader(userInteraction: false)
             }else{
+                self?.topView.hideSkeletonView()
                 ProgressHUD.dismiss()
                 // self?.loadCards()
             }
@@ -75,8 +79,15 @@ class StatisticVC: UIViewController {
         self.lblNbLoss.text = "\(self.viewModel.objGameStats.value?.KPIs?.nbGameLost ?? 0)"
         self.lblBestTime.text = "\(self.viewModel.objGameStats.value?.KPIs?.bestTime ?? 0)"
         self.lblLastGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.lastGameDate ?? "")"
-        vwProgress.setProgress(progress: (Double(self.viewModel.objGameStats.value?.KPIs?.sucessRate ?? 0)/100.0))
         
+        self.lblNbWinHeader.text = "victories"~
+        self.lblNbGameHeader.text = "games_played"~
+        self.lblNbLossHeader.text = "losses"~
+        self.lblBestTimeHeader.text = "best_time"~
+        self.lblLastGameHeader.text = "last_game"~
+        vwProgress.setProgress(progress: (Double(self.viewModel.objGameStats.value?.KPIs?.sucessRate ?? 0)/100.0))
+        vwProgress.title = "success_rate"~
+        self.btnHistorique.setTitle("history"~)
     }
 }
 extension StatisticVC{
@@ -92,7 +103,7 @@ extension StatisticVC{
     
     @IBAction func btnAchievementsTapped(_ sender: UIButton) {
         self.setSelectedButton(btn: btnAchievement)
-        self.presentAlertWithTitle(message: "Coming Soon", options: "Ok", completion: {_ in
+        self.presentAlertWithTitle(title:"feature_coming_soon_title"~ ,message: "feature_coming_soon_message"~, options: "Ok", completion: {_ in
             
         })
     }

@@ -39,6 +39,11 @@ class DisoveryStatsTVC: UITableViewCell, CardTableViewCell {
         lblNbDept.text = uiModel.nbDept
         lblNbCity.text = uiModel.nbCity
     
+        self.lblNbCompanyHeader.text = "visited_locations"~
+        self.lblTerritoryRateHeader.text = "escape_games_played"~
+        self.lblNbDeptHeader.text = "regions"~
+        self.lblNbCityHeader.text = "cities_visited"~
+        self.lblMainHeader.text = "discoveries"~
     }
     
 }

@@ -115,6 +115,9 @@
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="chartView" destination="Nko-8n-qgD" id="hUg-iJ-il8"/>
+                <outlet property="lblHeader" destination="x6v-Y9-srr" id="PJ3-n2-j4o"/>
+                <outlet property="lblLossHeader" destination="oWj-nh-Nul" id="qJE-qJ-20u"/>
+                <outlet property="lblVictoryHeader" destination="cta-NI-bpo" id="IA4-4Z-yIP"/>
                 <outlet property="outerView" destination="qTq-vd-H8S" id="Q4d-VV-OCF"/>
             </connections>
             <point key="canvasLocation" x="196.18320610687022" y="82.74647887323944"/>

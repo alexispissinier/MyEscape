@@ -109,7 +109,12 @@ class AddRoomVC: UIViewController {
     }
     
     private func setup() {
-        self.lblAddPart?.text = "Add a part"~
+        if self.roomPLayed != nil {
+            self.lblAddPart?.text = "Edit a part"~
+        } else {
+            self.lblAddPart?.text = "Add a part"~
+        }
+        
         imagePicker = .init(onController: self, completion: { [weak self] image in
             //self?.uploadSelectedPhoto(image: image)
             self?.isPhotoUpdated = true
