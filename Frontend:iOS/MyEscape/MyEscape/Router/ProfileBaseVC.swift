@@ -98,7 +98,15 @@ extension ProfileBaseVC{
             }
     }
     private func openTerms(){
-        if let url = URL(string: "https://www.myescapegame.fr") {
+        // Get the current device's preferred languages
+        let preferredLanguage = Locale.preferredLanguages.first ?? "en"
+        var strURL = ""
+        if preferredLanguage.hasPrefix("fr") {
+            strURL = "https://myescapedevstorage.blob.core.windows.net/media/FR_MyEscape_MentionslegalesConditionsGénéralesUtilisation_v1.0.pdf"
+        } else{
+            strURL = "https://myescapedevstorage.blob.core.windows.net/media/EN_MyEscape_LegalNotice_GeneralTermsOfUse_v1.0.pdf"
+        }
+        if let url = URL(string: strURL) {
             if UIApplication.shared.canOpenURL(url) {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
             }
@@ -107,11 +115,11 @@ extension ProfileBaseVC{
     private func openContactUs(){
         let email = "foo@bar.com"
         if let url = URL(string: "mailto:\(email)") {
-          if #available(iOS 10.0, *) {
-            UIApplication.shared.open(url)
-          } else {
-            UIApplication.shared.openURL(url)
-          }
+            if #available(iOS 10.0, *) {
+                UIApplication.shared.open(url)
+            } else {
+                UIApplication.shared.openURL(url)
+            }
         }
     }
 }
