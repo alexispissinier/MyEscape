@@ -42,13 +42,14 @@ class AddRoomVCViewModel: AddRoomVCViewModelProtocol {
                DispatchQueue.main.async {
                    print(response)
                         guard let responseCode = (response as? HTTPURLResponse)?.statusCode, responseCode == 201  else {
-                            self.isLoading.update(with: true)
+                            self.isLoading.update(with: false)
                              if let error = error {
                                     print(error)
                               }
                               return
                           }
                                   // do your work
+                   self.isLoading.update(with: true)
                    self.isImageUploaded.update(with: true)
                       }
         }).resume()

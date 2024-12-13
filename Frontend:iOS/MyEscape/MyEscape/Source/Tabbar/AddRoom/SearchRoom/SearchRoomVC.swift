@@ -82,6 +82,12 @@ class SearchRoomVC: UIViewController {
         }
 //        animateVw?.pause()
     }
+    
+    @IBAction func btnBackPressed(_ sender: UIButton) {
+        self.dismiss(animated: true) {
+            
+        }
+    }
 
 }
 extension SearchRoomVC: UITableViewDataSource, UITableViewDelegate {

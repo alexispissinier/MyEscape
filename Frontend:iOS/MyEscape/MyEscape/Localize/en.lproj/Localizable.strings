@@ -81,7 +81,7 @@
 "DELETE" = "DELETE";
 "Are you sure you want to delete this part?" = "Are you sure you want to delete this part?";
 "OK" = "OK";
-
+"Done" = "Done";
 
 // Statistics controller
 

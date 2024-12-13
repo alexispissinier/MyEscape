@@ -12,6 +12,7 @@ class DatePickerViewController: UIViewController {
     var datePicker: UIDatePicker?
     var vwBg = UIView()
     var btnBg = UIButton()
+    var btnDone = UIButton()
     var datePickerConstraints = [NSLayoutConstraint]()
     var onDateSelected: ((Date) -> Void)?
     
@@ -19,7 +20,7 @@ class DatePickerViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        vwBg.frame = CGRect(x: 10, y: (UIScreen.main.bounds.height/2)-200, width: UIScreen.main.bounds.width-20, height: 400)
+        vwBg.frame = CGRect(x: 10, y: (UIScreen.main.bounds.height/2)-200, width: UIScreen.main.bounds.width-20, height: 450)
         vwBg.backgroundColor = .hexStringToUIColor(hexStr: "F8F8F9")
         vwBg.cornerRadius = 12
         vwBg.clipsToBounds = true
@@ -28,6 +29,16 @@ class DatePickerViewController: UIViewController {
         btnBg.backgroundColor = .clear
         btnBg.addTarget(self, action: #selector(btnTappedBG), for: .valueChanged)
         self.view.addSubview(vwBg)
+        
+        btnDone.frame = CGRect(x: UIScreen.main.bounds.width-120, y: 400, width: 80 , height: 40)
+        btnDone.titleLabel?.font = .SourceSansProBold(ofSize: 18)
+        btnDone.setTitle("Done"~, for: .normal)
+        btnDone.contentHorizontalAlignment = .right
+        btnDone.setTitleColor(.appRed, for: .normal)
+        btnDone.backgroundColor = .clear
+        btnDone.clipsToBounds = true
+        btnDone.addTarget(self, action: #selector(btnDonePressed), for: .touchUpInside)
+        vwBg.addSubview(btnDone)
         
         self.view.backgroundColor = .black.withAlphaComponent(0.6)
     }
@@ -45,7 +56,7 @@ class DatePickerViewController: UIViewController {
         datePicker?.backgroundColor = UIColor.yellow
         datePicker?.tintColor = .appRed
         datePicker?.datePickerMode = .date
-        datePicker?.date = Date()
+        datePicker?.date = Date().addDay(n: 1)
         datePicker?.maximumDate = Date()
         datePicker?.locale = .current
         datePicker?.preferredDatePickerStyle = .inline
@@ -98,15 +109,19 @@ class DatePickerViewController: UIViewController {
         NSLayoutConstraint.activate(datePickerConstraints)
     }
     
+    @objc func btnDonePressed() {
+        guard let picker = datePicker else { return }
+        print("Selected date/time:", picker.date)
+        self.onDateSelected?(picker.date)
+        self.dismiss(animated: true)
+    }
+    
     @objc func btnTappedBG() {
         self.dismiss(animated: true)
     }
     
     @objc func handleDateSelection() {
-        guard let picker = datePicker else { return }
-        print("Selected date/time:", picker.date)
-        self.onDateSelected?(picker.date)
-        self.dismiss(animated: true)
+        
     }
     
 }
