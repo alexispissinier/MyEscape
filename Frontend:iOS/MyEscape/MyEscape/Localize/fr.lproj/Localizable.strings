@@ -83,6 +83,8 @@
 "OK" = "OK";
 "Done" = "Fait";
 
+"Activate your location" = "Activer votre localisation";
+"Please allow your location to be used to display nearby escapes on the map." = "Veuillez autoriser l'utilisation de votre position pour afficher les escapes proches sur la carte.";
 
 
 

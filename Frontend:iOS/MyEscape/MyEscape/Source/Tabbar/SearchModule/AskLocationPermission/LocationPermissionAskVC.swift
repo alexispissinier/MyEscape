@@ -9,12 +9,17 @@ import UIKit
 import CoreLocation
 
 class LocationPermissionAskVC: UIViewController {
+    @IBOutlet weak var lbltitle: UITextField!
+    @IBOutlet weak var lblsubTitle: UITextField!
+    
     var handlerDismiss: (() -> Void)?
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        self.lbltitle.text = "Activate your location"~
+        self.lblsubTitle.text = "Please allow your location to be used to display nearby escapes on the map."~
     }
 
     @IBAction func btnOkPressed(_ sender: Any) {

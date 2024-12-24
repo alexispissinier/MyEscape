@@ -15,6 +15,7 @@ class HomeBaseVC: UIViewController {
     @IBOutlet private weak var searchTf: UISearchBar!
     @IBOutlet private weak var imgSelf: UIImageView!
     private var viewModel: HomeBaseViewModelProtocol!//Find a room near you
+    var refreshControl: UIRefreshControl!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -40,8 +41,23 @@ class HomeBaseVC: UIViewController {
             }
         }
         tableView.contentInset.bottom = 100
+        refreshControl = UIRefreshControl()
+        refreshControl.attributedTitle = NSAttributedString(string: "Pull to refresh")
+        refreshControl.addTarget(self, action: #selector(refresh), for: .valueChanged)
+        tableView.addSubview(refreshControl)
 
     }
+    @objc func refresh(_ sender: Any) {
+        //  your code to reload tableView
+        self.viewModel.getRecomendationData()
+//        self.viewModel.isLoadingNearby.update(with: true)
+        if let currentLocation = LocationService.sharedInstance.lastLocation {
+            self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+        } else {
+            self.refreshControl.endRefreshing()
+        }
+    }
+
     func setDependency() {
         self.viewModel = HomeBaseViewModel.init()
     }
@@ -50,6 +66,7 @@ class HomeBaseVC: UIViewController {
             if loading{
                 
             }else{
+                self?.refreshControl.endRefreshing();
                 self?.loadCards()
             }
         }
