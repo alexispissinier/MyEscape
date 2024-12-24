@@ -99,7 +99,7 @@ class SearchEscapeRoomVC: UIViewController {
     }
     
     override func viewWillDisappear(_ animated: Bool) {
-        self.tfSearch.text = ""
+//        self.tfSearch.text = ""
     }
    
     @objc private func didSwipe(_ sender: UISwipeGestureRecognizer) {
@@ -157,7 +157,9 @@ class SearchEscapeRoomVC: UIViewController {
         self.tfSearch.resignFirstResponder()
         Router.showSearchOptions(searchResponseModel: self.viewModel.searchResponseModel) { response in
             print("")
+            self.tfSearch.text = ""
             self.designSearchHeader()
+            
 //            let mapInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
 //            self.mpView.padding = mapInsets
 //            self.consRoomListTableHeight.constant = 0
@@ -239,6 +241,7 @@ class SearchEscapeRoomVC: UIViewController {
         mpView.camera = camera
         mpView.isMyLocationEnabled = true
         mpView.settings.myLocationButton = true
+        mpView.delegate = self
 
         
         do {
@@ -276,7 +279,7 @@ class SearchEscapeRoomVC: UIViewController {
         
         var arrLocations = viewModel.locationList.value
         
-        if let strSearch = self.tfSearch.text?.lowercased(), strSearch.isEmpty == false {
+        if let strSearch = self.tfSearch.text?.trim().lowercased(), strSearch.isEmpty == false {
             arrLocations = arrLocations.filter({ ob in
                 (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
             })
@@ -339,7 +342,7 @@ extension SearchEscapeRoomVC{
         var arrLocList = [RoomListTVC.UiModel]()
         var arrLocations = viewModel.locationList.value
         
-        if let strSearch = self.tfSearch.text?.lowercased(), strSearch.isEmpty == false {
+        if let strSearch = self.tfSearch.text?.trim().lowercased(), strSearch.isEmpty == false {
             arrLocations = arrLocations.filter({ ob in
                 (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
             })
@@ -562,6 +565,10 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
 //            }
             
         }
+    }
+    
+    func mapView(_ mapView: GMSMapView, willMove gesture: Bool) {
+        self.tfSearch.resignFirstResponder()
     }
 }
 

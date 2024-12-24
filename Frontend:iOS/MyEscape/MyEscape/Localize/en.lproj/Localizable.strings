@@ -83,6 +83,9 @@
 "OK" = "OK";
 "Done" = "Done";
 
+"Activate your location" = "Activate your location";
+"Please allow your location to be used to display nearby escapes on the map." = "Please allow your location to be used to display nearby escapes on the map.";
+
 // Statistics controller
 
 "games_played" = "Games Played";
