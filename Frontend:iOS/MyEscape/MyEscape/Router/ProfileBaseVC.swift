@@ -113,7 +113,7 @@ extension ProfileBaseVC{
         }
     }
     private func openContactUs(){
-        let email = "foo@bar.com"
+        let email = "contact@myescapegame.fr"
         if let url = URL(string: "mailto:\(email)") {
             if #available(iOS 10.0, *) {
                 UIApplication.shared.open(url)

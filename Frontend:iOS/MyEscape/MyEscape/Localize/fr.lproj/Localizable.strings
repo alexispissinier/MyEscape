@@ -106,8 +106,10 @@
 "france" = "France";
 "regions" = "Départements";
 "cities_visited" = "Villes visitées";
-"success_rate" = "Tx de réussite";
+"success_rate" = "Réussite";
 "games_played_per_month" = "Parties jouées par mois";
 "games_played_per_difficulty" = "Parties jouées par difficulté";
 "feature_coming_soon_title" = "Fonctionnalité bientôt disponible !";
 "feature_coming_soon_message" = "Nous travaillons dur pour vous apporter cette fonctionnalité. Restez à l'écoute, elle sera bientôt disponible !";
+"user" = "Utilisateur";
+"not_available" = "Non disponible";

@@ -104,8 +104,10 @@
 "france" = "France";
 "regions" = "Regions";
 "cities_visited" = "Cities Visited";
-"success_rate" = "Success Rate";
+"success_rate" = "Success";
 "games_played_per_month" = "Games Played per Month";
 "games_played_per_difficulty" = "Games Played per Difficulty";
 "feature_coming_soon_title" = "Feature Coming Soon!";
 "feature_coming_soon_message" = "We're working hard to bring this feature to you. Stay tuned—it’ll be available very soon!";
+"user" = "User";
+"not_available" = "Not available";

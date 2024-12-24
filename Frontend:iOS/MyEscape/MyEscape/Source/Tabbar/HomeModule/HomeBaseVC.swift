@@ -85,7 +85,7 @@ class HomeBaseVC: UIViewController {
     }
     private func setData(){
         var strHeader = "Greeting"~
-        strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "John")!")
+        strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "user"~)!")
         self.lblHeader.text = strHeader
         self.imgSelf.kf.setImage(with: URL(string: self.viewModel.userProfile?.image ?? ""))
 
@@ -104,7 +104,7 @@ class HomeBaseVC: UIViewController {
     }
     
     @IBAction func btnProfileTapped(_ sender: Any) {
-        Router.showProfileController(user: UserProfile(fullName: self.viewModel.userProfile?.fullName ?? "Kshitij Gautam", email: self.viewModel.userProfile?.email ?? "kshitij.encode@gmail.com", image: self.viewModel.userProfile?.image ?? ""))
+        Router.showProfileController(user: UserProfile(fullName: self.viewModel.userProfile?.fullName ?? "user"~, email: self.viewModel.userProfile?.email ?? "not_available"~, image: self.viewModel.userProfile?.image ?? ""))
     }
    
     private func loadCards() {
