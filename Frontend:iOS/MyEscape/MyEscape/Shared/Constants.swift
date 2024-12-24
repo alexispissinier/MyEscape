@@ -67,15 +67,15 @@ enum DifficultyEnum: String {
     var difficultyColor: UIColor {
         switch self {
         case .Easy:
-            return UIColor.hexStringToUIColor(hexStr: "2F6926")
+            return UIColor.hexStringToUIColor(hexStr: "F1A2A2")
         case .Medium:
-            return UIColor.hexStringToUIColor(hexStr: "008425")
+            return UIColor.hexStringToUIColor(hexStr: "DA9E50")
         case .Hard:
-            return UIColor(red: 145/255.0, green: 57/255.0, blue: 57/255.0, alpha: 1.0)
+            return UIColor.hexStringToUIColor(hexStr: "7B0D04")
         case .Expert:
-            return UIColor.appRed
+            return UIColor.black
         case .unrated:
-            return UIColor.lightGray
+            return UIColor.appRed
         }
     }
 }
