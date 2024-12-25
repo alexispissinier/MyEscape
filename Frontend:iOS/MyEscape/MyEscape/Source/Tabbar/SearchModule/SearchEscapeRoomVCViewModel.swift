@@ -67,7 +67,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
                 if !uniqueCompanyName.contains(where: {$0.id == room.companyID }) {
                     uniqueCompanyName.append(CompanyCustom(idStr: room.companyID, companyNameStr: room.companyName))
                 } else {
-                    print("duplicate")
+                    //print("duplicate")
                 }
             } else {
                 
@@ -85,7 +85,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
                 if !rooms.contains(where: {$0.id == room.id }) {
                     rooms.append(room)
                 } else {
-                    print("duplicate")
+                   // print("duplicate")
                 }
             } else {
                 

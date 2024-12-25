@@ -115,3 +115,4 @@
 "feature_coming_soon_message" = "Nous travaillons dur pour vous apporter cette fonctionnalité. Restez à l'écoute, elle sera bientôt disponible !";
 "user" = "Utilisateur";
 "not_available" = "Non disponible";
+"pullRefresh" = "Tirer pour rafraîchir";

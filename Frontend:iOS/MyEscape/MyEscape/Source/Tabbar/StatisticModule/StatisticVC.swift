@@ -31,7 +31,7 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var lblLastGame: UILabel!
     @IBOutlet weak var vwProgress: MKMagneticProgress!
 
-    
+    var refreshControl: UIRefreshControl!
     private var viewModel: StatisticsViewModelProtocol!//Find a room near you
     
     override func viewDidLoad() {
@@ -40,9 +40,19 @@ class StatisticVC: UIViewController {
         self.bind()
         self.loadCards()
         self.setup()
+        
      
     }
     override func viewWillAppear(_ animated: Bool) {
+        self.viewModel.getStatisticsData()
+        self.viewModel.getPlayedHistoryData()
+        refreshControl = UIRefreshControl()
+        refreshControl.attributedTitle = NSAttributedString(string: "pullRefresh"~)
+        refreshControl.addTarget(self, action: #selector(refresh), for: .valueChanged)
+        tblView.addSubview(refreshControl)
+    }
+    
+    @objc func refresh(_ sender: Any) {
         self.viewModel.getStatisticsData()
         self.viewModel.getPlayedHistoryData()
     }
@@ -51,10 +61,16 @@ class StatisticVC: UIViewController {
             if loading{
                 self?.topView.showSkeletonView(configurations: [
                     .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.topView.frame.width ?? 1.0), height: Int(self?.topView.frame.height ?? 1.0)), cornerRadius: 4)])
+                if !(self?.refreshControl.isRefreshing ?? false){
+                    self?.tblView.showSkeletonView(configurations: [
+                        .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.tblView.frame.width ?? 1.0), height: Int(self?.tblView.frame.height ?? 1.0)), cornerRadius: 4)])
+                }
                 ProgressHUD.animate()
 //                self?.btnContinue.showLoader(userInteraction: false)
             }else{
+                self?.refreshControl.endRefreshing()
                 self?.topView.hideSkeletonView()
+                self?.tblView.hideSkeletonView()
                 ProgressHUD.dismiss()
                 // self?.loadCards()
             }

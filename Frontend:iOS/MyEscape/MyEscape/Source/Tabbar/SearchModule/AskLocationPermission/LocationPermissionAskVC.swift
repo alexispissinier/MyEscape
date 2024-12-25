@@ -9,8 +9,8 @@ import UIKit
 import CoreLocation
 
 class LocationPermissionAskVC: UIViewController {
-    @IBOutlet weak var lbltitle: UITextField!
-    @IBOutlet weak var lblsubTitle: UITextField!
+    @IBOutlet weak var lbltitle: UILabel!
+    @IBOutlet weak var lblsubTitle: UILabel!
     
     var handlerDismiss: (() -> Void)?
     

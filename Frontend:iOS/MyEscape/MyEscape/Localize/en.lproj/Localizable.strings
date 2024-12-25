@@ -114,3 +114,4 @@
 "feature_coming_soon_message" = "We're working hard to bring this feature to you. Stay tuned—it’ll be available very soon!";
 "user" = "User";
 "not_available" = "Not available";
+"pullRefresh" = "Pull to refresh";
