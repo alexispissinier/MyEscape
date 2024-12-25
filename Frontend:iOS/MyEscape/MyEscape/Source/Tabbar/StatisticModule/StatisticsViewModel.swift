@@ -13,7 +13,7 @@ protocol StatisticsViewModelProtocol {
     var isLoading: Bindable<Bool> { get }
     var profileFetchSuccess: Bindable<Bool> { get }
     var arrItems: Bindable<[UsersQuery.Data.Users.Item.RoomUser.Item]?> { get }
-    func getPlayedHistoryData()
+    func getPlayedHistoryData(sort: OrderBy?)
     func getStatisticsData()
 }
 
@@ -25,8 +25,8 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
     var userProfile: UserProfile? = nil
 //    var arrItems : [UsersQuery.Data.Users.Item.RoomUser.Item]? = nil
     var profileFetchSuccess: Bindable<Bool> = .init(false)
-    func getPlayedHistoryData(){
-        let orderByValue: GraphQLNullable<GraphQLEnum<OrderBy>> = .some(GraphQLEnum(OrderBy.desc))
+    func getPlayedHistoryData(sort: OrderBy?){
+        let orderByValue: GraphQLNullable<GraphQLEnum<OrderBy>> = .some(GraphQLEnum(sort?.rawValue ?? "DESC"))
         let orderBy = RoomUserOrderByInput(gameDate: orderByValue)
         
         let query = UsersQuery(userId: FavoriteManager.sharedInstance.user.userId ?? "", orderBy: orderBy)//getPlayedHistoryData()//RoomUsersQuery(userId: user.userId ?? "")

@@ -8,6 +8,7 @@
 import UIKit
 import MyEscapeAPI
 import ProgressHUD
+import Floaty
 
 class StatisticVC: UIViewController {
     @IBOutlet weak var tblView: CardTableView!
@@ -30,10 +31,11 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var lblBestTime: UILabel!
     @IBOutlet weak var lblLastGame: UILabel!
     @IBOutlet weak var vwProgress: MKMagneticProgress!
-
+    var sort = OrderBy.desc
     var refreshControl: UIRefreshControl!
     private var viewModel: StatisticsViewModelProtocol!//Find a room near you
-    
+    let floaty = Floaty()
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setDependency()
@@ -44,8 +46,18 @@ class StatisticVC: UIViewController {
      
     }
     override func viewWillAppear(_ animated: Bool) {
+        floaty.buttonColor = UIColor.white
+        floaty.buttonImage = UIImage.init(named: "sort")
+        floaty.addItem("", icon: UIImage(named: "sort_desc"), handler: { item in
+            self.sort = OrderBy.desc
+            self.viewModel.getPlayedHistoryData(sort: self.sort)
+        })
+        floaty.addItem("", icon: UIImage(named: "sort_asc"), handler: { item in
+            self.sort = OrderBy.asc
+            self.viewModel.getPlayedHistoryData(sort: self.sort)
+        })
         self.viewModel.getStatisticsData()
-        self.viewModel.getPlayedHistoryData()
+        self.viewModel.getPlayedHistoryData(sort: sort)
         refreshControl = UIRefreshControl()
         refreshControl.attributedTitle = NSAttributedString(string: "pullRefresh"~)
         refreshControl.addTarget(self, action: #selector(refresh), for: .valueChanged)
@@ -54,7 +66,7 @@ class StatisticVC: UIViewController {
     
     @objc func refresh(_ sender: Any) {
         self.viewModel.getStatisticsData()
-        self.viewModel.getPlayedHistoryData()
+        self.viewModel.getPlayedHistoryData(sort: sort)
     }
     func bind() {
         viewModel?.isLoading.bind {[weak self]  loading in
@@ -109,15 +121,23 @@ class StatisticVC: UIViewController {
 extension StatisticVC{
     
     @IBAction func btnStatsTapped(_ sender: UIButton) {
+        hideFloaty()
         self.setSelectedButton(btn: btnStats)
     }
     
     @IBAction func btnHistoriqueTapped(_ sender: UIButton) {
+        showFloaty()
         self.setSelectedButton(btn: btnHistorique)
 
     }
-    
+    private func showFloaty(){
+        self.view.addSubview(floaty)
+    }
+    private func hideFloaty(){
+        floaty.removeFromSuperview()
+    }
     @IBAction func btnAchievementsTapped(_ sender: UIButton) {
+        hideFloaty()
         self.setSelectedButton(btn: btnAchievement)
         self.presentAlertWithTitle(title:"feature_coming_soon_title"~ ,message: "feature_coming_soon_message"~, options: "Ok", completion: {_ in
             
