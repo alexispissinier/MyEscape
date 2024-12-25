@@ -1,9 +1,9 @@
-query Users($userId: String!) {
+query Users($userId: String!, $orderBy : roomUserOrderByInput!) {
     users(filter: { auth0ID: { eq: $userId } }) {
         endCursor
         hasNextPage
         items {
-            roomUser(filter: { isPlayed: { eq: true } }) {
+            roomUser(filter: { isPlayed: { eq: true } } , orderBy : $orderBy ) {
                 items {
                     roomID
                     ID

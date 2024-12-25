@@ -7,16 +7,24 @@ public class UsersQuery: GraphQLQuery {
   public static let operationName: String = "Users"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query Users($userId: String!) { users(filter: { auth0ID: { eq: $userId } }) { __typename endCursor hasNextPage items { __typename roomUser(filter: { isPlayed: { eq: true } }) { __typename items { __typename roomID ID room { __typename RoomName company { __typename CompanyName } roomMedia { __typename items { __typename roomID URLmedia displayOrder rowNumber versionRow } } NbOfRating AvgRating Difficulty theme { __typename items { __typename ID Theme rowNumber versionRow } } location { __typename address city } } gameDate gameResult isPlayed gameDuration gameRating gameImage friends } } ID } } }"#
+      #"query Users($userId: String!, $orderBy: roomUserOrderByInput!) { users(filter: { auth0ID: { eq: $userId } }) { __typename endCursor hasNextPage items { __typename roomUser(filter: { isPlayed: { eq: true } }, orderBy: $orderBy) { __typename items { __typename roomID ID room { __typename RoomName company { __typename CompanyName } roomMedia { __typename items { __typename roomID URLmedia displayOrder rowNumber versionRow } } NbOfRating AvgRating Difficulty theme { __typename items { __typename ID Theme rowNumber versionRow } } location { __typename address city } } gameDate gameResult isPlayed gameDuration gameRating gameImage friends } } ID } } }"#
     ))
 
   public var userId: String
+  public var orderBy: RoomUserOrderByInput
 
-  public init(userId: String) {
+  public init(
+    userId: String,
+    orderBy: RoomUserOrderByInput
+  ) {
     self.userId = userId
+    self.orderBy = orderBy
   }
 
-  public var __variables: Variables? { ["userId": userId] }
+  public var __variables: Variables? { [
+    "userId": userId,
+    "orderBy": orderBy
+  ] }
 
   public struct Data: MyEscapeAPI.SelectionSet {
     public let __data: DataDict
@@ -62,7 +70,10 @@ public class UsersQuery: GraphQLQuery {
         public static var __parentType: any ApolloAPI.ParentType { MyEscapeAPI.Objects.User }
         public static var __selections: [ApolloAPI.Selection] { [
           .field("__typename", String.self),
-          .field("roomUser", RoomUser?.self, arguments: ["filter": ["isPlayed": ["eq": true]]]),
+          .field("roomUser", RoomUser?.self, arguments: [
+            "filter": ["isPlayed": ["eq": true]],
+            "orderBy": .variable("orderBy")
+          ]),
           .field("ID", MyEscapeAPI.UUID.self),
         ] }
 

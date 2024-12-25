@@ -26,7 +26,11 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
 //    var arrItems : [UsersQuery.Data.Users.Item.RoomUser.Item]? = nil
     var profileFetchSuccess: Bindable<Bool> = .init(false)
     func getPlayedHistoryData(){
-        let query = UsersQuery(userId: FavoriteManager.sharedInstance.user.userId ?? "")//getPlayedHistoryData()//RoomUsersQuery(userId: user.userId ?? "")
+        let orderByValue: GraphQLNullable<GraphQLEnum<OrderBy>> = .some(GraphQLEnum(OrderBy.desc))
+        let orderBy = RoomUserOrderByInput(gameDate: orderByValue)
+        
+        let query = UsersQuery(userId: FavoriteManager.sharedInstance.user.userId ?? "", orderBy: orderBy)//getPlayedHistoryData()//RoomUsersQuery(userId: user.userId ?? "")
+        
         NetworkService.shared.apollo.fetch(query: query, cachePolicy: .fetchIgnoringCacheCompletely) { [weak self] result in
             switch result {
             case .success(let value):
