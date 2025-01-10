@@ -16,6 +16,7 @@ protocol HomeBaseViewModelProtocol {
     func getProfileData()
     
     var isLoadingNearby: Bindable<Bool> { get }
+    var isLoadingNearbyExtra: Bindable<Bool> { get }
     var isLoadingRecomandation: Bindable<Bool> { get }
     var isLoadingThemes: Bindable<Bool> { get }        
     
@@ -32,7 +33,7 @@ protocol HomeBaseViewModelProtocol {
 
 class HomeBaseViewModel: HomeBaseViewModelProtocol {
     var isLoadingNearby: Bindable<Bool> = Bindable(false)
-    
+    var isLoadingNearbyExtra: Bindable<Bool> = Bindable(false)
     var isLoadingRecomandation: Bindable<Bool> = Bindable(false)
     
     var isLoadingThemes: Bindable<Bool> = Bindable(false)
@@ -46,6 +47,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     
     func triggerIsloadingsForSkeleton() {
         self.isLoadingNearby.update(with: true)
+        self.isLoadingNearbyExtra.update(with: true)
         self.isLoadingThemes.update(with: true)
         self.isLoadingRecomandation.update(with: true)
     }
@@ -105,12 +107,14 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     }
     
     func getDataForLocation(latitude: String, longitude: String) {
-        self.isLoadingNearby.update(with: true)
+        self.isLoadingNearby.update(with: false)
+        self.isLoadingNearbyExtra.update(with: true)
         
         RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes", filter: nil)) { response in
             
             self.roomNearbyList = response.value ?? []
             self.isLoadingNearby.update(with: false)
+            self.isLoadingNearbyExtra.update(with: false)
             
         } failed: { err in
             print(err)

@@ -340,7 +340,7 @@ extension SearchEscapeRoomVC{
         var sections = [CardTableViewSection]()
         
         var arrLocList = [RoomListTVC.UiModel]()
-        var arrLocations = viewModel.locationList.value
+        var arrLocations = viewModel.searchResponseModel?.value ?? []
         
         if let strSearch = self.tfSearch.text?.trim().lowercased(), strSearch.isEmpty == false {
             arrLocations = arrLocations.filter({ ob in

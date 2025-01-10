@@ -45,6 +45,7 @@ class SearchRoomVC: UIViewController {
             automaticallyAdjustsScrollViewInsets = false
         }
         searchTextField.setLeftImage(image: UIImage(named: "SearchGray"))
+        searchTextField.placeholder = "Search by name"~
 //        searchTextField.setRightImage(image: UIImage(named: "searchIcon"))
         view.layer.cornerRadius = 8
         view.clipsToBounds = true
