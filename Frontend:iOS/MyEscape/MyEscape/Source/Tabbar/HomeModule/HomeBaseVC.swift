@@ -63,6 +63,14 @@ class HomeBaseVC: UIViewController {
     }
     func bind() {
         viewModel.isLoadingNearby.bind {[weak self]  loading in
+//            if loading{
+//                
+//            }else{
+//                self?.refreshControl.endRefreshing();
+//                self?.loadCards()
+//            }
+        }
+        viewModel.isLoadingNearbyExtra.bind {[weak self]  loading in
             if loading{
                 
             }else{
@@ -70,6 +78,7 @@ class HomeBaseVC: UIViewController {
                 self?.loadCards()
             }
         }
+        
         viewModel.isLoadingThemes.bind {[weak self]  loading in
             if loading{
                 
@@ -134,7 +143,7 @@ class HomeBaseVC: UIViewController {
                 rooms: self.viewModel.roomNearbyList?.compactMap({ ob in
                     RoomCustom(obj: ob)
                 }),
-                isloading: self.viewModel.isLoadingNearby.value,
+                isloading: self.viewModel.isLoadingNearbyExtra.value,
                 selectRowTapped: { room in
                     Router.showRoomDetail(room: room, navController: self.navigationController)
                 })

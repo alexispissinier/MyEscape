@@ -40,6 +40,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
             self.isLoading.update(with: false)
         } failed: { err in
             print(err)
+            self.isLoading.update(with: false)
         }
     }
     func setDataForLocation(responseModel: SearchResponseModel?) {
@@ -54,7 +55,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
             if !uniqueRooms.contains(where: {($0.latitude == room.latitude && $0.longitude == room.longitude) }) {
                 uniqueRooms.append(room)
             } else {
-                print("duplicate")
+
             }
         }
         return uniqueRooms
