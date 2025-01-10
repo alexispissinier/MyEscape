@@ -30,7 +30,7 @@ class GameDifficultyTVC: UITableViewCell, CardTableViewCell {
         collView.dataSource = self
         self.lblHeader.text = "games_played_per_difficulty"~
         // Set initial center text to total games
-        pieChartView.centerText = "Total Games: 0"  // Will be updated later with actual totalGames
+        pieChartView.centerText = "Total: 0"  // Will be updated later with actual totalGames
         configurePieChartView()
     }
     func configurePieChartView() {
@@ -86,14 +86,16 @@ class GameDifficultyTVC: UITableViewCell, CardTableViewCell {
         pieChartView.data = pieData
         
         // Set the initial total games in the center
-        pieChartView.centerText = "Games: \(Int(uiModel.totalGames))"
-        
-        // Find the largest slice index
-        let largestValue = entries.max { $0.value < $1.value }
-        if let largestIndex = entries.firstIndex(of: largestValue!) {
-            // Highlight the largest slice
-            pieChartView.highlightValue(x: Double(largestIndex), dataSetIndex: 0)
+        if arrDiffs.count > 0{
+            pieChartView.centerText = "Total: \(Int(uiModel.totalGames))"
         }
+        
+//        // Find the largest slice index
+//        let largestValue = entries.max { $0.value < $1.value }
+//        if let largestIndex = entries.firstIndex(of: largestValue!) {
+//            // Highlight the largest slice
+//            pieChartView.highlightValue(x: Double(largestIndex), dataSetIndex: 0)
+//        }
         // Reload collection view with updated data
         collView.reloadData()
     }

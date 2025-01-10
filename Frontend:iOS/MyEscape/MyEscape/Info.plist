@@ -19,6 +19,14 @@
 	<array>
 		<string>SourceSansPro.otf</string>
 	</array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>googlegmail</string>
+        <string>ms-outlook</string>
+        <string>ymail</string>
+        <string>readdle-spark</string>
+    </array>
+
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

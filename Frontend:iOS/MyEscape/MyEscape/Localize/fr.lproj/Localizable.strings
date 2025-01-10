@@ -1,11 +1,11 @@
 
-"Home" = "Home";
+"Home" = "Accueil";
 "Search" = "Recherche";
 "Stats" = "Stats";
 "Favorite" = "Favoris";
 "Logout" = "Me déconnecter";
 "Terms" = "Mentions légales et conditions d’utilisation";
-"ContactUs" = "Contactez nous";
+"ContactUs" = "Contactez-nous";
 "DeleteAccount" = "Supprimer mon compte";
 "Greeting" = "Bonjour";
 "Description" = "Description";
@@ -18,7 +18,7 @@
 "Reviews"="avis";
 "Visit Site"="Voir le site";
 "Difficulty"="Difficulté";
-"Search"="Fouille";
+"Search"="Carte";
 "Handling"="Manipulation";
 "Reflection"="Reflexion";
 "Available languages"="Langues disponibles";
@@ -68,11 +68,11 @@
 "Cancel" = "Annuler";
 "Teammate(s)" = "Coéquipier(s)";
 "Teammate Name" = "Nom  du coéquipier";
-"Modify" = "Modifier";
+"Modify" = "Enregistrer";
 "Delete" = "Supprimer";
 "Add a part" = "Ajouter une partie";
-"Edit a part" = "Modifier une pièce";
-"No Favorite available" = "Aucun favori disponible";
+"Edit a part" = "Modifier une partie";
+"No Favorite available" = "Aucun favoris disponible";
 "Yes" = "Oui";
 "No" = "Non";
 "Find a room" = "Rechercher une salle";
@@ -115,4 +115,11 @@
 "feature_coming_soon_message" = "Nous travaillons dur pour vous apporter cette fonctionnalité. Restez à l'écoute, elle sera bientôt disponible !";
 "user" = "Utilisateur";
 "not_available" = "Non disponible";
-"pullRefresh" = "Tirer pour rafraîchir";
+"pullRefresh" = "Actualiser";
+
+
+//My Profile
+"myprofile" = "Mon profil";
+"nameProfile" = "Nom: ";
+"deleteAccount" = "Supprimer le compte";
+"Search by name" = "Rechercher par nom";  

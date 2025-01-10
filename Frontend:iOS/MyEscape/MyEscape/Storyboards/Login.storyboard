@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -45,17 +45,17 @@
                                     <action selector="btnLoginPressed:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="6ih-dg-rnh"/>
                                 </connections>
                             </button>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="appLogo" translatesAutoresizingMaskIntoConstraints="NO" id="hgz-k7-JIB">
-                                <rect key="frame" x="40" y="257.66666666666669" width="313" height="79"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="appLogo" translatesAutoresizingMaskIntoConstraints="NO" id="hgz-k7-JIB">
+                                <rect key="frame" x="20" y="171.66666666666663" width="353" height="251"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Toutes les salles d’escape game dans votre poche !" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumScaleFactor="0.90000000000000002" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hAV-9E-zTl">
-                                <rect key="frame" x="16" y="371.66666666666669" width="361" height="65.666666666666686"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Toutes les salles d’escape game dans votre poche !" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumScaleFactor="0.90000000000000002" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hAV-9E-zTl">
+                                <rect key="frame" x="20" y="457.66666666666669" width="353" height="65.666666666666686"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="26"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Trouvez en un clic votre prochaine salle d'escape game puis enregistrez et partagez vos scores avec vos amis." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sbq-iK-eGB">
-                                <rect key="frame" x="16" y="467.33333333333331" width="361" height="38"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Trouvez en un clic votre prochaine salle d'escape game puis enregistrez et partagez vos scores avec vos amis." lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sbq-iK-eGB">
+                                <rect key="frame" x="20" y="553.33333333333337" width="353" height="38"/>
                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="15"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -64,22 +64,22 @@
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="abE-rX-dK9" secondAttribute="bottom" id="0LI-Lg-Go7"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="sbq-iK-eGB" secondAttribute="trailing" constant="16" id="BKx-LE-EQo"/>
-                            <constraint firstAttribute="trailing" secondItem="hAV-9E-zTl" secondAttribute="trailing" constant="16" id="DOX-Aj-5F2"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="sbq-iK-eGB" secondAttribute="trailing" constant="20" id="BKx-LE-EQo"/>
+                            <constraint firstAttribute="trailing" secondItem="hAV-9E-zTl" secondAttribute="trailing" constant="20" id="DOX-Aj-5F2"/>
                             <constraint firstItem="hAV-9E-zTl" firstAttribute="top" secondItem="hgz-k7-JIB" secondAttribute="bottom" constant="35" id="JJo-PW-qGW"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="Y2F-Px-F4v" secondAttribute="bottom" constant="50" id="KXV-lm-YoA"/>
-                            <constraint firstItem="hAV-9E-zTl" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="N4M-Zb-hA3"/>
+                            <constraint firstItem="hAV-9E-zTl" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="N4M-Zb-hA3"/>
                             <constraint firstItem="sbq-iK-eGB" firstAttribute="top" secondItem="hAV-9E-zTl" secondAttribute="bottom" constant="30" id="QPa-hG-YBb"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="hgz-k7-JIB" secondAttribute="trailing" constant="40" id="QfF-Qq-pfx"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="hgz-k7-JIB" secondAttribute="trailing" constant="20" id="QfF-Qq-pfx"/>
                             <constraint firstItem="abE-rX-dK9" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="WBJ-Zj-aOH"/>
                             <constraint firstItem="Y2F-Px-F4v" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="24" id="X73-7d-wkX"/>
                             <constraint firstItem="hgz-k7-JIB" firstAttribute="centerY" secondItem="abE-rX-dK9" secondAttribute="centerY" multiplier="348:499" id="cir-u4-rqg"/>
                             <constraint firstItem="hgz-k7-JIB" firstAttribute="centerX" secondItem="vDu-zF-Fre" secondAttribute="centerX" id="hVP-5X-WiJ"/>
-                            <constraint firstItem="sbq-iK-eGB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="k4L-dR-zJX"/>
+                            <constraint firstItem="sbq-iK-eGB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="k4L-dR-zJX"/>
                             <constraint firstItem="abE-rX-dK9" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="mkG-7T-fEv"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="Y2F-Px-F4v" secondAttribute="trailing" constant="24" id="r6H-8P-Otu"/>
                             <constraint firstItem="abE-rX-dK9" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="tOd-Ge-nRh"/>
-                            <constraint firstItem="hgz-k7-JIB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="40" id="xJj-v2-hqZ"/>
+                            <constraint firstItem="hgz-k7-JIB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="xJj-v2-hqZ"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -89,7 +89,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="appLogo" width="359" height="79"/>
+        <image name="appLogo" width="391" height="251"/>
         <image name="app_bg" width="428" height="926"/>
     </resources>
 </document>

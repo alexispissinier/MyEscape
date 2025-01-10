@@ -42,7 +42,7 @@ class StatisticVC: UIViewController {
         self.bind()
         self.loadCards()
         self.setup()
-        
+        self.setupHeader()
      
     }
     override func viewWillAppear(_ animated: Bool) {
@@ -106,7 +106,7 @@ class StatisticVC: UIViewController {
         self.lblNbWin.text =  "\(self.viewModel.objGameStats.value?.KPIs?.nbGameWin ?? 0)"
         self.lblNbLoss.text = "\(self.viewModel.objGameStats.value?.KPIs?.nbGameLost ?? 0)"
         self.lblBestTime.text = "\(self.viewModel.objGameStats.value?.KPIs?.bestTime ?? 0)"
-        self.lblLastGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.lastGameDate ?? "")"
+        self.lblLastGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.lastGameDate ?? "n/a")"
         
         self.lblNbWinHeader.text = "victories"~
         self.lblNbGameHeader.text = "games_played"~
@@ -186,7 +186,7 @@ extension StatisticVC{
         if self.btnStats.isSelected{
             sections.append(CardTableViewSection(
                 GameStatsTVC.self,
-                item: GameStatsTVC.UiModel(totalTime: "\(self.viewModel.objGameStats.value?.KPIs?.totalTime ?? 0)", favTheme: self.viewModel.objGameStats.value?.KPIs?.favoriteTheme ?? "", winSeries: "\(self.viewModel.objGameStats.value?.KPIs?.winSerie ?? 0)", currentWinSeries: "\(self.viewModel.objGameStats.value?.KPIs?.currentWInSerie ?? 0)", nbTeammate: "\(self.viewModel.objGameStats.value?.KPIs?.nbTeammate ?? 0)", difficulty: "\(self.viewModel.objGameStats.value?.KPIs?.difficulty ?? "")")
+                item: GameStatsTVC.UiModel(totalTime: "\(self.viewModel.objGameStats.value?.KPIs?.totalTime ?? 0)", favTheme: self.viewModel.objGameStats.value?.KPIs?.favoriteTheme ?? "n/a", winSeries: "\(self.viewModel.objGameStats.value?.KPIs?.winSerie ?? 0)", currentWinSeries: "\(self.viewModel.objGameStats.value?.KPIs?.currentWInSerie ?? 0)", nbTeammate: "\(self.viewModel.objGameStats.value?.KPIs?.nbTeammate ?? 0)", difficulty: "\(self.viewModel.objGameStats.value?.KPIs?.difficulty ?? "")")
             ))
             
             sections.append(CardTableViewSection(

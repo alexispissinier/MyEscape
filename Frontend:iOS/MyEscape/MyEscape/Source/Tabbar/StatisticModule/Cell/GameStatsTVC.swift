@@ -49,7 +49,7 @@ class GameStatsTVC: UITableViewCell, CardTableViewCell {
         lblWinSeries.text = uiModel.winSeries
         lblCurrentWinSeries.text = uiModel.currentWinSeries
         lblNbTeammate.text = uiModel.nbTeammate
-        lblDifficulty.text = (DifficultyEnum(rawValue: uiModel.difficulty)?.displayTitle ) 
+        lblDifficulty.text = (DifficultyEnum(rawValue: uiModel.difficulty)?.displayTitle ?? "n/a") 
     
     }
     

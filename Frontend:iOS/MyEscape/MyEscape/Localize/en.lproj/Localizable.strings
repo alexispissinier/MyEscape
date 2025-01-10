@@ -115,3 +115,15 @@
 "user" = "User";
 "not_available" = "Not available";
 "pullRefresh" = "Pull to refresh";
+
+
+//My profile
+"myprofile" = "My Profile";
+"nameProfile" = "Name: ";
+"deleteAccount" = "Delete Account";
+"Search by name" = "Search by name" //EN
+
+
+
+
+

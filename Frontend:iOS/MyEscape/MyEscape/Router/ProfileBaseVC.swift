@@ -15,6 +15,8 @@ class ProfileBaseVC: UIViewController {
     @IBOutlet private weak var lblEmail: UILabel!
     private var viewModel: ProfileViewModelProtocol!
     
+    @IBOutlet weak var btnDelete: UIButton!
+    @IBOutlet weak var lblMyProfile: UILabel!
     func setDependency(viewModel: ProfileViewModelProtocol) {
         self.viewModel = viewModel
     }
@@ -68,7 +70,7 @@ class ProfileBaseVC: UIViewController {
         let attrString1 = NSMutableAttributedString()
         let attrsReg = [NSAttributedString.Key.font: UIFont.SourceSansProRegular(ofSize: 16.0), NSAttributedString.Key.foregroundColor: UIColor.lightGray]
         let attrsBold = [NSAttributedString.Key.font: UIFont.SourceSansProBold(ofSize: 16.0), NSAttributedString.Key.foregroundColor: UIColor.darkGray]
-        attrString1.append(NSMutableAttributedString(string: "Name: ", attributes:attrsReg as [NSAttributedString.Key : Any]))
+        attrString1.append(NSMutableAttributedString(string: "nameProfile"~, attributes:attrsReg as [NSAttributedString.Key : Any]))
         attrString1.append(NSMutableAttributedString(string: self.viewModel.userName, attributes:attrsBold as [NSAttributedString.Key : Any]))
         self.lblName.attributedText = attrString1
         
@@ -76,8 +78,9 @@ class ProfileBaseVC: UIViewController {
         attrString2.append(NSMutableAttributedString(string: "Email: ", attributes:attrsReg as [NSAttributedString.Key : Any]))
         attrString2.append(NSMutableAttributedString(string: viewModel.email, attributes:attrsBold as [NSAttributedString.Key : Any]))
         self.lblEmail.attributedText = attrString2
-        
+        self.lblMyProfile.text = "myprofile"~
         self.imgUser.kf.setImage(with: URL(string: self.viewModel.image))
+        self.btnDelete.setTitle("deleteAccount"~)
     }
 }
 extension ProfileBaseVC{
@@ -113,13 +116,36 @@ extension ProfileBaseVC{
         }
     }
     private func openContactUs(){
+        presentEmailOptions(from: self)
+    }
+    private func presentEmailOptions(from viewController: UIViewController) {
         let email = "contact@myescapegame.fr"
-        if let url = URL(string: "mailto:\(email)") {
-            if #available(iOS 10.0, *) {
-                UIApplication.shared.open(url)
-            } else {
-                UIApplication.shared.openURL(url)
+        let mailtoURL = "mailto:\(email)"
+        
+        // Supported email apps and their URL schemes
+        let emailApps = [
+            ("Mail", "mailto:\(email)"),
+            ("Gmail", "googlegmail://co?to=\(email)"),
+            ("Outlook", "ms-outlook://compose?to=\(email)"),
+            ("Yahoo Mail", "ymail://mail/compose?to=\(email)"),
+            ("Spark", "readdle-spark://compose?recipient=\(email)")
+        ]
+
+        // Action sheet to display options
+        let alert = UIAlertController(title: "Send Email", message: "Choose an email app", preferredStyle: .actionSheet)
+        
+        for app in emailApps {
+            if let url = URL(string: app.1), UIApplication.shared.canOpenURL(url) {
+                alert.addAction(UIAlertAction(title: app.0, style: .default, handler: { _ in
+                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }))
             }
         }
+
+        // Add cancel option
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        // Present the alert
+        viewController.present(alert, animated: true, completion: nil)
     }
 }

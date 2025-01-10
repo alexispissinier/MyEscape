@@ -21,6 +21,7 @@
 		3331447D2B51428100450AC2 /* RoomCollectionTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 333144752B51428100450AC2 /* RoomCollectionTVC.xib */; };
 		3331447E2B51428100450AC2 /* CategoryCollectionTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 333144762B51428100450AC2 /* CategoryCollectionTVC.swift */; };
 		3331447F2B51428100450AC2 /* CategoryCollectionTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 333144772B51428100450AC2 /* CategoryCollectionTVC.xib */; };
+		334885142D310E46009C4E42 /* appLogoNew.png in Resources */ = {isa = PBXBuildFile; fileRef = 334885132D310E46009C4E42 /* appLogoNew.png */; };
 		334AD70C2B4E6E3000C45F64 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD70B2B4E6E3000C45F64 /* AppDelegate.swift */; };
 		334AD70E2B4E6E3000C45F64 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334AD70D2B4E6E3000C45F64 /* SceneDelegate.swift */; };
 		334AD7152B4E6E3200C45F64 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 334AD7142B4E6E3200C45F64 /* Assets.xcassets */; };
@@ -53,7 +54,7 @@
 		3377F9C32C94217B004ABFDB /* HistoryTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3377F9C02C94217B004ABFDB /* HistoryTVC.swift */; };
 		338E23672C93FBE4000CD0EB /* MKMagneticProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */; };
 		339B0CEF2B67A15100EC34E4 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */; };
-		33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */ = {isa = PBXBuildFile; fileRef = 33A96BA52BD7AB1A008049BC /* splashTxt.png */; };
+		33A96BA62BD7AB1A008049BC /* splashTxtNew.png in Resources */ = {isa = PBXBuildFile; fileRef = 33A96BA52BD7AB1A008049BC /* splashTxtNew.png */; };
 		33AFB2A22CF7161D0014BEBE /* DifficultyGraphColorCVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33AFB2A12CF7161D0014BEBE /* DifficultyGraphColorCVC.xib */; };
 		33AFB2A32CF7161D0014BEBE /* DifficultyGraphColorCVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33AFB2A02CF7161D0014BEBE /* DifficultyGraphColorCVC.swift */; };
 		33BD6BE12C940CAD003A72C5 /* GameStatsTVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33BD6BDF2C940CAD003A72C5 /* GameStatsTVC.xib */; };
@@ -265,6 +266,7 @@
 		333144752B51428100450AC2 /* RoomCollectionTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RoomCollectionTVC.xib; sourceTree = "<group>"; };
 		333144762B51428100450AC2 /* CategoryCollectionTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CategoryCollectionTVC.swift; sourceTree = "<group>"; };
 		333144772B51428100450AC2 /* CategoryCollectionTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CategoryCollectionTVC.xib; sourceTree = "<group>"; };
+		334885132D310E46009C4E42 /* appLogoNew.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = appLogoNew.png; sourceTree = "<group>"; };
 		334AD7082B4E6E3000C45F64 /* MyEscape.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyEscape.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		334AD70B2B4E6E3000C45F64 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		334AD70D2B4E6E3000C45F64 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -300,7 +302,7 @@
 		3377F9C12C94217B004ABFDB /* HistoryTVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryTVC.xib; sourceTree = "<group>"; };
 		338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MKMagneticProgress.swift; sourceTree = "<group>"; };
 		339B0CEE2B67A15100EC34E4 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
-		33A96BA52BD7AB1A008049BC /* splashTxt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = splashTxt.png; sourceTree = "<group>"; };
+		33A96BA52BD7AB1A008049BC /* splashTxtNew.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = splashTxtNew.png; sourceTree = "<group>"; };
 		33AFB2A02CF7161D0014BEBE /* DifficultyGraphColorCVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DifficultyGraphColorCVC.swift; sourceTree = "<group>"; };
 		33AFB2A12CF7161D0014BEBE /* DifficultyGraphColorCVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DifficultyGraphColorCVC.xib; sourceTree = "<group>"; };
 		33BD6BDF2C940CAD003A72C5 /* GameStatsTVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = GameStatsTVC.xib; sourceTree = "<group>"; };
@@ -583,7 +585,8 @@
 		334AD70A2B4E6E3000C45F64 /* MyEscape */ = {
 			isa = PBXGroup;
 			children = (
-				33A96BA52BD7AB1A008049BC /* splashTxt.png */,
+				33A96BA52BD7AB1A008049BC /* splashTxtNew.png */,
+				334885132D310E46009C4E42 /* appLogoNew.png */,
 				3364D4A12BD11267007C0700 /* MyEscape.entitlements */,
 				8EE23B6D2B9AEDDE006E1350 /* ModelCustom */,
 				8EAFED642B7A00C500F10237 /* GraphQL */,
@@ -1372,6 +1375,7 @@
 				8EDF94F02BE10AEF00C39D11 /* FilterStepperTVC.xib in Resources */,
 				3375BA5A2B5A5464009EEC04 /* SourceSansPro-LightIt.otf in Resources */,
 				8E4B4CDC2BE24F1900FFAC09 /* TagCollectionViewCell.xib in Resources */,
+				334885142D310E46009C4E42 /* appLogoNew.png in Resources */,
 				8E4A0D852B63D9A700D017F6 /* MailTVC.xib in Resources */,
 				8E00B86A2CF4A555008C7EA6 /* UpdatePlayedRoom.graphql in Resources */,
 				3375BA572B5A5464009EEC04 /* SourceSansPro-ExtraLightIt.otf in Resources */,
@@ -1380,7 +1384,7 @@
 				8E4C78AC2B8DD0F7009CD2DA /* RoomRatingTVC.xib in Resources */,
 				8E7D0E0C2B67C93B00C1132E /* RoomAddCancelTVC.xib in Resources */,
 				8E0F30AE2B566AEA00A3367E /* Localizable.strings in Resources */,
-				33A96BA62BD7AB1A008049BC /* splashTxt.png in Resources */,
+				33A96BA62BD7AB1A008049BC /* splashTxtNew.png in Resources */,
 				8EA81C6A2C93F31D00E06B78 /* GetUserStats.graphql in Resources */,
 				3375BA652B5A5943009EEC04 /* ProfileTVC.xib in Resources */,
 				8EE722C92BA4739E00EBBD41 /* MutateFavoriteRoom.graphql in Resources */,
