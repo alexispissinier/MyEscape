@@ -76,8 +76,8 @@ class StatisticVC: UIViewController {
                 if !(self?.refreshControl.isRefreshing ?? false){
                     self?.tblView.showSkeletonView(configurations: [
                         .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.tblView.frame.width ?? 1.0), height: Int(self?.tblView.frame.height ?? 1.0)), cornerRadius: 4)])
+                    ProgressHUD.animate()
                 }
-                ProgressHUD.animate()
 //                self?.btnContinue.showLoader(userInteraction: false)
             }else{
                 self?.refreshControl.endRefreshing()

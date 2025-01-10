@@ -19,14 +19,14 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="app_bg" translatesAutoresizingMaskIntoConstraints="NO" id="bfH-J8-wLl">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="appLogoNew.png" translatesAutoresizingMaskIntoConstraints="NO" id="KZ2-ZB-3JJ">
-                                <rect key="frame" x="20" y="180.66666666666663" width="353" height="250"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="appLogoNew.png" translatesAutoresizingMaskIntoConstraints="NO" id="KZ2-ZB-3JJ">
+                                <rect key="frame" x="0.0" y="173.66666666666666" width="373" height="264.33333333333337"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="KZ2-ZB-3JJ" secondAttribute="height" multiplier="353:250" id="Wem-Ac-oUR"/>
                                 </constraints>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="splashTxtNew.png" translatesAutoresizingMaskIntoConstraints="NO" id="0Za-Wg-f91">
-                                <rect key="frame" x="20" y="465.66666666666674" width="353" height="128"/>
+                                <rect key="frame" x="20" y="473" width="353" height="128"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="128" id="1oB-RK-h6i"/>
                                 </constraints>
@@ -36,12 +36,11 @@
                         <constraints>
                             <constraint firstItem="0Za-Wg-f91" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="1WA-Cr-3Dq"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="0Za-Wg-f91" secondAttribute="trailing" constant="20" id="8KN-cP-0WG"/>
-                            <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="centerX" secondItem="6Tk-OE-BBY" secondAttribute="centerX" id="G5A-ds-L13"/>
                             <constraint firstItem="bfH-J8-wLl" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Oj9-38-zVj"/>
                             <constraint firstItem="0Za-Wg-f91" firstAttribute="top" secondItem="KZ2-ZB-3JJ" secondAttribute="bottom" constant="35" id="R7k-Bf-Q6N"/>
                             <constraint firstItem="bfH-J8-wLl" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="T0W-RI-UtZ"/>
                             <constraint firstAttribute="bottom" secondItem="bfH-J8-wLl" secondAttribute="bottom" id="jq8-na-M4N"/>
-                            <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="kyi-2e-IXW"/>
+                            <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="kyi-2e-IXW"/>
                             <constraint firstItem="KZ2-ZB-3JJ" firstAttribute="centerY" secondItem="6Tk-OE-BBY" secondAttribute="centerY" multiplier="348:499" id="lsI-HW-iJA"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="KZ2-ZB-3JJ" secondAttribute="trailing" constant="20" id="n9s-9D-VaN"/>
                             <constraint firstItem="bfH-J8-wLl" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="nkT-uX-RCv"/>

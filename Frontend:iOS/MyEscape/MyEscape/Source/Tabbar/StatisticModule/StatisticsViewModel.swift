@@ -41,6 +41,7 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
                 }
                 
             case .failure(let error):
+                self?.isLoading.update(with: false)
                 debugPrint(error.localizedDescription)
             }
         }
@@ -69,6 +70,7 @@ class StatisticsViewModel: StatisticsViewModelProtocol {
                 }
                 
             case .failure(let error):
+                self?.isLoading.update(with: false)
                 debugPrint(error.localizedDescription)
             }
         }
