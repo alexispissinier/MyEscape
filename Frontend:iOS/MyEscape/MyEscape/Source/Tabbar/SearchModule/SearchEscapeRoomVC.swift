@@ -281,7 +281,7 @@ class SearchEscapeRoomVC: UIViewController {
         
         if let strSearch = self.tfSearch.text?.trim().lowercased(), strSearch.isEmpty == false {
             arrLocations = arrLocations.filter({ ob in
-                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
+                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false) || (ob.address?.lowercased().contains(strSearch) ?? false) || (ob.description?.lowercased().contains(strSearch) ?? false)
             })
         }
         
@@ -344,7 +344,7 @@ extension SearchEscapeRoomVC{
         
         if let strSearch = self.tfSearch.text?.trim().lowercased(), strSearch.isEmpty == false {
             arrLocations = arrLocations.filter({ ob in
-                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false)
+                (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false) || (ob.address?.lowercased().contains(strSearch) ?? false) || (ob.description?.lowercased().contains(strSearch) ?? false)
             })
         }
         

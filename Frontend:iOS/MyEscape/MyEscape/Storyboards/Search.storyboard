@@ -162,7 +162,7 @@
                                                 </constraints>
                                                 <color key="textColor" red="0.1176470588" green="0.1176470588" blue="0.1176470588" alpha="1" colorSpace="calibratedRGB"/>
                                                 <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="16"/>
-                                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" returnKeyType="done"/>
                                                 <connections>
                                                     <action selector="textUpdateInSearch:" destination="Y6W-OH-hqX" eventType="editingChanged" id="aDe-Gu-jMb"/>
                                                     <outlet property="delegate" destination="Y6W-OH-hqX" id="p6Y-pM-QPD"/>
