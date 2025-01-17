@@ -30,9 +30,9 @@ public final class RequestConnection {
         }
         let task = urlSession.dataTask(with: request) { [weak self] data, response, error in
             guard let self = self else { return }
-            self.logResponse(
-                response, data: data, error: error, inputBody: request.httpBody, method: request.httpMethod
-            )
+//            self.logResponse(
+//                response, data: data, error: error, inputBody: request.httpBody, method: request.httpMethod
+//            )
             let dataResponse = NetworkResponse(data: data, response: response, error: error, service: service)
             completionHandler(dataResponse)
         }

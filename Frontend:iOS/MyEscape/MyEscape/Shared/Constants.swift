@@ -48,7 +48,7 @@ enum DifficultyEnum: String {
     case Medium = "2"
     case Hard = "3"
     case Expert = "4"
-    case unrated = "0"
+    
     
     var displayTitle: String {
         switch self {
@@ -60,8 +60,7 @@ enum DifficultyEnum: String {
             return "Hard"~
         case .Expert:
             return "Expert"~
-        case .unrated:
-            return "Unrated"~
+       
         }
     }
     var difficultyColor: UIColor {
@@ -74,8 +73,7 @@ enum DifficultyEnum: String {
             return UIColor.hexStringToUIColor(hexStr: "7B0D04")
         case .Expert:
             return UIColor.black
-        case .unrated:
-            return UIColor.appRed
+       
         }
     }
 }
