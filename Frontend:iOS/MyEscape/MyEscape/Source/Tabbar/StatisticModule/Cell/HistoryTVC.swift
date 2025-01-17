@@ -46,7 +46,7 @@ class HistoryTVC: UITableViewCell, CardTableViewCell {
         if let date = isoFormatter.date(from: uiModel.gameDate) {
             // Create a new DateFormatter for the desired output format
             let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "yyyy-MM-dd"
+            outputFormatter.dateFormat = "dd/MM/yyyy"
             
             // Convert the Date back to a string in the desired format
             let formattedDateString = outputFormatter.string(from: date)

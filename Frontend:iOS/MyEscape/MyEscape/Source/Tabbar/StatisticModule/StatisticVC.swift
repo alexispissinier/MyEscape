@@ -105,7 +105,7 @@ class StatisticVC: UIViewController {
         self.lblNbWin.text =  "\(self.viewModel.objGameStats.value?.KPIs?.nbGameWin ?? 0)"
         self.lblNbLoss.text = "\(self.viewModel.objGameStats.value?.KPIs?.nbGameLost ?? 0)"
         self.lblBestTime.text = "\(self.viewModel.objGameStats.value?.KPIs?.bestTime ?? 0)"
-        self.lblLastGame.text = "\(self.viewModel.objGameStats.value?.KPIs?.lastGameDate ?? "n/a")"
+        self.lblLastGame.text = convertDateFormat(from: self.viewModel.objGameStats.value?.KPIs?.lastGameDate)
         
         self.lblNbWinHeader.text = "victories"~
         self.lblNbGameHeader.text = "games_played"~
@@ -213,5 +213,32 @@ extension StatisticVC{
             }
         }
         tblView.reloadCards(for: sections)
+    }
+    
+    func convertDateFormat(from inputDate: String?) -> String {
+        // Check if the input is nil, empty, or has a length of 0
+        guard let inputDate = inputDate, !inputDate.isEmpty else {
+            return "n/a" // Return "n/a" for invalid input
+        }
+        
+        // Define the input and output date formats
+        let inputDateFormat = "yyyy-MM-dd"
+        let outputDateFormat = "dd/MM/yyyy"
+        
+        // Create a DateFormatter for parsing the input string
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = inputDateFormat
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX") // Use a consistent locale
+        
+        // Convert the input string to a Date object
+        guard let date = dateFormatter.date(from: inputDate) else {
+            return "n/a" // Return "n/a" if the string cannot be parsed
+        }
+        
+        // Set the output format and convert the Date object back to a string
+        dateFormatter.dateFormat = outputDateFormat
+        let formattedDate = dateFormatter.string(from: date)
+        
+        return formattedDate
     }
 }
