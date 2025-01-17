@@ -28,6 +28,7 @@ class SearchEscapeRoomVC: UIViewController {
     var allMarkers = [GMSMarker]()
     var isLoadedView = false
     var allowAutoChangeInZoom = true
+    var allowMapRefocusOnPoints = false
     
     @IBOutlet weak var lblSearchListTitle: UILabel!
     @IBOutlet weak var lblSearchTopTitle: UILabel!
@@ -270,7 +271,7 @@ class SearchEscapeRoomVC: UIViewController {
         // Call cluster() after items have been added to perform the clustering and rendering on map.
         clusterManager.cluster()
     }
-    func showMarkerOnMap() {      
+    func showMarkerOnMap() {
         let zoomLevel = Float(12.0)//locationManager.accuracyAuthorization == .fullAccuracy ? preciseLocationZoomLevel : approximateLocationZoomLevel
       
         self.mpView.clear()
@@ -284,9 +285,15 @@ class SearchEscapeRoomVC: UIViewController {
                 (ob.roomName?.lowercased().contains(strSearch) ?? false) || (ob.companyName?.lowercased().contains(strSearch) ?? false) || (ob.address?.lowercased().contains(strSearch) ?? false) || (ob.description?.lowercased().contains(strSearch) ?? false)
             })
         }
-        
+        var bounds = GMSCoordinateBounds()
         for obj in arrLocations {//viewModel.locationList.value {
-            placeMarker(location: CLLocationCoordinate2D(latitude: obj.latitude?.toDouble() ?? 0.0, longitude: obj.longitude?.toDouble() ?? 0.0), loc: obj)
+            let coordinate = CLLocationCoordinate2D(
+                    latitude: obj.latitude?.toDouble() ?? 0.0,
+                    longitude: obj.longitude?.toDouble() ?? 0.0
+                )
+            
+            placeMarker(location: coordinate, loc: obj)
+            bounds = bounds.includingCoordinate(coordinate)
          }
         if self.allowAutoChangeInZoom {
             self.allowAutoChangeInZoom = false
@@ -304,6 +311,12 @@ class SearchEscapeRoomVC: UIViewController {
                 self?.mpView.animate(to: camera)
                 CATransaction.commit()
             }
+        } else if self.allowMapRefocusOnPoints {
+            self.allowMapRefocusOnPoints = false
+            CATransaction.begin()
+            CATransaction.setValue(1.0, forKey: kCATransactionAnimationDuration)
+            self.mpView.animate(with: GMSCameraUpdate.fit(bounds))
+            CATransaction.commit()
         }
     }
     func placeMarker(location: CLLocationCoordinate2D, loc: Value) {
@@ -600,6 +613,8 @@ extension SearchEscapeRoomVC: UICollectionViewDelegate, UICollectionViewDataSour
 
 extension SearchEscapeRoomVC: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        self.allowMapRefocusOnPoints = true
+        self.showMarkerOnMap()
         self.tfSearch.resignFirstResponder()
         return true
     }

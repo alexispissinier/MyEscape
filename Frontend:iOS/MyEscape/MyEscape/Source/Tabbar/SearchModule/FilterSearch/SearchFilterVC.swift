@@ -17,6 +17,8 @@ class SearchFilterVC: UIViewController {
     private var searchWorkItem: DispatchWorkItem?
     private let queue = DispatchQueue.global(qos: .userInteractive)
     var currentAPICount = 0
+    @IBOutlet weak var lblTitle: UILabel!
+    @IBOutlet weak var btnReset: UIButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -27,6 +29,11 @@ class SearchFilterVC: UIViewController {
         self.loadCards()
         self.btnApply.indicator = MaterialLoadingIndicator(color: UIColor.white)
         self.designApplyButton()
+        self.localizeScreen()
+    }
+    func localizeScreen() {
+        self.lblTitle.text = "Filters"~
+        self.btnReset.setTitle("Reset"~, for: .normal)
     }
  
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -62,9 +69,9 @@ class SearchFilterVC: UIViewController {
     
     func designApplyButton() {
         if let count = self.searchResponseModel?.odataCount {
-            self.btnApply.setTitle("Show \(count) Results", for: .normal)
+            self.btnApply.setTitle("\("Show"~) \(count) \("Results"~)", for: .normal)
         } else {
-            self.btnApply.setTitle("Show Results", for: .normal)
+            self.btnApply.setTitle("\("Show"~) \("Results"~)", for: .normal)
         }
         
     }
@@ -99,7 +106,7 @@ extension SearchFilterVC{
         //Number of Players
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Number of Players")
+            item: SearchHeadingTVC.UiModel(title: "Number of Players"~)
         ))
         sections.append(CardTableViewSection(
             FilterStepperTVC.self,
@@ -112,15 +119,15 @@ extension SearchFilterVC{
         //Difficulty
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Difficulty")
+            item: SearchHeadingTVC.UiModel(title: "Difficulty"~)
         ))
         sections.append(CardTableViewSection(
             AddTagTableViewCell.self,
-            item: AddTagTableViewCell.UiModel(tags: [Tag(title: "🔒Easy", difficulty: DifficultyEnum.Easy, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Easy })),
-                                                     Tag(title: "🔒🔒Medium", difficulty: DifficultyEnum.Medium,  isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Medium })),
-                                                     Tag(title: "🔒🔒🔒Hard", difficulty: DifficultyEnum.Hard, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Hard })),
-                                                     Tag(title: "🔒🔒🔒🔒Expert", difficulty: DifficultyEnum.Expert, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Expert })),
-                                                     Tag(title: "Unrated", difficulty: DifficultyEnum.unrated, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.unrated }))], tagSelected: { arrSelectedTag in
+            item: AddTagTableViewCell.UiModel(tags: [Tag(title: "🔒Easy"~, difficulty: DifficultyEnum.Easy, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Easy })),
+                                                     Tag(title: "🔒🔒Medium"~, difficulty: DifficultyEnum.Medium,  isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Medium })),
+                                                     Tag(title: "🔒🔒🔒Hard"~, difficulty: DifficultyEnum.Hard, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Hard })),
+                                                     Tag(title: "🔒🔒🔒🔒Expert"~, difficulty: DifficultyEnum.Expert, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Expert })),
+                                                     Tag(title: "Unrated"~, difficulty: DifficultyEnum.unrated, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.unrated }))], tagSelected: { arrSelectedTag in
                                                          FilterManager.sharedInstance.arrSelectedDifficulty = arrSelectedTag.compactMap({ diff in
                                                              diff.difficulty
                                                          })
@@ -133,7 +140,7 @@ extension SearchFilterVC{
         //Theme
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Theme")
+            item: SearchHeadingTVC.UiModel(title: "Theme"~)
         ))
         
         let arrTags = FilterManager.sharedInstance.arrTheme.compactMap { theme in
@@ -155,7 +162,7 @@ extension SearchFilterVC{
         //Maximum price
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Maximum price")
+            item: SearchHeadingTVC.UiModel(title: "Maximum price"~)
         ))
         sections.append(CardTableViewSection(
             FilterSliderTVC.self,
@@ -168,7 +175,7 @@ extension SearchFilterVC{
         //Minimum Age
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Minimum Age")
+            item: SearchHeadingTVC.UiModel(title: "Minimum Age"~)
         ))
         sections.append(CardTableViewSection(
             FilterStepperTVC.self,

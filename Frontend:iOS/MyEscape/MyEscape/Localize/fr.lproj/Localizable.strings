@@ -123,3 +123,19 @@
 "nameProfile" = "Nom: ";
 "deleteAccount" = "Supprimer le compte";
 "Search by name" = "Rechercher par nom";  
+
+
+//search filters
+"Filters" = "Filtres";
+"Reset" = "Réinitialiser";
+"Number of Players" = "Nombre de joueurs";
+"Difficulty" = "Difficulté";
+"🔒Easy" = "🔒Facile";
+"🔒🔒Medium" = "🔒🔒Intermédiaire";
+"🔒🔒🔒Hard" = "🔒🔒🔒Difficile";
+"🔒🔒🔒🔒Expert" = "🔒🔒🔒🔒Expert";
+"Unrated" = "Non classé";
+"Maximum price" = "Prix maximum";
+"Minimum Age" = "Age minimum";
+"Show" = "Voir les";
+"Results" = "Résultats";

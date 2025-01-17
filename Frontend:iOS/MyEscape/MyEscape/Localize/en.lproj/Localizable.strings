@@ -123,7 +123,22 @@
 "deleteAccount" = "Delete Account";
 "Search by name" = "Search by name"; //EN
 
-
+//search filters
+"Filters" = "Filters";
+"Reset" = "Reset";
+"Apply" = "Apply";
+"Number of Players" = "Number of Players";
+"Difficulty" = "Difficulty";
+"🔒Easy" = "🔒Easy";
+"🔒🔒Medium" = "🔒🔒Medium";
+"🔒🔒🔒Hard" = "🔒🔒🔒Hard";
+"🔒🔒🔒🔒Expert" = "🔒🔒🔒🔒Expert";
+"Unrated" = "Unrated";
+"Maximum price" = "Maximum price";
+"Minimum Age" = "Minimum Age";
+"Show" = "Show";
+"Show" = "Show";
+"Results" = "Results";
 
 
 
