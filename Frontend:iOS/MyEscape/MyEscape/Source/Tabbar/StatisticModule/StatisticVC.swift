@@ -17,7 +17,7 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var btnHistorique: UIButton!
     @IBOutlet weak var btnAchievement: UIButton!
     @IBOutlet weak var topView: UIView!
-
+    
     @IBOutlet weak var lblNbGameHeader: UILabel!
     @IBOutlet weak var lblNbWinHeader: UILabel!
     @IBOutlet weak var lblNbLossHeader: UILabel!
@@ -32,10 +32,9 @@ class StatisticVC: UIViewController {
     @IBOutlet weak var lblLastGame: UILabel!
     @IBOutlet weak var vwProgress: MKMagneticProgress!
     var sort = OrderBy.desc
-    var refreshControl: UIRefreshControl!
     private var viewModel: StatisticsViewModelProtocol!//Find a room near you
     let floaty = Floaty()
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setDependency()
@@ -43,11 +42,12 @@ class StatisticVC: UIViewController {
         self.loadCards()
         self.setup()
         self.setupHeader()
-     
+        
     }
     override func viewWillAppear(_ animated: Bool) {
         floaty.buttonColor = UIColor.white
         floaty.buttonImage = UIImage.init(named: "sort")
+        floaty.items.removeAll()
         floaty.addItem("", icon: UIImage(named: "sort_desc"), handler: { item in
             self.sort = OrderBy.desc
             self.viewModel.getPlayedHistoryData(sort: self.sort)
@@ -58,10 +58,10 @@ class StatisticVC: UIViewController {
         })
         self.viewModel.getStatisticsData()
         self.viewModel.getPlayedHistoryData(sort: sort)
-        refreshControl = UIRefreshControl()
-        refreshControl.attributedTitle = NSAttributedString(string: "pullRefresh"~)
-        refreshControl.addTarget(self, action: #selector(refresh), for: .valueChanged)
-        tblView.addSubview(refreshControl)
+        //        refreshControl = UIRefreshControl()
+        //        refreshControl.attributedTitle = NSAttributedString(string: "pullRefresh"~)
+        //        refreshControl.addTarget(self, action: #selector(refresh), for: .valueChanged)
+        //        tblView.addSubview(refreshControl)
     }
     
     @objc func refresh(_ sender: Any) {
@@ -73,14 +73,13 @@ class StatisticVC: UIViewController {
             if loading{
                 self?.topView.showSkeletonView(configurations: [
                     .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.topView.frame.width ?? 1.0), height: Int(self?.topView.frame.height ?? 1.0)), cornerRadius: 4)])
-                if !(self?.refreshControl.isRefreshing ?? false){
-                    self?.tblView.showSkeletonView(configurations: [
-                        .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.tblView.frame.width ?? 1.0), height: Int(self?.tblView.frame.height ?? 1.0)), cornerRadius: 4)])
-                    ProgressHUD.animate()
-                }
-//                self?.btnContinue.showLoader(userInteraction: false)
+                
+                self?.tblView.showSkeletonView(configurations: [
+                    .skeleton(frame: .init(x: 0, y: 0, width: Int(self?.tblView.frame.width ?? 1.0), height: Int(self?.tblView.frame.height ?? 1.0)), cornerRadius: 4)])
+                ProgressHUD.animate()
+                
+                //                self?.btnContinue.showLoader(userInteraction: false)
             }else{
-                self?.refreshControl.endRefreshing()
                 self?.topView.hideSkeletonView()
                 self?.tblView.hideSkeletonView()
                 ProgressHUD.dismiss()
@@ -97,7 +96,7 @@ class StatisticVC: UIViewController {
     }
     private func setDependency() {
         self.viewModel = StatisticsViewModel.init()
-      }
+    }
     private func setup(){
         self.setSelectedButton(btn: btnStats)
     }
@@ -128,7 +127,7 @@ extension StatisticVC{
     @IBAction func btnHistoriqueTapped(_ sender: UIButton) {
         showFloaty()
         self.setSelectedButton(btn: btnHistorique)
-
+        
     }
     private func showFloaty(){
         self.view.addSubview(floaty)
@@ -173,7 +172,7 @@ extension StatisticVC{
         }
         self.loadCards()
         
-
+        
     }
     
     private func goToPlayedRoomDetailScreen(room : UsersQuery.Data.Users.Item.RoomUser.Item) {
@@ -207,7 +206,7 @@ extension StatisticVC{
                     sections.append(CardTableViewSection(
                         HistoryTVC.self,
                         item: HistoryTVC.UiModel(isLoss: (obj.gameResult == "WIN") ? false : true, companyName: obj.room.company?.companyName ?? "", gameName: obj.room.roomName ?? "", gameDate: obj.gameDate ?? "", address: obj.room.location?.address ?? "", historyTapped: {
-                                self.goToPlayedRoomDetailScreen(room: obj)
+                            self.goToPlayedRoomDetailScreen(room: obj)
                         })
                     ))
                 }
