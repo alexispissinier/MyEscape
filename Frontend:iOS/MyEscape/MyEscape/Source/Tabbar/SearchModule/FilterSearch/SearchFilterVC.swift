@@ -126,8 +126,7 @@ extension SearchFilterVC{
             item: AddTagTableViewCell.UiModel(tags: [Tag(title: "🔒Easy"~, difficulty: DifficultyEnum.Easy, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Easy })),
                                                      Tag(title: "🔒🔒Medium"~, difficulty: DifficultyEnum.Medium,  isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Medium })),
                                                      Tag(title: "🔒🔒🔒Hard"~, difficulty: DifficultyEnum.Hard, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Hard })),
-                                                     Tag(title: "🔒🔒🔒🔒Expert"~, difficulty: DifficultyEnum.Expert, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Expert })),
-                                                     Tag(title: "Unrated"~, difficulty: DifficultyEnum.unrated, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.unrated }))], tagSelected: { arrSelectedTag in
+                                                     Tag(title: "🔒🔒🔒🔒Expert"~, difficulty: DifficultyEnum.Expert, isSelected: FilterManager.sharedInstance.arrSelectedDifficulty.contains(where: { obj in obj == DifficultyEnum.Expert }))], tagSelected: { arrSelectedTag in
                                                          FilterManager.sharedInstance.arrSelectedDifficulty = arrSelectedTag.compactMap({ diff in
                                                              diff.difficulty
                                                          })
