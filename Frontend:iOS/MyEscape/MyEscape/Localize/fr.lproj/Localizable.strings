@@ -139,3 +139,5 @@
 "Minimum Age" = "Age minimum";
 "Show" = "Voir les";
 "Results" = "Résultats";
+
+"deleteConfirmation" = "Êtes-vous sûr de vouloir supprimer votre compte ?\nCela effacera définitivement toutes vos données de l'application.";

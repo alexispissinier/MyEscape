@@ -8,6 +8,7 @@
 import UIKit
 import Auth0
 import Kingfisher
+import ProgressHUD
 class ProfileBaseVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!
     @IBOutlet private weak var imgUser: UIImageView!
@@ -28,7 +29,35 @@ class ProfileBaseVC: UIViewController {
     }
     
     @IBAction func btnDeleteAccountTapped(_ sender: Any) {
-        logout()
+        presentAlertWithTitle(message: "deleteConfirmation"~, options: "Delete"~, "Cancel"~) { indexPressed in
+            if indexPressed == 0{
+                self.deleteUser()
+            }else{
+                print("cancel")
+            }
+        }
+       
+    }
+    private func deleteUser(){
+        ProgressHUD.animate()
+        viewModel.getManagementToken { token in
+            if let token = token {
+                self.viewModel.deleteUser(userId: FavoriteManager.sharedInstance.user.userId ?? "", managementToken: token) { success in
+                    if success {
+                        UserDefaults.standard.removeObject(forKey: "isLoggedIn")
+                        UserDefaults.standard.synchronize()
+                        DispatchQueue.main.async {
+                            ProgressHUD.dismiss()
+                            Router.setInitialController()
+                        }
+                    } else {
+                        print("User deletion failed")
+                    }
+                }
+            } else {
+                print("Failed to retrieve management token")
+            }
+        }
     }
     private func loadCards() {
         var sections = [CardTableViewSection]()
