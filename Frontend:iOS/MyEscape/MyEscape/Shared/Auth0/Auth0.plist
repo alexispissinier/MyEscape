@@ -5,6 +5,6 @@
 	<key>ClientId</key>
 	<string>HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
 	<key>Domain</key>
-	<string>login.dev.myescapegame.fr</string>
+	<string>auth.myescapegame.fr</string>
 </dict>
 </plist>

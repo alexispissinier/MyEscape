@@ -27,18 +27,18 @@ enum UserDefaultsKeys: String {
 }
 
 struct AppConstant{
-    static let kBaseURL          = "https://api.dev.myescapegame.fr/"
+    static let kBaseURL          = "https://api.myescapegame.fr/"
 }
 enum WinLooseEnum: String {
     case win = "win"
-    case lose = "lose"
+    case lost = "lost"
     
     var apiParam: String {
         switch self {
         case .win:
             return "WIN"
-        case .lose:
-            return "LOSE"
+        case .lost:
+            return "LOST"
         }
     }
 }

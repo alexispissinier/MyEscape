@@ -59,7 +59,7 @@ class ProfileViewModel: ProfileViewModelProtocol {
         task.resume()
     }
     func deleteUser(userId: String, managementToken: String, completion: @escaping (Bool) -> Void) {
-        let url = URL(string: "https://login.dev.myescapegame.fr/api/v2/users/\(userId)")!
+        let url = URL(string: "https://auth.myescapegame.fr/api/v2/users/\(userId)")!
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
         request.setValue("Bearer \(managementToken)", forHTTPHeaderField: "Authorization")

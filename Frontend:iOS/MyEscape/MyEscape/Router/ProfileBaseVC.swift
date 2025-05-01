@@ -134,9 +134,9 @@ extension ProfileBaseVC{
         let preferredLanguage = Locale.preferredLanguages.first ?? "en"
         var strURL = ""
         if preferredLanguage.hasPrefix("fr") {
-            strURL = "https://myescapedevstorage.blob.core.windows.net/media/FR_MyEscape_MentionslegalesConditionsGénéralesUtilisation_v1.0.pdf"
+            strURL = "https://myescapeprdstorage.blob.core.windows.net/media/FR_MyEscape_MentionslegalesConditionsGénéralesUtilisation_v1.0.pdf"
         } else{
-            strURL = "https://myescapedevstorage.blob.core.windows.net/media/EN_MyEscape_LegalNotice_GeneralTermsOfUse_v1.0.pdf"
+            strURL = "https://myescapeprdstorage.blob.core.windows.net/media/EN_MyEscape_LegalNotice_GeneralTermsOfUse_v1.0.pdf"
         }
         if let url = URL(string: strURL) {
             if UIApplication.shared.canOpenURL(url) {

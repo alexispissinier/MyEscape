@@ -14,10 +14,10 @@ final class NetworkService {
     static let shared = NetworkService()
     
     private(set) var apollo : ApolloClient = {
-        let endpointURL = URL(string: "https://api.dev.myescapegame.fr/graph")!
+        let endpointURL = URL(string: "https://api.myescapegame.fr/graph")!
         let store = ApolloStore()
         let interceptorProvider = NetworkInterceptorsProvider(
-            interceptors: [TokenInterceptor(token: "aada2cd75643490980a5e64827ed35ab")],
+            interceptors: [TokenInterceptor(token: "bc19dcf13e754aed8f95ff7896072988")],
             store: store
         )
         let networkTransport = RequestChainNetworkTransport(
@@ -26,7 +26,7 @@ final class NetworkService {
         return ApolloClient(networkTransport: networkTransport, store: store)
         
 
-    }()// = ApolloClient(url: URL(string: "https://api.dev.myescapegame.fr/graph")!)
+    }()// = ApolloClient(url: URL(string: "https://api.myescapegame.fr/graph")!)
     
     private init() { }
     
@@ -47,7 +47,7 @@ class TokenInterceptor: ApolloInterceptor {
         request: HTTPRequest<Operation>,
         response: HTTPResponse<Operation>?,
         completion: @escaping (Result<GraphQLResult<Operation.Data>, Error>) -> Void) where Operation : GraphQLOperation {
-            request.addHeader(name: "Ocp-Apim-Subscription-Key", value: "aada2cd75643490980a5e64827ed35ab")
+            request.addHeader(name: "Ocp-Apim-Subscription-Key", value: "bc19dcf13e754aed8f95ff7896072988")
             print(request.additionalHeaders)
             chain.proceedAsync(request: request, response: response, completion: completion)
     }

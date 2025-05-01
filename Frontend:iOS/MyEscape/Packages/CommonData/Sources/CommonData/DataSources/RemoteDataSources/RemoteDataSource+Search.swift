@@ -7,7 +7,7 @@
 
 import Foundation
 public extension RemoteDataSource {
-    static let urlPostFixForMedia = "?sp=rac&st=2024-11-14T21:02:39Z&se=2027-06-27T04:02:39Z&spr=https&sv=2022-11-02&sr=c&sig=Ot74WcK6AluJbfn6lfe3TIOKXrpLZFIycQ0bbUR77Ns%3D"
+    static let urlPostFixForMedia = "?sp=racwdl&st=2025-04-25T15:24:33Z&se=2030-05-31T23:24:33Z&spr=https&sv=2024-11-04&sr=c&sig=su9ZZITVAh2s2qpEXLSt5uJQVr0Tc6lNbyG6ivxITrM%3D"
     
     static func getSearchData(
         with input: SearchRequestModel,

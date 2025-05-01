@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -11,9 +11,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="Larsseit.otf">
-            <string>Larsseit</string>
-        </array>
         <array key="SourceSansPro-Black.otf">
             <string>SourceSansPro-Black</string>
         </array>
@@ -475,7 +472,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Filters" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FCe-i4-i2o">
-                                        <rect key="frame" x="169.33333333333334" y="10.999999999999998" width="54.333333333333343" height="23.333333333333329"/>
+                                        <rect key="frame" x="168.33333333333334" y="9.9999999999999982" width="56.333333333333343" height="25.333333333333329"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="20"/>
                                         <color key="textColor" name="AppRedColor"/>
                                         <nil key="highlightedColor"/>
@@ -641,7 +638,7 @@
                                     <constraint firstAttribute="height" constant="40" id="K0c-cS-tcy"/>
                                 </constraints>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <fontDescription key="fontDescription" name="Larsseit" family="Larsseit" pointSize="18"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="18"/>
                                 <textInputTraits key="textInputTraits" autocorrectionType="no"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
@@ -697,11 +694,6 @@
             <point key="canvasLocation" x="-938.16793893129773" y="668.30985915492965"/>
         </scene>
     </scenes>
-    <designables>
-        <designable name="KMV-fK-Jzt">
-            <size key="intrinsicContentSize" width="52" height="36"/>
-        </designable>
-    </designables>
     <resources>
         <image name="CloseCircle" width="15" height="16"/>
         <image name="Localisation" width="130" height="130"/>

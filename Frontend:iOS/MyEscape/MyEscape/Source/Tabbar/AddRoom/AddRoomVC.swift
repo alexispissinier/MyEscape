@@ -138,7 +138,7 @@ class AddRoomVC: UIViewController {
             
             if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
                 let imgUrl = NSUUID().uuidString
-                self.roomImageName = "https://myescapedevstorage.blob.core.windows.net/media-private/\(imgUrl).png"
+                self.roomImageName = "https://myescapeprdstorage.blob.core.windows.net/media-private/\(imgUrl).png"
                 self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
             } else {
                 self.saveRoomDetails()
