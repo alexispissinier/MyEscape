@@ -1,0 +1,70 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+/generated/
+/build/
+/out/
+
+# Gradle files
+.gradle/
+/build/
+/captures/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Signing files (keystore)
+*.jks
+*.keystore
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Misc
+.DS_Store
+*.log
+*.tmp
+
+# NDK
+obj/
+.externalNativeBuild/
+
+# Kotlin
+*.kotlin_module
+
+# Android Studio Navigation editor temp files
+.navigation/
+
+# Android Studio captures folder
+captures/
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Crashlytics generated files
+crashlytics.properties
+fabric.properties
+
+# JetBrains Rider
+.idea/
+
+# Gradle Wrapper
+gradle/wrapper/gradle-wrapper.properties
+
+# Firebase Test Lab
+firebase/testlab/
+
+# Others
+*.hprof

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MyEscape</string>
+    <string name="auth0_domain">dev-bj2yzfekcc3lydv8.us.auth0.com</string>
+    <string name="auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
+</resources>
