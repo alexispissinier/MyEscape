@@ -13,6 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import android.content.Context
 import android.util.Log
+import androidx.navigation.NavController
 import com.myescape.R
 import com.auth0.android.callback.Callback
 import com.auth0.android.authentication.AuthenticationException
@@ -57,6 +58,28 @@ class AuthRepository @Inject constructor(
                         .setPositiveButton("OK", null)
                         .create()
                     onFailure(dialog)
+                }
+            })
+    }
+
+    fun logout(
+        context: Context,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
+    ) {
+
+        WebAuthProvider.logout(auth0)
+            .withScheme("com.myescape")
+            .start(context, object: Callback<Void?, AuthenticationException> {
+                override fun onSuccess(payload: Void?) {
+                    // The user has been logged out!
+                    credentialsManager.clearCredentials()
+                    onSuccess()
+                }
+
+                override fun onFailure(error: AuthenticationException) {
+                    Log.e("Auth0", "Error: ${error.message}")
+                    onFailure()
                 }
             })
     }

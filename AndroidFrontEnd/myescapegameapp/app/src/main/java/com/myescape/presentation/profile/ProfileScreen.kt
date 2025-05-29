@@ -1,8 +1,10 @@
 package com.myescape.presentation.profile
 
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,44 +20,49 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Divider
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.myescape.R
+import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.MyEscapeTypoGraphy
+import com.myescape.core.util.ProfileUtility
+import com.myescape.presentation.auth.AuthRepository
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
 fun ProfileScreen(navController: NavController) {
+    val context = LocalContext.current
+    val helper = AuthRepository(context) // create instance
+    var showLogoutDialog by remember { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -157,6 +164,7 @@ fun ProfileScreen(navController: NavController) {
                 onClick = {
                     // Handle button tap here
                     println("Logout tapped!")
+                    showLogoutDialog = true
                 }
             )
             ProfileActionButton(
@@ -165,6 +173,7 @@ fun ProfileScreen(navController: NavController) {
                 onClick = {
                     // Handle button tap here
                     println("Terms tapped!")
+                    ProfileUtility.openTerms(context)
                 }
             )
             ProfileActionButton(
@@ -173,6 +182,7 @@ fun ProfileScreen(navController: NavController) {
                 onClick = {
                     // Handle button tap here
                     println("Contact us tapped!")
+                    ProfileUtility.openContactUs(context)
                 }
             )
 
@@ -225,6 +235,35 @@ fun ProfileScreen(navController: NavController) {
             }
         }
     }
+// Show confirmation dialog
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = { Text(stringResource(id = R.string.logout_confirm)) },
+            text = { Text(stringResource(id = R.string.logout_confirm_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showLogoutDialog = false
+                    helper.logout(context, onSuccess = {
+                        navController.navigate(Routes.Login) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    },onFailure = {
+
+                    })
+                }) {
+                    Text(stringResource(id = R.string.yes))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showLogoutDialog = false
+                }) {
+                    Text(stringResource(id = R.string.no))
+                }
+            }
+        )
+    }
 }
 
 
@@ -261,8 +300,11 @@ fun ProfileActionButton(icon: ImageVector, text: String, onClick: () -> Unit) {
             style = MyEscapeTypoGraphy.titleLarge,
         )
     }
+
 }
 
-fun deleteAccountTapped(){
+//Button Actions
+fun deleteAccountTapped() {
     println("Delete account tapped!")
 }
+

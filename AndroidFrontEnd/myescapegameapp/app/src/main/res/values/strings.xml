@@ -117,7 +117,8 @@
     <string name="name_profile">Name: </string>
     <string name="delete_account_profile">Delete account</string>
     <string name="search_by_name">Search by name</string>
-
+    <string name="logout_confirm">Confirm Logout</string>
+    <string name="logout_confirm_message">Are you sure you want to log out?</string>
     <!-- Search filters -->
     <string name="filters">Filters</string>
     <string name="reset">Reset</string>
