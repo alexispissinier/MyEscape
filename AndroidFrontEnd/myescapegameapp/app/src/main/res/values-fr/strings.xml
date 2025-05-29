@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyEscape</string>
+    <string name="auth0_domain">dev-bj2yzfekcc3lydv8.us.auth0.com</string>
+    <string name="auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
+
+    <string name="home">Accueil</string>
+    <string name="search">Recherche</string>
+    <string name="stats">Stats</string>
+    <string name="favorite">Favoris</string>
+    <string name="logout">Me déconnecter</string>
+    <string name="terms">Mentions légales et conditions d’utilisation</string>
+    <string name="contact_us">Contactez-nous</string>
+    <string name="delete_account">Supprimer mon compte</string>
+    <string name="greeting">Bonjour</string>
+    <string name="description">Description</string>
+
+    <string name="easy">Facile</string>
+    <string name="medium">Intermédiaire</string>
+    <string name="hard">Difficile</string>
+    <string name="expert">Expert</string>
+
+    <string name="reviews">Avis</string>
+    <string name="visit_site">Voir le site</string>
+    <string name="difficulty">Difficulté</string>
+    <string name="handling">Manipulation</string>
+    <string name="reflection">Réflexion</string>
+    <string name="available_languages">Langues disponibles</string>
+    <string name="reserve">Réserver</string>
+
+    <string name="players">Joueurs</string>
+    <string name="years_min">Ans min</string>
+    <string name="about">À propos</string>
+    <string name="all_rooms">Toutes les salles</string>
+    <string name="added_to_favorite">Ajouté aux favoris</string>
+    <string name="removed_from_favorite">Supprimé des favoris</string>
+
+    <string name="my_favourites">Mes favoris</string>
+
+    <string name="minimum_number_of_players">Nb joueurs minimum</string>
+    <string name="theme">Thème</string>
+    <string name="investigation">Enquête</string>
+    <string name="science">Sciences</string>
+    <string name="horror">Horreur</string>
+    <string name="adventure">Aventure</string>
+    <string name="burglary">Cambriolage</string>
+    <string name="series_film">Séries / Film</string>
+    <string name="age_minimum">Âge minimum</string>
+    <string name="years">Ans</string>
+    <string name="modular_difficulty">Difficulté modulable</string>
+
+    <string name="nearby">Proche de moi</string>
+    <string name="popular_themes">Thèmes populaires</string>
+    <string name="recommended_for_you">Recommandé pour vous</string>
+    <string name="find_a_room_near_you">Trouve une salle près de toi</string>
+
+    <string name="map_segment">Carte</string>
+    <string name="list_segment">Liste</string>
+
+    <string name="research">Recherche</string>
+    <string name="search_results">Résultats de recherche</string>
+
+    <string name="room">Salle</string>
+    <string name="escape_game_successful">Escape Game réussi ?</string>
+    <string name="time">Temps</string>
+    <string name="indicate_your_time_min">Indiquez votre temps (min)</string>
+    <string name="date">Date</string>
+    <string name="your_opinion">Votre avis</string>
+    <string name="submit">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="teammates">Coéquipier(s)</string>
+    <string name="teammate_name">Nom du coéquipier</string>
+    <string name="modify">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="add_a_part">Ajouter une partie</string>
+    <string name="edit_a_part">Modifier une partie</string>
+    <string name="no_favorite_available">Aucun favori disponible</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="find_a_room">Trouver une salle</string>
+    <string name="date_format">dd/MM/yyyy</string>
+
+    <string name="delete_confirmation">Êtes-vous sûr de vouloir supprimer votre compte ?\nCette action supprimera définitivement toutes vos données de l’application.</string>
+
+    <!-- Stats -->
+    <string name="games_played">Parties jouées</string>
+    <string name="victories">Victoires</string>
+    <string name="losses">Défaites</string>
+    <string name="best_time">Meilleur temps</string>
+    <string name="last_game">Dernière partie</string>
+    <string name="history">Historique</string>
+    <string name="game">Partie</string>
+    <string name="time_played">Temps joué</string>
+    <string name="favorite_theme">Thème préféré</string>
+    <string name="win_streak">Série de victoires</string>
+    <string name="current_streak">Série actuelle</string>
+    <string name="teammates_stat">Coéquipiers</string>
+    <string name="preferred_difficulty">Difficulté préférée</string>
+    <string name="discoveries">Découvertes</string>
+    <string name="visited_locations">Lieux visités</string>
+    <string name="escape_games_played">Escape games joués</string>
+    <string name="france">France</string>
+    <string name="regions">Régions</string>
+    <string name="cities_visited">Villes visitées</string>
+    <string name="success_rate">Taux de réussite</string>
+    <string name="games_played_per_month">Parties jouées par mois</string>
+    <string name="games_played_per_difficulty">Parties jouées par difficulté</string>
+    <string name="feature_coming_soon_title">Fonctionnalité bientôt disponible !</string>
+    <string name="feature_coming_soon_message">Nous travaillons dur pour vous proposer cette fonctionnalité. Restez connectés, elle sera bientôt disponible !</string>
+    <string name="user">Utilisateur</string>
+    <string name="not_available">Non disponible</string>
+    <string name="pull_refresh">Rafraîchir</string>
+
+    <!-- Profile -->
+    <string name="my_profile">Mon profil</string>
+    <string name="name_profile">Nom : </string>
+    <string name="delete_account_profile">Supprimer le compte</string>
+    <string name="search_by_name">Recherche par nom</string>
+
+    <!-- Search filters -->
+    <string name="filters">Filtres</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="number_of_players">Nombre de joueurs</string>
+    <string name="difficulty_filter">Difficulté</string>
+    <string name="easy_lock">🔒Facile</string>
+    <string name="medium_lock">🔒🔒Intermédiaire</string>
+    <string name="hard_lock">🔒🔒🔒Difficile</string>
+    <string name="expert_lock">🔒🔒🔒🔒Expert</string>
+    <string name="unrated">Non noté</string>
+    <string name="maximum_price">Prix maximum</string>
+    <string name="minimum_age">Âge minimum</string>
+    <string name="show">Afficher</string>
+    <string name="results">Résultats</string>
+</resources>

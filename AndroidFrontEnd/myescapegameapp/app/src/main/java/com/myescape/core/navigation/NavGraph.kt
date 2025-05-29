@@ -14,6 +14,10 @@ import com.myescape.presentation.splash.SplashScreen
 import com.myescape.presentation.splash.SplashViewModel
 import com.myescape.presentation.home.HomeScreen
 import com.myescape.presentation.login.LoginScreen
+import com.myescape.presentation.profile.ProfileScreen
+import com.myescape.presentation.room.AddRoom
+import com.myescape.presentation.tabbar.Tabbar
+import okhttp3.Route
 
 
 @Composable
@@ -27,7 +31,7 @@ fun NavGraph(
     LaunchedEffect(isLoading) {
         if (!isLoading) {
             if (authViewModel.isAuthenticated()) {
-                navController.navigate(Routes.Home) {
+                navController.navigate(Routes.TabBar) {
                     popUpTo(Routes.Splash) { inclusive = true }
                 }
             } else {
@@ -44,6 +48,9 @@ fun NavGraph(
     ) {
         composable(Routes.Splash) { SplashScreen() }
         composable(Routes.Login) { LoginScreen(navController) }
-        composable(Routes.Home) { HomeScreen() }
+        composable(Routes.Home) { HomeScreen(navController) }
+        composable(Routes.TabBar) { Tabbar(navController) }
+        composable(Routes.AddRoom) { AddRoom(navController) }
+        composable(Routes.ProfileScreen) { ProfileScreen(navController) }
     }
 }

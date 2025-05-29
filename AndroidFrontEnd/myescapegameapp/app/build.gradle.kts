@@ -61,7 +61,11 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation(libs.compose.material.icons.extended)
 
+    // Needed only for preview support
+    debugImplementation("androidx.compose.ui:ui-tooling")
     //Splash screen
     implementation(libs.androidx.core.splashscreen)
 

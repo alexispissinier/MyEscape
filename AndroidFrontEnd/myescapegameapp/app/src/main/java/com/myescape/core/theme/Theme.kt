@@ -53,7 +53,7 @@ fun MyEscapeGameTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = AppTypography,
+        typography = MyEscapeTypoGraphy,
         content = content
     )
 }

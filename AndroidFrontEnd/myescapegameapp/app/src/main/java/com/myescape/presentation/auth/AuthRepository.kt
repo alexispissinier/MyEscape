@@ -41,7 +41,7 @@ class AuthRepository @Inject constructor(
         onFailure: (AlertDialog) -> Unit
     ) {
         WebAuthProvider.login(auth0)
-            .withScheme("com.MyEscape")
+            .withScheme("com.myescape")
             .withScope("openid profile email") // your app scheme
             .start(activity, object : Callback<Credentials, AuthenticationException> {
                 override fun onSuccess(credentials: Credentials) {

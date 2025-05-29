@@ -1,5 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MyEscape</string>
     <string name="auth0_domain">dev-bj2yzfekcc3lydv8.us.auth0.com</string>
     <string name="auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
+
+    <!-- Localization -->
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="stats">Stats</string>
+    <string name="favorite">Favorite</string>
+    <string name="logout">Logout</string>
+    <string name="terms">Terms and Conditions</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="greeting">Hello</string>
+    <string name="description">Description</string>
+
+    <string name="easy">Easy</string>
+    <string name="medium">Medium</string>
+    <string name="hard">Hard</string>
+    <string name="expert">Expert</string>
+
+    <string name="reviews">Reviews</string>
+    <string name="visit_site">Visit Site</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="handling">Handling</string>
+    <string name="reflection">Reflection</string>
+    <string name="available_languages">Available languages</string>
+    <string name="reserve">Reserve</string>
+
+    <string name="players">Players</string>
+    <string name="years_min">Years min</string>
+    <string name="about">About</string>
+    <string name="all_rooms">All rooms</string>
+    <string name="added_to_favorite">Added to favorite</string>
+    <string name="removed_from_favorite">Removed from favorite</string>
+
+    <string name="my_favourites">My favourites</string>
+
+    <string name="minimum_number_of_players">Minimum number of players</string>
+    <string name="theme">Theme</string>
+    <string name="investigation">Investigation</string>
+    <string name="science">Science</string>
+    <string name="horror">Horror</string>
+    <string name="adventure">Adventure</string>
+    <string name="burglary">Burglary</string>
+    <string name="series_film">Series / Film</string>
+    <string name="age_minimum">Age minimum</string>
+    <string name="years">Years</string>
+    <string name="modular_difficulty">Modular difficulty</string>
+
+    <string name="nearby">Nearby</string>
+    <string name="popular_themes">Popular themes</string>
+    <string name="recommended_for_you">Recommended for you</string>
+    <string name="find_a_room_near_you">Find a room near you</string>
+
+    <string name="map_segment">Map</string>
+    <string name="list_segment">List</string>
+
+    <string name="research">Research</string>
+    <string name="search_results">Search results</string>
+
+    <string name="room">Room</string>
+    <string name="escape_game_successful">Escape Game successful?</string>
+    <string name="time">Time</string>
+    <string name="indicate_your_time_min">Indicate your time (min)</string>
+    <string name="date">Date</string>
+    <string name="your_opinion">Your opinion</string>
+    <string name="submit">Submit</string>
+    <string name="cancel">Cancel</string>
+    <string name="teammates">Teammate(s)</string>
+    <string name="teammate_name">Teammate Name</string>
+    <string name="modify">Modify</string>
+    <string name="delete">Delete</string>
+    <string name="add_a_part">Add a part</string>
+    <string name="edit_a_part">Edit a part</string>
+    <string name="no_favorite_available">No Favorite available</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="find_a_room">Find a room</string>
+    <string name="date_format">dd/MM/yyyy</string>
+
+    <string name="delete_confirmation">Are you sure you want to delete your account?\nThis will permanently erase all your data from the app.</string>
+
+    <!-- Stats -->
+    <string name="games_played">Games played</string>
+    <string name="victories">Victories</string>
+    <string name="losses">Losses</string>
+    <string name="best_time">Best time</string>
+    <string name="last_game">Last game</string>
+    <string name="history">History</string>
+    <string name="game">Game</string>
+    <string name="time_played">Time played</string>
+    <string name="favorite_theme">Favorite theme</string>
+    <string name="win_streak">Win streak</string>
+    <string name="current_streak">Current streak</string>
+    <string name="teammates_stat">Teammates</string>
+    <string name="preferred_difficulty">Preferred difficulty</string>
+    <string name="discoveries">Discoveries</string>
+    <string name="visited_locations">Visited locations</string>
+    <string name="escape_games_played">Escape games played</string>
+    <string name="france">France</string>
+    <string name="regions">Regions</string>
+    <string name="cities_visited">Cities visited</string>
+    <string name="success_rate">Success rate</string>
+    <string name="games_played_per_month">Games played per month</string>
+    <string name="games_played_per_difficulty">Games played per difficulty</string>
+    <string name="feature_coming_soon_title">Feature coming soon!</string>
+    <string name="feature_coming_soon_message">We are working hard to bring you this feature. Stay tuned, it will be available soon!</string>
+    <string name="user">User</string>
+    <string name="not_available">Not available</string>
+    <string name="pull_refresh">Refresh</string>
+
+    <!-- Profile -->
+    <string name="my_profile">My profile</string>
+    <string name="name_profile">Name: </string>
+    <string name="delete_account_profile">Delete account</string>
+    <string name="search_by_name">Search by name</string>
+
+    <!-- Search filters -->
+    <string name="filters">Filters</string>
+    <string name="reset">Reset</string>
+    <string name="number_of_players">Number of players</string>
+    <string name="difficulty_filter">Difficulty</string>
+    <string name="easy_lock">🔒Easy</string>
+    <string name="medium_lock">🔒🔒Medium</string>
+    <string name="hard_lock">🔒🔒🔒Hard</string>
+    <string name="expert_lock">🔒🔒🔒🔒Expert</string>
+    <string name="unrated">Unrated</string>
+    <string name="maximum_price">Maximum price</string>
+    <string name="minimum_age">Minimum age</string>
+    <string name="show">Show</string>
+    <string name="results">Results</string>
 </resources>

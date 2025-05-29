@@ -34,9 +34,9 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
-                    android:scheme="com.MyEscape"
+                    android:scheme="com.myescape"
                     android:host="dev-bj2yzfekcc3lydv8.us.auth0.com"
-                    tools:ignore="AppLinkUrlError" />
+                    android:pathPrefix="/android/com.myescape/callback" />
             </intent-filter>
         </activity>
     </application>
