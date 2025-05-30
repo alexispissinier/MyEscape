@@ -21,7 +21,17 @@ object CustomTypography {
         fontWeight = FontWeight.SemiBold,
         fontSize = 27.sp
     )
+    val homeHeader = TextStyle(
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp
+    )
 
+    val homeSectionHeader = TextStyle(
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp
+    )
     val loginSubheader = TextStyle(
         fontFamily = SourceSansPro,
         fontWeight = FontWeight.SemiBold,

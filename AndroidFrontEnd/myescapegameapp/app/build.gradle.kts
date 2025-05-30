@@ -85,5 +85,8 @@ dependencies {
     //Auth0
     implementation("com.auth0.android:auth0:2.0.0")
 
+    //Coil
+    implementation(libs.coil.compose)
+
 
 }
