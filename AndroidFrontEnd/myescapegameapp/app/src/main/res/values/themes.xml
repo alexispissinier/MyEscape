@@ -3,10 +3,15 @@
     <!-- Base App Theme -->
     <style name="Theme.MyEscapeGame" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize colors if needed -->
+        <item name="android:windowBackground">#640E0A</item>
     </style>
 
-    <!-- Splash Theme -->
-    <style name="Theme.MyEscapeGame.Splash" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize splash if needed -->
+    <!-- Splash screen theme -->
+    <style name="Theme.MyEscapeGame.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#640E0A</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splashimage</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.MyEscapeGame</item>
     </style>
 </resources>
