@@ -63,6 +63,7 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation(libs.compose.material.icons.extended)
+    implementation(libs.material)
 
     // Needed only for preview support
     debugImplementation("androidx.compose.ui:ui-tooling")
@@ -87,6 +88,9 @@ dependencies {
 
     //Coil
     implementation(libs.coil.compose)
+
+    //AppCompat
+    implementation(libs.androidx.appcompat)
 
 
 }

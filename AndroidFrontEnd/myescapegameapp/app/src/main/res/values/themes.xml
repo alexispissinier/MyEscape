@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base App Theme -->
-    <style name="Theme.MyEscapeGame" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.MyEscapeGame" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize colors if needed -->
+    </style>
+
     <!-- Splash Theme -->
-    <!-- For Android < 12 -->
-    <style name="Theme.MyEscapeGame.Splash" parent="android:Theme.Material.Light.NoActionBar">
-        <!-- No splash attributes, but still a separate theme -->
+    <style name="Theme.MyEscapeGame.Splash" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize splash if needed -->
     </style>
 </resources>

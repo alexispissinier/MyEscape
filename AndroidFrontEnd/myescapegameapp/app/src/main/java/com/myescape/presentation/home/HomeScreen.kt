@@ -89,7 +89,7 @@ fun HomeScreen(navController: NavController) {
                 )
             )
         },
-        containerColor = Color(0xFFEDEDED)
+        containerColor = Color.White
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -123,6 +123,8 @@ fun HomeScreen(navController: NavController) {
                     navController = navController
                 )
             }
+            Spacer(modifier = Modifier.height(80.dp))
+
         }
     }
 }

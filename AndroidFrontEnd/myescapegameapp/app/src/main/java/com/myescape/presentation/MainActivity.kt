@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.splashscreen.SplashScreen
 import com.myescape.core.theme.MyEscapeGameTheme
 import com.myescape.presentation.splash.SplashViewModel
@@ -20,6 +21,8 @@ class MainActivity : ComponentActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+
         // Shows native splash and delays Compose start
         installSplashScreen().setKeepOnScreenCondition {
             splashViewModel.isLoading.value
