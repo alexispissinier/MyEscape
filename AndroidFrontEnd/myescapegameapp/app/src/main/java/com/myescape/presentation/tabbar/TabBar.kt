@@ -1,0 +1,146 @@
+package com.myescape.presentation.tabbar
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+//import androidx.navigation.NavHostController
+//import androidx.navigation.compose.*
+//import com.example.myescape.Screens.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavController
+import com.myescape.presentation.room.AddRoom
+import com.myescape.presentation.favorite.FavoriteScreen
+import com.myescape.presentation.home.HomeScreen
+import com.myescape.presentation.search.mapbase.SearchScreen
+import com.myescape.presentation.statistics.StatsScreen
+import com.myescape.R
+import androidx.compose.material3.Icon
+
+@Composable
+fun Tabbar(navController: NavController) {
+    val navItemList = listOf(
+        BottomNavItem(stringResource(id = R.string.home), Icons.Filled.Home, "home"),
+        BottomNavItem(stringResource(id = R.string.search), Icons.Filled.Search, "search"),
+        BottomNavItem(stringResource(id = R.string.room), Icons.Filled.Add, "add"),
+        BottomNavItem(stringResource(id = R.string.stats), Icons.Filled.Info, "stats"),
+        BottomNavItem(stringResource(id = R.string.favorite), Icons.Filled.Favorite, "favourite")
+    )
+
+    var selectedItem by remember { mutableStateOf(0) }
+
+    Scaffold(
+        bottomBar = {
+            Box {
+                // Tab Bar Background
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(75.dp)
+                        .align(Alignment.BottomCenter),
+                    color = Color(0xFFFBFBFB),
+                    shadowElevation = 6.dp
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceAround,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        navItemList.forEachIndexed { index, item ->
+                            if (index == 2) {
+                                Spacer(modifier = Modifier.weight(1f)) // Space for center FAB
+                            } else {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable {
+                                            selectedItem = index
+                                        }
+                                ) {
+                                    Icon(
+                                        imageVector = item.icon,
+                                        contentDescription = item.title,
+                                        modifier = Modifier.size(28.dp), // Increased icon size
+                                        tint = if (selectedItem == index) Color(0xFF980722) else Color(0xFF2C3A4B)
+                                    )
+                                    Text(
+                                        text = item.title,
+                                        fontSize = 14.sp,
+                                        color = if (selectedItem == index) Color(0xFF980722) else Color(0xFF2C3A4B)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Elevated FAB with white 8px border
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .offset(y = (-18).dp)
+                        .size(80.dp)
+                        .background(Color(0xFFFBFBFB), CircleShape) // white border background
+                        .padding(10.dp) // 8px border
+                        .shadow(8.dp, CircleShape)
+                ) {
+                    FloatingActionButton(
+                        onClick = {
+                            navController.navigate("AddRoom")
+                            selectedItem = 2
+                        },
+                        containerColor = Color(0xFF980722),
+                        contentColor = Color(0xFF980722),
+                        shape = CircleShape,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Add,
+                            contentDescription = stringResource(id = R.string.room),
+                            modifier = Modifier.size(36.dp), // bigger icon
+                            tint = Color.White
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        ContentScreen(modifier = Modifier.padding(innerPadding), selectedItem, navController)
+    }
+}
+
+
+@Composable
+fun ContentScreen(modifier: Modifier = Modifier, selectedIndex : Int, navController: NavController) {
+    when(selectedIndex){
+        0-> HomeScreen(navController)
+        1-> SearchScreen()
+        2-> AddRoom(navController)
+        3-> StatsScreen()
+        4-> FavoriteScreen()
+    }
+}
+
+data class BottomNavItem(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val route: String)
