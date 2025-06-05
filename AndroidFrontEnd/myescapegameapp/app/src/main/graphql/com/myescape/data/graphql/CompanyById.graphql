@@ -1,0 +1,49 @@
+query CompanyByPK($companyId: UUID!) {
+  company_by_pk(ID: $companyId) {
+        CompanyName
+        Status
+        Description
+        Phone
+        WebsiteURL
+        InstagramURL
+        FacebookURL
+        TripadvisorURL
+        YoutubeURL
+        TwitterURL
+        companyMedia(filter: { displayOrder: { eq: 1 } }) {
+            items {
+                URLmedia
+                displayOrder
+            }
+        }
+        room {
+            items {
+                ID
+                RoomName
+                Status
+                Difficulty
+                NbOfRating
+                AvgRating
+                location {
+                    address
+                    latitude
+                    longitude
+                    GPS
+                }
+                theme {
+                    items {
+                        Theme
+                    }
+                }
+                roomMedia(filter: { displayOrder: { eq: 1 } }) {
+                    items {
+                        URLmedia
+                        displayOrder
+                    }
+                }
+            }
+        }
+        ID
+    }
+}
+

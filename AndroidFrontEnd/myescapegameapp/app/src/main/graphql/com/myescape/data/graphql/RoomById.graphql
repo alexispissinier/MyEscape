@@ -1,0 +1,52 @@
+query Room_by_pk($roomId: UUID!) {
+    room_by_pk(ID: $roomId) {
+        CompanyID
+        RoomName
+        Price
+        MinPlayers
+        MaxPlayers
+        Description
+        Status
+        Difficulty
+        isAdaptableDifficulty
+        Duration
+        MinAge
+        Fouille
+        Manipulation
+        Reflexion
+        NbOfRating
+        AvgRating
+        theme {
+            items {
+                Theme
+            }
+        }
+        company {
+            ID
+            CompanyName
+            WebsiteURL
+            InstagramURL
+            FacebookURL
+            TripadvisorURL
+            YoutubeURL
+            TwitterURL
+        }
+        location {
+            address
+            latitude
+            longitude
+        }
+        language {
+            items {
+                language
+                URLFLag
+            }
+        }
+        roomMedia(filter: { displayOrder: { eq: 1 } }) {
+            items {
+                URLmedia
+                displayOrder
+            }
+        }
+    }
+}

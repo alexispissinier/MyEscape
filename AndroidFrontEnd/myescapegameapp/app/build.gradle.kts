@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.apollo)
 }
 
 android {
@@ -41,6 +42,11 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+}
+apollo {
+    service("service") {
+        packageName.set("com.myescape.graphql")
     }
 }
 
@@ -91,6 +97,9 @@ dependencies {
 
     //AppCompat
     implementation(libs.androidx.appcompat)
+
+    //Apollo
+    implementation(libs.apollo.runtime)
 
 
 }

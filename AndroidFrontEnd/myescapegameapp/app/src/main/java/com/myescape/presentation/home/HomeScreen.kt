@@ -1,5 +1,6 @@
 package com.myescape.presentation.home
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,11 +32,37 @@ import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.MyEscapeTypoGraphy
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshotFlow
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.myescape.graphql.ExecutegetRecommendationQuery
+import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
+import com.myescape.presentation.ReusableComponents.EscapeRoomItem
+import kotlinx.coroutines.flow.filterNotNull
 
 @OptIn(ExperimentalMaterial3Api::class)
-
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    navController: NavController,
+    // ViewModel is passed as a dependency, Hilt will provide it
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    // Observe the state flows from the ViewModel
+    val isLoading by viewModel.isLoading.collectAsState()
+    val recommendationsRoomsData by viewModel.recommendationsRoom.collectAsState()
+    val errorMessage by viewModel.error.collectAsState()
+
+
+    // Trigger API call when the screen first appears
+    LaunchedEffect(Unit) {
+        // Replace "someUserId" with the actual user ID you need to pass
+        // This could come from user authentication, preferences, etc.
+        viewModel.getRecommendations("google-oauth2|118338039035205348081")
+
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -117,16 +144,65 @@ fun HomeScreen(navController: NavController) {
                 )
             }
 
+            // Handle API call state, but do not display data
             Section(title = stringResource(id = R.string.recommended_for_you)) {
-                HorizontalItemList(
-                    items = listOf("Horreur | Frisson", "Enquête | Frisson"),
-                    navController = navController
-                )
+                when {
+                    isLoading -> {
+                        // Show loading indicator while API call is in progress
+                        Log.d("list", "isLoading: $isLoading")
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(modifier = Modifier.size(48.dp))
+                        }
+                    }
+                    errorMessage != null -> {
+                        // Show error message if API call fails
+//                        Log.d("errorMessage", "errorMessage: $isLoading")
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Error: $errorMessage",
+                                color = Color.Red,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(bottom = 8.dp)
+                            )
+                            Button(onClick = { viewModel.getRecommendations("someUserId") }) {
+                                Text("Retry")
+                            }
+                        }
+                    }
+                    // If data is received and no error, we simply acknowledge the API call was made
+                    // No data is displayed on the UI as per the request.
+                    else -> {
+                        // This block will be reached if data is loaded successfully or if there are no recommendations
+                        // and no loading/error state. No UI elements for recommendations will be shown.
+                        HorizontalRoomList(
+                            items = recommendationsRoomsData ?: emptyList(),
+                            navController = navController
+                        )
+                    }
+                }
             }
             Spacer(modifier = Modifier.height(80.dp))
 
         }
     }
+}
+
+fun mapToRecommendationItem(data: ExecutegetRecommendationQuery.ExecutegetRecommendation): EscapeRoomItem {
+    return EscapeRoomItem(
+        id = data.id.toString(),
+        title = data.RoomName ?: "",
+        genre = data.Themes ?: "",
+        subtitle = data.CompanyName ?: "",
+        distance =  // Optional fallback in case latitude/longitude is missing
+        (0..10000).random().toDouble(), // TODO: Replace with real distance calculation
+        imageUrl = data.URLmedia ?: "" // optional: use Coil if loading from URL
+    )
 }
 
 @Composable
@@ -135,7 +211,7 @@ fun SearchBar() {
         value = "",
         onValueChange = {},
 
-        placeholder = {  stringResource(id = R.string.find_a_room_near_you) },
+        placeholder = { Text(stringResource(id = R.string.find_a_room_near_you)) },
         modifier = Modifier
             .fillMaxWidth()
             .background(AppColor.searchBarBg, shape = RoundedCornerShape(12.dp)),
@@ -206,6 +282,21 @@ fun HorizontalThemeList(items: List<String>, navController: NavController) {
                     textAlign = TextAlign.Center
                 )
             }
+        }
+    }
+}
+
+@Composable
+fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController) {
+    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp)) {
+        items(items) { item ->
+            EscapeRoomHorizontal.RoomCard(
+                roomItem = item,
+                modifier = Modifier.padding(end = 12.dp),
+                onClick = {
+
+                }
+            )
         }
     }
 }

@@ -1,0 +1,5 @@
+query Executestats($userId: String!) {
+    executestats(auth0ID: $userId ) {
+        json_column
+    }
+}

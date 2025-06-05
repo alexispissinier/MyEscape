@@ -1,0 +1,3870 @@
+"""
+A Directive provides a way to describe alternate runtime execution and type validation behavior in a GraphQL document.
+
+In some cases, you need to provide options to alter GraphQL's execution behavior in ways field arguments will not suffice, such as conditionally including or skipping a field. Directives provide this by describing additional information to the executor.
+"""
+type __Directive {
+  name: String!
+
+  description: String
+
+  locations: [__DirectiveLocation!]!
+
+  args: [__InputValue!]!
+
+  isRepeatable: Boolean!
+
+  onOperation: Boolean! @deprecated(reason: "Use `locations`.")
+
+  onFragment: Boolean! @deprecated(reason: "Use `locations`.")
+
+  onField: Boolean! @deprecated(reason: "Use `locations`.")
+}
+
+"""
+A Directive can be adjacent to many parts of the GraphQL language, a __DirectiveLocation describes one such possible adjacencies.
+"""
+enum __DirectiveLocation {
+  """
+  Location adjacent to a query operation.
+  """
+  QUERY
+
+  """
+  Location adjacent to a mutation operation.
+  """
+  MUTATION
+
+  """
+  Location adjacent to a subscription operation.
+  """
+  SUBSCRIPTION
+
+  """
+  Location adjacent to a field.
+  """
+  FIELD
+
+  """
+  Location adjacent to a fragment definition.
+  """
+  FRAGMENT_DEFINITION
+
+  """
+  Location adjacent to a fragment spread.
+  """
+  FRAGMENT_SPREAD
+
+  """
+  Location adjacent to an inline fragment.
+  """
+  INLINE_FRAGMENT
+
+  """
+  Location adjacent to a variable definition.
+  """
+  VARIABLE_DEFINITION
+
+  """
+  Location adjacent to a schema definition.
+  """
+  SCHEMA
+
+  """
+  Location adjacent to a scalar definition.
+  """
+  SCALAR
+
+  """
+  Location adjacent to an object type definition.
+  """
+  OBJECT
+
+  """
+  Location adjacent to a field definition.
+  """
+  FIELD_DEFINITION
+
+  """
+  Location adjacent to an argument definition
+  """
+  ARGUMENT_DEFINITION
+
+  """
+  Location adjacent to an interface definition.
+  """
+  INTERFACE
+
+  """
+  Location adjacent to a union definition.
+  """
+  UNION
+
+  """
+  Location adjacent to an enum definition.
+  """
+  ENUM
+
+  """
+  Location adjacent to an enum value definition.
+  """
+  ENUM_VALUE
+
+  """
+  Location adjacent to an input object type definition.
+  """
+  INPUT_OBJECT
+
+  """
+  Location adjacent to an input object field definition.
+  """
+  INPUT_FIELD_DEFINITION
+}
+
+"""
+One possible value for a given Enum. Enum values are unique values, not a placeholder for a string or numeric value. However an Enum value is returned in a JSON response as a string.
+"""
+type __EnumValue {
+  name: String!
+
+  description: String
+
+  isDeprecated: Boolean!
+
+  deprecationReason: String
+}
+
+"""
+Object and Interface types are described by a list of Fields, each of which has a name, potentially a list of arguments, and a return type.
+"""
+type __Field {
+  name: String!
+
+  description: String
+
+  args: [__InputValue!]!
+
+  type: __Type!
+
+  isDeprecated: Boolean!
+
+  deprecationReason: String
+}
+
+"""
+Arguments provided to Fields or Directives and the input fields of an InputObject are represented as Input Values which describe their type and optionally a default value.
+"""
+type __InputValue {
+  name: String!
+
+  description: String
+
+  type: __Type!
+
+  """
+  A GraphQL-formatted string representing the default value for this input value.
+  """
+  defaultValue: String
+}
+
+"""
+A GraphQL Schema defines the capabilities of a GraphQL server. It exposes all available types and directives on the server, as well as the entry points for query, mutation, and subscription operations.
+"""
+type __Schema {
+  description: String
+
+  """
+  A list of all types supported by this server.
+  """
+  types: [__Type!]!
+
+  """
+  The type that query operations will be rooted at.
+  """
+  queryType: __Type!
+
+  """
+  If this server supports mutation, the type that mutation operations will be rooted at.
+  """
+  mutationType: __Type
+
+  """
+  If this server support subscription, the type that subscription operations will be rooted at.
+  """
+  subscriptionType: __Type
+
+  """
+  A list of all directives supported by this server.
+  """
+  directives: [__Directive!]!
+}
+
+"""
+The fundamental unit of any GraphQL Schema is the type. There are many kinds of types in GraphQL as represented by the `__TypeKind` enum.
+
+Depending on the kind of a type, certain fields describe information about that type. Scalar types provide no information beyond a name and description, while Enum types provide their values. Object and Interface types provide the fields they describe. Abstract types, Union and Interface, provide the Object types possible at runtime. List and NonNull types compose other types.
+"""
+type __Type {
+  kind: __TypeKind!
+
+  name: String
+
+  description: String
+
+  fields(includeDeprecated: Boolean = false): [__Field!]
+
+  interfaces: [__Type!]
+
+  possibleTypes: [__Type!]
+
+  enumValues(includeDeprecated: Boolean = false): [__EnumValue!]
+
+  inputFields: [__InputValue!]
+
+  ofType: __Type
+
+  """
+  `specifiedByURL` may return a String (in the form of a URL) for custom scalars, otherwise it will return `null`.
+  """
+  specifiedByURL: String
+
+  oneOf: Boolean
+}
+
+"""
+An enum describing what kind of type a given `__Type` is.
+"""
+enum __TypeKind {
+  """
+  Indicates this type is a scalar.
+  """
+  SCALAR
+
+  """
+  Indicates this type is an object. `fields` and `interfaces` are valid fields.
+  """
+  OBJECT
+
+  """
+  Indicates this type is an interface. `fields` and `possibleTypes` are valid fields.
+  """
+  INTERFACE
+
+  """
+  Indicates this type is a union. `possibleTypes` is a valid field.
+  """
+  UNION
+
+  """
+  Indicates this type is an enum. `enumValues` is a valid field.
+  """
+  ENUM
+
+  """
+  Indicates this type is an input object. `inputFields` is a valid field.
+  """
+  INPUT_OBJECT
+
+  """
+  Indicates this type is a list. `ofType` is a valid field.
+  """
+  LIST
+
+  """
+  Indicates this type is a non-null. `ofType` is a valid field.
+  """
+  NON_NULL
+}
+
+enum OrderBy {
+  ASC
+
+  DESC
+}
+
+input DefaultValue {
+  Byte: Byte
+
+  Short: Short
+
+  Int: Int
+
+  Long: Long
+
+  String: String
+
+  Boolean: Boolean
+
+  Single: Single
+
+  Float: Float
+
+  Decimal: Decimal
+
+  DateTime: DateTime
+
+  ByteArray: ByteArray
+
+  LocalTime: LocalTime
+}
+
+type company {
+  ID: UUID!
+
+  CompanyName: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  Status: String
+
+  Description: String
+
+  Phone: String
+
+  WebsiteURL: String
+
+  InstagramURL: String
+
+  FacebookURL: String
+
+  TripadvisorURL: String
+
+  YoutubeURL: String
+
+  TwitterURL: String
+
+  theEscapers_URL: String
+
+  locationID: UUID
+
+  Email: String
+
+  location: location
+
+  room("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomFilterInput, "Ordering options for query" orderBy: roomOrderByInput): roomConnection
+
+  companyMedia("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: companyMediaFilterInput, "Ordering options for query" orderBy: companyMediaOrderByInput): companyMediaConnection
+}
+
+type language {
+  ID: UUID!
+
+  language: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  URLFLag: String
+}
+
+type room {
+  ID: UUID!
+
+  CompanyID: UUID
+
+  RoomName: String
+
+  Price: String
+
+  MinPlayers: Int
+
+  MaxPlayers: Int
+
+  Description: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  Status: String
+
+  Difficulty: String
+
+  isAdaptableDifficulty: Boolean
+
+  Duration: Int
+
+  MinAge: Int
+
+  SuccessRate: Decimal
+
+  Fouille: Int
+
+  Manipulation: Int
+
+  Reflexion: Int
+
+  isPregnantFriendly: Boolean
+
+  isImpairedFriendly: Boolean
+
+  isHandicapFriendly: Boolean
+
+  locationID: UUID
+
+  theEscapers_URL: String
+
+  NbOfRating: Int
+
+  AvgRating: Int
+
+  PriceMin: Decimal
+
+  PriceMax: Decimal
+
+  location: location
+
+  category("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: categoryFilterInput, "Ordering options for query" orderBy: categoryOrderByInput): categoryConnection
+
+  theme("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: themeFilterInput, "Ordering options for query" orderBy: themeOrderByInput): themeConnection
+
+  language("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: languageFilterInput, "Ordering options for query" orderBy: languageOrderByInput): languageConnection
+
+  tag("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: tagFilterInput, "Ordering options for query" orderBy: tagOrderByInput): tagConnection
+
+  company: company
+
+  roomUser("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomUserFilterInput, "Ordering options for query" orderBy: roomUserOrderByInput): roomUserConnection
+
+  roomMedia("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomMediaFilterInput, "Ordering options for query" orderBy: roomMediaOrderByInput): roomMediaConnection
+}
+
+type category {
+  ID: UUID!
+
+  Name: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+}
+
+type theme {
+  ID: UUID!
+
+  Theme: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+}
+
+type location {
+  ID: UUID!
+
+  address: String
+
+  country: String
+
+  city: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  GmapsGeocode: String
+
+  latitude: String
+
+  longitude: String
+
+  GPS: String
+
+  departmentName: String
+}
+
+type tag {
+  ID: UUID!
+
+  tag: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+}
+
+type user {
+  ID: UUID!
+
+  auth0ID: String
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  roomUser("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomUserFilterInput, "Ordering options for query" orderBy: roomUserOrderByInput): roomUserConnection
+}
+
+type roomUser {
+  ID: UUID!
+
+  roomID: UUID!
+
+  userID: UUID!
+
+  isFavourite: Boolean
+
+  isPlayed: Boolean
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+
+  gameResult: String
+
+  gameDate: DateTime
+
+  gameDuration: Int
+
+  gameRating: Int
+
+  gameImage: String
+
+  friends: String
+
+  user: user!
+
+  room: room!
+}
+
+type companyMedia {
+  companyID: UUID!
+
+  URLmedia: String
+
+  displayOrder: Int!
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+}
+
+type roomMedia {
+  roomID: UUID!
+
+  URLmedia: String
+
+  displayOrder: Int!
+
+  rowNumber: Long!
+
+  versionRow: ByteArray
+}
+
+type upsertFavouriteRoom {
+  """
+  Contains output of stored-procedure execution
+  """
+  result: String
+}
+
+type insertRoomPlayed {
+  """
+  Contains output of stored-procedure execution
+  """
+  result: String
+}
+
+type updateRoomPlayed {
+  """
+  Contains output of stored-procedure execution
+  """
+  result: String
+}
+
+type deleteRoomPlayed {
+  """
+  Contains output of stored-procedure execution
+  """
+  result: String
+}
+
+type upsertLocation {
+  """
+  Contains output of stored-procedure execution
+  """
+  result: String
+}
+
+type getRecommendation {
+  id: UUID!
+
+  RoomName: String
+
+  Difficulty: String
+
+  AvgRating: Int
+
+  NbOfRating: Int
+
+  CompanyName: String
+
+  URLmedia: String
+
+  latitude: String
+
+  longitude: String
+
+  GPS: String
+
+  Themes: String
+}
+
+type stats {
+  json_column: String
+}
+
+type DbOperationResult {
+  """
+  Contains result for mutation execution
+  """
+  result: String
+}
+
+"""
+Order by input for company GraphQL type
+"""
+input companyOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for CompanyName
+  """
+  CompanyName: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for Status
+  """
+  Status: OrderBy
+
+  """
+  Order by options for Description
+  """
+  Description: OrderBy
+
+  """
+  Order by options for Phone
+  """
+  Phone: OrderBy
+
+  """
+  Order by options for WebsiteURL
+  """
+  WebsiteURL: OrderBy
+
+  """
+  Order by options for InstagramURL
+  """
+  InstagramURL: OrderBy
+
+  """
+  Order by options for FacebookURL
+  """
+  FacebookURL: OrderBy
+
+  """
+  Order by options for TripadvisorURL
+  """
+  TripadvisorURL: OrderBy
+
+  """
+  Order by options for YoutubeURL
+  """
+  YoutubeURL: OrderBy
+
+  """
+  Order by options for TwitterURL
+  """
+  TwitterURL: OrderBy
+
+  """
+  Order by options for theEscapers_URL
+  """
+  theEscapers_URL: OrderBy
+
+  """
+  Order by options for locationID
+  """
+  locationID: OrderBy
+
+  """
+  Order by options for Email
+  """
+  Email: OrderBy
+
+  """
+  Order by options for location
+  """
+  location: locationOrderByInput
+
+  """
+  Order by options for room
+  """
+  room: roomOrderByInput
+
+  """
+  Order by options for companyMedia
+  """
+  companyMedia: companyMediaOrderByInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [companyOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [companyOrderByInput]
+}
+
+"""
+Input type for adding Uuid filters
+"""
+input UuidFilterInput {
+  """
+  Equals
+  """
+  eq: UUID
+
+  """
+  Contains
+  """
+  contains: UUID
+
+  """
+  Not Contains
+  """
+  notContains: UUID
+
+  """
+  Starts With
+  """
+  startsWith: UUID
+
+  """
+  Ends With
+  """
+  endsWith: UUID
+
+  """
+  Not Equals
+  """
+  neq: UUID
+
+  """
+  Case Insensitive
+  """
+  caseInsensitive: Boolean = false
+
+  """
+  Is null test
+  """
+  isNull: Boolean
+}
+
+"""
+Input type for adding String filters
+"""
+input StringFilterInput {
+  """
+  Equals
+  """
+  eq: String
+
+  """
+  Contains
+  """
+  contains: String
+
+  """
+  Not Contains
+  """
+  notContains: String
+
+  """
+  Starts With
+  """
+  startsWith: String
+
+  """
+  Ends With
+  """
+  endsWith: String
+
+  """
+  Not Equals
+  """
+  neq: String
+
+  """
+  Case Insensitive
+  """
+  caseInsensitive: Boolean = false
+
+  """
+  Is null test
+  """
+  isNull: Boolean
+}
+
+"""
+Input type for adding Long filters
+"""
+input LongFilterInput {
+  """
+  Equals
+  """
+  eq: Long
+
+  """
+  Greater Than
+  """
+  gt: Long
+
+  """
+  Greater Than or Equal To
+  """
+  gte: Long
+
+  """
+  Less Than
+  """
+  lt: Long
+
+  """
+  Less Than or Equal To
+  """
+  lte: Long
+
+  """
+  Not Equals
+  """
+  neq: Long
+
+  """
+  Not null test
+  """
+  isNull: Boolean
+}
+
+"""
+Input type for adding ByteArray filters
+"""
+input ByteArrayFilterInput {
+  """
+  Is null test
+  """
+  isNull: Boolean
+}
+
+"""
+Filter input for company GraphQL type
+"""
+input companyFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for CompanyName
+  """
+  CompanyName: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for Status
+  """
+  Status: StringFilterInput
+
+  """
+  Filter options for Description
+  """
+  Description: StringFilterInput
+
+  """
+  Filter options for Phone
+  """
+  Phone: StringFilterInput
+
+  """
+  Filter options for WebsiteURL
+  """
+  WebsiteURL: StringFilterInput
+
+  """
+  Filter options for InstagramURL
+  """
+  InstagramURL: StringFilterInput
+
+  """
+  Filter options for FacebookURL
+  """
+  FacebookURL: StringFilterInput
+
+  """
+  Filter options for TripadvisorURL
+  """
+  TripadvisorURL: StringFilterInput
+
+  """
+  Filter options for YoutubeURL
+  """
+  YoutubeURL: StringFilterInput
+
+  """
+  Filter options for TwitterURL
+  """
+  TwitterURL: StringFilterInput
+
+  """
+  Filter options for theEscapers_URL
+  """
+  theEscapers_URL: StringFilterInput
+
+  """
+  Filter options for locationID
+  """
+  locationID: UuidFilterInput
+
+  """
+  Filter options for Email
+  """
+  Email: StringFilterInput
+
+  """
+  Filter options for location
+  """
+  location: locationFilterInput
+
+  """
+  Filter options for room
+  """
+  room: roomFilterInput
+
+  """
+  Filter options for companyMedia
+  """
+  companyMedia: companyMediaFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [companyFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [companyFilterInput]
+}
+
+"""
+Order by input for language GraphQL type
+"""
+input languageOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for language
+  """
+  language: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for URLFLag
+  """
+  URLFLag: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [languageOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [languageOrderByInput]
+}
+
+"""
+Filter input for language GraphQL type
+"""
+input languageFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for language
+  """
+  language: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for URLFLag
+  """
+  URLFLag: StringFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [languageFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [languageFilterInput]
+}
+
+"""
+Order by input for room GraphQL type
+"""
+input roomOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for CompanyID
+  """
+  CompanyID: OrderBy
+
+  """
+  Order by options for RoomName
+  """
+  RoomName: OrderBy
+
+  """
+  Order by options for Price
+  """
+  Price: OrderBy
+
+  """
+  Order by options for MinPlayers
+  """
+  MinPlayers: OrderBy
+
+  """
+  Order by options for MaxPlayers
+  """
+  MaxPlayers: OrderBy
+
+  """
+  Order by options for Description
+  """
+  Description: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for Status
+  """
+  Status: OrderBy
+
+  """
+  Order by options for Difficulty
+  """
+  Difficulty: OrderBy
+
+  """
+  Order by options for isAdaptableDifficulty
+  """
+  isAdaptableDifficulty: OrderBy
+
+  """
+  Order by options for Duration
+  """
+  Duration: OrderBy
+
+  """
+  Order by options for MinAge
+  """
+  MinAge: OrderBy
+
+  """
+  Order by options for SuccessRate
+  """
+  SuccessRate: OrderBy
+
+  """
+  Order by options for Fouille
+  """
+  Fouille: OrderBy
+
+  """
+  Order by options for Manipulation
+  """
+  Manipulation: OrderBy
+
+  """
+  Order by options for Reflexion
+  """
+  Reflexion: OrderBy
+
+  """
+  Order by options for isPregnantFriendly
+  """
+  isPregnantFriendly: OrderBy
+
+  """
+  Order by options for isImpairedFriendly
+  """
+  isImpairedFriendly: OrderBy
+
+  """
+  Order by options for isHandicapFriendly
+  """
+  isHandicapFriendly: OrderBy
+
+  """
+  Order by options for locationID
+  """
+  locationID: OrderBy
+
+  """
+  Order by options for theEscapers_URL
+  """
+  theEscapers_URL: OrderBy
+
+  """
+  Order by options for NbOfRating
+  """
+  NbOfRating: OrderBy
+
+  """
+  Order by options for AvgRating
+  """
+  AvgRating: OrderBy
+
+  """
+  Order by options for PriceMin
+  """
+  PriceMin: OrderBy
+
+  """
+  Order by options for PriceMax
+  """
+  PriceMax: OrderBy
+
+  """
+  Order by options for location
+  """
+  location: locationOrderByInput
+
+  """
+  Order by options for category
+  """
+  category: categoryOrderByInput
+
+  """
+  Order by options for theme
+  """
+  theme: themeOrderByInput
+
+  """
+  Order by options for language
+  """
+  language: languageOrderByInput
+
+  """
+  Order by options for tag
+  """
+  tag: tagOrderByInput
+
+  """
+  Order by options for company
+  """
+  company: companyOrderByInput
+
+  """
+  Order by options for roomUser
+  """
+  roomUser: roomUserOrderByInput
+
+  """
+  Order by options for roomMedia
+  """
+  roomMedia: roomMediaOrderByInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomOrderByInput]
+}
+
+"""
+Input type for adding Int filters
+"""
+input IntFilterInput {
+  """
+  Equals
+  """
+  eq: Int
+
+  """
+  Greater Than
+  """
+  gt: Int
+
+  """
+  Greater Than or Equal To
+  """
+  gte: Int
+
+  """
+  Less Than
+  """
+  lt: Int
+
+  """
+  Less Than or Equal To
+  """
+  lte: Int
+
+  """
+  Not Equals
+  """
+  neq: Int
+
+  """
+  Not null test
+  """
+  isNull: Boolean
+}
+
+"""
+Input type for adding Boolean filters
+"""
+input BooleanFilterInput {
+  """
+  Equals
+  """
+  eq: Boolean
+
+  """
+  Not Equals
+  """
+  neq: Boolean
+
+  """
+  Not null test
+  """
+  isNull: Boolean
+}
+
+"""
+Input type for adding Decimal filters
+"""
+input DecimalFilterInput {
+  """
+  Equals
+  """
+  eq: Decimal
+
+  """
+  Greater Than
+  """
+  gt: Decimal
+
+  """
+  Greater Than or Equal To
+  """
+  gte: Decimal
+
+  """
+  Less Than
+  """
+  lt: Decimal
+
+  """
+  Less Than or Equal To
+  """
+  lte: Decimal
+
+  """
+  Not Equals
+  """
+  neq: Decimal
+
+  """
+  Not null test
+  """
+  isNull: Boolean
+}
+
+"""
+Filter input for room GraphQL type
+"""
+input roomFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for CompanyID
+  """
+  CompanyID: UuidFilterInput
+
+  """
+  Filter options for RoomName
+  """
+  RoomName: StringFilterInput
+
+  """
+  Filter options for Price
+  """
+  Price: StringFilterInput
+
+  """
+  Filter options for MinPlayers
+  """
+  MinPlayers: IntFilterInput
+
+  """
+  Filter options for MaxPlayers
+  """
+  MaxPlayers: IntFilterInput
+
+  """
+  Filter options for Description
+  """
+  Description: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for Status
+  """
+  Status: StringFilterInput
+
+  """
+  Filter options for Difficulty
+  """
+  Difficulty: StringFilterInput
+
+  """
+  Filter options for isAdaptableDifficulty
+  """
+  isAdaptableDifficulty: BooleanFilterInput
+
+  """
+  Filter options for Duration
+  """
+  Duration: IntFilterInput
+
+  """
+  Filter options for MinAge
+  """
+  MinAge: IntFilterInput
+
+  """
+  Filter options for SuccessRate
+  """
+  SuccessRate: DecimalFilterInput
+
+  """
+  Filter options for Fouille
+  """
+  Fouille: IntFilterInput
+
+  """
+  Filter options for Manipulation
+  """
+  Manipulation: IntFilterInput
+
+  """
+  Filter options for Reflexion
+  """
+  Reflexion: IntFilterInput
+
+  """
+  Filter options for isPregnantFriendly
+  """
+  isPregnantFriendly: BooleanFilterInput
+
+  """
+  Filter options for isImpairedFriendly
+  """
+  isImpairedFriendly: BooleanFilterInput
+
+  """
+  Filter options for isHandicapFriendly
+  """
+  isHandicapFriendly: BooleanFilterInput
+
+  """
+  Filter options for locationID
+  """
+  locationID: UuidFilterInput
+
+  """
+  Filter options for theEscapers_URL
+  """
+  theEscapers_URL: StringFilterInput
+
+  """
+  Filter options for NbOfRating
+  """
+  NbOfRating: IntFilterInput
+
+  """
+  Filter options for AvgRating
+  """
+  AvgRating: IntFilterInput
+
+  """
+  Filter options for PriceMin
+  """
+  PriceMin: DecimalFilterInput
+
+  """
+  Filter options for PriceMax
+  """
+  PriceMax: DecimalFilterInput
+
+  """
+  Filter options for location
+  """
+  location: locationFilterInput
+
+  """
+  Filter options for category
+  """
+  category: categoryFilterInput
+
+  """
+  Filter options for theme
+  """
+  theme: themeFilterInput
+
+  """
+  Filter options for language
+  """
+  language: languageFilterInput
+
+  """
+  Filter options for tag
+  """
+  tag: tagFilterInput
+
+  """
+  Filter options for company
+  """
+  company: companyFilterInput
+
+  """
+  Filter options for roomUser
+  """
+  roomUser: roomUserFilterInput
+
+  """
+  Filter options for roomMedia
+  """
+  roomMedia: roomMediaFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomFilterInput]
+}
+
+"""
+Order by input for category GraphQL type
+"""
+input categoryOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for Name
+  """
+  Name: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [categoryOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [categoryOrderByInput]
+}
+
+"""
+Filter input for category GraphQL type
+"""
+input categoryFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for Name
+  """
+  Name: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [categoryFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [categoryFilterInput]
+}
+
+"""
+Order by input for theme GraphQL type
+"""
+input themeOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for Theme
+  """
+  Theme: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [themeOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [themeOrderByInput]
+}
+
+"""
+Filter input for theme GraphQL type
+"""
+input themeFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for Theme
+  """
+  Theme: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [themeFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [themeFilterInput]
+}
+
+"""
+Order by input for location GraphQL type
+"""
+input locationOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for address
+  """
+  address: OrderBy
+
+  """
+  Order by options for country
+  """
+  country: OrderBy
+
+  """
+  Order by options for city
+  """
+  city: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for GmapsGeocode
+  """
+  GmapsGeocode: OrderBy
+
+  """
+  Order by options for latitude
+  """
+  latitude: OrderBy
+
+  """
+  Order by options for longitude
+  """
+  longitude: OrderBy
+
+  """
+  Order by options for GPS
+  """
+  GPS: OrderBy
+
+  """
+  Order by options for departmentName
+  """
+  departmentName: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [locationOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [locationOrderByInput]
+}
+
+"""
+Filter input for location GraphQL type
+"""
+input locationFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for address
+  """
+  address: StringFilterInput
+
+  """
+  Filter options for country
+  """
+  country: StringFilterInput
+
+  """
+  Filter options for city
+  """
+  city: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for GmapsGeocode
+  """
+  GmapsGeocode: StringFilterInput
+
+  """
+  Filter options for latitude
+  """
+  latitude: StringFilterInput
+
+  """
+  Filter options for longitude
+  """
+  longitude: StringFilterInput
+
+  """
+  Filter options for GPS
+  """
+  GPS: StringFilterInput
+
+  """
+  Filter options for departmentName
+  """
+  departmentName: StringFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [locationFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [locationFilterInput]
+}
+
+"""
+Order by input for tag GraphQL type
+"""
+input tagOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for tag
+  """
+  tag: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [tagOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [tagOrderByInput]
+}
+
+"""
+Filter input for tag GraphQL type
+"""
+input tagFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for tag
+  """
+  tag: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [tagFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [tagFilterInput]
+}
+
+"""
+Order by input for user GraphQL type
+"""
+input userOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for auth0ID
+  """
+  auth0ID: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for roomUser
+  """
+  roomUser: roomUserOrderByInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [userOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [userOrderByInput]
+}
+
+"""
+Filter input for user GraphQL type
+"""
+input userFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for auth0ID
+  """
+  auth0ID: StringFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for roomUser
+  """
+  roomUser: roomUserFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [userFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [userFilterInput]
+}
+
+"""
+Order by input for roomUser GraphQL type
+"""
+input roomUserOrderByInput {
+  """
+  Order by options for ID
+  """
+  ID: OrderBy
+
+  """
+  Order by options for roomID
+  """
+  roomID: OrderBy
+
+  """
+  Order by options for userID
+  """
+  userID: OrderBy
+
+  """
+  Order by options for isFavourite
+  """
+  isFavourite: OrderBy
+
+  """
+  Order by options for isPlayed
+  """
+  isPlayed: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Order by options for gameResult
+  """
+  gameResult: OrderBy
+
+  """
+  Order by options for gameDate
+  """
+  gameDate: OrderBy
+
+  """
+  Order by options for gameDuration
+  """
+  gameDuration: OrderBy
+
+  """
+  Order by options for gameRating
+  """
+  gameRating: OrderBy
+
+  """
+  Order by options for gameImage
+  """
+  gameImage: OrderBy
+
+  """
+  Order by options for friends
+  """
+  friends: OrderBy
+
+  """
+  Order by options for user
+  """
+  user: userOrderByInput
+
+  """
+  Order by options for room
+  """
+  room: roomOrderByInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomUserOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomUserOrderByInput]
+}
+
+"""
+Input type for adding DateTime filters
+"""
+input DateTimeFilterInput {
+  """
+  Equals
+  """
+  eq: DateTime
+
+  """
+  Greater Than
+  """
+  gt: DateTime
+
+  """
+  Greater Than or Equal To
+  """
+  gte: DateTime
+
+  """
+  Less Than
+  """
+  lt: DateTime
+
+  """
+  Less Than or Equal To
+  """
+  lte: DateTime
+
+  """
+  Not Equals
+  """
+  neq: DateTime
+
+  """
+  Not null test
+  """
+  isNull: Boolean
+}
+
+"""
+Filter input for roomUser GraphQL type
+"""
+input roomUserFilterInput {
+  """
+  Filter options for ID
+  """
+  ID: UuidFilterInput
+
+  """
+  Filter options for roomID
+  """
+  roomID: UuidFilterInput
+
+  """
+  Filter options for userID
+  """
+  userID: UuidFilterInput
+
+  """
+  Filter options for isFavourite
+  """
+  isFavourite: BooleanFilterInput
+
+  """
+  Filter options for isPlayed
+  """
+  isPlayed: BooleanFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Filter options for gameResult
+  """
+  gameResult: StringFilterInput
+
+  """
+  Filter options for gameDate
+  """
+  gameDate: DateTimeFilterInput
+
+  """
+  Filter options for gameDuration
+  """
+  gameDuration: IntFilterInput
+
+  """
+  Filter options for gameRating
+  """
+  gameRating: IntFilterInput
+
+  """
+  Filter options for gameImage
+  """
+  gameImage: StringFilterInput
+
+  """
+  Filter options for friends
+  """
+  friends: StringFilterInput
+
+  """
+  Filter options for user
+  """
+  user: userFilterInput
+
+  """
+  Filter options for room
+  """
+  room: roomFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomUserFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomUserFilterInput]
+}
+
+"""
+Order by input for companyMedia GraphQL type
+"""
+input companyMediaOrderByInput {
+  """
+  Order by options for companyID
+  """
+  companyID: OrderBy
+
+  """
+  Order by options for URLmedia
+  """
+  URLmedia: OrderBy
+
+  """
+  Order by options for displayOrder
+  """
+  displayOrder: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [companyMediaOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [companyMediaOrderByInput]
+}
+
+"""
+Filter input for companyMedia GraphQL type
+"""
+input companyMediaFilterInput {
+  """
+  Filter options for companyID
+  """
+  companyID: UuidFilterInput
+
+  """
+  Filter options for URLmedia
+  """
+  URLmedia: StringFilterInput
+
+  """
+  Filter options for displayOrder
+  """
+  displayOrder: IntFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [companyMediaFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [companyMediaFilterInput]
+}
+
+"""
+Order by input for roomMedia GraphQL type
+"""
+input roomMediaOrderByInput {
+  """
+  Order by options for roomID
+  """
+  roomID: OrderBy
+
+  """
+  Order by options for URLmedia
+  """
+  URLmedia: OrderBy
+
+  """
+  Order by options for displayOrder
+  """
+  displayOrder: OrderBy
+
+  """
+  Order by options for rowNumber
+  """
+  rowNumber: OrderBy
+
+  """
+  Order by options for versionRow
+  """
+  versionRow: OrderBy
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomMediaOrderByInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomMediaOrderByInput]
+}
+
+"""
+Filter input for roomMedia GraphQL type
+"""
+input roomMediaFilterInput {
+  """
+  Filter options for roomID
+  """
+  roomID: UuidFilterInput
+
+  """
+  Filter options for URLmedia
+  """
+  URLmedia: StringFilterInput
+
+  """
+  Filter options for displayOrder
+  """
+  displayOrder: IntFilterInput
+
+  """
+  Filter options for rowNumber
+  """
+  rowNumber: LongFilterInput
+
+  """
+  Filter options for versionRow
+  """
+  versionRow: ByteArrayFilterInput
+
+  """
+  Conditions to be treated as AND operations
+  """
+  and: [roomMediaFilterInput]
+
+  """
+  Conditions to be treated as OR operations
+  """
+  or: [roomMediaFilterInput]
+}
+
+type Query {
+  """
+  Get a list of all the company items from the database
+  """
+  companies("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: companyFilterInput, "Ordering options for query" orderBy: companyOrderByInput): companyConnection!
+
+  """
+  Get a company from the database by its ID/primary key
+  """
+  company_by_pk(ID: UUID!): company
+
+  """
+  Get a list of all the language items from the database
+  """
+  languages("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: languageFilterInput, "Ordering options for query" orderBy: languageOrderByInput): languageConnection!
+
+  """
+  Get a language from the database by its ID/primary key
+  """
+  language_by_pk(ID: UUID!): language
+
+  """
+  Get a list of all the room items from the database
+  """
+  rooms("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomFilterInput, "Ordering options for query" orderBy: roomOrderByInput): roomConnection!
+
+  """
+  Get a room from the database by its ID/primary key
+  """
+  room_by_pk(ID: UUID!): room
+
+  """
+  Get a list of all the category items from the database
+  """
+  categories("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: categoryFilterInput, "Ordering options for query" orderBy: categoryOrderByInput): categoryConnection!
+
+  """
+  Get a category from the database by its ID/primary key
+  """
+  category_by_pk(ID: UUID!): category
+
+  """
+  Get a list of all the theme items from the database
+  """
+  themes("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: themeFilterInput, "Ordering options for query" orderBy: themeOrderByInput): themeConnection!
+
+  """
+  Get a theme from the database by its ID/primary key
+  """
+  theme_by_pk(ID: UUID!): theme
+
+  """
+  Get a list of all the location items from the database
+  """
+  locations("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: locationFilterInput, "Ordering options for query" orderBy: locationOrderByInput): locationConnection!
+
+  """
+  Get a location from the database by its ID/primary key
+  """
+  location_by_pk(ID: UUID!): location
+
+  """
+  Get a list of all the tag items from the database
+  """
+  tags("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: tagFilterInput, "Ordering options for query" orderBy: tagOrderByInput): tagConnection!
+
+  """
+  Get a tag from the database by its ID/primary key
+  """
+  tag_by_pk(ID: UUID!): tag
+
+  """
+  Get a list of all the user items from the database
+  """
+  users("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: userFilterInput, "Ordering options for query" orderBy: userOrderByInput): userConnection!
+
+  """
+  Get a user from the database by its ID/primary key
+  """
+  user_by_pk(ID: UUID!): user
+
+  """
+  Get a list of all the roomUser items from the database
+  """
+  roomUsers("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomUserFilterInput, "Ordering options for query" orderBy: roomUserOrderByInput): roomUserConnection!
+
+  """
+  Get a roomUser from the database by its ID/primary key
+  """
+  roomUser_by_pk(ID: UUID!): roomUser
+
+  """
+  Get a list of all the companyMedia items from the database
+  """
+  companyMedias("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: companyMediaFilterInput, "Ordering options for query" orderBy: companyMediaOrderByInput): companyMediaConnection!
+
+  """
+  Get a companyMedia from the database by its ID/primary key
+  """
+  companyMedia_by_pk(companyID: UUID!, displayOrder: Int!): companyMedia
+
+  """
+  Get a list of all the roomMedia items from the database
+  """
+  roomMedias("The number of items to return from the page start point" first: Int, "A pagination token from a previous query to continue through a paginated list" after: String, "Filter options for query" filter: roomMediaFilterInput, "Ordering options for query" orderBy: roomMediaOrderByInput): roomMediaConnection!
+
+  """
+  Get a roomMedia from the database by its ID/primary key
+  """
+  roomMedia_by_pk(roomID: UUID!, displayOrder: Int!): roomMedia
+
+  """
+  Execute Stored-Procedure getRecommendation and get results from the database
+  """
+  executegetRecommendation("parameters for getRecommendation stored-procedure" auth0ID: String = "string"): [getRecommendation!]!
+
+  """
+  Execute Stored-Procedure stats and get results from the database
+  """
+  executestats("parameters for stats stored-procedure" auth0ID: String = "string"): [stats!]!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type companyConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [company!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type languageConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [language!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type roomConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [room!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type categoryConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [category!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type themeConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [theme!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type locationConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [location!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type tagConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [tag!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type userConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [user!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type roomUserConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [roomUser!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type companyMediaConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [companyMedia!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+"""
+The return object from a filter query that supports a pagination token for paging through results
+"""
+type roomMediaConnection {
+  """
+  The list of items that matched the filter
+  """
+  items: [roomMedia!]!
+
+  """
+  A pagination token to provide to subsequent pages of a query
+  """
+  endCursor: String
+
+  """
+  Indicates if there are more pages of items to return
+  """
+  hasNextPage: Boolean!
+}
+
+type Mutation {
+  """
+  Creates a new company
+  """
+  createcompany("Input representing all the fields for creating company" item: CreatecompanyInput!): company
+
+  """
+  Updates a company
+  """
+  updatecompany("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating company" item: UpdatecompanyInput!): company
+
+  """
+  Delete a company
+  """
+  deletecompany("The ID of the item being deleted." ID: UUID!): company
+
+  """
+  Creates a new language
+  """
+  createlanguage("Input representing all the fields for creating language" item: CreatelanguageInput!): language
+
+  """
+  Updates a language
+  """
+  updatelanguage("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating language" item: UpdatelanguageInput!): language
+
+  """
+  Delete a language
+  """
+  deletelanguage("The ID of the item being deleted." ID: UUID!): language
+
+  """
+  Creates a new room
+  """
+  createroom("Input representing all the fields for creating room" item: CreateroomInput!): room
+
+  """
+  Updates a room
+  """
+  updateroom("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating room" item: UpdateroomInput!): room
+
+  """
+  Delete a room
+  """
+  deleteroom("The ID of the item being deleted." ID: UUID!): room
+
+  """
+  Creates a new category
+  """
+  createcategory("Input representing all the fields for creating category" item: CreatecategoryInput!): category
+
+  """
+  Updates a category
+  """
+  updatecategory("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating category" item: UpdatecategoryInput!): category
+
+  """
+  Delete a category
+  """
+  deletecategory("The ID of the item being deleted." ID: UUID!): category
+
+  """
+  Creates a new theme
+  """
+  createtheme("Input representing all the fields for creating theme" item: CreatethemeInput!): theme
+
+  """
+  Updates a theme
+  """
+  updatetheme("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating theme" item: UpdatethemeInput!): theme
+
+  """
+  Delete a theme
+  """
+  deletetheme("The ID of the item being deleted." ID: UUID!): theme
+
+  """
+  Creates a new location
+  """
+  createlocation("Input representing all the fields for creating location" item: CreatelocationInput!): location
+
+  """
+  Updates a location
+  """
+  updatelocation("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating location" item: UpdatelocationInput!): location
+
+  """
+  Delete a location
+  """
+  deletelocation("The ID of the item being deleted." ID: UUID!): location
+
+  """
+  Creates a new tag
+  """
+  createtag("Input representing all the fields for creating tag" item: CreatetagInput!): tag
+
+  """
+  Updates a tag
+  """
+  updatetag("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating tag" item: UpdatetagInput!): tag
+
+  """
+  Delete a tag
+  """
+  deletetag("The ID of the item being deleted." ID: UUID!): tag
+
+  """
+  Creates a new user
+  """
+  createuser("Input representing all the fields for creating user" item: CreateuserInput!): user
+
+  """
+  Updates a user
+  """
+  updateuser("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating user" item: UpdateuserInput!): user
+
+  """
+  Delete a user
+  """
+  deleteuser("The ID of the item being deleted." ID: UUID!): user
+
+  """
+  Creates a new roomUser
+  """
+  createroomUser("Input representing all the fields for creating roomUser" item: CreateroomUserInput!): roomUser
+
+  """
+  Updates a roomUser
+  """
+  updateroomUser("The ID of the item being updated." ID: UUID!, "Input representing all the fields for updating roomUser" item: UpdateroomUserInput!): roomUser
+
+  """
+  Delete a roomUser
+  """
+  deleteroomUser("The ID of the item being deleted." ID: UUID!): roomUser
+
+  """
+  Creates a new companyMedia
+  """
+  createcompanyMedia("Input representing all the fields for creating companyMedia" item: CreatecompanyMediaInput!): companyMedia
+
+  """
+  Updates a companyMedia
+  """
+  updatecompanyMedia("One of the ids of the item being updated." companyID: UUID!, "One of the ids of the item being updated." displayOrder: Int!, "Input representing all the fields for updating companyMedia" item: UpdatecompanyMediaInput!): companyMedia
+
+  """
+  Delete a companyMedia
+  """
+  deletecompanyMedia("One of the ids of the item being deleted." companyID: UUID!, "One of the ids of the item being deleted." displayOrder: Int!): companyMedia
+
+  """
+  Creates a new roomMedia
+  """
+  createroomMedia("Input representing all the fields for creating roomMedia" item: CreateroomMediaInput!): roomMedia
+
+  """
+  Updates a roomMedia
+  """
+  updateroomMedia("One of the ids of the item being updated." roomID: UUID!, "One of the ids of the item being updated." displayOrder: Int!, "Input representing all the fields for updating roomMedia" item: UpdateroomMediaInput!): roomMedia
+
+  """
+  Delete a roomMedia
+  """
+  deleteroomMedia("One of the ids of the item being deleted." roomID: UUID!, "One of the ids of the item being deleted." displayOrder: Int!): roomMedia
+
+  """
+  Execute Stored-Procedure upsertFavouriteRoom and get results from the database
+  """
+  executeupsertFavouriteRoom("parameters for upsertFavouriteRoom stored-procedure" auth0ID: String = "string", "parameters for upsertFavouriteRoom stored-procedure" isFavourite: Int = 0, "parameters for upsertFavouriteRoom stored-procedure" roomID: String = "string"): [upsertFavouriteRoom!]!
+
+  """
+  Execute Stored-Procedure insertRoomPlayed and get results from the database
+  """
+  executeinsertRoomPlayed("parameters for insertRoomPlayed stored-procedure" auth0ID: String = "string", "parameters for insertRoomPlayed stored-procedure" friends: String = "string", "parameters for insertRoomPlayed stored-procedure" gameDate: String = "string", "parameters for insertRoomPlayed stored-procedure" gameDuration: Int = 60, "parameters for insertRoomPlayed stored-procedure" gameImage: String = "string", "parameters for insertRoomPlayed stored-procedure" gameRating: Int = 3, "parameters for insertRoomPlayed stored-procedure" gameResult: String = "string", "parameters for insertRoomPlayed stored-procedure" isPlayed: Int = 0, "parameters for insertRoomPlayed stored-procedure" roomID: String = "string"): [insertRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure updateRoomPlayed and get results from the database
+  """
+  executeupdateRoomPlayed("parameters for updateRoomPlayed stored-procedure" friends: String = "string", "parameters for updateRoomPlayed stored-procedure" gameDate: String = "string", "parameters for updateRoomPlayed stored-procedure" gameDuration: Int = 60, "parameters for updateRoomPlayed stored-procedure" gameImage: String = "string", "parameters for updateRoomPlayed stored-procedure" gameRating: Int = 3, "parameters for updateRoomPlayed stored-procedure" gameResult: String = "string", "parameters for updateRoomPlayed stored-procedure" idRoomUser: String = "string", "parameters for updateRoomPlayed stored-procedure" isPlayed: Int = 0): [updateRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure deleteRoomPlayed and get results from the database
+  """
+  executedeleteRoomPlayed("parameters for deleteRoomPlayed stored-procedure" idRoomUser: String = "string"): [deleteRoomPlayed!]!
+
+  """
+  Execute Stored-Procedure upsertLocation and get results from the database
+  """
+  executeupsertLocation("parameters for upsertLocation stored-procedure" address: String = "string"): [upsertLocation!]!
+}
+
+"""
+Input type for creating company
+"""
+input CreatecompanyInput {
+  """
+  Input for field ID on type CreatecompanyInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field CompanyName on type CreatecompanyInput
+  """
+  CompanyName: String
+
+  """
+  Input for field Status on type CreatecompanyInput
+  """
+  Status: String
+
+  """
+  Input for field Description on type CreatecompanyInput
+  """
+  Description: String
+
+  """
+  Input for field Phone on type CreatecompanyInput
+  """
+  Phone: String
+
+  """
+  Input for field WebsiteURL on type CreatecompanyInput
+  """
+  WebsiteURL: String
+
+  """
+  Input for field InstagramURL on type CreatecompanyInput
+  """
+  InstagramURL: String
+
+  """
+  Input for field FacebookURL on type CreatecompanyInput
+  """
+  FacebookURL: String
+
+  """
+  Input for field TripadvisorURL on type CreatecompanyInput
+  """
+  TripadvisorURL: String
+
+  """
+  Input for field YoutubeURL on type CreatecompanyInput
+  """
+  YoutubeURL: String
+
+  """
+  Input for field TwitterURL on type CreatecompanyInput
+  """
+  TwitterURL: String
+
+  """
+  Input for field theEscapers_URL on type CreatecompanyInput
+  """
+  theEscapers_URL: String
+
+  """
+  Input for field locationID on type CreatecompanyInput
+  """
+  locationID: UUID
+
+  """
+  Input for field Email on type CreatecompanyInput
+  """
+  Email: String
+}
+
+"""
+Input type for updating company
+"""
+input UpdatecompanyInput {
+  """
+  Input for field ID on type UpdatecompanyInput
+  """
+  ID: UUID
+
+  """
+  Input for field CompanyName on type UpdatecompanyInput
+  """
+  CompanyName: String
+
+  """
+  Input for field Status on type UpdatecompanyInput
+  """
+  Status: String
+
+  """
+  Input for field Description on type UpdatecompanyInput
+  """
+  Description: String
+
+  """
+  Input for field Phone on type UpdatecompanyInput
+  """
+  Phone: String
+
+  """
+  Input for field WebsiteURL on type UpdatecompanyInput
+  """
+  WebsiteURL: String
+
+  """
+  Input for field InstagramURL on type UpdatecompanyInput
+  """
+  InstagramURL: String
+
+  """
+  Input for field FacebookURL on type UpdatecompanyInput
+  """
+  FacebookURL: String
+
+  """
+  Input for field TripadvisorURL on type UpdatecompanyInput
+  """
+  TripadvisorURL: String
+
+  """
+  Input for field YoutubeURL on type UpdatecompanyInput
+  """
+  YoutubeURL: String
+
+  """
+  Input for field TwitterURL on type UpdatecompanyInput
+  """
+  TwitterURL: String
+
+  """
+  Input for field theEscapers_URL on type UpdatecompanyInput
+  """
+  theEscapers_URL: String
+
+  """
+  Input for field locationID on type UpdatecompanyInput
+  """
+  locationID: UUID
+
+  """
+  Input for field Email on type UpdatecompanyInput
+  """
+  Email: String
+}
+
+"""
+Input type for creating language
+"""
+input CreatelanguageInput {
+  """
+  Input for field ID on type CreatelanguageInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field language on type CreatelanguageInput
+  """
+  language: String
+
+  """
+  Input for field URLFLag on type CreatelanguageInput
+  """
+  URLFLag: String
+}
+
+"""
+Input type for updating language
+"""
+input UpdatelanguageInput {
+  """
+  Input for field ID on type UpdatelanguageInput
+  """
+  ID: UUID
+
+  """
+  Input for field language on type UpdatelanguageInput
+  """
+  language: String
+
+  """
+  Input for field URLFLag on type UpdatelanguageInput
+  """
+  URLFLag: String
+}
+
+"""
+Input type for creating room
+"""
+input CreateroomInput {
+  """
+  Input for field ID on type CreateroomInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field CompanyID on type CreateroomInput
+  """
+  CompanyID: UUID
+
+  """
+  Input for field RoomName on type CreateroomInput
+  """
+  RoomName: String
+
+  """
+  Input for field Price on type CreateroomInput
+  """
+  Price: String
+
+  """
+  Input for field MinPlayers on type CreateroomInput
+  """
+  MinPlayers: Int
+
+  """
+  Input for field MaxPlayers on type CreateroomInput
+  """
+  MaxPlayers: Int
+
+  """
+  Input for field Description on type CreateroomInput
+  """
+  Description: String
+
+  """
+  Input for field Status on type CreateroomInput
+  """
+  Status: String
+
+  """
+  Input for field Difficulty on type CreateroomInput
+  """
+  Difficulty: String
+
+  """
+  Input for field isAdaptableDifficulty on type CreateroomInput
+  """
+  isAdaptableDifficulty: Boolean
+
+  """
+  Input for field Duration on type CreateroomInput
+  """
+  Duration: Int
+
+  """
+  Input for field MinAge on type CreateroomInput
+  """
+  MinAge: Int
+
+  """
+  Input for field SuccessRate on type CreateroomInput
+  """
+  SuccessRate: Decimal
+
+  """
+  Input for field Fouille on type CreateroomInput
+  """
+  Fouille: Int
+
+  """
+  Input for field Manipulation on type CreateroomInput
+  """
+  Manipulation: Int
+
+  """
+  Input for field Reflexion on type CreateroomInput
+  """
+  Reflexion: Int
+
+  """
+  Input for field isPregnantFriendly on type CreateroomInput
+  """
+  isPregnantFriendly: Boolean
+
+  """
+  Input for field isImpairedFriendly on type CreateroomInput
+  """
+  isImpairedFriendly: Boolean
+
+  """
+  Input for field isHandicapFriendly on type CreateroomInput
+  """
+  isHandicapFriendly: Boolean
+
+  """
+  Input for field locationID on type CreateroomInput
+  """
+  locationID: UUID
+
+  """
+  Input for field theEscapers_URL on type CreateroomInput
+  """
+  theEscapers_URL: String
+
+  """
+  Input for field NbOfRating on type CreateroomInput
+  """
+  NbOfRating: Int
+
+  """
+  Input for field AvgRating on type CreateroomInput
+  """
+  AvgRating: Int
+
+  """
+  Input for field PriceMin on type CreateroomInput
+  """
+  PriceMin: Decimal
+
+  """
+  Input for field PriceMax on type CreateroomInput
+  """
+  PriceMax: Decimal
+}
+
+"""
+Input type for updating room
+"""
+input UpdateroomInput {
+  """
+  Input for field ID on type UpdateroomInput
+  """
+  ID: UUID
+
+  """
+  Input for field CompanyID on type UpdateroomInput
+  """
+  CompanyID: UUID
+
+  """
+  Input for field RoomName on type UpdateroomInput
+  """
+  RoomName: String
+
+  """
+  Input for field Price on type UpdateroomInput
+  """
+  Price: String
+
+  """
+  Input for field MinPlayers on type UpdateroomInput
+  """
+  MinPlayers: Int
+
+  """
+  Input for field MaxPlayers on type UpdateroomInput
+  """
+  MaxPlayers: Int
+
+  """
+  Input for field Description on type UpdateroomInput
+  """
+  Description: String
+
+  """
+  Input for field Status on type UpdateroomInput
+  """
+  Status: String
+
+  """
+  Input for field Difficulty on type UpdateroomInput
+  """
+  Difficulty: String
+
+  """
+  Input for field isAdaptableDifficulty on type UpdateroomInput
+  """
+  isAdaptableDifficulty: Boolean
+
+  """
+  Input for field Duration on type UpdateroomInput
+  """
+  Duration: Int
+
+  """
+  Input for field MinAge on type UpdateroomInput
+  """
+  MinAge: Int
+
+  """
+  Input for field SuccessRate on type UpdateroomInput
+  """
+  SuccessRate: Decimal
+
+  """
+  Input for field Fouille on type UpdateroomInput
+  """
+  Fouille: Int
+
+  """
+  Input for field Manipulation on type UpdateroomInput
+  """
+  Manipulation: Int
+
+  """
+  Input for field Reflexion on type UpdateroomInput
+  """
+  Reflexion: Int
+
+  """
+  Input for field isPregnantFriendly on type UpdateroomInput
+  """
+  isPregnantFriendly: Boolean
+
+  """
+  Input for field isImpairedFriendly on type UpdateroomInput
+  """
+  isImpairedFriendly: Boolean
+
+  """
+  Input for field isHandicapFriendly on type UpdateroomInput
+  """
+  isHandicapFriendly: Boolean
+
+  """
+  Input for field locationID on type UpdateroomInput
+  """
+  locationID: UUID
+
+  """
+  Input for field theEscapers_URL on type UpdateroomInput
+  """
+  theEscapers_URL: String
+
+  """
+  Input for field NbOfRating on type UpdateroomInput
+  """
+  NbOfRating: Int
+
+  """
+  Input for field AvgRating on type UpdateroomInput
+  """
+  AvgRating: Int
+
+  """
+  Input for field PriceMin on type UpdateroomInput
+  """
+  PriceMin: Decimal
+
+  """
+  Input for field PriceMax on type UpdateroomInput
+  """
+  PriceMax: Decimal
+}
+
+"""
+Input type for creating category
+"""
+input CreatecategoryInput {
+  """
+  Input for field ID on type CreatecategoryInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field Name on type CreatecategoryInput
+  """
+  Name: String
+}
+
+"""
+Input type for updating category
+"""
+input UpdatecategoryInput {
+  """
+  Input for field ID on type UpdatecategoryInput
+  """
+  ID: UUID
+
+  """
+  Input for field Name on type UpdatecategoryInput
+  """
+  Name: String
+}
+
+"""
+Input type for creating theme
+"""
+input CreatethemeInput {
+  """
+  Input for field ID on type CreatethemeInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field Theme on type CreatethemeInput
+  """
+  Theme: String
+}
+
+"""
+Input type for updating theme
+"""
+input UpdatethemeInput {
+  """
+  Input for field ID on type UpdatethemeInput
+  """
+  ID: UUID
+
+  """
+  Input for field Theme on type UpdatethemeInput
+  """
+  Theme: String
+}
+
+"""
+Input type for creating location
+"""
+input CreatelocationInput {
+  """
+  Input for field ID on type CreatelocationInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field address on type CreatelocationInput
+  """
+  address: String
+
+  """
+  Input for field country on type CreatelocationInput
+  """
+  country: String
+
+  """
+  Input for field city on type CreatelocationInput
+  """
+  city: String
+
+  """
+  Input for field GmapsGeocode on type CreatelocationInput
+  """
+  GmapsGeocode: String
+
+  """
+  Input for field departmentName on type CreatelocationInput
+  """
+  departmentName: String
+}
+
+"""
+Input type for updating location
+"""
+input UpdatelocationInput {
+  """
+  Input for field ID on type UpdatelocationInput
+  """
+  ID: UUID
+
+  """
+  Input for field address on type UpdatelocationInput
+  """
+  address: String
+
+  """
+  Input for field country on type UpdatelocationInput
+  """
+  country: String
+
+  """
+  Input for field city on type UpdatelocationInput
+  """
+  city: String
+
+  """
+  Input for field GmapsGeocode on type UpdatelocationInput
+  """
+  GmapsGeocode: String
+
+  """
+  Input for field departmentName on type UpdatelocationInput
+  """
+  departmentName: String
+}
+
+"""
+Input type for creating tag
+"""
+input CreatetagInput {
+  """
+  Input for field ID on type CreatetagInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field tag on type CreatetagInput
+  """
+  tag: String
+}
+
+"""
+Input type for updating tag
+"""
+input UpdatetagInput {
+  """
+  Input for field ID on type UpdatetagInput
+  """
+  ID: UUID
+
+  """
+  Input for field tag on type UpdatetagInput
+  """
+  tag: String
+}
+
+"""
+Input type for creating user
+"""
+input CreateuserInput {
+  """
+  Input for field ID on type CreateuserInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field auth0ID on type CreateuserInput
+  """
+  auth0ID: String
+}
+
+"""
+Input type for updating user
+"""
+input UpdateuserInput {
+  """
+  Input for field ID on type UpdateuserInput
+  """
+  ID: UUID
+
+  """
+  Input for field auth0ID on type UpdateuserInput
+  """
+  auth0ID: String
+}
+
+"""
+Input type for creating roomUser
+"""
+input CreateroomUserInput {
+  """
+  Input for field ID on type CreateroomUserInput
+  """
+  ID: UUID = "(newsequentialid())"
+
+  """
+  Input for field roomID on type CreateroomUserInput
+  """
+  roomID: UUID!
+
+  """
+  Input for field userID on type CreateroomUserInput
+  """
+  userID: UUID!
+
+  """
+  Input for field isFavourite on type CreateroomUserInput
+  """
+  isFavourite: Boolean = "((0))"
+
+  """
+  Input for field isPlayed on type CreateroomUserInput
+  """
+  isPlayed: Boolean = "((0))"
+
+  """
+  Input for field gameResult on type CreateroomUserInput
+  """
+  gameResult: String
+
+  """
+  Input for field gameDate on type CreateroomUserInput
+  """
+  gameDate: DateTime
+
+  """
+  Input for field gameDuration on type CreateroomUserInput
+  """
+  gameDuration: Int
+
+  """
+  Input for field gameRating on type CreateroomUserInput
+  """
+  gameRating: Int
+
+  """
+  Input for field gameImage on type CreateroomUserInput
+  """
+  gameImage: String
+
+  """
+  Input for field friends on type CreateroomUserInput
+  """
+  friends: String
+}
+
+"""
+Input type for updating roomUser
+"""
+input UpdateroomUserInput {
+  """
+  Input for field ID on type UpdateroomUserInput
+  """
+  ID: UUID
+
+  """
+  Input for field roomID on type UpdateroomUserInput
+  """
+  roomID: UUID
+
+  """
+  Input for field userID on type UpdateroomUserInput
+  """
+  userID: UUID
+
+  """
+  Input for field isFavourite on type UpdateroomUserInput
+  """
+  isFavourite: Boolean
+
+  """
+  Input for field isPlayed on type UpdateroomUserInput
+  """
+  isPlayed: Boolean
+
+  """
+  Input for field gameResult on type UpdateroomUserInput
+  """
+  gameResult: String
+
+  """
+  Input for field gameDate on type UpdateroomUserInput
+  """
+  gameDate: DateTime
+
+  """
+  Input for field gameDuration on type UpdateroomUserInput
+  """
+  gameDuration: Int
+
+  """
+  Input for field gameRating on type UpdateroomUserInput
+  """
+  gameRating: Int
+
+  """
+  Input for field gameImage on type UpdateroomUserInput
+  """
+  gameImage: String
+
+  """
+  Input for field friends on type UpdateroomUserInput
+  """
+  friends: String
+}
+
+"""
+Input type for creating companyMedia
+"""
+input CreatecompanyMediaInput {
+  """
+  Input for field companyID on type CreatecompanyMediaInput
+  """
+  companyID: UUID!
+
+  """
+  Input for field URLmedia on type CreatecompanyMediaInput
+  """
+  URLmedia: String
+
+  """
+  Input for field displayOrder on type CreatecompanyMediaInput
+  """
+  displayOrder: Int!
+}
+
+"""
+Input type for updating companyMedia
+"""
+input UpdatecompanyMediaInput {
+  """
+  Input for field companyID on type UpdatecompanyMediaInput
+  """
+  companyID: UUID
+
+  """
+  Input for field URLmedia on type UpdatecompanyMediaInput
+  """
+  URLmedia: String
+
+  """
+  Input for field displayOrder on type UpdatecompanyMediaInput
+  """
+  displayOrder: Int
+}
+
+"""
+Input type for creating roomMedia
+"""
+input CreateroomMediaInput {
+  """
+  Input for field roomID on type CreateroomMediaInput
+  """
+  roomID: UUID!
+
+  """
+  Input for field URLmedia on type CreateroomMediaInput
+  """
+  URLmedia: String
+
+  """
+  Input for field displayOrder on type CreateroomMediaInput
+  """
+  displayOrder: Int!
+}
+
+"""
+Input type for updating roomMedia
+"""
+input UpdateroomMediaInput {
+  """
+  Input for field roomID on type UpdateroomMediaInput
+  """
+  roomID: UUID
+
+  """
+  Input for field URLmedia on type UpdateroomMediaInput
+  """
+  URLmedia: String
+
+  """
+  Input for field displayOrder on type UpdateroomMediaInput
+  """
+  displayOrder: Int
+}
+
+"""
+The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.
+"""
+scalar String
+
+"""
+The `Boolean` scalar type represents `true` or `false`.
+"""
+scalar Boolean
+
+"""
+The `Int` scalar type represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1.
+"""
+scalar Int
+
+enum ApplyPolicy {
+  BEFORE_RESOLVER
+
+  AFTER_RESOLVER
+}
+
+"""
+The `Byte` scalar type represents non-fractional whole numeric values. Byte can represent values between 0 and 255.
+"""
+scalar Byte
+
+"""
+The `Short` scalar type represents non-fractional signed whole 16-bit numeric values. Short can represent values between -(2^15) and 2^15 - 1.
+"""
+scalar Short
+
+"""
+The `Long` scalar type represents non-fractional signed whole 64-bit numeric values. Long can represent values between -(2^63) and 2^63 - 1.
+"""
+scalar Long
+
+"""
+IEEE 754 32 bit float
+"""
+scalar Single
+
+"""
+The `Float` scalar type represents signed double-precision fractional values as specified by [IEEE 754](http://en.wikipedia.org/wiki/IEEE_floating_point).
+"""
+scalar Float
+
+"""
+The built-in `Decimal` scalar type.
+"""
+scalar Decimal
+
+"""
+The `DateTime` scalar represents an ISO-8601 compliant date time type.
+"""
+scalar DateTime
+
+scalar ByteArray
+
+"""
+LocalTime is an immutable struct representing a time of day, with no reference to a particular calendar, time zone or date.
+"""
+scalar LocalTime
+
+scalar UUID
+
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip ("Skipped when true." if: Boolean!) on FIELD|FRAGMENT_SPREAD|INLINE_FRAGMENT
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include ("Included when true." if: Boolean!) on FIELD|FRAGMENT_SPREAD|INLINE_FRAGMENT
+
+"""
+The `@defer` directive may be provided for fragment spreads and inline fragments to inform the executor to delay the execution of the current fragment to indicate deprioritization of the current fragment. A query with `@defer` directive will cause the request to potentially return multiple responses, where non-deferred data is delivered in the initial response and data deferred is delivered in a subsequent response. `@include` and `@skip` take precedence over `@defer`.
+"""
+directive @defer ("If this argument label has a value other than null, it will be passed on to the result of this defer directive. This label is intended to give client applications a way to identify to which fragment a deferred result belongs to." label: String, "Deferred when true." if: Boolean) on FRAGMENT_SPREAD|INLINE_FRAGMENT
+
+"""
+The `@stream` directive may be provided for a field of `List` type so that the backend can leverage technology such as asynchronous iterators to provide a partial list in the initial response, and additional list items in subsequent responses. `@include` and `@skip` take precedence over `@stream`.
+"""
+directive @stream ("If this argument label has a value other than null, it will be passed on to the result of this stream directive. This label is intended to give client applications a way to identify to which fragment a streamed result belongs to." label: String, "The initial elements that shall be send down to the consumer." initialCount: Int! = 0, "Streamed when true." if: Boolean) on FIELD
+
+"""
+The @deprecated directive is used within the type system definition language to indicate deprecated portions of a GraphQL service’s schema,such as deprecated fields on a type or deprecated enum values.
+"""
+directive @deprecated ("Deprecations include a reason for why it is deprecated, which is formatted using Markdown syntax (as specified by CommonMark)." reason: String = "No longer supported.") on FIELD_DEFINITION|ENUM_VALUE
+
+"""
+The `@oneOf` directive is used within the type system definition language
+ to indicate:
+
+ - an Input Object is a Oneof Input Object, or
+ - an Object Type's Field is a Oneof Field.
+"""
+directive @oneOf on INPUT_OBJECT
+
+directive @authorize ("The name of the authorization policy that determines access to the annotated resource." policy: String, "Roles that are allowed to access the annotated resource." roles: [String!], "Defines when when the resolver shall be executed.By default the resolver is executed after the policy has determined that the current user is allowed to access the field." apply: ApplyPolicy! = BEFORE_RESOLVER) repeatable on SCHEMA|OBJECT|FIELD_DEFINITION
+
+"""
+A directive to indicate the type maps to a storable entity not a nested entity.
+"""
+directive @model ("Underlying name of the database entity." name: String) on OBJECT|FIELD_DEFINITION
+
+"""
+A directive to indicate the relationship between two tables
+"""
+directive @relationship ("The name of the GraphQL type the relationship targets" target: String, "The relationship cardinality" cardinality: String) on FIELD_DEFINITION|INPUT_FIELD_DEFINITION
+
+"""
+A directive to indicate the primary key field of an item.
+"""
+directive @primaryKey ("The underlying database type." databaseType: String) on FIELD_DEFINITION
+
+"""
+When present on a field in a database table, indicates that the field is a referencing field to some field in the same/another database table.
+"""
+directive @dab_referencingField on FIELD_DEFINITION
+
+"""
+The default value to be used when creating an item.
+"""
+directive @defaultValue (value: DefaultValue) on FIELD_DEFINITION
+
+"""
+Indicates that a field is auto generated by the database.
+"""
+directive @autoGenerated on FIELD_DEFINITION
+
+"""
+The `@specifiedBy` directive is used within the type system definition language to provide a URL for specifying the behavior of custom scalar definitions.
+"""
+directive @specifiedBy ("The specifiedBy URL points to a human-readable specification. This field will only read a result for scalar types." url: String!) on SCALAR
+
+schema {
+  query: Query
+  mutation: Mutation
+}

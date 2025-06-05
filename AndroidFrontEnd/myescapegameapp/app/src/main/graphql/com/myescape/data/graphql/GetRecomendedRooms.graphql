@@ -1,0 +1,15 @@
+query ExecutegetRecommendationQuery($userId: String!) {
+    executegetRecommendation(auth0ID: $userId ) {
+        id
+        RoomName
+        Difficulty
+        AvgRating
+        NbOfRating
+        CompanyName
+        Themes
+        URLmedia
+        latitude
+        longitude
+        GPS
+    }
+}

@@ -1,0 +1,8 @@
+query GetThemeQuery {
+    themes {
+        items {
+            ID
+            Theme
+        }
+    }
+}

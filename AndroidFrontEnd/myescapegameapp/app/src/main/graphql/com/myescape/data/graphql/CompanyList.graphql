@@ -1,0 +1,56 @@
+query Companies {
+    companies {
+        items {
+            ID
+            CompanyName
+            rowNumber
+            versionRow
+            Status
+            Description
+            Phone
+            WebsiteURL
+            InstagramURL
+            FacebookURL
+            TripadvisorURL
+            YoutubeURL
+            TwitterURL
+            room {
+                items {
+                    RoomName
+                    category {
+                        items {
+                            Name
+                        }
+                    }
+                    theme {
+                        items {
+                            Theme
+                        }
+                    }
+                    language {
+                        items {
+                            language
+                        }
+                    }
+                    tag {
+                        items {
+                            tag
+                        }
+                    }
+                    location {
+                        ID
+                        address
+                        country
+                        city
+                        rowNumber
+                        versionRow
+                        GmapsGeocode
+                        latitude
+                        longitude
+                        GPS
+                    }
+                }
+            }
+        }
+    }
+}

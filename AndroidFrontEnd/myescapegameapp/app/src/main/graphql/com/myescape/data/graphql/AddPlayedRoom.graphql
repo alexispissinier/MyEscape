@@ -1,0 +1,15 @@
+mutation ExecuteinsertRoomPlayed($userId: String!, $roomId: String!, $gameDateStr: String!, $gameDurationInt: Int, $gameResultStr: String, $isPlayedInt: Int, $gameRatingInt: Int, $gameImageStr: String, $friendsStr: String) {
+    executeinsertRoomPlayed(
+        auth0ID: $userId
+        roomID: $roomId
+        gameDate: $gameDateStr
+        gameDuration: $gameDurationInt
+        gameResult: $gameResultStr
+        isPlayed: $isPlayedInt
+        gameRating: $gameRatingInt
+        gameImage: $gameImageStr
+        friends: $friendsStr
+    ) {
+        result
+    }
+}

@@ -1,0 +1,39 @@
+query RoomUsers($userId: String!) {
+    roomUsers(
+        filter: { isFavourite: { eq: true }, user: { auth0ID: { eq: $userId } } }
+    ) {
+        items {
+            ID
+            roomID
+            isFavourite
+            isPlayed
+            room {
+                ID
+                RoomName
+                company {
+                    CompanyName
+                }
+                location {
+                    address
+                    latitude
+                    longitude
+                    GPS
+                }
+                roomMedia(filter: { displayOrder: { eq: 1 } }) {
+                    items {
+                        URLmedia
+                        displayOrder
+                    }
+                }
+                NbOfRating
+                AvgRating
+                Difficulty
+                theme {
+                    items {
+                        Theme
+                    }
+                }
+            }
+        }
+    }
+}

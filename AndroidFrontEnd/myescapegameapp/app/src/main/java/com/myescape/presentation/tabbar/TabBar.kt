@@ -34,6 +34,10 @@ import com.myescape.presentation.search.mapbase.SearchScreen
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
+import com.myescape.data.repositoryImpl.HomeRepository
+import com.myescape.di.ApolloModule
+import com.myescape.di.ApolloModule_ProvideApolloClientFactory
+import com.myescape.presentation.home.HomeViewModel
 
 @Composable
 fun Tabbar(navController: NavController) {
