@@ -83,9 +83,9 @@
 "OK" = "OK";
 "Done" = "Done";
 
-"Activate your location" = "Activate your location";
-"Please allow your location to be used to display nearby escapes on the map." = "Please allow your location to be used to display nearby escapes on the map.";
-
+"Activate your location" = "Location Access Needed";
+"Please allow your location to be used to display nearby escapes on the map." = "To find escape rooms nearby, we need access to your location. You’ll be asked for permission next.";
+"Continue" = "Continue";
 // Statistics controller
 
 "games_played" = "Games Played";
