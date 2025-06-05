@@ -267,10 +267,10 @@
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="xOi-bS-wLy" secondAttribute="trailing" id="8Bs-Jh-zPf"/>
                                     <constraint firstItem="8aY-Mf-Y5R" firstAttribute="leading" secondItem="Tjp-3n-ZDi" secondAttribute="leading" constant="20" id="9lC-if-0WC"/>
-                                    <constraint firstAttribute="width" secondItem="Tjp-3n-ZDi" secondAttribute="height" multiplier="393:263" id="Z2R-sP-jgC"/>
                                     <constraint firstItem="xOi-bS-wLy" firstAttribute="top" secondItem="8aY-Mf-Y5R" secondAttribute="bottom" id="a1R-r1-Yfr"/>
                                     <constraint firstItem="8aY-Mf-Y5R" firstAttribute="top" secondItem="Tjp-3n-ZDi" secondAttribute="top" constant="64" id="cEu-5s-QOq"/>
                                     <constraint firstAttribute="trailing" secondItem="8aY-Mf-Y5R" secondAttribute="trailing" constant="20" id="dA4-Dg-0wo"/>
+                                    <constraint firstAttribute="height" constant="263" id="kW3-hX-u1V"/>
                                     <constraint firstAttribute="bottom" secondItem="xOi-bS-wLy" secondAttribute="bottom" id="o1C-Cb-o5c"/>
                                     <constraint firstItem="xOi-bS-wLy" firstAttribute="leading" secondItem="Tjp-3n-ZDi" secondAttribute="leading" id="yrR-QB-3ZA"/>
                                 </constraints>
@@ -318,7 +318,7 @@
         <!--Image Preview View Controller-->
         <scene sceneID="Bvt-zs-uEt">
             <objects>
-                <viewController storyboardIdentifier="ImagePreviewViewController" id="dX2-LJ-A1x" customClass="ImagePreviewViewController" customModule="Plannet" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ImagePreviewViewController" id="dX2-LJ-A1x" customClass="ImagePreviewViewController" customModule="MyEscape" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="pRl-yG-toC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
