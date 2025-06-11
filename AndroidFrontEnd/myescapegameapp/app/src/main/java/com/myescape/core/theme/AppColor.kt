@@ -17,4 +17,21 @@ object AppColor {
     val OnBackground = Color.Black
     val OnSurface = Color.Black
     val OnError = Color.White
+
+    fun getRandomAppRedColor(index: Int): Color { // Return type is now Compose's Color
+        val arrColorCode = arrayOf("EF9292", "FF8BA1", "7B0D04")
+        return hexStringToComposeColor(arrColorCode[index % 3])
+    }
+
+    // This utility function converts a hex string to androidx.compose.ui.graphics.Color
+    fun hexStringToComposeColor(hexStr: String): Color {
+        // Compose's Color constructor takes RGBA components as Floats (0.0 to 1.0)
+        // or an ARGB long, but for simplicity, we can parse it as an Int first
+        // and then convert that Int to a Compose Color.
+        val colorInt = android.graphics.Color.parseColor("#$hexStr")
+
+        // Use the primary constructor of androidx.compose.ui.graphics.Color
+        // It takes an ARGB Int value.
+        return Color(colorInt)
+    }
 }

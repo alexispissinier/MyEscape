@@ -1,17 +1,20 @@
 package com.myescape.presentation.home
 
-import android.util.Log
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.ApolloResponse
+import com.myescape.R
+import com.myescape.core.theme.AppColor
 import com.myescape.data.repositoryImpl.HomeRepository
 import com.myescape.graphql.ExecutegetRecommendationQuery
+import com.myescape.graphql.GetThemeQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomItem
+import com.myescape.presentation.ReusableComponents.ThemeItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -24,20 +27,25 @@ class HomeViewModel @Inject constructor(
     private val homeRepository: HomeRepository // HomeRepository is injected by Hilt
 ) : ViewModel() {
 
+    //Recommendation
     // MutableStateFlow to hold the loading state. True when data is being fetched, false otherwise.
-    private val _isLoading = MutableStateFlow(false)
+    private val _isLoadingRecomendation = MutableStateFlow(false)
     // Expose isLoading as an immutable StateFlow for observing in the UI.
-    val isLoading: StateFlow<Boolean> = _isLoading
-
-    // MutableStateFlow to hold the recommendation data.
-    // It's nullable because initially there might be no data or an error.
-    private val _recommendations = MutableStateFlow<ExecutegetRecommendationQuery.Data?>(null)
-    // Expose recommendations as an immutable StateFlow for observing in the UI.
-    val recommendations: StateFlow<ExecutegetRecommendationQuery.Data?> = _recommendations
+    val isLoadingRecomendation: StateFlow<Boolean> = _isLoadingRecomendation
 
     private val _recommendationsRoom = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
     // Expose recommendations as an immutable StateFlow for observing in the UI.
     val recommendationsRoom get() = _recommendationsRoom.asStateFlow()//: StateFlow<List<EscapeRoomItem>?> = _recommendationsRoom
+
+    //Recommendation
+    // MutableStateFlow to hold the loading state. True when data is being fetched, false otherwise.
+    private val _isLoadingTheme = MutableStateFlow(false)
+    // Expose isLoading as an immutable StateFlow for observing in the UI.
+    val isLoadingTheme: StateFlow<Boolean> = _isLoadingTheme
+
+    private val _themes = MutableStateFlow<List<ThemeItem>>(emptyList())
+    // Expose recommendations as an immutable StateFlow for observing in the UI.
+    val themes get() = _themes.asStateFlow()//: StateFlow<List<EscapeRoomItem>?> = _recommendationsRoom
 
     // MutableStateFlow to hold any error messages.
     // It's nullable because there might not be an error.
@@ -55,36 +63,7 @@ class HomeViewModel @Inject constructor(
     fun getRecommendations(userId: String) {
         // Reset error state before starting a new fetch operation
         _error.value = null
-        _isLoading.value = true // Set loading to true as soon as the fetch operation starts
-
-        val sampleEscapeRooms = listOf(
-            EscapeRoomItem(
-                id = "1",
-                title = "Haunted Mansion",
-                genre = "Horror",
-                subtitle = "Escape the haunted estate before midnight",
-                distance = 2.5,
-                imageUrl = "https://example.com/images/haunted.jpg"
-            ),
-            EscapeRoomItem(
-                id = "2",
-                title = "Prison Break",
-                genre = "Thriller",
-                subtitle = "Break out before the guards return",
-                distance = 1.2,
-                imageUrl = "https://example.com/images/prison.jpg"
-            ),
-            EscapeRoomItem(
-                id = "3",
-                title = "Time Traveler's Lab",
-                genre = "Sci-Fi",
-                subtitle = "Fix the time machine before it's too late",
-                distance = 3.8,
-                imageUrl = "https://example.com/images/lab.jpg"
-            )
-        )
-
-        _recommendationsRoom.value = sampleEscapeRooms
+        _isLoadingRecomendation.value = true // Set loading to true as soon as the fetch operation starts
 
         viewModelScope.launch {
             try {
@@ -112,8 +91,67 @@ class HomeViewModel @Inject constructor(
                 _error.value = "Network error: ${e.localizedMessage ?: "Unknown error"}"
             } finally {
                 // Ensure loading state is set to false regardless of success or failure
-                _isLoading.value = false
+                _isLoadingRecomendation.value = false
             }
         }
     }
+
+    fun getThemes() {
+        _isLoadingTheme.value = true
+
+        viewModelScope.launch {
+            try {
+                val response = homeRepository.getThemes()
+
+                if (response.data != null) {
+                    val tempThemeList = getFilteredAndMappedThemes(
+                        themesData = response.data?.themes
+                    )
+
+                    _themes.value = tempThemeList ?: emptyList()
+                } else if (response.errors != null) {
+                    _error.value = response.errors?.joinToString { it.message }
+                } else {
+                    _error.value = "Unknown error fetching themes"
+                }
+            } catch (e: Exception) {
+                _error.value = "Theme fetch error: ${e.localizedMessage ?: "Unknown error"}"
+            } finally {
+                _isLoadingTheme.value = false
+            }
+        }
+    }
+
+    fun getFilteredAndMappedThemes(themesData: GetThemeQuery.Themes?): List<ThemeItem> {
+        val filteredList = mutableListOf<ThemeItem>()
+
+        themesData?.items?.forEach { obj ->
+            val rawId = obj.ID.toString() // Assumed to be a valid UUID string
+            val cleanedId = rawId.replace("-", "").lowercase() // Match naming format
+
+            val resourceId = ThemeDrawableMap.map[cleanedId] ?: return@forEach // Skip if not found
+
+            filteredList.add(
+                ThemeItem(
+                    name = obj.Theme.orEmpty(),
+                    iconRes = resourceId,
+                    backgroundColor = AppColor.getRandomAppRedColor(index = 1)
+                )
+            )
+        }
+
+        return filteredList
+    }
+
+    object ThemeDrawableMap {
+        val map = mapOf(
+            "5a403087aabeee11b66100224838a5b3" to R.drawable.theme_5a403087aabeee11b66100224838a5b3,
+            "5b403087aabeee11b66100224838a5b3" to R.drawable.theme_5b403087aabeee11b66100224838a5b3,
+            "5e403087aabeee11b66100224838a5b3" to R.drawable.theme_5e403087aabeee11b66100224838a5b3,
+            "61403087aabeee11b66100224838a5b3" to R.drawable.theme_61403087aabeee11b66100224838a5b3,
+            "65403087aabeee11b66100224838a5b3" to R.drawable.theme_65403087aabeee11b66100224838a5b3,
+            "6a403087aabeee11b66100224838a5b3" to R.drawable.theme_6a403087aabeee11b66100224838a5b3,
+        )
+    }
 }
+

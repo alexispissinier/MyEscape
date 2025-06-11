@@ -1,6 +1,12 @@
 package com.myescape.presentation.home
 
 import android.util.Log
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,10 +42,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
 import com.myescape.presentation.ReusableComponents.EscapeRoomItem
+import com.myescape.presentation.ReusableComponents.ThemeCard
+import com.myescape.presentation.ReusableComponents.ThemeItem
+import com.myescape.presentation.ReusableComponents.shimmerEffect
 import kotlinx.coroutines.flow.filterNotNull
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,9 +61,12 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     // Observe the state flows from the ViewModel
-    val isLoading by viewModel.isLoading.collectAsState()
+    val isLoadingRecomendation by viewModel.isLoadingRecomendation.collectAsState()
     val recommendationsRoomsData by viewModel.recommendationsRoom.collectAsState()
     val errorMessage by viewModel.error.collectAsState()
+
+    val isLoadingTheme by viewModel.isLoadingTheme.collectAsState()
+    val themeData by viewModel.themes.collectAsState()
 
 
     // Trigger API call when the screen first appears
@@ -60,7 +74,7 @@ fun HomeScreen(
         // Replace "someUserId" with the actual user ID you need to pass
         // This could come from user authentication, preferences, etc.
         viewModel.getRecommendations("google-oauth2|118338039035205348081")
-
+        viewModel.getThemes()
     }
 
     Scaffold(
@@ -138,24 +152,46 @@ fun HomeScreen(
             }
 
             Section(title = stringResource(id = R.string.popular_themes)) {
-                HorizontalThemeList(
-                    items = listOf("Aventure", "Cambriolage", "Enquête", "Frisson"),
-                    navController = navController
-                )
+                when {
+                    isLoadingTheme -> {
+                        LazyRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+//                                .padding(horizontal = 1.dp)
+                        ) {
+                            items(3) {
+                                SkeletonRoomCard()
+                            }
+                        }
+
+                    }
+                    // If data is received and no error, we simply acknowledge the API call was made
+                    // No data is displayed on the UI as per the request.
+                    else -> {
+                        // This block will be reached if data is loaded successfully or if there are no recommendations
+                        // and no loading/error state. No UI elements for recommendations will be shown.
+                        HorizontalThemeList(
+                            items = themeData ?: emptyList(),
+                            navController = navController
+                        )
+                    }
+                }
             }
 
             // Handle API call state, but do not display data
             Section(title = stringResource(id = R.string.recommended_for_you)) {
                 when {
-                    isLoading -> {
-                        // Show loading indicator while API call is in progress
-                        Log.d("list", "isLoading: $isLoading")
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center
+                    isLoadingRecomendation -> {
+                        LazyRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+//                                .padding(horizontal = 1.dp)
                         ) {
-                            CircularProgressIndicator(modifier = Modifier.size(48.dp))
+                            items(3) {
+                                SkeletonRoomCard()
+                            }
                         }
+
                     }
                     errorMessage != null -> {
                         // Show error message if API call fails
@@ -202,6 +238,17 @@ fun mapToRecommendationItem(data: ExecutegetRecommendationQuery.ExecutegetRecomm
         distance =  // Optional fallback in case latitude/longitude is missing
         (0..10000).random().toDouble(), // TODO: Replace with real distance calculation
         imageUrl = data.URLmedia ?: "" // optional: use Coil if loading from URL
+    )
+}
+
+@Composable
+fun SkeletonRoomCard() {
+    Box(
+        modifier = Modifier
+            .padding(end = 12.dp)
+            .size(180.dp, 140.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .shimmerEffect()
     )
 }
 
@@ -263,32 +310,23 @@ fun HorizontalItemList(items: List<String>, navController: NavController) {
 }
 
 @Composable
-fun HorizontalThemeList(items: List<String>, navController: NavController) {
-    LazyRow {
-        items(items) { theme ->
-            Box(
-                modifier = Modifier
-                    .padding(end = 12.dp)
-                    .background(Color(0xFFFFCDD2), RoundedCornerShape(12.dp))
-                    .size(width = 100.dp, height = 100.dp)
-                    .clickable {
-//                        navController.navigate(Screen.ThemeDetail.createRoute(theme))
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    theme,
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center
-                )
-            }
+fun HorizontalThemeList(items: List<ThemeItem>, navController: NavController) {
+    LazyRow(contentPadding = PaddingValues(horizontal = 1.dp)) {
+        items(items) { item ->
+            ThemeCard(
+                themeItem = item,
+                modifier = Modifier.padding(end = 12.dp),
+                onClick = {
+
+                }
+            )
         }
     }
 }
 
 @Composable
 fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController) {
-    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp)) {
+    LazyRow(contentPadding = PaddingValues(horizontal = 1.dp)) {
         items(items) { item ->
             EscapeRoomHorizontal.RoomCard(
                 roomItem = item,
