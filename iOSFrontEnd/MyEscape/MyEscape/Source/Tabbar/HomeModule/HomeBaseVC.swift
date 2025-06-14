@@ -30,6 +30,9 @@ class HomeBaseVC: UIViewController {
         self.loadCards()
         self.viewModel.getProfileData()
         self.viewModel.getThemeData()
+        if let currentLocation = LocationService.sharedInstance.lastLocation {
+            self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+        }
         self.bind()
         if LocationService.sharedInstance.isAskedForPermission() {
             LocationService.sharedInstance.delegate = self
@@ -111,7 +114,9 @@ class HomeBaseVC: UIViewController {
     }
     private func setData(){
         var strHeader = "Greeting"~
-        strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "user"~)!")
+        if SessionManager.shared.isLoggedIn{
+            strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "user"~)!")
+        }
         self.lblHeader.text = strHeader
         self.imgSelf.kf.setImage(with: URL(string: self.viewModel.userProfile?.image ?? ""))
 
@@ -130,6 +135,10 @@ class HomeBaseVC: UIViewController {
     }
     
     @IBAction func btnProfileTapped(_ sender: Any) {
+        if SessionManager.shared.isGuest {
+            SessionManager.shared.requireLogin(from: self)
+            return
+        }
         Router.showProfileController(user: UserProfile(fullName: self.viewModel.userProfile?.fullName ?? "user"~, email: self.viewModel.userProfile?.email ?? "not_available"~, image: self.viewModel.userProfile?.image ?? ""))
     }
    

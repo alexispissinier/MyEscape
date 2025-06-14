@@ -119,13 +119,11 @@ extension ProfileBaseVC{
             .clearSession { result in
                 switch result {
                 case .success:
-                    UserDefaults.standard.removeObject(forKey: "isLoggedIn")
-                    UserDefaults.standard.synchronize()
                     DispatchQueue.main.async {
-                        Router.setInitialController()
+                        SessionManager.shared.logout()
                     }
                 case .failure(let error):
-                    print("Failed with: \(error)")
+                    print("Logout failed: \(error)")
                 }
             }
     }

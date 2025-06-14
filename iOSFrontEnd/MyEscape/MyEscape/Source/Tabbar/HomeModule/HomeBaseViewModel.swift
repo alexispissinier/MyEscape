@@ -109,16 +109,32 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoadingNearby.update(with: false)
         self.isLoadingNearbyExtra.update(with: true)
-        
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes", filter: nil)) { response in
-            
+
+        let startTime = Date()
+        print("🌍 [Search Nearby] Starting at: \(startTime)")
+
+        RemoteDataSource.getSearchData(
+            with: SearchRequestModel(
+                skip: 0,
+                top: 15,
+                count: true,
+                orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc",
+                select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes",
+                filter: nil
+            )
+        ) { response in
+            let duration = Date().timeIntervalSince(startTime)
+            print("✅ [Search Nearby] Completed in \(String(format: "%.2f", duration)) seconds")
+
             self.roomNearbyList = response.value ?? []
             self.isLoadingNearby.update(with: false)
             self.isLoadingNearbyExtra.update(with: false)
-            
+
         } failed: { err in
-            print(err)
+            let duration = Date().timeIntervalSince(startTime)
+            print("❌ [Search Nearby] Failed in \(String(format: "%.2f", duration)) seconds with error: \(err)")
         }
     }
+
     
 }

@@ -13,3 +13,8 @@ public extension LocalStorage {
     }
 }
 
+public extension LocalStorage {
+    static func clear() {
+        userCred = nil
+    }
+}
