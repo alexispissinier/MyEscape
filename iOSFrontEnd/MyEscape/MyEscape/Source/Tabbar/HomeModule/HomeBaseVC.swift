@@ -31,6 +31,8 @@ class HomeBaseVC: UIViewController {
         self.viewModel.getProfileData()
         self.viewModel.getThemeData()
         if let currentLocation = LocationService.sharedInstance.lastLocation {
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+            
             self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
         }
         self.bind()
@@ -52,9 +54,11 @@ class HomeBaseVC: UIViewController {
     }
     @objc func refresh(_ sender: Any) {
         //  your code to reload tableView
-        self.viewModel.getRecomendationData()
 //        self.viewModel.isLoadingNearby.update(with: true)
         if let currentLocation = LocationService.sharedInstance.lastLocation {
+            
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+            
             self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
         } else {
             self.refreshControl.endRefreshing()
@@ -101,7 +105,7 @@ class HomeBaseVC: UIViewController {
             guard status else { return }
             self?.setData()
             FavoriteManager.sharedInstance.getAllFavoriteRooms()
-            self?.viewModel.getRecomendationData()
+            
         }
     }
     private func addSkeletonView() {
@@ -198,6 +202,7 @@ extension HomeBaseVC: LocationServiceDelegate {
     func tracingLocation(currentLocation: CLLocation) {
         //Call api for nearby location
         if self.viewModel.isLoadingNearby.value {
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
             self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
         }
         

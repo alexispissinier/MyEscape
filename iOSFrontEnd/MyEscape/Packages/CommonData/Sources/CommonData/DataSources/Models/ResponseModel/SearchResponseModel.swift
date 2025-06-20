@@ -34,7 +34,7 @@ public struct SearchNextPageParameters: Codable {
 
 // MARK: - Value
 public struct Value: Codable {
-    public let searchScore: Int?
+    public let searchScore: Float?
     public let id, latitude, longitude, roomName: String?
     public let urLmedia: String?
     public let difficulty: String?

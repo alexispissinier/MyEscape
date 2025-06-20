@@ -34,4 +34,17 @@ public extension RemoteDataSource {
             failed: failed
         )
     }
+    
+    static func getRecommendationData(
+        with input: RecommendationRequestModel,
+        success: ((SearchResponseModel) -> Void)?,
+        failed: ((Error) -> Void)?
+    ) {
+        CommonData.perform(
+            service: .initMap,
+            input: input,
+            success: success,
+            failed: failed
+        )
+    }
 }

@@ -17,7 +17,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-        CommonData.initialize(with: AppConstant.kBaseURL)
+        CommonData.initialize(with: AppConfig.baseURL)//AppConstant.kBaseURL)
         GMSServices.provideAPIKey(Constants.LibraryKeys.GoogleAPIKey)
         ProgressHUD.colorBanner = .appRed
         ProgressHUD.colorBackground = .appRed

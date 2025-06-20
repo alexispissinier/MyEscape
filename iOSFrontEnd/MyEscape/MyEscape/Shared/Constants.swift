@@ -26,9 +26,6 @@ enum UserDefaultsKeys: String {
     case isPushNotificationPermissionAvailable = "isPushNotificationPermissionAvailable"
 }
 
-struct AppConstant{
-    static let kBaseURL          = "https://api.myescapegame.fr/"
-}
 enum Environment {
     case production
     case development
