@@ -17,7 +17,7 @@ class LoginBaseVC: UIViewController {
 
     private func setupGuestButton() {
         let guestButton = UIButton(type: .system)
-        guestButton.setTitle("Browse as Guest", for: .normal)
+        guestButton.setTitle("BrowseAsGuest"~, for: .normal)
         guestButton.addTarget(self, action: #selector(btnGuestPressed), for: .touchUpInside)
         guestButton.translatesAutoresizingMaskIntoConstraints = false
         guestButton.setTitleColor(.white, for: .normal)
