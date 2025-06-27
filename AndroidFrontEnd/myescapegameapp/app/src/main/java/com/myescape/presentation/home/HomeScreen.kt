@@ -41,10 +41,21 @@ import com.myescape.core.theme.MyEscapeTypoGraphy
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.isGranted
+import com.google.accompanist.permissions.rememberPermissionState
+import com.myescape.core.util.LocationStatus
+import com.myescape.core.util.rememberLocationManager
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
 import com.myescape.presentation.ReusableComponents.EscapeRoomItem
@@ -53,7 +64,7 @@ import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
 import kotlinx.coroutines.flow.filterNotNull
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
@@ -68,164 +79,222 @@ fun HomeScreen(
     val isLoadingTheme by viewModel.isLoadingTheme.collectAsState()
     val themeData by viewModel.themes.collectAsState()
 
+    val context = LocalContext.current
+    val locationStatus by rememberLocationManager(context)
+    val permissionState = rememberPermissionState(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    val showLocationDialog = remember { mutableStateOf(false) }
 
-    // Trigger API call when the screen first appears
+    // ✅ Trigger on first appearance
     LaunchedEffect(Unit) {
-        // Replace "someUserId" with the actual user ID you need to pass
-        // This could come from user authentication, preferences, etc.
+        if ((locationStatus is LocationStatus.Idle || locationStatus is LocationStatus.Error) &&
+            !permissionState.status.isGranted
+        ) {
+//            showLocationDialog.value = true
+        }
         viewModel.getRecommendations("google-oauth2|118338039035205348081")
         viewModel.getThemes()
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Hello Kshitij",
-                        modifier = Modifier.padding(start = 16.dp),
-                        color = AppColor.homeTitle,
-                        style = CustomTypography.homeHeader
-                    )
-                },
-                actions = {
-                    IconButton(
-                        onClick = {
-                            navController.navigate(
-                                Routes.ProfileScreen
-                            )
-                        }, modifier = Modifier.padding(end = 16.dp)
-                    ) {
-                        // Check if imageUrl is null or empty
-                        val imageUrl: String? = null // replace with dynamic value later
+    // ✅ Request permission via up-to-date lambda (fix stale reference bug)
+    val onContinue = {
+        Log.d("dsds", "✅ HomeScreen: onContinue called")
+        showLocationDialog.value = false
+//        permissionState.launchPermissionRequest()
+    }
 
-                        if (imageUrl.isNullOrBlank()) {
-                            Box(
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(Color.Red),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "K", // First letter of name
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.bodyMedium
+    // ✅ Show permission prompt dialog
+    if ((locationStatus is LocationStatus.Idle || locationStatus is LocationStatus.Error) &&
+        !permissionState.status.isGranted &&
+        showLocationDialog.value
+    ) {
+        Log.d("dsds", "🚨 Showing LocationPermissionPrompt")
+//        LocationPermissionPrompt(
+//            onContinue = {
+//                Log.d("dsds", "✅ onContinue CALLED")
+//
+//                try {
+//                    showLocationDialog.value = false
+//                    permissionState.launchPermissionRequest()
+//                    Log.d("dsds", "📢 launchPermissionRequest called")
+//                } catch (e: Exception) {
+//                    Log.e("dsds", "❌ Exception: ${e.message}", e)
+//                }
+//            }
+//        )
+
+    } else {
+        Log.d("dsds", "ℹ️ HomeScreen: Skipping location dialog")
+    }
+
+    // ✅ React to location success
+    LaunchedEffect(locationStatus) {
+        if (locationStatus is LocationStatus.Success) {
+            val loc = locationStatus as LocationStatus.Success
+            Log.d("dsds", "✅ HomeScreen: Location received: ${loc.lat}, ${loc.lon}")
+//            viewModel.getNearbyRooms(lat = loc.lat, lon = loc.lon)
+        }
+    }
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = "Hello Kshitij",
+                            modifier = Modifier.padding(start = 16.dp),
+                            color = AppColor.homeTitle,
+                            style = CustomTypography.homeHeader
+                        )
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                navController.navigate(
+                                    Routes.ProfileScreen
+                                )
+                            }, modifier = Modifier.padding(end = 16.dp)
+                        ) {
+                            // Check if imageUrl is null or empty
+                            val imageUrl: String? = null // replace with dynamic value later
+
+                            if (imageUrl.isNullOrBlank()) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .clip(CircleShape)
+                                        .background(Color.Red),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "K", // First letter of name
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
+                            } else {
+                                Image(
+                                    painter = rememberAsyncImagePainter(imageUrl),
+                                    contentDescription = "Profile",
+                                    modifier = Modifier
+                                        .size(45.dp)
+                                        .clip(CircleShape)
                                 )
                             }
-                        } else {
-                            Image(
-                                painter = rememberAsyncImagePainter(imageUrl),
-                                contentDescription = "Profile",
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent,
+                        scrolledContainerColor = Color.Transparent
+                    )
+                )
+            },
+            containerColor = Color.White
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .padding(horizontal = 16.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Spacer(modifier = Modifier.height(16.dp))
+
+                SearchBar()
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Section(title = stringResource(id = R.string.nearby)) {
+                    HorizontalItemList(
+                        items = listOf("La Faille", "Les Profondeurs", "Extra Room"),
+                        navController = navController
+                    )
+                }
+
+                Section(title = stringResource(id = R.string.popular_themes)) {
+                    when {
+                        isLoadingTheme -> {
+                            LazyRow(
                                 modifier = Modifier
-                                    .size(45.dp)
-                                    .clip(CircleShape)
+                                    .fillMaxWidth()
+//                                .padding(horizontal = 1.dp)
+                            ) {
+                                items(3) {
+                                    SkeletonRoomCard()
+                                }
+                            }
+
+                        }
+                        // If data is received and no error, we simply acknowledge the API call was made
+                        // No data is displayed on the UI as per the request.
+                        else -> {
+                            // This block will be reached if data is loaded successfully or if there are no recommendations
+                            // and no loading/error state. No UI elements for recommendations will be shown.
+                            HorizontalThemeList(
+                                items = themeData ?: emptyList(),
+                                navController = navController
                             )
                         }
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent
-                )
-            )
-        },
-        containerColor = Color.White
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
-                .verticalScroll(rememberScrollState())
-        ) {
-            Spacer(modifier = Modifier.height(16.dp))
-
-            SearchBar()
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Section(title = stringResource(id = R.string.nearby)) {
-                HorizontalItemList(
-                    items = listOf("La Faille", "Les Profondeurs", "Extra Room"),
-                    navController = navController
-                )
-            }
-
-            Section(title = stringResource(id = R.string.popular_themes)) {
-                when {
-                    isLoadingTheme -> {
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-//                                .padding(horizontal = 1.dp)
-                        ) {
-                            items(3) {
-                                SkeletonRoomCard()
-                            }
-                        }
-
-                    }
-                    // If data is received and no error, we simply acknowledge the API call was made
-                    // No data is displayed on the UI as per the request.
-                    else -> {
-                        // This block will be reached if data is loaded successfully or if there are no recommendations
-                        // and no loading/error state. No UI elements for recommendations will be shown.
-                        HorizontalThemeList(
-                            items = themeData ?: emptyList(),
-                            navController = navController
-                        )
-                    }
                 }
-            }
 
-            // Handle API call state, but do not display data
-            Section(title = stringResource(id = R.string.recommended_for_you)) {
-                when {
-                    isLoadingRecomendation -> {
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
+                // Handle API call state, but do not display data
+                Section(title = stringResource(id = R.string.recommended_for_you)) {
+                    when {
+                        isLoadingRecomendation -> {
+                            LazyRow(
+                                modifier = Modifier
+                                    .fillMaxWidth()
 //                                .padding(horizontal = 1.dp)
-                        ) {
-                            items(3) {
-                                SkeletonRoomCard()
+                            ) {
+                                items(3) {
+                                    SkeletonRoomCard()
+                                }
                             }
+
                         }
 
-                    }
-                    errorMessage != null -> {
-                        // Show error message if API call fails
+                        errorMessage != null -> {
+                            // Show error message if API call fails
 //                        Log.d("errorMessage", "errorMessage: $isLoading")
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = "Error: $errorMessage",
-                                color = Color.Red,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(bottom = 8.dp)
-                            )
-                            Button(onClick = { viewModel.getRecommendations("someUserId") }) {
-                                Text("Retry")
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = "Error: $errorMessage",
+                                    color = Color.Red,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(bottom = 8.dp)
+                                )
+                                Button(onClick = { viewModel.getRecommendations("someUserId") }) {
+                                    Text("Retry")
+                                }
                             }
                         }
-                    }
-                    // If data is received and no error, we simply acknowledge the API call was made
-                    // No data is displayed on the UI as per the request.
-                    else -> {
-                        // This block will be reached if data is loaded successfully or if there are no recommendations
-                        // and no loading/error state. No UI elements for recommendations will be shown.
-                        HorizontalRoomList(
-                            items = recommendationsRoomsData ?: emptyList(),
-                            navController = navController
-                        )
+                        // If data is received and no error, we simply acknowledge the API call was made
+                        // No data is displayed on the UI as per the request.
+                        else -> {
+                            // This block will be reached if data is loaded successfully or if there are no recommendations
+                            // and no loading/error state. No UI elements for recommendations will be shown.
+                            HorizontalRoomList(
+                                items = recommendationsRoomsData ?: emptyList(),
+                                navController = navController
+                            )
+                        }
                     }
                 }
-            }
-            Spacer(modifier = Modifier.height(80.dp))
+                Spacer(modifier = Modifier.height(80.dp))
 
+            }
         }
+
+        // Show location popup only if needed
+//        if (!permissionState.status.isGranted) {
+//            LocationPermissionPrompt {
+//                permissionState.launchPermissionRequest()
+//            }
+//        }
+
     }
 }
 
@@ -338,3 +407,74 @@ fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController
         }
     }
 }
+
+@Composable
+fun LocationPermissionPrompt(onContinue: () -> Unit) {
+    val updatedOnContinue by rememberUpdatedState(onContinue)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xAA000000)),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .background(Color.White, shape = RoundedCornerShape(24.dp))
+                .padding(vertical = 32.dp, horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.localation),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(120.dp)
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = stringResource(id = R.string.Activer_votre_localisation_title),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF001945),
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = stringResource(id = R.string.Activer_votre_localisation_description),
+                fontSize = 14.sp,
+                color = Color.Black,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+                onClick = {
+                    Log.d("Test", "Clicked!")
+                    updatedOnContinue() // ✅ THIS will always call latest logic
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB0002D)),
+                shape = RoundedCornerShape(50),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+                    .height(48.dp)
+            ) {
+                Text(
+                    text = "OK",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+
+

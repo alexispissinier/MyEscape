@@ -19,6 +19,8 @@ coil = "2.4.0"
 appcompat = "1.6.1"
 material = "1.11.0"
 apollo = "4.2.0"
+accompanist = "0.34.0"
+playservices_location = "21.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -64,6 +66,10 @@ lifecycle-compose = {group = "androidx.lifecycle", name = "lifecycle-runtime-com
 #apollo
 apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.ref = "apollo" }
 
+#Location
+accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
+play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playservices_location" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -78,6 +84,7 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin-kapt-ver
 
 #apollo
 apollo = { id = "com.apollographql.apollo", version.ref = "apollo" }
+
 
 
 

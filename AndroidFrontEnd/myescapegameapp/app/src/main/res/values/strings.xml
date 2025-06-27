@@ -4,6 +4,10 @@
     <string name="auth0_domain">dev-bj2yzfekcc3lydv8.us.auth0.com</string>
     <string name="auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
 
+    <!-- Location -->
+    <string name="Activer_votre_localisation_title">Activate for localization</string>
+    <string name="Activer_votre_localisation_description">Please authorize the use of your position to display nearby escapes on the map.</string>
+
     <!-- Localization -->
     <string name="home">Home</string>
     <string name="search">Search</string>
