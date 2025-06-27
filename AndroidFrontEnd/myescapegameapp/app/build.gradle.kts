@@ -101,5 +101,8 @@ dependencies {
     //Apollo
     implementation(libs.apollo.runtime)
 
+    //Location
+    implementation(libs.accompanist.permissions)
+    implementation(libs.play.services.location)
 
 }

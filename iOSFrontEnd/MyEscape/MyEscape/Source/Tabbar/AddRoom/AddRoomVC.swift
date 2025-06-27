@@ -133,22 +133,16 @@ class AddRoomVC: UIViewController {
         }
     }
     
-    func  btnSavePressed() {
+    func btnSavePressed() {
         if isValidInputFields() {
-            
             if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
                 let imgUrl = NSUUID().uuidString
-                self.roomImageName = "https://myescapeprdstorage.blob.core.windows.net/media-private/\(imgUrl).png"
+                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png"
                 self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
             } else {
                 self.saveRoomDetails()
             }
-            
-        } else {
-            
         }
-       
-        
     }
     
     func saveRoomDetails() {
@@ -164,7 +158,7 @@ class AddRoomVC: UIViewController {
         if isValidInputFieldsForEdit() {
             if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
                 let imgUrl = NSUUID().uuidString
-                self.roomImageName = "https://myescapeprdstorage.blob.core.windows.net/media-private/\(imgUrl).png"
+                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png"
                 self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
                 
             } else {

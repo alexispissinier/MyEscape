@@ -15,7 +15,7 @@ class EscapeTabbarVC: UITabBarController {
     let statisticsTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "statisticsTabNavigation")
     let favoriteTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "favoriteTabNavigation")
     let addTabNavigation: UINavigationController = .create(with: .escapeTabbar, identifier: "addTabNavigation")
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -23,9 +23,9 @@ class EscapeTabbarVC: UITabBarController {
         setApperience()
         homeTabNavigation.hidesBottomBarWhenPushed = false
         delegate = self
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-//            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
-//        }
+        //        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+        //            self.addTabbarIndicatorView(index: 0, isFirstTime: true)
+        //        }
         self.updateTabNames()
         
     }
@@ -82,14 +82,33 @@ class EscapeTabbarVC: UITabBarController {
 
 extension EscapeTabbarVC: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
-        if viewController.restorationIdentifier == "addRoom" {
-            Router.addEscapeRoom()
-            return false
-        } else {
+        // Always allow Home and Search tabs
+        if viewController === homeTabNavigation || viewController === searchTabNavigation {
             return true
         }
+        
+        // Handle Add Room tap (custom action)
+        if viewController === addTabNavigation {
+            if SessionManager.shared.isLoggedIn{
+                Router.addEscapeRoom()
+            } else {
+                SessionManager.shared.requireLogin(from: self)
+            }
+            return false
+        }
+        
+        // Restrict access to Stats and Favorites unless authorized
+        if viewController === statisticsTabNavigation || viewController === favoriteTabNavigation {
+            if SessionManager.shared.isLoggedIn {
+                return true
+            } else {
+                SessionManager.shared.requireLogin(from: self)
+                return false
+            }
+        }
+        return true
     }
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-//        addTabbarIndicatorView(index: selectedIndex)
+        //        addTabbarIndicatorView(index: selectedIndex)
     }
 }
