@@ -332,7 +332,7 @@ fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController
                 roomItem = item,
                 modifier = Modifier.padding(end = 12.dp),
                 onClick = {
-
+                    navController.navigate(Routes.RoomDetail)
                 }
             )
         }

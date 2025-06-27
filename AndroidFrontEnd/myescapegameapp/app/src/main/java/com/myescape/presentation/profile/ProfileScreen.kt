@@ -256,7 +256,7 @@ fun ProfileScreen(navController: NavController) {
                         navController.navigate(Routes.Login) {
                             popUpTo(0) { inclusive = true }
                         }
-                    },onFailure = {
+                    }, onFailure = {
 
                     })
                 }) {

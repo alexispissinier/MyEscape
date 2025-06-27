@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,23 +41,25 @@ fun LoginScreen(
     viewModel: AuthViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF7B0D04), // Top center
-                        Color.Black // Bottom center
+                        Color(0xFF7B0D04),
+                        Color.Black
                     )
                 )
-            ),
-        contentAlignment = Alignment.Center
+            )
     ) {
+        // Top content (Image and Texts)
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp),
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 150.dp), // add padding to avoid overlap with bottom buttons
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.Start
         ) {
@@ -66,6 +69,7 @@ fun LoginScreen(
             )
 
             Spacer(modifier = Modifier.height(60.dp))
+
             Text(
                 text = "Toutes les salles d’escape game dans votre poche !",
                 style = CustomTypography.loginHeader,
@@ -73,7 +77,9 @@ fun LoginScreen(
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(modifier = Modifier.height(12.dp))
+
             Text(
                 text = "Trouvez en un clic votre prochaine salle d'escape game puis enregistrez et partagez vos scores avec vos amis.",
                 style = CustomTypography.loginSubheader,
@@ -82,9 +88,15 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.BottomCenter
+
+        // Bottom buttons
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(horizontal = 24.dp, vertical = 40.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Button(
                 onClick = {
@@ -104,19 +116,31 @@ fun LoginScreen(
                 shape = RoundedCornerShape(4.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 50.dp)
                     .height(50.dp)
             ) {
                 Text(
-                    text = "Continue",
-                    fontSize = 27.sp,
+                    text = "Continuer",
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.White
                 )
+            }
 
-
+            TextButton(
+                onClick = {
+                    viewModel.enableGuestMode()
+                    navController.navigate(Routes.TabBar) {
+                        popUpTo(Routes.Login) { inclusive = true }
+                    }
+                }
+            ) {
+                Text(
+                    text = "Parcourir en tant qu’invité",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Color.White
+                )
             }
         }
     }
-
 }

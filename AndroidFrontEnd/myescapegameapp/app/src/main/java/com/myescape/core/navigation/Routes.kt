@@ -6,5 +6,9 @@ object Routes {
     const val Home = "home"
     const val TabBar = "tabbar"
     const val AddRoom = "AddRoom"
+    const val RoomDetail = "RoomDetail"
+    const val CompanyDetail = "CompanyDetail"
+    const val StatsScreen = "StatsScreen"
+    const val FavoriteScreen = "FavoriteScreen"
     const val ProfileScreen = "ProfileScreen"
 }

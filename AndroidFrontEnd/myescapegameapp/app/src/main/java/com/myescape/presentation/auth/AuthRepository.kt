@@ -12,8 +12,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
-import androidx.navigation.NavController
 import com.myescape.R
 import com.auth0.android.callback.Callback
 import com.auth0.android.authentication.AuthenticationException
@@ -27,14 +27,21 @@ class AuthRepository @Inject constructor(
         context.getString(R.string.auth0_domain)
     )
 
-    // Create AuthenticationAPIClient from Auth0 instance
     private val authClient = AuthenticationAPIClient(auth0)
+    private val credentialsManager = CredentialsManager(authClient, SharedPreferencesStorage(context))
 
-    // Pass AuthenticationAPIClient here, not Auth0
-    private val credentialsManager =
-        CredentialsManager(authClient, SharedPreferencesStorage(context))
+    private val prefs: SharedPreferences
+        get() = context.getSharedPreferences("myescape_prefs", Context.MODE_PRIVATE)
 
     fun isAuthenticated(): Boolean = credentialsManager.hasValidCredentials()
+
+    fun isGuest(): Boolean {
+        return !isAuthenticated() && prefs.getBoolean("guest_mode_enabled", false)
+    }
+
+    fun setGuestMode(enabled: Boolean) {
+        prefs.edit().putBoolean("guest_mode_enabled", enabled).apply()
+    }
 
     fun login(
         activity: Activity,
@@ -43,10 +50,11 @@ class AuthRepository @Inject constructor(
     ) {
         WebAuthProvider.login(auth0)
             .withScheme("com.myescape")
-            .withScope("openid profile email") // your app scheme
+            .withScope("openid profile email")
             .start(activity, object : Callback<Credentials, AuthenticationException> {
                 override fun onSuccess(credentials: Credentials) {
                     credentialsManager.saveCredentials(credentials)
+                    setGuestMode(false) // Reset guest mode
                     onSuccess()
                 }
 
@@ -65,21 +73,25 @@ class AuthRepository @Inject constructor(
     fun logout(
         context: Context,
         onSuccess: () -> Unit,
-        onFailure: () -> Unit
+        onFailure: (AlertDialog) -> Unit
     ) {
-
         WebAuthProvider.logout(auth0)
             .withScheme("com.myescape")
-            .start(context, object: Callback<Void?, AuthenticationException> {
+            .start(context, object : Callback<Void?, AuthenticationException> {
                 override fun onSuccess(payload: Void?) {
-                    // The user has been logged out!
                     credentialsManager.clearCredentials()
+                    setGuestMode(false) // Clear guest mode on logout
                     onSuccess()
                 }
 
                 override fun onFailure(error: AuthenticationException) {
-                    Log.e("Auth0", "Error: ${error.message}")
-                    onFailure()
+                    Log.e("Auth0", "Logout error: ${error.message}")
+                    val dialog = AlertDialog.Builder(context)
+                        .setTitle("Login Failed")
+                        .setMessage(error.getDescription() ?: "Unknown error")
+                        .setPositiveButton("OK", null)
+                        .create()
+                    onFailure(dialog)
                 }
             })
     }
