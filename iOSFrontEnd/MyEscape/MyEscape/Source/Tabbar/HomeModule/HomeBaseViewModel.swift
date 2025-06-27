@@ -22,10 +22,10 @@ protocol HomeBaseViewModelProtocol {
     
     var roomNearbyList: [Value]? { get }
     var themeList: [ThemeCustom]? { get }
-    var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? { get }
+    var roomRecommendedList: [Value]? { get }
     
     func triggerIsloadingsForSkeleton()
-    func getRecomendationData()
+    func getRecomendationData(latitude: String, longitude: String)
     func getThemeData()
     
     func getDataForLocation(latitude: String, longitude: String)
@@ -43,7 +43,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     
     var roomNearbyList: [Value]? = []
     var themeList: [ThemeCustom]? = []
-    var roomRecommendedList: [ExecutegetRecommendationQuery.Data.ExecutegetRecommendation]? = []
+    var roomRecommendedList: [Value]? = []
     
     func triggerIsloadingsForSkeleton() {
         self.isLoadingNearby.update(with: true)
@@ -65,22 +65,39 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
         }
     }
     
-    func getRecomendationData() {
+    func getRecomendationData(latitude: String, longitude: String) {
+//        self.isLoadingRecomandation.update(with: true)
+//        let query = ExecutegetRecommendationQuery(userId: userProfile?.userId ?? "")
+//        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
+//            self?.isLoadingRecomandation.update(with: false)
+//            switch result {
+//            case .success(let value):
+//                if let rooms = value.data?.executegetRecommendation {
+//                    self?.roomRecommendedList = rooms
+//                }
+//                
+//            case .failure(let error):
+//                debugPrint(error.localizedDescription)
+//            }
+//        }
+        
         self.isLoadingRecomandation.update(with: true)
-        let query = ExecutegetRecommendationQuery(userId: userProfile?.userId ?? "")
-        NetworkService.shared.apollo.fetch(query: query) { [weak self] result in
-            self?.isLoadingRecomandation.update(with: false)
-            switch result {
-            case .success(let value):
-                if let rooms = value.data?.executegetRecommendation {
-                    self?.roomRecommendedList = rooms
-                }
-                
-            case .failure(let error):
-                debugPrint(error.localizedDescription)
-            }
+        RemoteDataSource.getRecommendationData(
+            with: RecommendationRequestModel(
+                search: "",
+                select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID",
+                scoringProfile: "recommendationProfile",
+                scoringParameters: ["location:\(latitude),\(longitude)"],
+                top: 10
+            )
+        ) { response in
+            self.roomRecommendedList = response.value ?? []
+            self.isLoadingRecomandation.update(with: false)
+        } failed: { err in
+            self.isLoadingRecomandation.update(with: false)
         }
     }
+    
     func getThemeData() {
         self.isLoadingThemes.update(with: true)
         let query = GetThemeQuery()
@@ -109,16 +126,32 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoadingNearby.update(with: false)
         self.isLoadingNearbyExtra.update(with: true)
-        
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: 0, top: 15, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes", filter: nil)) { response in
-            
+
+        let startTime = Date()
+        print("🌍 [Search Nearby] Starting at: \(startTime)")
+
+        RemoteDataSource.getSearchData(
+            with: SearchRequestModel(
+                skip: 0,
+                top: 15,
+                count: true,
+                orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc",
+                select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes",
+                filter: nil
+            )
+        ) { response in
+            let duration = Date().timeIntervalSince(startTime)
+            print("✅ [Search Nearby] Completed in \(String(format: "%.2f", duration)) seconds")
+
             self.roomNearbyList = response.value ?? []
             self.isLoadingNearby.update(with: false)
             self.isLoadingNearbyExtra.update(with: false)
-            
+
         } failed: { err in
-            print(err)
+            let duration = Date().timeIntervalSince(startTime)
+            print("❌ [Search Nearby] Failed in \(String(format: "%.2f", duration)) seconds with error: \(err)")
         }
     }
+
     
 }

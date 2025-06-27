@@ -13,6 +13,7 @@
 		330698182B5901A00083E353 /* Router+Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330698172B5901A00083E353 /* Router+Profile.swift */; };
 		3306981A2B5902AC0083E353 /* ProfileBaseVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330698192B5902AC0083E353 /* ProfileBaseVC.swift */; };
 		3310F9322B5A44D200DBBC18 /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3310F9312B5A44D200DBBC18 /* Profile.storyboard */; };
+		33130B0A2DFD57DC002A83CE /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33130B092DFD57D6002A83CE /* SessionManager.swift */; };
 		3323BB502DDCAD7E00A10FDC /* ImagePreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3323BB4F2DDCAD7E00A10FDC /* ImagePreviewViewController.swift */; };
 		333144782B51428100450AC2 /* RoomCollectionTVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3331446F2B51428100450AC2 /* RoomCollectionTVC.swift */; };
 		333144792B51428100450AC2 /* CategoryDetailCVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 333144712B51428100450AC2 /* CategoryDetailCVC.swift */; };
@@ -259,6 +260,7 @@
 		330698172B5901A00083E353 /* Router+Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Router+Profile.swift"; sourceTree = "<group>"; };
 		330698192B5902AC0083E353 /* ProfileBaseVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProfileBaseVC.swift; path = MyEscape/Router/ProfileBaseVC.swift; sourceTree = SOURCE_ROOT; };
 		3310F9312B5A44D200DBBC18 /* Profile.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Profile.storyboard; sourceTree = "<group>"; };
+		33130B092DFD57D6002A83CE /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
 		3323BB4F2DDCAD7E00A10FDC /* ImagePreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePreviewViewController.swift; sourceTree = "<group>"; };
 		3331446F2B51428100450AC2 /* RoomCollectionTVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RoomCollectionTVC.swift; sourceTree = "<group>"; };
 		333144712B51428100450AC2 /* CategoryDetailCVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CategoryDetailCVC.swift; sourceTree = "<group>"; };
@@ -776,6 +778,7 @@
 		8E05930E2B4EC4BE001F8AFA /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				33130B092DFD57D6002A83CE /* SessionManager.swift */,
 				3323BB4F2DDCAD7E00A10FDC /* ImagePreviewViewController.swift */,
 				338E23662C93FBE4000CD0EB /* MKMagneticProgress.swift */,
 			);
@@ -1601,6 +1604,7 @@
 				8E67F6652BA8135300585877 /* FavoriteListVCViewModel.swift in Sources */,
 				8E0593272B4EC56D001F8AFA /* EventNavigationView.swift in Sources */,
 				8EDF94F32BE10BD000C39D11 /* FilterSliderTVC.swift in Sources */,
+				33130B0A2DFD57DC002A83CE /* SessionManager.swift in Sources */,
 				8E0593082B4EC44D001F8AFA /* Date+Addition.swift in Sources */,
 				8EED16F52BE4BFA500FF0210 /* MaterialLoadingIndicator.swift in Sources */,
 				3323BB502DDCAD7E00A10FDC /* ImagePreviewViewController.swift in Sources */,

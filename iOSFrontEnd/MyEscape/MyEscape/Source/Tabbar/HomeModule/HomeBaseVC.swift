@@ -30,6 +30,11 @@ class HomeBaseVC: UIViewController {
         self.loadCards()
         self.viewModel.getProfileData()
         self.viewModel.getThemeData()
+        if let currentLocation = LocationService.sharedInstance.lastLocation {
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+            
+            self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+        }
         self.bind()
         if LocationService.sharedInstance.isAskedForPermission() {
             LocationService.sharedInstance.delegate = self
@@ -49,9 +54,11 @@ class HomeBaseVC: UIViewController {
     }
     @objc func refresh(_ sender: Any) {
         //  your code to reload tableView
-        self.viewModel.getRecomendationData()
 //        self.viewModel.isLoadingNearby.update(with: true)
         if let currentLocation = LocationService.sharedInstance.lastLocation {
+            
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
+            
             self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
         } else {
             self.refreshControl.endRefreshing()
@@ -98,7 +105,7 @@ class HomeBaseVC: UIViewController {
             guard status else { return }
             self?.setData()
             FavoriteManager.sharedInstance.getAllFavoriteRooms()
-            self?.viewModel.getRecomendationData()
+            
         }
     }
     private func addSkeletonView() {
@@ -111,7 +118,9 @@ class HomeBaseVC: UIViewController {
     }
     private func setData(){
         var strHeader = "Greeting"~
-        strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "user"~)!")
+        if SessionManager.shared.isLoggedIn{
+            strHeader.append(" \(self.viewModel.userProfile?.fullName ?? "user"~)!")
+        }
         self.lblHeader.text = strHeader
         self.imgSelf.kf.setImage(with: URL(string: self.viewModel.userProfile?.image ?? ""))
 
@@ -130,6 +139,10 @@ class HomeBaseVC: UIViewController {
     }
     
     @IBAction func btnProfileTapped(_ sender: Any) {
+        if SessionManager.shared.isGuest {
+            SessionManager.shared.requireLogin(from: self)
+            return
+        }
         Router.showProfileController(user: UserProfile(fullName: self.viewModel.userProfile?.fullName ?? "user"~, email: self.viewModel.userProfile?.email ?? "not_available"~, image: self.viewModel.userProfile?.image ?? ""))
     }
    
@@ -189,6 +202,7 @@ extension HomeBaseVC: LocationServiceDelegate {
     func tracingLocation(currentLocation: CLLocation) {
         //Call api for nearby location
         if self.viewModel.isLoadingNearby.value {
+            self.viewModel.getRecomendationData(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
             self.viewModel.getDataForLocation(latitude: String(currentLocation.coordinate.latitude), longitude: String(currentLocation.coordinate.longitude))
         }
         

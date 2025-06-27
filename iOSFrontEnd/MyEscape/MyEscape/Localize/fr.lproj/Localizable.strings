@@ -86,6 +86,7 @@
 "Activate your location" = "Localisation autorisation requise";
 "Please allow your location to be used to display nearby escapes on the map." = "Pour accéder aux salles proches de vous, l'accès à la localisation est requise";
 "Continue" = "Continuer";
+"BrowseAsGuest" = "Continuer en tant qu’invité";
 
 
 

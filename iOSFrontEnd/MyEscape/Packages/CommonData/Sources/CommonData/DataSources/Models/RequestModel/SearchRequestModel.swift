@@ -40,3 +40,25 @@ public struct SuggestRequestModel: Codable {
         self.fuzzy = fuzzy
     }
 }
+
+public struct RecommendationRequestModel: Codable {
+    public var search: String?
+    public var select: String?
+    public var scoringProfile: String?
+    public var scoringParameters: [String]?
+    public var top: Int?
+    
+    public init(
+        search: String? = nil,
+        select: String? = nil,
+        scoringProfile: String? = nil,
+        scoringParameters: [String]? = nil,
+        top: Int? = nil
+    ) {
+        self.search = search
+        self.select = select
+        self.scoringProfile = scoringProfile
+        self.scoringParameters = scoringParameters
+        self.top = top
+    }
+}

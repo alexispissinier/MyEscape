@@ -86,6 +86,7 @@
 "Activate your location" = "Location Access Needed";
 "Please allow your location to be used to display nearby escapes on the map." = "To find escape rooms nearby, we need access to your location. You’ll be asked for permission next.";
 "Continue" = "Continue";
+"BrowseAsGuest" = "Browse as Guest";
 // Statistics controller
 
 "games_played" = "Games Played";

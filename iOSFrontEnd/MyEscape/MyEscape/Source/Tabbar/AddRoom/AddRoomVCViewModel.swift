@@ -32,7 +32,9 @@ class AddRoomVCViewModel: AddRoomVCViewModelProtocol {
     }
     
     func uploadRoomPhoto(with name: String, img: UIImage) {
-        var urlRequest = URLRequest(url: URL(string: "https://myescapeprdstorage.blob.core.windows.net/media-private/\(name).png\(RemoteDataSource.urlPostFixForMedia)") ?? URL(fileURLWithPath: "") )
+        guard let url = URL(string: AppConfig.mediaStorageBaseURL + "\(name).png" + AppConfig.mediaURLPostfix) else { return }
+
+        var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = "PUT" // POST
         urlRequest.setValue("image/png", forHTTPHeaderField: "Content-Type")
         urlRequest.setValue("BlockBlob", forHTTPHeaderField: "x-ms-blob-type")

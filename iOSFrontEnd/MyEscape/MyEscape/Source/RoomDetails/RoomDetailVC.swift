@@ -107,10 +107,14 @@ extension RoomDetailVC{
             RoomPhotoTVC.self,
             item: RoomPhotoTVC.UiModel(
                 arrTheme: self.viewModel?.getThemes(), difficulty: self.viewModel?.getRoomDifficulty(), imgUrl: self.viewModel?.getRoomImage(), isFavourite: self.viewModel?.isFavorite() ?? false, tappedOnFavourite: {
+                    if SessionManager.shared.isGuest {
+                        SessionManager.shared.requireLogin(from: self)
+                        return
+                    }
                     FavoriteManager.sharedInstance.addRemoveRoomToFavorite(roomId: self.viewModel?.getRoomId() ?? "", fromVc: self)
                     self.loadCards()
                 }
-                )
+            )
         ))
         
         var arrTags = [String]()
