@@ -1,10 +1,12 @@
 package com.myescape.core.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import com.myescape.R
 
@@ -42,6 +44,20 @@ object CustomTypography {
         fontFamily = SourceSansPro,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp
+    )
+
+    val underlinePlain = TextStyle(
+        color = Color.Red,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
+        textDecoration = TextDecoration.Underline
+    )
+
+    val underlineLarge = TextStyle(
+        color = Color.Red,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
+        textDecoration = TextDecoration.Underline
     )
 }
 // Optional helper to keep styles clean

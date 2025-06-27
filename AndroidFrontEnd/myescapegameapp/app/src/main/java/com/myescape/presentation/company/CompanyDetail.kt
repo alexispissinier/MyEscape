@@ -1,5 +1,4 @@
 package com.myescape.presentation.company
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -9,21 +8,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Facebook
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -32,7 +26,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.myescape.R
-import com.myescape.presentation.room.RoomDetailViewModel
+import com.myescape.core.theme.CustomTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,11 +35,7 @@ fun CompanyDetail(
     // ViewModel is passed as a dependency, Hilt will provide it
     viewModel: CompanyDetailViewModel = hiltViewModel()
 ) {
-
     val scrollState = rememberScrollState()
-
-
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -89,11 +79,8 @@ fun CompanyDetail(
                     TextButton(onClick = { /* Visit Site */ }) {
                         Text(
                             text = "Visit Site",
-                            color = Color.Red,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Medium,
-                            textDecoration = TextDecoration.Underline
-                        )
+                            style = CustomTypography.underlinePlain,
+                            )
                     }
                     IconButton(onClick = { /* Instagram */ }) {
                         Icon(
