@@ -1,5 +1,6 @@
 package com.myescape.presentation.tabbar
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -34,6 +35,7 @@ import com.myescape.presentation.search.mapbase.SearchScreen
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.myescape.data.repositoryImpl.HomeRepository
 import com.myescape.di.ApolloModule
 import com.myescape.di.ApolloModule_ProvideApolloClientFactory
@@ -131,15 +133,25 @@ fun Tabbar(navController: NavController) {
             }
         }
     ) { innerPadding ->
-        ContentScreen(modifier = Modifier.padding(innerPadding), selectedItem, navController)
+        ContentScreen(
+            modifier = Modifier.padding(innerPadding), selectedItem, navController,
+            onSelectSearchTab = {
+                Log.d("Tabbar", "Switching tab to Search (index 1)")
+                selectedItem = 1
+            }
+
+        )
     }
 }
 
 
 @Composable
-fun ContentScreen(modifier: Modifier = Modifier, selectedIndex : Int, navController: NavController) {
+fun ContentScreen(modifier: Modifier = Modifier, selectedIndex : Int, navController: NavController, onSelectSearchTab: () -> Unit) {
     when(selectedIndex){
-        0-> HomeScreen(navController)
+        0-> HomeScreen(
+            navController,
+            onSelectSearchTab = onSelectSearchTab
+        )
         1-> SearchScreen()
         2-> AddRoom(navController)
         3-> StatsScreen()
@@ -147,4 +159,4 @@ fun ContentScreen(modifier: Modifier = Modifier, selectedIndex : Int, navControl
     }
 }
 
-data class BottomNavItem(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val route: String)
+data class BottomNavItem(val title: String, val icon: ImageVector, val route: String)
