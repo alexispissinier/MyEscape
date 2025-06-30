@@ -1,5 +1,6 @@
 package com.myescape.core.navigation
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -71,7 +72,13 @@ fun NavGraph(
         }
 
         composable(Routes.Home) {
-            HomeScreen(navController)
+            HomeScreen(
+                navController,
+                onSelectSearchTab = {
+                    Log.d("Tabbar", "Switching tab to Search (index 1)")
+
+                }
+            )
         }
 
         composable(Routes.RoomDetail) {

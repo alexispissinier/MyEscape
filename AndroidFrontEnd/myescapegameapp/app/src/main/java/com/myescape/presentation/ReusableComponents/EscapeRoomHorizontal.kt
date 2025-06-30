@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
+import com.myescape.domain.models.EscapeRoomItem
 
 object EscapeRoomHorizontal {
 
@@ -58,7 +59,7 @@ object EscapeRoomHorizontal {
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = roomItem.genre,
+                    text = roomItem.themeList.joinToString(separator = "|"),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.DarkGray,
                     maxLines = 1,
@@ -76,7 +77,7 @@ object EscapeRoomHorizontal {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = roomItem.title,
+                    text = roomItem.name,
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                     maxLines = 2,
@@ -88,14 +89,14 @@ object EscapeRoomHorizontal {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = roomItem.subtitle,
+                        text = roomItem.companyName,
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.9f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = String.format("%.1fkm", roomItem.distance.coerceAtMost(10000.0)),
+                        text = String.format("%.1fkm", roomItem.latitude.coerceAtMost(10000.0)),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.9f),
                         textAlign = TextAlign.End
@@ -105,12 +106,3 @@ object EscapeRoomHorizontal {
         }
     }
 }
-
-data class EscapeRoomItem(
-    val id: String,
-    val title: String,
-    val genre: String,
-    val subtitle: String,
-    val distance: Double,
-    val imageUrl: String
-)

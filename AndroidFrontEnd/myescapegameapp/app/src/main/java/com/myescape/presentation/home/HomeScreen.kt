@@ -1,6 +1,9 @@
 package com.myescape.presentation.home
 
 import android.util.Log
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -54,11 +57,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import com.myescape.core.util.LocationStatus
-import com.myescape.core.util.rememberLocationManager
+import com.myescape.core.util.LocationManager
+import com.myescape.domain.models.EscapeRoomItem
+//import com.myescape.Manifest
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
-import com.myescape.presentation.ReusableComponents.EscapeRoomItem
 import com.myescape.presentation.ReusableComponents.ThemeCard
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
@@ -68,6 +71,7 @@ import kotlinx.coroutines.flow.filterNotNull
 @Composable
 fun HomeScreen(
     navController: NavController,
+    onSelectSearchTab: () -> Unit,
     // ViewModel is passed as a dependency, Hilt will provide it
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -80,60 +84,47 @@ fun HomeScreen(
     val themeData by viewModel.themes.collectAsState()
 
     val context = LocalContext.current
-    val locationStatus by rememberLocationManager(context)
+//    val locationStatus by rememberLocationManager(context)
     val permissionState = rememberPermissionState(android.Manifest.permission.ACCESS_FINE_LOCATION)
-    val showLocationDialog = remember { mutableStateOf(false) }
+    val showLocationDialog = remember { mutableStateOf(true) }
+
+    val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
+    val nearByRoomsData by viewModel.nearbyRooms.collectAsState()
+
+    val locationPermissionLauncher = rememberLauncherForActivityResult (
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        Log.d("dsds", "📢 Permission result: $isGranted")
+        if (isGranted) {
+           // Toast.makeText(context, "Permission granted", Toast.LENGTH_SHORT).show()
+            // Start location updates here if needed
+            val locationManager = LocationManager(context)
+            locationManager.getCurrentLocation { location ->
+                if (location != null) {
+                    Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
+                    viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+                }
+            }
+        } else {
+            //Toast.makeText(context, "Permission denied", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     // ✅ Trigger on first appearance
     LaunchedEffect(Unit) {
-        if ((locationStatus is LocationStatus.Idle || locationStatus is LocationStatus.Error) &&
-            !permissionState.status.isGranted
-        ) {
-//            showLocationDialog.value = true
+        if (permissionState.status.isGranted) {
+            val locationManager = LocationManager(context)
+            locationManager.getCurrentLocation { location ->
+                if (location != null) {
+                    Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
+                    viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+                }
+            }
         }
         viewModel.getRecommendations("google-oauth2|118338039035205348081")
         viewModel.getThemes()
     }
 
-    // ✅ Request permission via up-to-date lambda (fix stale reference bug)
-    val onContinue = {
-        Log.d("dsds", "✅ HomeScreen: onContinue called")
-        showLocationDialog.value = false
-//        permissionState.launchPermissionRequest()
-    }
-
-    // ✅ Show permission prompt dialog
-    if ((locationStatus is LocationStatus.Idle || locationStatus is LocationStatus.Error) &&
-        !permissionState.status.isGranted &&
-        showLocationDialog.value
-    ) {
-        Log.d("dsds", "🚨 Showing LocationPermissionPrompt")
-//        LocationPermissionPrompt(
-//            onContinue = {
-//                Log.d("dsds", "✅ onContinue CALLED")
-//
-//                try {
-//                    showLocationDialog.value = false
-//                    permissionState.launchPermissionRequest()
-//                    Log.d("dsds", "📢 launchPermissionRequest called")
-//                } catch (e: Exception) {
-//                    Log.e("dsds", "❌ Exception: ${e.message}", e)
-//                }
-//            }
-//        )
-
-    } else {
-        Log.d("dsds", "ℹ️ HomeScreen: Skipping location dialog")
-    }
-
-    // ✅ React to location success
-    LaunchedEffect(locationStatus) {
-        if (locationStatus is LocationStatus.Success) {
-            val loc = locationStatus as LocationStatus.Success
-            Log.d("dsds", "✅ HomeScreen: Location received: ${loc.lat}, ${loc.lon}")
-//            viewModel.getNearbyRooms(lat = loc.lat, lon = loc.lon)
-        }
-    }
     Box(modifier = Modifier.fillMaxSize()) {
 
         Scaffold(
@@ -199,15 +190,35 @@ fun HomeScreen(
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
 
-                SearchBar()
+                SearchBar(onClick = { onSelectSearchTab() })
 
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Section(title = stringResource(id = R.string.nearby)) {
-                    HorizontalItemList(
-                        items = listOf("La Faille", "Les Profondeurs", "Extra Room"),
-                        navController = navController
-                    )
+                    when {
+                        isLoadingNearBy -> {
+                            LazyRow(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+//                                .padding(horizontal = 1.dp)
+                            ) {
+                                items(3) {
+                                    SkeletonRoomCard()
+                                }
+                            }
+
+                        }
+                        // If data is received and no error, we simply acknowledge the API call was made
+                        // No data is displayed on the UI as per the request.
+                        else -> {
+                            // This block will be reached if data is loaded successfully or if there are no recommendations
+                            // and no loading/error state. No UI elements for recommendations will be shown.
+                            HorizontalRoomList(
+                                items = nearByRoomsData ?: emptyList(),
+                                navController = navController
+                            )
+                        }
+                    }
                 }
 
                 Section(title = stringResource(id = R.string.popular_themes)) {
@@ -289,26 +300,47 @@ fun HomeScreen(
         }
 
         // Show location popup only if needed
-//        if (!permissionState.status.isGranted) {
-//            LocationPermissionPrompt {
-//                permissionState.launchPermissionRequest()
-//            }
-//        }
+        if (!permissionState.status.isGranted &&
+            showLocationDialog.value
+        ) {
+            LocationPermissionPrompt {
+                Log.d("Test", "action on continue!")
+                showLocationDialog.value = false
+                Log.d("dsds", "Permission granted? ${permissionState.status.isGranted}")
+
+                Log.d("dsds", "📍 Requesting location permission via launcher")
+                locationPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            }
+        }
 
     }
 }
 
 fun mapToRecommendationItem(data: ExecutegetRecommendationQuery.ExecutegetRecommendation): EscapeRoomItem {
+    val latitude = data.latitude?.toDoubleOrNull() ?: 0.0
+    val longitude = data.longitude?.toDoubleOrNull() ?: 0.0
+
+    val themeList = data.Themes
+        ?.split(",")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        ?: emptyList()
+
     return EscapeRoomItem(
         id = data.id.toString(),
-        title = data.RoomName ?: "",
-        genre = data.Themes ?: "",
-        subtitle = data.CompanyName ?: "",
-        distance =  // Optional fallback in case latitude/longitude is missing
-        (0..10000).random().toDouble(), // TODO: Replace with real distance calculation
-        imageUrl = data.URLmedia ?: "" // optional: use Coil if loading from URL
+        name = data.RoomName ?: "",
+        imageUrl = data.URLmedia ?: "",
+        companyName = data.CompanyName ?: "",
+        latitude = latitude,
+        longitude = longitude,
+        minPlayers = 2, // Default value since not present in API
+        difficulty = data.Difficulty ?: "",
+        priceMax = 0.0, // Default/fallback, unless price is added to API
+        rating = data.AvgRating?.toDouble(), // Convert Int? to Double?
+        themeList = themeList
     )
 }
+
 
 @Composable
 fun SkeletonRoomCard() {
@@ -322,16 +354,20 @@ fun SkeletonRoomCard() {
 }
 
 @Composable
-fun SearchBar() {
+fun SearchBar(onClick: () -> Unit) {
     OutlinedTextField(
         value = "",
         onValueChange = {},
-
-        placeholder = { Text(stringResource(id = R.string.find_a_room_near_you)) },
+        readOnly = true,
+        placeholder = { Text("Find a room near you") },
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppColor.searchBarBg, shape = RoundedCornerShape(12.dp)),
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+            .background(Color.LightGray, shape = RoundedCornerShape(12.dp))
+            .clickable {
+                Log.d("SearchBar", "Search clicked")
+                onClick()
+            },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
             unfocusedBorderColor = Color.Transparent,
@@ -339,6 +375,7 @@ fun SearchBar() {
         )
     )
 }
+
 
 @Composable
 fun Section(title: String, content: @Composable () -> Unit) {

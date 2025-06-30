@@ -1,15 +1,14 @@
 package com.myescape.presentation.home
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.ApolloResponse
 import com.myescape.R
 import com.myescape.core.theme.AppColor
 import com.myescape.data.repositoryImpl.HomeRepository
+import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.graphql.GetThemeQuery
-import com.myescape.presentation.ReusableComponents.EscapeRoomItem
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +45,12 @@ class HomeViewModel @Inject constructor(
     private val _themes = MutableStateFlow<List<ThemeItem>>(emptyList())
     // Expose recommendations as an immutable StateFlow for observing in the UI.
     val themes get() = _themes.asStateFlow()//: StateFlow<List<EscapeRoomItem>?> = _recommendationsRoom
+
+    private val _isLoadingNearbyRooms = MutableStateFlow(true)
+    val isLoadingNearbyRooms: StateFlow<Boolean> = _isLoadingNearbyRooms
+
+    private val _nearbyRooms = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
+    val nearbyRooms: StateFlow<List<EscapeRoomItem>> = _nearbyRooms.asStateFlow()
 
     // MutableStateFlow to hold any error messages.
     // It's nullable because there might not be an error.
@@ -153,5 +158,34 @@ class HomeViewModel @Inject constructor(
             "6a403087aabeee11b66100224838a5b3" to R.drawable.theme_6a403087aabeee11b66100224838a5b3,
         )
     }
+
+    fun getNearbyRooms(lat: Double, lon: Double) {
+        _isLoadingNearbyRooms.value = true
+        _error.value = null
+
+        val request = NearbyRoomRequest(
+            orderby = "geo.distance(GPS, geography'POINT($lat $lon)') asc"
+        )
+
+        viewModelScope.launch {
+            try {
+                val rooms = homeRepository.getNearbyRooms(request)
+                _nearbyRooms.value = rooms
+            } catch (e: Exception) {
+                _error.value = "Nearby fetch error: ${e.localizedMessage ?: "Unknown error"}"
+            } finally {
+                _isLoadingNearbyRooms.value = false
+            }
+        }
+    }
 }
 
+data class NearbyRoomRequest(
+    val search: String = "*",
+    val select: String = "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID,MinPlayers,PriceMax,MinAge",
+    val skip: Int = 0,
+    val top: Int = 10000,
+    val orderby: String,
+    val filter: String = "MinPlayers ge 5 and PriceMax ge 0 and (Difficulty eq '1' or Difficulty eq '3')  and MinAge ge 0 and themes/any(theme: theme/Theme eq 'Aventure')",
+    val count: Boolean = true
+)
