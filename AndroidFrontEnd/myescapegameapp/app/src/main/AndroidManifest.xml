@@ -18,7 +18,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyEscapeGame"
         tools:targetApi="31">
-
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDujugd6g_7ladbGA0TuEBFFnAhFYFZIgg" />
         <activity
             android:name=".presentation.MainActivity"
             android:exported="true"

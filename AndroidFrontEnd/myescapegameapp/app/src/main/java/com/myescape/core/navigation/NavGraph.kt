@@ -14,6 +14,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.myescape.core.util.GlobalLoader
 import com.myescape.presentation.auth.AuthViewModel
 import com.myescape.presentation.company.CompanyDetail
 import com.myescape.presentation.favorite.FavoriteScreen
@@ -68,9 +69,11 @@ fun NavGraph(
         }
 
         composable(Routes.TabBar) {
-            Tabbar(navController)
+            Tabbar(navController, isGuest = authViewModel.isGuest())
         }
-
+        composable(Routes.AddRoom) {
+            AddRoom(navController)
+        }
         composable(Routes.Home) {
             HomeScreen(
                 navController,
@@ -87,44 +90,6 @@ fun NavGraph(
 
         composable(Routes.CompanyDetail) {
             CompanyDetail(navController)
-        }
-        composable(Routes.AddRoom) {
-            if (authViewModel.isGuest()) {
-                // Don't allow guest, redirect once
-                LaunchedEffect(Unit) {
-                    navController.navigate(Routes.Login) {
-                        popUpTo(Routes.AddRoom) { inclusive = true }
-                    }
-                }
-            } else {
-                AddRoom(navController)
-            }
-        }
-
-        composable(Routes.StatsScreen) {
-            if (authViewModel.isGuest()) {
-                // Don't allow guest, redirect once
-                LaunchedEffect(Unit) {
-                    navController.navigate(Routes.Login) {
-                        popUpTo(Routes.AddRoom) { inclusive = true }
-                    }
-                }
-            } else {
-                StatsScreen(viewModel())
-            }
-        }
-
-        composable(Routes.FavoriteScreen) {
-            if (authViewModel.isGuest()) {
-                // Don't allow guest, redirect once
-                LaunchedEffect(Unit) {
-                    navController.navigate(Routes.Login) {
-                        popUpTo(Routes.AddRoom) { inclusive = true }
-                    }
-                }
-            } else {
-                FavoriteScreen()
-            }
         }
 
         composable(Routes.ProfileScreen) {

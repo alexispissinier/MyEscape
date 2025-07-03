@@ -21,6 +21,8 @@ material = "1.11.0"
 apollo = "4.2.0"
 accompanist = "0.34.0"
 playservices_location = "21.0.1"
+maps = "18.2.0"
+maps-utils = "3.4.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -69,6 +71,10 @@ apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.r
 #Location
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playservices_location" }
+
+#google maps
+google-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "maps" }
+maps-utils = { group = "com.google.maps.android", name = "android-maps-utils", version.ref = "maps-utils" }
 
 
 [plugins]

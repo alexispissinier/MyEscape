@@ -1,5 +1,6 @@
 package com.myescape.presentation.tabbar
 
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,13 +37,19 @@ import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.myescape.core.navigation.Routes
 import com.myescape.data.repositoryImpl.HomeRepository
 import com.myescape.di.ApolloModule
 import com.myescape.di.ApolloModule_ProvideApolloClientFactory
 import com.myescape.presentation.home.HomeViewModel
+import com.myescape.presentation.statistics.StatsViewModel
+import okhttp3.Route
 
+@SuppressLint("UnrememberedGetBackStackEntry")
 @Composable
-fun Tabbar(navController: NavController) {
+fun Tabbar(navController: NavController, isGuest: Boolean = false) {
     val navItemList = listOf(
         BottomNavItem(stringResource(id = R.string.home), Icons.Filled.Home, "home"),
         BottomNavItem(stringResource(id = R.string.search), Icons.Filled.Search, "search"),
@@ -51,7 +58,20 @@ fun Tabbar(navController: NavController) {
         BottomNavItem(stringResource(id = R.string.favorite), Icons.Filled.Favorite, "favourite")
     )
 
-    var selectedItem by remember { mutableStateOf(0) }
+    val tabBarBackStackEntry = navController.getBackStackEntry(Routes.TabBar)
+
+    val savedStateHandle = remember(tabBarBackStackEntry) {
+        tabBarBackStackEntry.savedStateHandle
+    }
+
+    var selectedItem by remember {
+        mutableStateOf(savedStateHandle.get<Int>("selected_tab") ?: 0)
+    }
+
+    // Update saved tab index on change
+    LaunchedEffect(selectedItem) {
+        savedStateHandle["selected_tab"] = selectedItem
+    }
 
     Scaffold(
         bottomBar = {
@@ -87,7 +107,7 @@ fun Tabbar(navController: NavController) {
                                     Icon(
                                         imageVector = item.icon,
                                         contentDescription = item.title,
-                                        modifier = Modifier.size(28.dp), // Increased icon size
+                                        modifier = Modifier.size(28.dp),
                                         tint = if (selectedItem == index) Color(0xFF980722) else Color(0xFF2C3A4B)
                                     )
                                     Text(
@@ -101,21 +121,27 @@ fun Tabbar(navController: NavController) {
                     }
                 }
 
-                // Elevated FAB with white 8px border
+                // Floating Action Button
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .offset(y = (-18).dp)
                         .size(80.dp)
-                        .background(Color(0xFFFBFBFB), CircleShape) // white border background
-                        .padding(10.dp) // 8px border
+                        .background(Color(0xFFFBFBFB), CircleShape)
+                        .padding(10.dp)
                         .shadow(8.dp, CircleShape)
                 ) {
                     FloatingActionButton(
                         onClick = {
-                            navController.navigate("AddRoom")
-                            selectedItem = 2
+                            if (isGuest) {
+                                navController.navigate(Routes.Login) {
+                                    popUpTo(Routes.AddRoom) { inclusive = true }
+                                }
+                            } else {
+                                navController.navigate(Routes.AddRoom)
+                                // ❌ No selectedItem change
+                            }
                         },
                         containerColor = Color(0xFF980722),
                         contentColor = Color(0xFF980722),
@@ -125,7 +151,7 @@ fun Tabbar(navController: NavController) {
                         Icon(
                             imageVector = Icons.Filled.Add,
                             contentDescription = stringResource(id = R.string.room),
-                            modifier = Modifier.size(36.dp), // bigger icon
+                            modifier = Modifier.size(36.dp),
                             tint = Color.White
                         )
                     }
@@ -134,28 +160,67 @@ fun Tabbar(navController: NavController) {
         }
     ) { innerPadding ->
         ContentScreen(
-            modifier = Modifier.padding(innerPadding), selectedItem, navController,
+            modifier = Modifier.padding(innerPadding),
+            selectedIndex = selectedItem,
+            navController = navController,
             onSelectSearchTab = {
-                Log.d("Tabbar", "Switching tab to Search (index 1)")
                 selectedItem = 1
-            }
-
+            },
+            isGuest = isGuest
         )
     }
 }
 
 
 @Composable
-fun ContentScreen(modifier: Modifier = Modifier, selectedIndex : Int, navController: NavController, onSelectSearchTab: () -> Unit) {
-    when(selectedIndex){
-        0-> HomeScreen(
+fun ContentScreen(
+    modifier: Modifier = Modifier,
+    selectedIndex: Int,
+    navController: NavController,
+    onSelectSearchTab: () -> Unit,
+    isGuest: Boolean = false
+) {
+    when (selectedIndex) {
+        0 -> HomeScreen(
             navController,
             onSelectSearchTab = onSelectSearchTab
         )
-        1-> SearchScreen()
-        2-> AddRoom(navController)
-        3-> StatsScreen()
-        4-> FavoriteScreen()
+
+        1 -> SearchScreen(navController)
+        2 -> if (isGuest) {
+            // Don't allow guest, redirect once
+            LaunchedEffect(Unit) {
+                navController.navigate(Routes.Login) {
+                    popUpTo(Routes.AddRoom) { inclusive = true }
+                }
+            }
+        } else {
+            AddRoom(navController)
+        }
+
+        3 -> if (isGuest) {
+            // Don't allow guest, redirect once
+            LaunchedEffect(Unit) {
+                navController.navigate(Routes.Login) {
+                    popUpTo(Routes.AddRoom) { inclusive = true }
+                }
+            }
+        } else {
+            val statsViewModel: StatsViewModel = hiltViewModel()
+            StatsScreen(statsViewModel)
+
+        }
+
+        4 -> if (isGuest) {
+            // Don't allow guest, redirect once
+            LaunchedEffect(Unit) {
+                navController.navigate(Routes.Login) {
+                    popUpTo(Routes.AddRoom) { inclusive = true }
+                }
+            }
+        } else {
+            FavoriteScreen()
+        }
     }
 }
 

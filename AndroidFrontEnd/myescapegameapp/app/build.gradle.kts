@@ -105,4 +105,7 @@ dependencies {
     implementation(libs.accompanist.permissions)
     implementation(libs.play.services.location)
 
+    //Google maps
+    implementation(libs.google.maps)
+    implementation(libs.maps.utils)
 }

@@ -12,15 +12,18 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Facebook
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -165,39 +168,63 @@ fun CompanyDetail(
 
 
 @Composable
-fun RoomItem(title: String, genre: String, difficulty: String, distance: String) {
+fun RoomItem(
+    title: String,
+    genre: String,
+    difficulty: String,
+    distance: String
+) {
     Card(
         shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp), // No shadow
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent), // Clear background
         modifier = Modifier
             .fillMaxWidth()
+            .height(100.dp) // Increased height
             .padding(vertical = 6.dp)
     ) {
-        Row(modifier = Modifier.padding(12.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp)
+        ) {
             Image(
-                painter = painterResource(id = R.drawable.loginimage), // Replace with actual thumbnail
+                painter = painterResource(id = R.drawable.loginimage), // Replace with your actual image source
                 contentDescription = null,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(76.dp)
                     .clip(RoundedCornerShape(8.dp))
             )
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold)
-                Text(genre, color = Color.Gray)
-                Text(difficulty, color = Color.Gray)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .align(Alignment.CenterVertically)
+            ) {
+                Text(
+                    text = title,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(genre, color = Color.Gray, fontSize = 13.sp)
+                Text(difficulty, color = Color.Gray, fontSize = 13.sp)
             }
 
-            Column(horizontalAlignment = Alignment.End) {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.align(Alignment.CenterVertically)
+            ) {
                 Row {
                     repeat(5) {
                         Icon(
-                            Icons.Default.Facebook, // Replace with actual star icon
+                            imageVector = Icons.Default.StarBorder, // Change to your star icon
                             contentDescription = null,
-                            tint = Color.Red,
+                            tint = Color(0xFF7B0D04),
                             modifier = Modifier.size(16.dp)
                         )
                     }
