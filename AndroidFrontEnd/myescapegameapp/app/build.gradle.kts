@@ -90,7 +90,7 @@ dependencies {
     implementation(libs.lifecycle.compose)
 
     //Auth0
-    implementation("com.auth0.android:auth0:2.0.0")
+    implementation(libs.auth0)
 
     //Coil
     implementation(libs.coil.compose)
@@ -108,4 +108,8 @@ dependencies {
     //Google maps
     implementation(libs.google.maps)
     implementation(libs.maps.utils)
+
+    //Compose Maps
+    implementation(libs.mpandroidchart)
+
 }

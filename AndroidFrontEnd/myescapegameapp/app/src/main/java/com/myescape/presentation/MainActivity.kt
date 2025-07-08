@@ -11,7 +11,6 @@ import com.myescape.core.theme.MyEscapeGameTheme
 import com.myescape.presentation.splash.SplashViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.auth0.android.Auth0
 import com.myescape.R
 import com.myescape.core.navigation.NavGraph
 
@@ -29,9 +28,6 @@ class MainActivity : ComponentActivity() {
         }
 
         super.onCreate(savedInstanceState)
-        val auth0 = Auth0(
-            getString(R.string.auth0_client_id), getString(R.string.auth0_domain)
-        )
         setContent {
             MyEscapeGameTheme {
                 MyEscapeGameTheme {
