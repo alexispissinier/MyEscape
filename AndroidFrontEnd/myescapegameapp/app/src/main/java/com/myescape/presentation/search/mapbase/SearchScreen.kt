@@ -57,7 +57,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
         roomData
     } else {
         roomData.filter {
-            it.name.contains(searchQuery, ignoreCase = true) ||
+            (it.name ?: "").contains(searchQuery, ignoreCase = true) ||
                     it.themeList.any { theme -> theme.contains(searchQuery, ignoreCase = true) }
         }
     }
@@ -98,8 +98,8 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             else -> {
                 if (isMapView) {
                     val centerLatLng = LatLng(
-                        roomData.first().latitude,
-                        roomData.first().longitude
+                        roomData.first().latitude ?: 0.0,
+                        roomData.first().longitude ?: 0.0
                     )
                     RoomMapView(
                         rooms = roomData,
@@ -175,9 +175,9 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                         ) {
                             items(filteredList) {
                                 RoomItem(
-                                    title = it.name,
+                                    title = it.name ?: "",
                                     genre = it.themeList.joinToString(" | "),
-                                    difficulty = it.difficulty,
+                                    difficulty = it.difficulty ?: "",
                                     distance = "3.2 km"
                                 )
                             }
@@ -248,7 +248,7 @@ fun RoomMapView(
                 // Add markers as anonymous ClusterItem objects
                 rooms.forEach { room ->
                     val item = object : ClusterItem {
-                        override fun getPosition(): LatLng = LatLng(room.latitude, room.longitude)
+                        override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
                         override fun getTitle(): String? = room.name  // ✅ Nullable return type
                         override fun getSnippet(): String? = room.companyName  // ✅ Nullable return type
                         override fun getZIndex(): Float? = null // Required to compile

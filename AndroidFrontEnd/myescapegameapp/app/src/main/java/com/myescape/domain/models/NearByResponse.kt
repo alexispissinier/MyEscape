@@ -48,7 +48,20 @@ fun NearbyRoomItem.toEscapeRoomItem(): EscapeRoomItem {
         difficulty = this.Difficulty.orEmpty(),
         priceMax = this.PriceMax ?: 0.0,
         rating = this.AvgRating,
-        themeList = this.themes?.mapNotNull { it.Theme } ?: emptyList()
+        themeList = this.themes?.mapNotNull { it.Theme } ?: emptyList(),
+        maxPlayers = 0,
+        isAdaptableDifficulty = false,
+        duration = 0,
+        minAge = 0,
+        fouille = 0,
+        manipulation = 0,
+        reflexion = 0,
+        price = "",
+        languageList = emptyList(),
+        address = "",
+        description = "",
+        company = null,
+        numberOfRating = this.NbOfRating
     )
 }
 

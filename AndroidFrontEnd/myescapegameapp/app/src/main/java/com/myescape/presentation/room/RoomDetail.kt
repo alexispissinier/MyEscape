@@ -1,5 +1,8 @@
 package com.myescape.presentation.room
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -10,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.StarHalf
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBackIosNew
@@ -18,14 +22,21 @@ import androidx.compose.material.icons.filled.Facebook
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.StarHalf
+import androidx.compose.material.icons.filled.StarOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -33,173 +44,278 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.myescape.R
 import com.myescape.core.navigation.Routes
+import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.presentation.home.HomeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RoomDetail(
     navController: NavController,
-    // ViewModel is passed as a dependency, Hilt will provide it
+    room: EscapeRoomItem, // Only ID used
     viewModel: RoomDetailViewModel = hiltViewModel()
 ) {
-
+    val roomDetail by viewModel.roomDetail.collectAsState()
+    val isLoading by viewModel.isLoadingRoomDetail.collectAsState()
     val scrollState = rememberScrollState()
+    val context = LocalContext.current
+
+    // Fetch room detail on first launch
+    LaunchedEffect(room.id) {
+        viewModel.loadRoomDetail(room.id)
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {  },
+                title = { /* Optional Title */ },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.popBackStack()
-                    }) {
+                    IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
             )
         },
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .verticalScroll(scrollState)
-                .padding(16.dp)
-        ) {
-
-            Text("La Faille Dimensionnelle", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            TextButton(onClick = {
-                navController.navigate(route = Routes.CompanyDetail)
-            }) {
-                Text(
-                    text = "Nobody",
-                    color = Color.Black,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    textDecoration = TextDecoration.Underline
-                )
+        if (isLoading || roomDetail == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
             }
+        } else {
+            val detail = roomDetail!!
 
-            Row {
-                TextButton(onClick = { /* Visit Site */ }) {
+            Column(
+                modifier = Modifier
+                    .padding(padding)
+                    .verticalScroll(scrollState)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(detail.name ?: "NA", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+
+                TextButton(onClick = {
+                    navController.navigate(Routes.CompanyDetail)
+                }, contentPadding = PaddingValues(0.dp)) {
                     Text(
-                        text = "Visit Site",
-                        color = Color.Red,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Medium,
+                        text = detail.companyName ?: "NA",
+                        color = Color.Black,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
                         textDecoration = TextDecoration.Underline
                     )
                 }
-                IconButton(onClick = {}) {
-                    Icon(Icons.Default.CameraAlt, contentDescription = "Instagram", tint = Color.Red)
-                }
-                IconButton(onClick = {}) {
-                    Icon(Icons.Default.Facebook, contentDescription = "Facebook", tint = Color.Red)
-                }
-            }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.LocationOn, tint = Color.Red, contentDescription = null)
-                Text("2 rue Gioffredo, 06000 Nice", color = Color.Red)
-            }
+                Row {
+                    detail.company?.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        TextButton(onClick = {
+                            openUrl(context, url)
+                        }, contentPadding = PaddingValues(0.dp)) {
+                            Text(
+                                text = "Visit Site",
+                                color = Color.Red,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Medium,
+                                textDecoration = TextDecoration.Underline
+                            )
+                        }
+                    }
 
-            Spacer(Modifier.height(8.dp))
+                    detail.company?.instagramURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        IconButton(onClick = { openUrl(context, url) }) {
+                            Icon(Icons.Default.CameraAlt, contentDescription = "Instagram", tint = Color.Red)
+                        }
+                    }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp)
-                    .clip(RoundedCornerShape(8.dp))
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.loginimage),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-                Column(modifier = Modifier.padding(8.dp)) {
-                    GenreChip("Science-Fiction")
-                    Spacer(Modifier.height(6.dp))
-                    GenreChip("Hard")
+                    detail.company?.facebookURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        IconButton(onClick = { openUrl(context, url) }) {
+                            Icon(Icons.Default.Facebook, contentDescription = "Facebook", tint = Color.Red)
+                        }
+                    }
                 }
-                IconButton(
-                    onClick = {},
-                    modifier = Modifier.align(Alignment.TopEnd)
+
+                // Tapable address row
+                detail.address?.let { addr ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clickable {
+                            openMap(context, addr)
+                        }
+                    ) {
+                        Icon(Icons.Default.LocationOn, tint = Color.Red, contentDescription = null)
+                        Text(addr, color = Color.Red)
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp)
+                        .clip(RoundedCornerShape(8.dp))
                 ) {
-                    Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = Color.White)
+                    Image(
+                        painter = rememberAsyncImagePainter(detail.imageUrl),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
+                    Column(modifier = Modifier.padding(8.dp)) {
+                        detail.themeList.forEach {
+                            GenreChip(it)
+                            Spacer(Modifier.height(6.dp))
+                        }
+                    }
+                    IconButton(
+                        onClick = {},
+                        modifier = Modifier.align(Alignment.TopEnd)
+                    ) {
+                        Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = Color.White)
+                    }
                 }
-            }
 
-            Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
 
-            // Info Chips
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                InfoChip("60 min", Color(0xFF8B0013))
-                InfoChip("2 Players", Color(0xFF8B0013))
-                InfoChip("20€ - 39€", Color(0xFFFFB3B3))
-                InfoChip("0 years min", Color(0xFFFFA6C9))
-            }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    detail.duration?.let {
+                        InfoChip("$it min", Color(0xFF980722)) // Dark Red
+                    }
 
-            Spacer(Modifier.height(12.dp))
+                    detail.minPlayers?.let {
+                        InfoChip("$it Players", Color(0xFFA33E51)) // Maroon
+                    }
 
-            // Languages
-            Text("Available languages", fontWeight = FontWeight.Bold)
-            Row {
-                Image(
-                    painter = painterResource(id = R.drawable.loginimage),
-                    contentDescription = "French",
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Image(
-                    painter = painterResource(id = R.drawable.loginimage),
-                    contentDescription = "English",
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+                    detail.price?.takeIf { it.isNotBlank() }?.let {
+                        InfoChip(it, Color(0xFFEF9292)) // Soft Pink
+                    }
 
-            Spacer(Modifier.height(8.dp))
-
-            // Reviews
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                repeat(5) {
-                    Icon(Icons.Default.StarBorder, contentDescription = null, tint = Color.Red)
+                    detail.minAge?.let {
+                        InfoChip("$it years min", Color(0xFFFF8BA1)) // Light Pink
+                    }
                 }
-                Spacer(Modifier.width(8.dp))
-                Text("0 Reviews")
+
+                Spacer(Modifier.height(20.dp))
+
+                detail.fouille?.let { value ->
+                    RoomProgressItem(title = "Search", progress = value)
+                }
+
+                detail.manipulation?.let { value ->
+                    RoomProgressItem(title = "Handling", progress = value)
+                }
+
+                detail.reflexion?.let { value ->
+                    RoomProgressItem(title = "Reflection", progress = value)
+                }
+
+                Spacer(Modifier.height(20.dp))
+                if (detail.languageList.isNotEmpty()) {
+                    Text("Available languages", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(5.dp))
+                    val flagMap = mapOf(
+                        "en" to "\uD83C\uDDEC\uD83C\uDDE7", // 🇬🇧 UK (English)
+                        "fr" to "\uD83C\uDDEB\uD83C\uDDF7", // 🇫🇷 France
+                        "de" to "\uD83C\uDDE9\uD83C\uDDEA", // 🇩🇪 Germany
+                        "es" to "\uD83C\uDDEA\uD83C\uDDF8", // 🇪🇸 Spain
+                        "it" to "\uD83C\uDDEE\uD83C\uDDF9", // 🇮🇹 Italy
+                        "pt" to "\uD83C\uDDF5\uD83C\uDDF9", // 🇵🇹 Portugal
+                        "gb" to "\uD83C\uDDEC\uD83C\uDDE7"  // 🇬🇧 UK
+                    )
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        detail.languageList.forEach { code ->
+                            val flag = flagMap[code.lowercase()] ?: code.uppercase()
+                            Text(flag, fontSize = 20.sp)
+                        }
+                    }
+
+                    Spacer(Modifier.height(8.dp))
+                }
+                if (detail.isAdaptableDifficulty ?: false) {
+                    Text("Adjustable difficulty", fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(20.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val rating = (detail.rating ?: 0.0).coerceIn(0.0, 5.0)
+                    val fullStars = rating.toInt()
+                    val hasHalfStar = (rating - fullStars) >= 0.5
+                    val emptyStars = 5 - fullStars - if (hasHalfStar) 1 else 0
+
+                    repeat(fullStars) {
+                        Icon(Icons.Default.Star, contentDescription = null, tint = Color.Red)
+                    }
+                    if (hasHalfStar) {
+                        Icon(Icons.AutoMirrored.Filled.StarHalf, contentDescription = null, tint = Color.Red)
+                    }
+                    repeat(emptyStars) {
+                        Icon(Icons.Default.StarOutline, contentDescription = null, tint = Color.Red)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Text("${detail.numberOfRating?.toInt() ?: 0} Reviews")
+                }
+
+                Spacer(Modifier.height(20.dp))
+
+                // Reserve Button
+                detail.company?.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
+                    Button(
+                        onClick = { openUrl(context, url) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
+                    ) {
+                        Text("Reserve", color = Color.White)
+                    }
+                }
+
+                HorizontalDivider(
+                    color = Color.LightGray,
+                    thickness = 1.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 20.dp)
+                )
+
+                Text("Description", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = detail.description ?: "No description available.",
+                    fontSize = 16.sp
+                )
+
+                Spacer(modifier = Modifier.height(80.dp))
             }
-
-            Spacer(Modifier.height(16.dp))
-
-            // Reserve Button
-            Button(
-                onClick = { /* Handle booking */ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
-            ) {
-                Text("Reserve", color = Color.White)
-            }
-
-            Spacer(Modifier.height(24.dp))
-
-            // Description
-            Text("Description", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(4.dp))
-            Text(
-                "Là où tout a commencé...Préparez-vous à être propulsés dans l'incroyable aventure Nobody à la recherche des mystères entourant Daniel et la faille temporelle.",
-                fontSize = 16.sp
-            )
-
-            Spacer(modifier = Modifier.height(80.dp)) // Bottom padding
         }
     }
+
 }
+fun openUrl(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    context.startActivity(intent)
+}
+
+fun openMap(context: Context, address: String) {
+    val mapUri = Uri.parse("geo:0,0?q=${Uri.encode(address)}")
+    val intent = Intent(Intent.ACTION_VIEW, mapUri)
+    intent.setPackage("com.google.android.apps.maps")
+    if (intent.resolveActivity(context.packageManager) != null) {
+        context.startActivity(intent)
+    } else {
+        // fallback if no Maps app
+        context.startActivity(Intent(Intent.ACTION_VIEW, mapUri))
+    }
+}
+
 
 @Composable
 fun GenreChip(text: String) {
@@ -229,6 +345,38 @@ fun InfoChip(text: String, backgroundColor: Color) {
             color = Color.White,
             fontSize = 14.sp
         )
+    }
+}
+
+@Composable
+fun RoomProgressItem(title: String, progress: Int) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+    ) {
+        Text(title, fontWeight = FontWeight.Medium)
+
+        Spacer(modifier = Modifier.height(2.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            LinearProgressIndicator(
+                progress = { (progress / 100f).coerceIn(0f, 1f) }, // NEW API
+                modifier = Modifier
+                    .weight(1f)
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(4.dp)),
+                color = Color(0xFF980722)
+            )
+
+            Spacer(Modifier.width(6.dp))
+
+            Text("$progress%", fontWeight = FontWeight.Medium)
+        }
     }
 }
 

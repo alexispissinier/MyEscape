@@ -77,7 +77,7 @@ object EscapeRoomHorizontal {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = roomItem.name,
+                    text = roomItem.name ?: "",
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                     maxLines = 2,
@@ -89,14 +89,14 @@ object EscapeRoomHorizontal {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = roomItem.companyName,
+                        text = roomItem.companyName ?: "",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.9f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = String.format("%.1fkm", roomItem.latitude.coerceAtMost(10000.0)),
+                        text = String.format("%.1fkm", roomItem.latitude?.coerceAtMost(10000.0)),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.9f),
                         textAlign = TextAlign.End

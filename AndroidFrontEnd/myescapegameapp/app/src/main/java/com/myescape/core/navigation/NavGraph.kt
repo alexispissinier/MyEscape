@@ -11,10 +11,14 @@ import androidx.compose.runtime.setValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.google.gson.Gson
 import com.myescape.core.util.GlobalLoader
+import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.presentation.auth.AuthViewModel
 import com.myescape.presentation.company.CompanyDetail
 import com.myescape.presentation.favorite.FavoriteScreen
@@ -84,8 +88,13 @@ fun NavGraph(
             )
         }
 
-        composable(Routes.RoomDetail) {
-            RoomDetail(navController)
+        composable(
+            route = Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
+            arguments = listOf(navArgument("roomJson") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val roomJson = backStackEntry.arguments?.getString("roomJson")
+            val room = Gson().fromJson(roomJson, EscapeRoomItem::class.java)
+            RoomDetail(navController, room)
         }
 
         composable(Routes.CompanyDetail) {

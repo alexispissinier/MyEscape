@@ -1,5 +1,7 @@
 package com.myescape.presentation.home
 
+import android.Manifest
+import android.net.Uri
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -57,8 +59,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
+import com.google.gson.Gson
 import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.domain.models.toEscapeRoomItem
 //import com.myescape.Manifest
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
@@ -85,7 +89,7 @@ fun HomeScreen(
 
     val context = LocalContext.current
 //    val locationStatus by rememberLocationManager(context)
-    val permissionState = rememberPermissionState(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    val permissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
     val showLocationDialog = remember { mutableStateOf(true) }
 
     val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
@@ -309,7 +313,7 @@ fun HomeScreen(
                 Log.d("dsds", "Permission granted? ${permissionState.status.isGranted}")
 
                 Log.d("dsds", "📍 Requesting location permission via launcher")
-                locationPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
             }
         }
 
@@ -337,7 +341,20 @@ fun mapToRecommendationItem(data: ExecutegetRecommendationQuery.ExecutegetRecomm
         difficulty = data.Difficulty ?: "",
         priceMax = 0.0, // Default/fallback, unless price is added to API
         rating = data.AvgRating?.toDouble(), // Convert Int? to Double?
-        themeList = themeList
+        themeList = themeList,
+        maxPlayers = 0,
+        isAdaptableDifficulty = false,
+        duration = 0,
+        minAge = 0,
+        fouille = 0,
+        manipulation = 0,
+        reflexion = 0,
+        price = "",
+        languageList = emptyList(),
+        address = "",
+        description = "",
+        company = null,
+        numberOfRating = data.NbOfRating
     )
 }
 
@@ -438,7 +455,9 @@ fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController
                 roomItem = item,
                 modifier = Modifier.padding(end = 12.dp),
                 onClick = {
-                    navController.navigate(Routes.RoomDetail)
+                    val roomJson = Uri.encode(Gson().toJson(item)) // Replace `room` with your EscapeRoomItem instance
+                    navController.navigate(Routes.RoomDetailRoute(roomJson))
+                    //navController.navigate(Routes.RoomDetail)
                 }
             )
         }
