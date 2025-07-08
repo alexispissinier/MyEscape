@@ -1,5 +1,6 @@
 package com.myescape.presentation.statistics
 
+import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -66,10 +67,14 @@ import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.components.YAxis
 import com.github.mikephil.charting.data.*
+import com.github.mikephil.charting.formatter.DefaultValueFormatter
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.myescape.core.theme.CustomTypography
+import com.myescape.core.util.DifficultyEnum
+import java.text.ParseException
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
@@ -84,7 +89,7 @@ fun StatsScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
     val kpis = gameStats?.kpis
-    val formattedDate = formatDate(kpis?.lastGameDate)
+    val formattedDate = convertDateFormat(kpis?.lastGameDate)
     var showDialog by remember { mutableStateOf(false) }
 
     // Fetch statistics and played history when the screen is launched
@@ -494,8 +499,8 @@ fun StatsTabContent(gameStats: GameData?) {
                 data2 = losses,
                 label1 = stringResource(id = R.string.victories).capitalizeFirstChar(),
                 label2 = stringResource(id = R.string.losses).capitalizeFirstChar(),
-                color1 = Color(0xFF2F6926),
-                color2 = Color(0xFFEF5350),
+                color1 = AppColor.PrimaryRed,
+                color2 = AppColor.PrimaryPink,
                 xLabels = gameStats?.graphByDate?.map {
                     // Format date to "MMM-yy"
                     formatDateToMonthYear(it.date)
@@ -520,9 +525,13 @@ fun StatsTabContent(gameStats: GameData?) {
     }
 }
 fun formatDateToMonthYear(raw: String?): String {
+    if (raw.isNullOrBlank()) return ""
+
     return try {
-        val parsed = LocalDate.parse(raw) // assumes ISO-8601 date
-        parsed.format(DateTimeFormatter.ofPattern("MMM-yy"))
+        val inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM", Locale.US)
+        val outputFormatter = DateTimeFormatter.ofPattern("MMM-yy", Locale.US)
+        val parsedDate = YearMonth.parse(raw, inputFormatter)
+        parsedDate.format(outputFormatter)
     } catch (e: Exception) {
         ""
     }
@@ -533,17 +542,18 @@ fun DonutChartFromGameData(
     totalGames: Int,
     modifier: Modifier = Modifier
         .fillMaxWidth()
-        .aspectRatio(1f) // ensures square shape
+        .aspectRatio(1f)
         .padding(8.dp)
 ) {
     if (graphByDifficulty.isEmpty() || totalGames == 0) return
 
     val entries = graphByDifficulty.mapNotNull {
         val value = it.nbPlayed?.toFloat() ?: return@mapNotNull null
-        PieEntry(value, it.difficulty ?: "Unknown")
+        val label = DifficultyEnum.fromValue(it.difficulty ?: "")?.displayTitle ?: "Unknown"
+        PieEntry(value, label)
     }
 
-    if (entries.isEmpty()) return // ✅ ensure chart isn't empty
+    if (entries.isEmpty()) return
 
     val colors = graphByDifficulty.map {
         getColorForDifficulty(it.difficulty).toArgb()
@@ -555,40 +565,44 @@ fun DonutChartFromGameData(
             PieChart(context).apply {
                 description.isEnabled = false
                 isDrawHoleEnabled = true
-                holeRadius = 45f // ✅ donut hole
+                holeRadius = 45f
                 transparentCircleRadius = 50f
-                setUsePercentValues(false) // ✅ actual values, not percent
-                setEntryLabelColor(AndroidColor.DKGRAY)
-                setEntryLabelTextSize(12f)
+                setUsePercentValues(false)
+                setDrawEntryLabels(false)
+                setEntryLabelColor(AndroidColor.WHITE)
+                setEntryLabelTextSize(14f)
                 legend.isEnabled = true
+                centerText = "Total:$totalGames"
+                setCenterTextSize(20f)
+                setCenterTextColor(AndroidColor.BLACK)
+                setCenterTextTypeface(Typeface.DEFAULT_BOLD)
                 animateY(800)
             }
         },
         update = { chart ->
             val dataSet = PieDataSet(entries, "").apply {
                 setColors(colors)
-                valueTextColor = AndroidColor.BLACK
-                valueTextSize = 12f
+                valueTextColor = AndroidColor.WHITE
+                valueTextSize = 15f
                 sliceSpace = 2f
             }
 
             val pieData = PieData(dataSet)
-            pieData.setValueFormatter(PercentFormatter(chart)) // optional if you want %
+            pieData.setValueFormatter(DefaultValueFormatter(0)) // show raw values
             chart.data = pieData
             chart.invalidate()
         }
     )
 }
 
+
 fun getColorForDifficulty(difficulty: String?): Color {
-    return when (difficulty?.lowercase()) {
-        "easy" -> Color(0xFF81C784)
-        "medium" -> Color(0xFFFFF176)
-        "hard" -> Color(0xFFEF5350)
-        else -> Color.Gray
-    }
+    return DifficultyEnum.fromValue(difficulty ?: "")?.difficultyColor ?: Color.Gray
 }
 
+fun getDisplayTitleForDifficulty(difficulty: String?): String {
+    return DifficultyEnum.fromValue(difficulty ?: "")?.displayTitle ?: "Unknown"
+}
 @Composable
 fun SectionTitle(title: String) {
     Text(
@@ -634,31 +648,34 @@ fun StatGrid(stats: List<Triple<String, String, Painter>>) {
 fun StatCard(
     value: String,
     label: String,
-    icon: Painter, // 💡 Renamed to icon (no longer nullable)
+    icon: Painter,
     modifier: Modifier = Modifier
 ) {
-    val maxLabelLines = 2
-    val baseFontSize = 14.sp
-    val labelLengthThreshold = 20
+    val baseFontSize = 15.sp
+    val labelLengthThreshold = 30
+    val isLongLabel = label.length > labelLengthThreshold
 
     Box(
         modifier = modifier
             .height(100.dp)
             .background(Color.White, shape = RoundedCornerShape(20.dp))
-            .padding(horizontal = 8.dp, vertical = 16.dp)
+            .padding(horizontal = 8.dp)
+            .padding(
+                top = 16.dp,
+                bottom = if (isLongLabel) 6.dp else 16.dp // reduce padding if label is long
+            )
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxSize()
         ) {
-            // 🖼️ Show the icon directly (no color circle)
             Icon(
                 painter = icon,
                 contentDescription = null,
                 modifier = Modifier
-                    .padding(start = 8.dp, end = 8.dp) // 👈 Add horizontal padding
+                    .padding(start = 8.dp, end = 8.dp)
                     .size(35.dp),
-                tint = Color.Unspecified // preserves original vector colors
+                tint = Color.Unspecified
             )
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -671,22 +688,21 @@ fun StatCard(
             ) {
                 Text(
                     text = value,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
+                    style = CustomTypography.statsTitleBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+
                 Spacer(modifier = Modifier.height(4.dp))
-                if (label.isNotEmpty()) {
-                    Text(
-                        text = label,
-                        fontSize = if (label.length > labelLengthThreshold) baseFontSize * 0.85 else baseFontSize,
-                        maxLines = maxLabelLines,
-                        overflow = TextOverflow.Ellipsis,
-                        color = Color.Gray,
-                        softWrap = false
-                    )
-                }
+
+                Text(
+                    text = label,
+                    fontSize = if (isLongLabel) baseFontSize * 0.85 else baseFontSize,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = Color.Gray,
+                    lineHeight = 18.sp // helps give space between lines
+                )
             }
         }
     }
@@ -832,6 +848,27 @@ fun formatDate(input: String?): String {
         "N/A"
     }
 }
+//For last date
+fun convertDateFormat(inputDate: String?): String {
+    // Check for null or blank input
+    if (inputDate.isNullOrBlank()) {
+        return "n/a"
+    }
+
+    val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    val outputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.US)
+
+    return try {
+        val date = inputFormat.parse(inputDate)
+        if (date != null) {
+            outputFormat.format(date)
+        } else {
+            "n/a"
+        }
+    } catch (e: ParseException) {
+        "n/a"
+    }
+}
 
 
 //Charts
@@ -936,7 +973,7 @@ fun CurvedLineChartWithLegend(
                     granularity = 1f
                     isGranularityEnabled = true
                     setDrawLabels(true)
-                    labelRotationAngle = 45f
+                    labelRotationAngle = 0f
 
                     valueFormatter = object : ValueFormatter() {
                         override fun getFormattedValue(value: Float): String {

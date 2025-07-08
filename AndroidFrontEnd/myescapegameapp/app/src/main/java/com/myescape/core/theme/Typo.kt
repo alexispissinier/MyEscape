@@ -62,19 +62,25 @@ object CustomTypography {
 
     val statsHeaderBold = TextStyle(
         color = Color.White,
-        fontSize = 15.sp,
+        fontSize = 17.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.SemiBold,
+    )
+    val statsTitleBold = TextStyle(
+        color = AppColor.textDark,
+        fontSize = 20.sp,
         fontFamily = SourceSansPro,
         fontWeight = FontWeight.SemiBold,
     )
     val statsHeaderNormal = TextStyle(
         color = Color.White,
-        fontSize = 15.sp,
+        fontSize = 17.sp,
         fontFamily = SourceSansPro,
         fontWeight = FontWeight.Normal,
     )
     val statsValueNormal = TextStyle(
         color = Color.White,
-        fontSize = 15.sp,
+        fontSize = 17.sp,
         fontFamily = SourceSansPro,
         fontWeight = FontWeight.Normal,
     )
