@@ -59,6 +59,50 @@ object CustomTypography {
         fontWeight = FontWeight.Medium,
         textDecoration = TextDecoration.Underline
     )
+
+    val statsHeaderBold = TextStyle(
+        color = Color.White,
+        fontSize = 15.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.SemiBold,
+    )
+    val statsHeaderNormal = TextStyle(
+        color = Color.White,
+        fontSize = 15.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Normal,
+    )
+    val statsValueNormal = TextStyle(
+        color = Color.White,
+        fontSize = 15.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Normal,
+    )
+    val statsPercentageLabel = TextStyle(
+        color = Color.White,
+        fontSize = 30.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Bold,
+    )
+    val statsPercentageSubLabel = TextStyle(
+        color = Color.White,
+        fontSize = 13.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Normal,
+    )
+    val historyHeader = TextStyle(
+        color = AppColor.textDark,
+        fontSize = 20.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.SemiBold,
+    )
+    val historySubheader = TextStyle(
+        color = AppColor.textLight,
+        fontSize = 16.sp,
+        fontFamily = SourceSansPro,
+        fontWeight = FontWeight.Normal,
+    )
+
 }
 // Optional helper to keep styles clean
 private fun TextStyle.withFont() = this.copy(fontFamily = SourceSansPro)

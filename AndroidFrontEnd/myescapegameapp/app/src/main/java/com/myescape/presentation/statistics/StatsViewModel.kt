@@ -4,7 +4,10 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.ApolloResponse
+import com.apollographql.apollo.exception.ApolloException
 import com.google.gson.Gson
+import com.google.gson.JsonSyntaxException
+import com.myescape.core.util.AuthManager
 import com.myescape.data.repositoryImpl.StatisticsRepository
 import com.myescape.domain.models.GameData
 import com.myescape.graphql.ExecutestatsQuery
@@ -42,49 +45,76 @@ class StatsViewModel @Inject constructor(
      *
      * @param userId The ID of the user for whom to fetch statistics.
      */
-    fun getStatistics(userId: String) {
+    fun getStatisticsFromCredentials() {
         _isLoading.value = true
         _error.value = null
 
         viewModelScope.launch {
             try {
-                val response: ApolloResponse<ExecutestatsQuery.Data> =
-                    statisticsRepository.getStatisticsData(userId)
+                Log.d("StatsViewModel", "🔐 Attempting to fetch saved credentials")
+                val credentials = AuthManager.getSavedCredentialsSuspend()
+
+                val idToken = credentials.idToken
+                if (idToken.isNullOrEmpty()) {
+                    _error.value = "Missing ID token in saved credentials."
+                    Log.e("StatsViewModel", "❌ ID token is null or empty")
+                    return@launch
+                }
+
+                val userId = AuthManager.extractUserIdFromIdToken(idToken)
+                if (userId.isNullOrEmpty()) {
+                    _error.value = "User ID not found in token."
+                    Log.e("StatsViewModel", "❌ Failed to extract user ID from token")
+                    return@launch
+                }
+
+                Log.d("StatsViewModel", "📡 Fetching stats for user ID: $userId")
+                val response = statisticsRepository.getStatisticsData(userId)
 
                 val jsonString = response.data?.executestats?.firstOrNull()?.json_column
+                Log.d("StatsViewModel", "📄 Raw JSON received: $jsonString")
 
                 if (!jsonString.isNullOrEmpty()) {
                     val parsedData = Gson().fromJson(jsonString, GameData::class.java)
                     _gameStats.value = parsedData
+                    Log.d("StatsViewModel", "✅ Game stats parsed successfully")
                 } else {
                     _error.value = "No statistics found."
+                    Log.w("StatsViewModel", "⚠️ JSON string is empty or null")
                 }
 
+            } catch (e: ApolloException) {
+                Log.e("StatsViewModel", "🌐 ApolloException: ${e.message}", e)
+                _error.value = "Network or GraphQL error occurred."
+            } catch (e: JsonSyntaxException) {
+                Log.e("StatsViewModel", "🧾 JSON parsing error: ${e.message}", e)
+                _error.value = "Failed to parse game data."
             } catch (e: Exception) {
-                Log.e("StatsViewModel", "Error fetching statistics", e)
-                _error.value = "Failed to fetch statistics: ${e.localizedMessage}"
+                Log.e("StatsViewModel", "❗ Unexpected error: ${e.message}", e)
+                _error.value = "Unexpected error: ${e.localizedMessage}"
             } finally {
                 _isLoading.value = false
             }
         }
     }
-    /**
-     * Fetches the played history for a given user ID.
-     * This function launches a coroutine in the viewModelScope, meaning the coroutine
-     * will be cancelled automatically when the ViewModel is cleared.
-     *
-     * @param userId The ID of the user for whom to fetch played history.
-     * @param orderBy The order in which to sort the played history. Defaults to "DESC".
-     */
-    fun getPlayedHistory(userId: String, orderBy: String = "DESC") {
+
+
+    fun getPlayedHistoryFromCredentials(orderBy: String = "DESC") {
         _isLoading.value = true
         _error.value = null
 
         viewModelScope.launch {
             try {
-                val response: ApolloResponse<UsersQuery.Data> =
-                    statisticsRepository.getPlayedHistoryData(userId, orderBy)
+                val credentials = AuthManager.getSavedCredentialsSuspend()
+                val userId = credentials.idToken?.let { AuthManager.extractUserIdFromIdToken(it) }
 
+                if (userId == null) {
+                    _error.value = "User ID not found in token."
+                    _isLoading.value = false
+                    return@launch
+                }
+
+                val response = statisticsRepository.getPlayedHistoryData(userId, orderBy)
                 val items = response.data?.users?.items?.firstOrNull()?.roomUser?.items.orEmpty()
                 _roomUserItems.value = items
 

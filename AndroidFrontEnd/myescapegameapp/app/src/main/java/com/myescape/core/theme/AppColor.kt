@@ -4,6 +4,8 @@ import androidx.compose.ui.graphics.Color
 
 object AppColor {
     val PrimaryRed = Color(0xFF980722)
+    var textDark = Color(0xFF2C3A4B)
+    var textLight = Color(0xFF384247)
     val searchBarBg = Color(0xFFF2F2F2)
     val homeTitle = Color(0xFF2C3A4B)
     val homeSectionTitle = Color(0xFF424242)

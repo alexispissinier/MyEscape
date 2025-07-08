@@ -2,16 +2,20 @@ package com.myescape.presentation.statistics
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForwardIos
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -26,7 +30,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,10 +39,43 @@ import androidx.compose.ui.unit.sp
 import com.myescape.R
 import com.myescape.core.theme.AppColor
 import com.myescape.core.util.capitalizeFirstChar
+import com.myescape.domain.models.GameData
+import com.myescape.domain.models.GraphByDifficulty
+import com.myescape.presentation.ReusableComponents.shimmerEffect
+import com.myescape.presentation.home.SkeletonRoomCard
+import java.text.SimpleDateFormat
+import java.util.Locale
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
+import android.graphics.Color as AndroidColor
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.capitalize
+import androidx.compose.ui.viewinterop.AndroidView
+import com.github.mikephil.charting.charts.PieChart
+import com.github.mikephil.charting.data.PieData
+import com.github.mikephil.charting.data.PieDataSet
+import com.github.mikephil.charting.data.PieEntry
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.github.mikephil.charting.charts.LineChart
+import com.github.mikephil.charting.components.Legend
+import com.github.mikephil.charting.components.XAxis
+import com.github.mikephil.charting.components.YAxis
+import com.github.mikephil.charting.data.*
+import com.github.mikephil.charting.formatter.PercentFormatter
+import com.github.mikephil.charting.formatter.ValueFormatter
+import com.myescape.core.theme.CustomTypography
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 @Composable
 fun StatsScreen(
-    viewModel: StatsViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    viewModel: StatsViewModel = hiltViewModel()
 ) {
     // State to manage the selected tab
     var selectedTab by remember { mutableStateOf("STATS") }
@@ -47,11 +83,14 @@ fun StatsScreen(
     val roomUserItems by viewModel.roomUserItems.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
+    val kpis = gameStats?.kpis
+    val formattedDate = formatDate(kpis?.lastGameDate)
+    var showDialog by remember { mutableStateOf(false) }
 
     // Fetch statistics and played history when the screen is launched
     LaunchedEffect(Unit) {
-        viewModel.getStatistics(userId = "yourUserId")
-        viewModel.getPlayedHistory(userId = "yourUserId")
+        viewModel.getStatisticsFromCredentials()
+        viewModel.getPlayedHistoryFromCredentials()
     }
     Scaffold(
         containerColor = AppColor.PrimaryRed,
@@ -65,14 +104,15 @@ fun StatsScreen(
             )
         }
     ) { innerPadding ->
-        LazyColumn(
+
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(bottom = 60.dp)
+                .padding(innerPadding)
         ) {
-            // Top Summary Header
-            item {
+            Column(modifier = Modifier.fillMaxSize()) {
+
+                // ✅ FIXED HEADER
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -80,6 +120,7 @@ fun StatsScreen(
                         .padding(16.dp)
                 ) {
                     Column {
+                        // ⬆ Tab Selection
                         Row(
                             Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -101,68 +142,229 @@ fun StatsScreen(
 
                             TabButton(
                                 text = "ACHIEVEMENT",
-                                selected = selectedTab == "ACHIEVEMENT"
-                            ) { selectedTab = it }
+                                selected = false, // Always false to avoid selecting
+                                onClick = {
+                                    showDialog = true
+                                }
+                            )
+
                         }
 
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
+                        // ⬆ KPI HEADER
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(150.dp) // ✅ fixed height
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                StatRow("Games Played", "0")
-                                Spacer(modifier = Modifier.height(4.dp))
-                                StatRow("Best Time", "0")
-                                Spacer(modifier = Modifier.height(4.dp))
-                                StatRow("Last Game", "07/09/2024")
-                            }
-
-                            Box(
-                                modifier = Modifier.size(100.dp),
-                                contentAlignment = Alignment.Center
+                            Row(
+                                Modifier
+                                    .fillMaxSize()
+                                    .padding(end = 8.dp),
+                                verticalAlignment = Alignment.Top
                             ) {
-                                Canvas(modifier = Modifier.size(100.dp)) {
-                                    drawArc(
-                                        color = Color.LightGray,
-                                        startAngle = 0f,
-                                        sweepAngle = 270f,
-                                        useCenter = false,
-                                        style = Stroke(width = 15f, cap = StrokeCap.Round)
+                                val iconColor = Color(0xFFFFC0CB)
+
+                                // LEFT: Stat Info
+                                Column(
+                                    modifier = Modifier
+                                        .weight(0.6f)
+                                        .padding(end = 8.dp)
+                                ) {
+                                    StatRow(
+                                        label = stringResource(id = R.string.games_played).capitalizeFirstChar(),
+                                        value = "${kpis?.nbGame ?: 0}",
+                                        iconColor = iconColor,
+                                        showIcon = true
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+
+                                    StatRow(
+                                        label = stringResource(id = R.string.victories).capitalizeFirstChar(),
+                                        value = "${kpis?.nbGameWin ?: 0}",
+                                        showIcon = false
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+
+                                    StatRow(
+                                        label = stringResource(id = R.string.losses).capitalizeFirstChar(),
+                                        value = "${kpis?.nbGameLost ?: 0}",
+                                        showIcon = false
+                                    )
+                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                    StatRow(
+                                        label = stringResource(id = R.string.best_time).capitalizeFirstChar(),
+                                        value = "${kpis?.bestTime ?: 0}",
+                                        iconColor = iconColor,
+                                        showIcon = true
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    StatRow(
+                                        label = stringResource(id = R.string.last_game).capitalizeFirstChar(),
+                                        value = formattedDate,
+                                        iconColor = iconColor,
+                                        showIcon = true
                                     )
                                 }
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        "0%",
-                                        color = Color.White,
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.Bold
+                                Spacer(modifier = Modifier.width(20.dp))
+                                // RIGHT: Progress Loader
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .aspectRatio(1f)
+                                ) {
+                                    val successRate = kpis?.successRate?.coerceIn(0, 100) ?: 0
+
+                                    val cutPercent = 20f
+                                    val missingAngle = 360f * (cutPercent / 100f)     // 72°
+                                    val arcSweep = 360f - missingAngle                // 288°
+                                    val arcStart = -90f - (arcSweep / 2f)              // 👈 center the cut at the bottom
+                                    val filledSweep = arcSweep * (successRate / 100f)
+
+                                    Canvas(modifier = Modifier.fillMaxSize()) {
+                                        val strokeWidth = 24.dp.toPx()
+
+                                        // Background arc
+                                        drawArc(
+                                            color = Color.LightGray,
+                                            startAngle = arcStart,
+                                            sweepAngle = arcSweep,
+                                            useCenter = false,
+                                            style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                                        )
+
+                                        // Foreground arc (progress)
+                                        drawArc(
+                                            color = Color.White,
+                                            startAngle = arcStart,
+                                            sweepAngle = filledSweep,
+                                            useCenter = false,
+                                            style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                                        )
+                                    }
+
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .padding(12.dp),
+                                        verticalArrangement = Arrangement.Center,
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(
+                                            "$successRate%",
+                                            style = CustomTypography.statsPercentageLabel
+                                        )
+                                        Text(
+                                            stringResource(id = R.string.success_rate).capitalizeFirstChar(),
+                                            style = CustomTypography.statsPercentageSubLabel
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ✅ SCROLLABLE TAB CONTENT
+                when (selectedTab) {
+                    stringResource(id = R.string.stats).uppercase() -> {
+                        if (isLoading) {
+                            SkeletonStatsScreen()
+                        } else {
+                            StatsTabContent(gameStats)
+                        }
+                    }
+
+                    stringResource(id = R.string.history).uppercase() -> {
+                        if (isLoading) {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color(0xFFF4F4F4)),
+                                contentPadding = PaddingValues(16.dp)
+                            ) {
+                                items(3) {
+                                    SkeletonRoomCard()
+                                }
+                            }
+                        } else if (roomUserItems.isEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(Color(0xFFF4F4F4))
+                                    .padding(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("No History Found", color = Color.Gray)
+                            }
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color(0xFFF4F4F4)),
+//                                contentPadding = PaddingValues(16.dp),
+//                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                items(roomUserItems) { item ->
+                                    val isWin = item.gameResult == "WIN"
+                                    HistoryItem(
+                                        isWin = isWin,
+                                        companyName = item.room.company?.CompanyName ?: "Unknown",
+                                        gameName = item.room.RoomName ?: "Unknown Game",
+                                        gameDate = item.gameDate?.toString() ?: "",
+                                        address = item.room.location?.address ?: "Unknown Address",
+                                        onClick = { /* TODO: navigate */ }
                                     )
-                                    Text("Success", color = Color.White, fontSize = 12.sp)
                                 }
                             }
                         }
                     }
                 }
             }
-
-            // Tab-specific content
-            item {
-                when (selectedTab) {
-                    "STATS" -> StatsTabContent()
-                    else -> Box(
+        }
+        if (showDialog) {
+            Dialog(onDismissRequest = { showDialog = false }) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(0.7f) // 70% of screen width
+                        .wrapContentHeight()
+                        .background(Color.White, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        contentAlignment = Alignment.Center
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Coming Soon", fontSize = 18.sp, color = Color.White)
+                        Text(
+                            text = stringResource(id = R.string.feature_coming_soon_title).capitalizeFirstChar(),
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Text(
+                            text = stringResource(id = R.string.feature_coming_soon_message).capitalizeFirstChar(),
+                            textAlign = TextAlign.Start
+                        )
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        Button(
+                            onClick = { showDialog = false },
+                            colors = ButtonDefaults.buttonColors(containerColor = AppColor.PrimaryRed) // or any custom color
+                        ) {
+                            Text("OK", color = Color.White)
+                        }
                     }
                 }
             }
+
         }
-    }
+        }
 }
 
 
@@ -183,91 +385,207 @@ fun TabButton(text: String, selected: Boolean, onClick: (String) -> Unit) {
 }
 
 @Composable
-fun StatRow(label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(16.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFFFC0CB))
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Column {
-            Text(label, color = Color.White, fontWeight = FontWeight.Bold)
-            Text(value, color = Color.White)
+fun StatRow(
+    label: String,
+    value: String,
+    iconColor: Color = Color(0xFFFFC0CB),
+    showIcon: Boolean = true
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, alignment = Alignment.End)
+    ) {
+        // Rectangle (only for top-level items)
+        if (showIcon) {
+            Box(
+                modifier = Modifier
+                    .size(width = 30.dp, height = 20.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(iconColor)
+            )
+            Spacer(modifier = Modifier.width(4.dp)) // ✅ tighter space between rectangle and label
+        } else {
+            Spacer(modifier = Modifier.width(60.dp)) // same as 30 + 4
+        }
+
+        // Label and Value aligned inside same row, value far right
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = label,
+                style = CustomTypography.statsHeaderBold,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Start // ✅ label takes as much space as needed
+            )
+            Text(
+                text = value,
+                style = CustomTypography.statsValueNormal,
+                textAlign = TextAlign.End,
+                modifier = Modifier.widthIn(min = 40.dp)
+            )
         }
     }
 }
 
+
+
+
+
 @Composable
-fun StatsTabContent() {
+fun StatsTabContent(gameStats: GameData?) {
+    if (gameStats == null) return
+
+    val wins = gameStats.graphByDate?.map { (it.nbPlayedWin ?: 0).toFloat() } ?: emptyList()
+    val losses = gameStats.graphByDate?.map { (it.nbPlayedLost ?: 0).toFloat() } ?: emptyList()
+
+    // This should be inside a scrollable container to avoid overflow!
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState()) // ✅ enables scroll
             .background(Color(0xFFF4F4F4))
             .padding(12.dp)
     ) {
+        // 🎯 Section: Game KPIs
         SectionTitle(stringResource(id = R.string.game).capitalizeFirstChar())
         StatGrid(
             listOf(
-                Triple("60min", "Time Played", Color(0xFFFFC107)),
-                Triple("Logique", "Favorite Theme", Color(0xFF9FA8DA)),
-                Triple("0", "Win Streak", Color(0xFF81C784)),
-                Triple("0", "Current Streak", Color(0xFFFFB74D)),
-                Triple("3", "Teammates", Color(0xFF4FC3F7)),
-                Triple("Hard", "Preferred Difficulty", Color(0xFF7986CB))
+                Triple("${gameStats.kpis?.totalTime ?: 0}min", stringResource(id = R.string.time_played).capitalizeFirstChar(), painterResource(id = R.drawable.totaltime)),
+                Triple(gameStats.kpis?.favoriteTheme ?: "n/a", stringResource(id = R.string.favorite_theme).capitalizeFirstChar(), painterResource(id = R.drawable.favtheme)),
+                Triple("${gameStats.kpis?.winSerie ?: 0}", stringResource(id = R.string.win_streak).capitalizeFirstChar(), painterResource(id = R.drawable.winseries)),
+                Triple(
+                    "${gameStats.kpis?.currentWinSerie ?: 0}",
+                    stringResource(id = R.string.current_streak).capitalizeFirstChar(), painterResource(id = R.drawable.currentwinseries)
+                ),
+                Triple("${gameStats.kpis?.nbTeammate ?: 0}", stringResource(id = R.string.teammates_stat).capitalizeFirstChar(), painterResource(id = R.drawable.nbteammate)),
+                Triple(
+                    gameStats.kpis?.difficulty ?: "n/a",
+                    stringResource(id = R.string.difficulty).capitalizeFirstChar(), painterResource(id = R.drawable.difficulty)
+                )
             )
         )
+
         Spacer(modifier = Modifier.height(12.dp))
-        SectionTitle("Discoveries")
+
+        // 🎯 Section: Discoveries
+        SectionTitle(stringResource(id = R.string.discoveries).capitalizeFirstChar())
         StatGrid(
             listOf(
-                Triple("1", "Visited Locations", Color(0xFFCE93D8)),
-                Triple("17%", "Escape Games Played", Color(0xFFEF5350)),
-                Triple("1", "", Color(0xFF90CAF9)),
-                Triple("0", "", Color(0xFF64B5F6))
+                Triple("${gameStats.kpis?.nbCompany ?: 0}", stringResource(id = R.string.visited_locations).capitalizeFirstChar(), painterResource(id = R.drawable.nbcompany)),
+                Triple(
+                    "${gameStats.kpis?.territoryRate ?: 0}%",
+                    stringResource(id = R.string.escape_games_played).capitalizeFirstChar(), painterResource(id = R.drawable.territoryrate)
+                ),
+                Triple("${gameStats.kpis?.nbDepartment ?: 0}", stringResource(id = R.string.regions).capitalizeFirstChar(), painterResource(id = R.drawable.nbdept)),
+                Triple("${gameStats.kpis?.city ?: 0}", stringResource(id = R.string.cities_visited).capitalizeFirstChar(), painterResource(id = R.drawable.nbcity))
             )
         )
-        Spacer(modifier = Modifier.height(16.dp))
-        // Row 1: Two charts - Line Chart
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            ChartColumn(title = "Game Progress", isSquareChart = false) {
-                CurvedLineChartWithLegend(
-                    modifier = Modifier.fillMaxSize(),
-                    data1 = listOf(5f, 15f, 10f, 20f, 25f, 10f),
-                    data2 = listOf(10f, 20f, 15f, 10f, 30f, 5f),
-                    label1 = "Test",
-                    label2 = "Test1",
-                    color1 = Color.Blue,
-                    color2 = Color.Red
-                )
-            }
 
-        }
-        // Row 2: Donut Chart
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            ChartColumn(
-                title = "Completion Rate",
-                isSquareChart = true,
-                content = {
-                    DonutChartPlaceholder(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp)
-                    )
-                }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // 🎯 Section: Game Progress Chart
+        ChartColumn(title = stringResource(id = R.string.games_played_per_month).capitalizeFirstChar(), isSquareChart = false) {
+            CurvedLineChartWithLegend(
+                data1 = wins,
+                data2 = losses,
+                label1 = stringResource(id = R.string.victories).capitalizeFirstChar(),
+                label2 = stringResource(id = R.string.losses).capitalizeFirstChar(),
+                color1 = Color(0xFF2F6926),
+                color2 = Color(0xFFEF5350),
+                xLabels = gameStats?.graphByDate?.map {
+                    // Format date to "MMM-yy"
+                    formatDateToMonthYear(it.date)
+                }.orEmpty()
             )
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // 🎯 Section: Completion Rate Pie Chart
+        ChartColumn(
+            title = stringResource(id = R.string.games_played_per_difficulty).capitalizeFirstChar(),
+            isSquareChart = true
+        ) {
+            DonutChartFromGameData(
+                graphByDifficulty = gameStats.graphByDifficulty.orEmpty(),
+                totalGames = gameStats.kpis?.nbGame ?: 0
+            )
+        }
+
+        Spacer(modifier = Modifier.height(100.dp)) // Bottom padding
+    }
+}
+fun formatDateToMonthYear(raw: String?): String {
+    return try {
+        val parsed = LocalDate.parse(raw) // assumes ISO-8601 date
+        parsed.format(DateTimeFormatter.ofPattern("MMM-yy"))
+    } catch (e: Exception) {
+        ""
+    }
+}
+@Composable
+fun DonutChartFromGameData(
+    graphByDifficulty: List<GraphByDifficulty>,
+    totalGames: Int,
+    modifier: Modifier = Modifier
+        .fillMaxWidth()
+        .aspectRatio(1f) // ensures square shape
+        .padding(8.dp)
+) {
+    if (graphByDifficulty.isEmpty() || totalGames == 0) return
+
+    val entries = graphByDifficulty.mapNotNull {
+        val value = it.nbPlayed?.toFloat() ?: return@mapNotNull null
+        PieEntry(value, it.difficulty ?: "Unknown")
+    }
+
+    if (entries.isEmpty()) return // ✅ ensure chart isn't empty
+
+    val colors = graphByDifficulty.map {
+        getColorForDifficulty(it.difficulty).toArgb()
+    }
+
+    AndroidView(
+        modifier = modifier,
+        factory = { context ->
+            PieChart(context).apply {
+                description.isEnabled = false
+                isDrawHoleEnabled = true
+                holeRadius = 45f // ✅ donut hole
+                transparentCircleRadius = 50f
+                setUsePercentValues(false) // ✅ actual values, not percent
+                setEntryLabelColor(AndroidColor.DKGRAY)
+                setEntryLabelTextSize(12f)
+                legend.isEnabled = true
+                animateY(800)
+            }
+        },
+        update = { chart ->
+            val dataSet = PieDataSet(entries, "").apply {
+                setColors(colors)
+                valueTextColor = AndroidColor.BLACK
+                valueTextSize = 12f
+                sliceSpace = 2f
+            }
+
+            val pieData = PieData(dataSet)
+            pieData.setValueFormatter(PercentFormatter(chart)) // optional if you want %
+            chart.data = pieData
+            chart.invalidate()
+        }
+    )
+}
+
+fun getColorForDifficulty(difficulty: String?): Color {
+    return when (difficulty?.lowercase()) {
+        "easy" -> Color(0xFF81C784)
+        "medium" -> Color(0xFFFFF176)
+        "hard" -> Color(0xFFEF5350)
+        else -> Color.Gray
     }
 }
 
@@ -283,13 +601,13 @@ fun SectionTitle(title: String) {
 }
 
 @Composable
-fun StatGrid(stats: List<Triple<String, String, Color>>) {
+fun StatGrid(stats: List<Triple<String, String, Painter>>) {
     val rows = stats.chunked(2)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         rows.forEach { rowItems ->
             Row(
@@ -300,11 +618,10 @@ fun StatGrid(stats: List<Triple<String, String, Color>>) {
                     StatCard(
                         value = stat.first,
                         label = stat.second,
-                        iconColor = stat.third,
+                        icon = stat.third,
                         modifier = Modifier.weight(1f)
                     )
                 }
-                // Fill remaining space if only one item in row
                 if (rowItems.size < 2) {
                     Spacer(modifier = Modifier.weight(1f))
                 }
@@ -317,310 +634,371 @@ fun StatGrid(stats: List<Triple<String, String, Color>>) {
 fun StatCard(
     value: String,
     label: String,
-    iconColor: Color,
-    painter: Painter? = null,
+    icon: Painter, // 💡 Renamed to icon (no longer nullable)
     modifier: Modifier = Modifier
 ) {
+    val maxLabelLines = 2
+    val baseFontSize = 14.sp
+    val labelLengthThreshold = 20
+
     Box(
         modifier = modifier
-            .heightIn(min = 80.dp)
+            .height(100.dp)
             .background(Color.White, shape = RoundedCornerShape(20.dp))
-            .padding(start = 20.dp, top = 16.dp, bottom = 16.dp, end = 12.dp)
+            .padding(horizontal = 8.dp, vertical = 16.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxSize()
         ) {
-            Box(
+            // 🖼️ Show the icon directly (no color circle)
+            Icon(
+                painter = icon,
+                contentDescription = null,
                 modifier = Modifier
-                    .size(35.dp)
-                    .background(iconColor, shape = CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                painter?.let {
-                    Icon(
-                        painter = it,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
+                    .padding(start = 8.dp, end = 8.dp) // 👈 Add horizontal padding
+                    .size(35.dp),
+                tint = Color.Unspecified // preserves original vector colors
+            )
 
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(8.dp))
 
             Column(
                 verticalArrangement = Arrangement.Center,
                 modifier = Modifier
                     .fillMaxHeight()
-                    .weight(1f) // Ensures content scales within available width
+                    .weight(1f)
             ) {
                 Text(
                     text = value,
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                     maxLines = 1,
-                    softWrap = false,
                     overflow = TextOverflow.Ellipsis
                 )
+                Spacer(modifier = Modifier.height(4.dp))
                 if (label.isNotEmpty()) {
                     Text(
                         text = label,
-                        fontSize = 14.sp,
-                        maxLines = 2,
-                        softWrap = true,
+                        fontSize = if (label.length > labelLengthThreshold) baseFontSize * 0.85 else baseFontSize,
+                        maxLines = maxLabelLines,
                         overflow = TextOverflow.Ellipsis,
-                        color = Color.Gray
+                        color = Color.Gray,
+                        softWrap = false
                     )
                 }
             }
         }
     }
-
 }
 
+
+
+
+@Composable
+fun SkeletonStatsScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFF4F4F4))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // 🔺 Top header section shimmer (includes stats + arc)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp) // match your real header height
+                .clip(RoundedCornerShape(16.dp))
+                .shimmerEffect()
+        )
+
+        // 🔻 Bottom section shimmer (charts, grids)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(500.dp) // rough estimate of lower content
+                .clip(RoundedCornerShape(16.dp))
+                .shimmerEffect()
+        )
+    }
+}
+
+
+@Composable
+fun HistoryItem(
+    isWin: Boolean,
+    gameName: String,
+    companyName: String,
+    gameDate: String,
+    address: String,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable { onClick() }
+            .padding(vertical = 6.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 12.dp, end = 16.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically // ✅ Ensures vertical alignment
+        ) {
+            // Icon + Thread Line
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .padding(end = 12.dp)
+                    .width(30.dp)
+            ) {
+                // Circle icon
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .background(
+                            color = if (isWin) Color(0xFF2F6926) else Color(0xFFB00020),
+                            shape = CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = if (isWin) Icons.Default.Check else Icons.Default.Close,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Vertical thread line
+                Spacer(
+                    modifier = Modifier
+                        .width(4.dp)
+                        .height(70.dp) // Adjust if needed
+                        .background(
+                            color = if (isWin) Color(0xFF2F6926) else Color(0xFFB00020)
+                        )
+                )
+            }
+
+            // Main content
+            Column(
+                modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = gameName,
+                    style = CustomTypography.historyHeader,
+                )
+                Text(
+                    text = companyName.capitalize(),
+                    style = CustomTypography.historySubheader,
+                )
+                Text(
+                    text = formatDate(gameDate),
+                    style = CustomTypography.historySubheader,
+                    )
+                Text(
+                    text = address,
+                    style = CustomTypography.historySubheader,
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            // Forward arrow icon (centered vertically via Row)
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
+                contentDescription = null,
+                tint = AppColor.PrimaryRed,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+    }
+}
+
+
+
+fun formatDate(input: String?): String {
+    if (input == null) return "N/A"
+    return try {
+        val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        formatter.format(parser.parse(input) ?: return "N/A")
+    } catch (e: Exception) {
+        "N/A"
+    }
+}
+
+
+//Charts
 @Composable
 fun ChartColumn(
     title: String,
-    chartHeight: Dp = 180.dp,
-    isSquareChart: Boolean = false,
-    content: @Composable BoxScope.() -> Unit
+    isSquareChart: Boolean = false,      // kept for API compatibility (ignored – we always draw square box)
+    content: @Composable () -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.White, RoundedCornerShape(20.dp))
-            .padding(12.dp)
+            .padding(vertical = 12.dp)    // only top / bottom spacing
     ) {
-        // Title above the chart
+
+        // ── Title ────────────────────────────────────────────────────────────────
         Text(
             text = title,
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
-            color = Color.Black,
+            style = CustomTypography.statsValueNormal,
+            color = Color.DarkGray,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 12.dp)
         )
 
-        if (isSquareChart) {
-            // Centered donut chart
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Box(
-                    modifier = Modifier.size(chartHeight),
-                    contentAlignment = Alignment.Center,
-                    content = content
+        // ── Chart container (square, red‑bordered) ──────────────────────────────
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()// use all available width
+                .aspectRatio(1f)
+                .background(Color.White) // ✅ Corrected background color
+                .border(
+                    width = 2.dp, color = AppColor.PrimaryRed, shape = RoundedCornerShape(12.dp)
                 )
-            }
-        } else {
-            // Full-width line chart
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(chartHeight),
-                contentAlignment = Alignment.Center,
-                content = content
-            )
+                .padding(12.dp),          // inner padding inside red border
+            contentAlignment = Alignment.Center
+        ) {
+            content()
         }
     }
 }
+
 
 
 @Composable
 fun CurvedLineChartWithLegend(
-    modifier: Modifier = Modifier,
     data1: List<Float>,
     data2: List<Float>,
+    xLabels: List<String>, // e.g. Jul-24, Aug-24, ...
     label1: String,
     label2: String,
     color1: Color = Color(0xFF81C784),
     color2: Color = Color(0xFFEF5350),
-    lineWidth: Float = 4f,
-    referenceLineCount: Int = 4,
-    referenceLineColor: Color = Color.LightGray
+    modifier: Modifier = Modifier
 ) {
-    if (data1.isEmpty() || data2.isEmpty()) return
+    if (data1.isEmpty() && data2.isEmpty()) return
 
-    var highlightedIndex by remember { mutableStateOf<Int?>(null) }
-
-    Column(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        // Top Legend Row
-        Row(
-            modifier = Modifier
-                .padding(start = 16.dp, top = 8.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            LegendIndicator(label = label1, color = color1)
-            LegendIndicator(label = label2, color = color2)
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Chart Canvas
-        Canvas(modifier = Modifier
-            .fillMaxWidth()
-            .height(220.dp)
-            .pointerInput(Unit) {
-                detectTapGestures { offset ->
-                    val width = size.width
-                    val spacing = width / (maxOf(data1.size, data2.size) - 1).coerceAtLeast(1)
-                    val index = (offset.x / spacing)
-                        .toInt()
-                        .coerceIn(0, data1.lastIndex)
-                    highlightedIndex = index
-                }
-            }
-        ) {
-            val width = size.width
-            val height = size.height
-
-            val maxY = (data1 + data2).maxOrNull() ?: 1f
-            val xSpacing = width / (maxOf(data1.size, data2.size) - 1).coerceAtLeast(1)
-            // Horizontal reference lines
-            for (i in 0..referenceLineCount) {
-                val y = height * (i / referenceLineCount.toFloat())
-                drawLine(
-                    color = referenceLineColor,
-                    start = Offset(0f, y),
-                    end = Offset(width, y),
-                    strokeWidth = 1.dp.toPx()
-                )
-            }
-
-            // Draw X-axis line
-//            drawLine(
-//                color = Color.Gray,
-//                start = Offset(0f, height),
-//                end = Offset(width, height),
-//                strokeWidth = 2f
-//            )
-
-//            // Draw Y-axis only when tapped
-//            highlightedIndex?.let {
-//                drawLine(
-//                    color = Color.Gray,
-//                    start = Offset(0f, 0f),
-//                    end = Offset(0f, height),
-//                    strokeWidth = 2f
-//                )
-//            }
-
-            // Draw X-axis labels
-            val labelPaint = android.graphics.Paint().apply {
-                color = android.graphics.Color.GRAY
-                textSize = 24f
-            }
-            data1.indices.forEach { i ->
-                val x = i * xSpacing
-                drawContext.canvas.nativeCanvas.drawText(
-                    i.toString(),
-                    x,
-                    height + 24f,
-                    labelPaint
-                )
-            }
-
-            // Smooth line path function
-            fun createSmoothPath(data: List<Float>): Path {
-                val path = Path()
-                if (data.size < 2) return path
-
-                path.moveTo(0f, height - (data[0] / maxY) * height)
-
-                for (i in 1 until data.size) {
-                    val x1 = (i - 1) * xSpacing
-                    val y1 = height - (data[i - 1] / maxY) * height
-                    val x2 = i * xSpacing
-                    val y2 = height - (data[i] / maxY) * height
-                    val midX = (x1 + x2) / 2
-                    path.cubicTo(midX, y1, midX, y2, x2, y2)
-                }
-
-                return path
-            }
-
-            // Draw data lines
-            drawPath(
-                path = createSmoothPath(data1),
-                color = color1,
-                style = Stroke(width = 4f, cap = StrokeCap.Round)
-            )
-
-            drawPath(
-                path = createSmoothPath(data2),
-                color = color2,
-                style = Stroke(width = 4f, cap = StrokeCap.Round)
-            )
-
-            // Draw tap marker and Y values
-            highlightedIndex?.let { index ->
-                val x = index * xSpacing
-                val y1 = height - (data1.getOrNull(index) ?: 0f) / maxY * height
-                val y2 = height - (data2.getOrNull(index) ?: 0f) / maxY * height
-
-                drawCircle(color1, radius = 6f, center = Offset(x, y1))
-                drawCircle(color2, radius = 6f, center = Offset(x, y2))
-
-                drawContext.canvas.nativeCanvas.drawText(
-                    "Y1: ${data1.getOrNull(index)?.toInt()}",
-                    x + 10f,
-                    y1 - 10f,
-                    labelPaint
-                )
-                drawContext.canvas.nativeCanvas.drawText(
-                    "Y2: ${data2.getOrNull(index)?.toInt()}",
-                    x + 10f,
-                    y2 + 30f,
-                    labelPaint
-                )
-            }
-        }
+    val maxY = (data1 + data2).maxOrNull()?.takeIf { it > 0 } ?: 1f
+    val stepY = when {
+        maxY <= 5 -> 1f
+        maxY <= 25 -> 5f
+        else -> (maxY / 5f).let { roundToNearest(it, listOf(5f, 10f, 25f, 50f)) }
     }
+
+    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+    val minChartWidth = screenWidth
+    val chartWidth = maxOf((xLabels.size * 60).dp, minChartWidth)
+
+    AndroidView(
+        modifier = modifier
+            .width(chartWidth)
+            .height(chartWidth),
+        factory = { context ->
+            LineChart(context).apply {
+                description.isEnabled = false
+                setTouchEnabled(true)
+                isDragEnabled = true
+                setScaleEnabled(false)
+                setPinchZoom(false)
+                animateX(800)
+
+                axisRight.isEnabled = false
+
+                axisLeft.apply {
+                    axisMinimum = 0f
+                    axisMaximum = (stepY * 5)
+                    granularity = stepY
+                    labelCount = 6
+                    textColor = AndroidColor.DKGRAY
+                    axisLineColor = AndroidColor.GRAY
+                    setDrawGridLines(false)
+                }
+
+                xAxis.apply {
+                    position = XAxis.XAxisPosition.BOTTOM
+                    textColor = AndroidColor.DKGRAY
+                    axisLineColor = AndroidColor.GRAY
+                    setDrawGridLines(false)
+
+                    granularity = 1f
+                    isGranularityEnabled = true
+                    setDrawLabels(true)
+                    labelRotationAngle = 45f
+
+                    valueFormatter = object : ValueFormatter() {
+                        override fun getFormattedValue(value: Float): String {
+                            val index = value.roundToInt().coerceIn(xLabels.indices)
+                            return xLabels.getOrNull(index) ?: ""
+                        }
+                    }
+
+                    setLabelCount(xLabels.size, false)
+                }
+
+                legend.apply {
+                    isEnabled = true
+                    form = Legend.LegendForm.LINE
+                    verticalAlignment = Legend.LegendVerticalAlignment.TOP
+                    horizontalAlignment = Legend.LegendHorizontalAlignment.LEFT
+                    orientation = Legend.LegendOrientation.HORIZONTAL
+                    setDrawInside(false)
+                    textColor = AndroidColor.DKGRAY
+                    textSize = 12f
+                }
+            }
+        },
+        update = { chart ->
+            val entries1 = data1.mapIndexed { i, y -> Entry(i.toFloat(), y) }
+            val entries2 = data2.mapIndexed { i, y -> Entry(i.toFloat(), y) }
+
+            val dataSet1 = LineDataSet(entries1, label1).apply {
+                color = color1.toArgb()
+                setCircleColor(color1.toArgb())
+                lineWidth = 2f
+                circleRadius = 4f
+                valueTextColor = AndroidColor.TRANSPARENT
+            }
+
+            val dataSet2 = LineDataSet(entries2, label2).apply {
+                color = color2.toArgb()
+                setCircleColor(color2.toArgb())
+                lineWidth = 2f
+                circleRadius = 4f
+                valueTextColor = AndroidColor.TRANSPARENT
+            }
+
+            chart.data = LineData(dataSet1, dataSet2)
+            chart.invalidate()
+        }
+    )
 }
 
+
+fun roundToNearest(value: Float, steps: List<Float>): Float {
+    return steps.firstOrNull { it >= value } ?: steps.last()
+}
 @Composable
-fun LegendIndicator(label: String, color: Color) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+fun LineLegend(label: String, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(width = 22.dp, height = 6.dp)
+                .size(width = 20.dp, height = 6.dp)
                 .background(color, RoundedCornerShape(3.dp))
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(label, fontSize = 12.sp, color = Color.Black)
-    }
-}
-
-@Composable
-fun DonutChartPlaceholder(modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier) {
-        val size = size.minDimension
-        val thickness = size * 0.2f
-        val radius = size / 2
-
-        drawArc(
-            color = Color.Green,
-            startAngle = 0f,
-            sweepAngle = 270f,
-            useCenter = false,
-            style = Stroke(width = thickness)
-        )
-        drawArc(
-            color = Color.LightGray,
-            startAngle = 270f,
-            sweepAngle = 90f,
-            useCenter = false,
-            style = Stroke(width = thickness)
-        )
     }
 }
