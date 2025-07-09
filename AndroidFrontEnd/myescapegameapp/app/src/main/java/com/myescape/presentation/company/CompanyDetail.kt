@@ -30,6 +30,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.myescape.R
 import com.myescape.core.theme.CustomTypography
+import com.myescape.core.theme.adaptiveTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,6 +40,8 @@ fun CompanyDetail(
     viewModel: CompanyDetailViewModel = hiltViewModel()
 ) {
     val scrollState = rememberScrollState()
+    val typography = adaptiveTypography()
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -82,7 +85,7 @@ fun CompanyDetail(
                     TextButton(onClick = { /* Visit Site */ }) {
                         Text(
                             text = "Visit Site",
-                            style = CustomTypography.underlinePlain,
+                            style = typography.underlinePlain,
                             )
                     }
                     IconButton(onClick = { /* Instagram */ }) {
