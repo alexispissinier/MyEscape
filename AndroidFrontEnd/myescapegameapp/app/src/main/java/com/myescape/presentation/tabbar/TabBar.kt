@@ -1,7 +1,6 @@
 package com.myescape.presentation.tabbar
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -11,12 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-//import androidx.navigation.NavHostController
-//import androidx.navigation.compose.*
-//import com.example.myescape.Screens.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
@@ -25,8 +19,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import com.myescape.presentation.room.AddRoom
@@ -36,16 +28,11 @@ import com.myescape.presentation.search.mapbase.SearchScreen
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myescape.core.navigation.Routes
-import com.myescape.data.repositoryImpl.HomeRepository
-import com.myescape.di.ApolloModule
-import com.myescape.di.ApolloModule_ProvideApolloClientFactory
-import com.myescape.presentation.home.HomeViewModel
 import com.myescape.presentation.statistics.StatsViewModel
-import okhttp3.Route
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @Composable
@@ -64,13 +51,13 @@ fun Tabbar(navController: NavController, isGuest: Boolean = false) {
         tabBarBackStackEntry.savedStateHandle
     }
 
-    var selectedItem by remember {
+    val selectedItem = rememberSaveable {
         mutableStateOf(savedStateHandle.get<Int>("selected_tab") ?: 0)
     }
 
     // Update saved tab index on change
-    LaunchedEffect(selectedItem) {
-        savedStateHandle["selected_tab"] = selectedItem
+    LaunchedEffect(selectedItem.value) {
+        savedStateHandle["selected_tab"] = selectedItem.value
     }
 
     Scaffold(
@@ -101,19 +88,19 @@ fun Tabbar(navController: NavController, isGuest: Boolean = false) {
                                     modifier = Modifier
                                         .weight(1f)
                                         .clickable {
-                                            selectedItem = index
+                                            selectedItem.value = index
                                         }
                                 ) {
                                     Icon(
                                         imageVector = item.icon,
                                         contentDescription = item.title,
                                         modifier = Modifier.size(28.dp),
-                                        tint = if (selectedItem == index) Color(0xFF980722) else Color(0xFF2C3A4B)
+                                        tint = if (selectedItem.value == index) Color(0xFF980722) else Color(0xFF2C3A4B)
                                     )
                                     Text(
                                         text = item.title,
                                         fontSize = 14.sp,
-                                        color = if (selectedItem == index) Color(0xFF980722) else Color(0xFF2C3A4B)
+                                        color = if (selectedItem.value == index) Color(0xFF980722) else Color(0xFF2C3A4B)
                                     )
                                 }
                             }
@@ -161,13 +148,11 @@ fun Tabbar(navController: NavController, isGuest: Boolean = false) {
     ) { innerPadding ->
         ContentScreen(
             modifier = Modifier.padding(innerPadding),
-            selectedIndex = selectedItem,
+            selectedItem = selectedItem, // now passing the whole state
             navController = navController,
-            onSelectSearchTab = {
-                selectedItem = 1
-            },
             isGuest = isGuest
         )
+
     }
 }
 
@@ -175,20 +160,21 @@ fun Tabbar(navController: NavController, isGuest: Boolean = false) {
 @Composable
 fun ContentScreen(
     modifier: Modifier = Modifier,
-    selectedIndex: Int,
+    selectedItem: MutableState<Int>,
     navController: NavController,
-    onSelectSearchTab: () -> Unit,
     isGuest: Boolean = false
 ) {
-    when (selectedIndex) {
+    when (selectedItem.value) {
         0 -> HomeScreen(
-            navController,
-            onSelectSearchTab = onSelectSearchTab
+            navController = navController,
+            onSelectSearchTab = {
+                selectedItem.value = 1
+            } // ✅ Switch to Search tab
         )
 
         1 -> SearchScreen(navController)
+
         2 -> if (isGuest) {
-            // Don't allow guest, redirect once
             LaunchedEffect(Unit) {
                 navController.navigate(Routes.Login) {
                     popUpTo(Routes.AddRoom) { inclusive = true }
@@ -199,7 +185,6 @@ fun ContentScreen(
         }
 
         3 -> if (isGuest) {
-            // Don't allow guest, redirect once
             LaunchedEffect(Unit) {
                 navController.navigate(Routes.Login) {
                     popUpTo(Routes.AddRoom) { inclusive = true }
@@ -208,11 +193,9 @@ fun ContentScreen(
         } else {
             val statsViewModel: StatsViewModel = hiltViewModel()
             StatsScreen(statsViewModel)
-
         }
 
         4 -> if (isGuest) {
-            // Don't allow guest, redirect once
             LaunchedEffect(Unit) {
                 navController.navigate(Routes.Login) {
                     popUpTo(Routes.AddRoom) { inclusive = true }

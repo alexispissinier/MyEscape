@@ -118,4 +118,64 @@ object AuthManager {
             null
         }
     }
+
+    suspend fun getUserId(): String? {
+        return try {
+            val credentials = getSavedCredentialsSuspend()
+            val idToken = credentials.idToken
+            extractUserIdFromIdToken(idToken)
+        } catch (e: Exception) {
+            Log.e("AuthManager", "Failed to get user ID", e)
+            null
+        }
+    }
+    private fun extractUserInfoFromIdToken(idToken: String): Quad<String?, String?, String?, String?> {
+        return try {
+            val parts = idToken.split(".")
+            if (parts.size != 3) return Quad(null, null, null, null)
+
+            val decoded = Base64.getUrlDecoder().decode(parts[1])
+            val json = JSONObject(String(decoded))
+
+            Log.d("ID_TOKEN_JSON", json.toString(2)) // pretty print for debugging
+
+            val userId = json.optString("sub")
+            val email = json.optString("email")
+            val picture = json.optString("picture")
+
+            // ✅ Prefer given_name → nickname → name
+            val name = when {
+                json.has("given_name") -> json.optString("given_name")
+                json.has("nickname") -> json.optString("nickname")
+                else -> json.optString("name")
+            }
+
+            Quad(userId, name, email, picture)
+        } catch (e: Exception) {
+            Log.e("JWT", "Failed to extract user info from idToken", e)
+            Quad(null, null, null, null)
+        }
+    }
+
+
+    suspend fun getUserInfo(): AuthUserInfo {
+        return try {
+            val credentials = getSavedCredentialsSuspend()
+            val idToken = credentials.idToken
+            val (userId, name, email, picture) = extractUserInfoFromIdToken(idToken)
+            AuthUserInfo(userId, name, email, picture)
+        } catch (e: Exception) {
+            Log.e("AuthManager", "Failed to get user info", e)
+            AuthUserInfo(null, null, null, null)
+        }
+    }
 }
+
+data class AuthUserInfo(
+    val userId: String?,
+    val name: String?,
+    val email: String?,
+    val profilePicture: String?
+)
+data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+

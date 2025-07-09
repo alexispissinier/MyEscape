@@ -1,7 +1,10 @@
 package com.myescape.presentation.search.mapbase
 
+import android.content.Context
 import android.content.res.Resources
+import android.graphics.Bitmap
 import android.util.Log
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -31,15 +34,28 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import android.graphics.Canvas
+import android.graphics.Paint
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
+import com.google.android.gms.maps.model.BitmapDescriptor
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.MapStyleOptions
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.maps.android.clustering.Cluster
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
+import com.google.maps.android.clustering.view.DefaultClusterRenderer
+import com.myescape.core.theme.AppColor
 import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
 
@@ -216,68 +232,89 @@ fun RoomMapView(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val selectedRoom = remember { mutableStateOf<EscapeRoomItem?>(null) }
 
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            val mapView = MapView(ctx)
-            mapView.onCreate(null)
-            mapView.onResume()
+    Box(modifier = modifier) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { ctx ->
+                val mapView = MapView(ctx)
+                mapView.onCreate(null)
+                mapView.onResume()
 
-            mapView.getMapAsync { googleMap ->
-                MapsInitializer.initialize(ctx)
+                mapView.getMapAsync { googleMap ->
+                    MapsInitializer.initialize(ctx)
 
-                googleMap.uiSettings.isZoomControlsEnabled = false
-                googleMap.uiSettings.isMapToolbarEnabled = false
+                    googleMap.uiSettings.isZoomControlsEnabled = false
+                    googleMap.uiSettings.isMapToolbarEnabled = false
+                    googleMap.setInfoWindowAdapter(null) // ❌ disable default info windows
 
-                // Optional: apply custom map style
-                try {
-                    val success = googleMap.setMapStyle(
-                        MapStyleOptions.loadRawResourceStyle(ctx, R.raw.map_style)
+                    // Optional map style
+                    try {
+                        val success = googleMap.setMapStyle(
+                            MapStyleOptions.loadRawResourceStyle(ctx, R.raw.map_style)
+                        )
+                        if (!success) {
+                            Log.e("RoomMapView", "Map style parsing failed.")
+                        }
+                    } catch (e: Resources.NotFoundException) {
+                        Log.e("RoomMapView", "Map style resource not found", e)
+                    }
+
+                    val clusterManager = ClusterManager<ClusterItem>(ctx, googleMap)
+                    clusterManager.renderer = CustomRenderer(ctx, googleMap, clusterManager)
+
+                    // Add markers
+                    rooms.forEach { room ->
+                        val item = object : ClusterItem {
+                            override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
+                            override fun getTitle(): String? = room.name
+                            override fun getSnippet(): String? = room.companyName
+                            override fun getZIndex(): Float? = null
+                        }
+                        clusterManager.addItem(item)
+                    }
+
+                    // Handle marker taps
+                    clusterManager.setOnClusterItemClickListener { item ->
+                        val match = rooms.find {
+                            it.latitude == item.position.latitude && it.longitude == item.position.longitude
+                        }
+                        selectedRoom.value = match
+                        true // prevent default behavior
+                    }
+
+                    googleMap.setOnCameraIdleListener(clusterManager)
+                    googleMap.setOnMarkerClickListener(clusterManager)
+                    clusterManager.cluster()
+
+                    googleMap.moveCamera(
+                        CameraUpdateFactory.newLatLngZoom(center, 13f)
                     )
-                    if (!success) {
-                        Log.e("RoomMapView", "Map style parsing failed.")
-                    }
-                } catch (e: Resources.NotFoundException) {
-                    Log.e("RoomMapView", "Map style resource not found", e)
                 }
 
-                // Setup ClusterManager
-                val clusterManager = ClusterManager<ClusterItem>(ctx, googleMap)
+                mapView
+            },
+            update = { it.onResume() }
+        )
 
-                // Add markers as anonymous ClusterItem objects
-                rooms.forEach { room ->
-                    val item = object : ClusterItem {
-                        override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
-                        override fun getTitle(): String? = room.name  // ✅ Nullable return type
-                        override fun getSnippet(): String? = room.companyName  // ✅ Nullable return type
-                        override fun getZIndex(): Float? = null // Required to compile
-                    }
-                    clusterManager.addItem(item)
-                }
-
-                // Optional: handle cluster item clicks
-                clusterManager.setOnClusterItemClickListener { item ->
-                    Log.d("Map", "Clicked: ${item.title}")
-                    false // return true if you handle it
-                }
-
-                googleMap.setOnCameraIdleListener(clusterManager)
-                googleMap.setOnMarkerClickListener(clusterManager)
-
-                clusterManager.cluster()
-
-                // Move camera to center
-                googleMap.moveCamera(
-                    CameraUpdateFactory.newLatLngZoom(center, 13f)
+        // ✅ Show popup at the bottom when a marker is tapped
+        selectedRoom.value?.let { room ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 16.dp)
+            ) {
+                RoomItem(
+                    room,
+                    userLocation = LocationManager.lastLocation
                 )
             }
-
-            mapView
-        },
-        update = { it.onResume() }
-    )
+        }
+    }
 }
+
 
 
 
@@ -340,5 +377,69 @@ fun ToggleSwitch(
         }
     }
 
+
 }
 
+class CustomRenderer(
+    context: Context,
+    map: GoogleMap,
+    clusterManager: ClusterManager<ClusterItem>
+) : DefaultClusterRenderer<ClusterItem>(context, map, clusterManager) {
+
+    private val markerIcon: BitmapDescriptor = bitmapFromVector(context, R.drawable.mappin)
+
+    override fun onBeforeClusterItemRendered(item: ClusterItem, markerOptions: MarkerOptions) {
+        markerOptions.icon(markerIcon)
+    }
+
+    override fun onBeforeClusterRendered(
+        cluster: Cluster<ClusterItem>,
+        markerOptions: MarkerOptions
+    ) {
+        markerOptions.icon(createClusterIcon(cluster.size))
+    }
+
+    // ✅ Fix: update cluster icon during zoom transitions
+    override fun onClusterUpdated(cluster: Cluster<ClusterItem>, marker: Marker) {
+        marker.setIcon(createClusterIcon(cluster.size))
+    }
+
+    private fun createClusterIcon(count: Int): BitmapDescriptor {
+        val diameter = 100
+        val bitmap = Bitmap.createBitmap(diameter, diameter, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+
+        // Red circle
+        val circlePaint = Paint().apply {
+            color = AppColor.PrimaryRed.toArgb()
+            isAntiAlias = true
+        }
+        canvas.drawCircle(diameter / 2f, diameter / 2f, diameter / 2f, circlePaint)
+
+        // White count text
+        val textPaint = Paint().apply {
+            color = Color.White.toArgb()
+            textSize = 36f
+            textAlign = Paint.Align.CENTER
+            isAntiAlias = true
+        }
+        canvas.drawText(count.toString(), diameter / 2f, diameter / 2f + 12f, textPaint)
+
+        return BitmapDescriptorFactory.fromBitmap(bitmap)
+    }
+
+    private fun bitmapFromVector(context: Context, @DrawableRes vectorResId: Int): BitmapDescriptor {
+        val drawable = ContextCompat.getDrawable(context, vectorResId)
+            ?: throw IllegalArgumentException("Drawable not found")
+
+        val width = drawable.intrinsicWidth
+        val height = drawable.intrinsicHeight
+
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        drawable.setBounds(0, 0, canvas.width, canvas.height)
+        drawable.draw(canvas)
+
+        return BitmapDescriptorFactory.fromBitmap(bitmap)
+    }
+}
