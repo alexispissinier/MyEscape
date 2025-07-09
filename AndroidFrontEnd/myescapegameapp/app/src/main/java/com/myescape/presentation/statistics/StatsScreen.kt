@@ -71,6 +71,7 @@ import com.github.mikephil.charting.formatter.DefaultValueFormatter
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.myescape.core.theme.CustomTypography
+import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.DifficultyEnum
 import java.text.ParseException
 import java.time.LocalDate
@@ -91,6 +92,7 @@ fun StatsScreen(
     val kpis = gameStats?.kpis
     val formattedDate = convertDateFormat(kpis?.lastGameDate)
     var showDialog by remember { mutableStateOf(false) }
+    val typography = adaptiveTypography()
 
     // Fetch statistics and played history when the screen is launched
     LaunchedEffect(Unit) {
@@ -122,7 +124,7 @@ fun StatsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(AppColor.PrimaryRed)
-                        .padding(16.dp)
+                        .padding(8.dp)
                 ) {
                     Column {
                         // ⬆ Tab Selection
@@ -161,7 +163,7 @@ fun StatsScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(150.dp) // ✅ fixed height
+                                .height(140.dp) // ✅ fixed height
                         ) {
                             Row(
                                 Modifier
@@ -214,11 +216,11 @@ fun StatsScreen(
                                         showIcon = true
                                     )
                                 }
-                                Spacer(modifier = Modifier.width(20.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 // RIGHT: Progress Loader
                                 Box(
                                     modifier = Modifier
-                                        .fillMaxHeight()
+                                        .height(120.dp)
                                         .aspectRatio(1f)
                                 ) {
                                     val successRate = kpis?.successRate?.coerceIn(0, 100) ?: 0
@@ -260,11 +262,11 @@ fun StatsScreen(
                                     ) {
                                         Text(
                                             "$successRate%",
-                                            style = CustomTypography.statsPercentageLabel
+                                            style = typography.statsPercentageLabel
                                         )
                                         Text(
                                             stringResource(id = R.string.success_rate).capitalizeFirstChar(),
-                                            style = CustomTypography.statsPercentageSubLabel
+                                            style = typography.statsPercentageSubLabel
                                         )
                                     }
                                 }
@@ -384,7 +386,7 @@ fun TabButton(text: String, selected: Boolean, onClick: (String) -> Unit) {
             .clip(RoundedCornerShape(16.dp))
             .background(if (selected) Color.White else Color.Transparent)
             .clickable { onClick(text) }
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         textAlign = TextAlign.Center
     )
 }
@@ -398,11 +400,14 @@ fun StatRow(
 ) {
     Row(
         modifier = Modifier
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp), // optional padding
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, alignment = Alignment.End)
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start)
     ) {
-        // Rectangle (only for top-level items)
+        val typography = adaptiveTypography()
+
+        // Icon Box or Spacer
         if (showIcon) {
             Box(
                 modifier = Modifier
@@ -410,31 +415,37 @@ fun StatRow(
                     .clip(RoundedCornerShape(10.dp))
                     .background(iconColor)
             )
-            Spacer(modifier = Modifier.width(4.dp)) // ✅ tighter space between rectangle and label
         } else {
-            Spacer(modifier = Modifier.width(60.dp)) // same as 30 + 4
+            Spacer(modifier = Modifier.width(30.dp))
         }
 
-        // Label and Value aligned inside same row, value far right
+        // Label and Value
         Row(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = label,
-                style = CustomTypography.statsHeaderBold,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Start // ✅ label takes as much space as needed
+                style = typography.statsHeaderBold,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                textAlign = TextAlign.Start,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = value,
-                style = CustomTypography.statsValueNormal,
+                style = typography.statsValueNormal,
                 textAlign = TextAlign.End,
                 modifier = Modifier.widthIn(min = 40.dp)
             )
         }
     }
 }
+
 
 
 
@@ -654,6 +665,7 @@ fun StatCard(
     val baseFontSize = 15.sp
     val labelLengthThreshold = 30
     val isLongLabel = label.length > labelLengthThreshold
+    val typography = adaptiveTypography()
 
     Box(
         modifier = modifier
@@ -665,6 +677,7 @@ fun StatCard(
                 bottom = if (isLongLabel) 6.dp else 16.dp // reduce padding if label is long
             )
     ) {
+
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxSize()
@@ -688,7 +701,7 @@ fun StatCard(
             ) {
                 Text(
                     text = value,
-                    style = CustomTypography.statsTitleBold,
+                    style = typography.statsTitleBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -750,6 +763,8 @@ fun HistoryItem(
     address: String,
     onClick: () -> Unit
 ) {
+    val typography = adaptiveTypography()
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -807,19 +822,19 @@ fun HistoryItem(
             ) {
                 Text(
                     text = gameName,
-                    style = CustomTypography.historyHeader,
+                    style = typography.historyHeader,
                 )
                 Text(
                     text = companyName.capitalize(),
-                    style = CustomTypography.historySubheader,
+                    style = typography.historySubheader,
                 )
                 Text(
                     text = formatDate(gameDate),
-                    style = CustomTypography.historySubheader,
+                    style = typography.historySubheader,
                     )
                 Text(
                     text = address,
-                    style = CustomTypography.historySubheader,
+                    style = typography.historySubheader,
                 )
             }
 
@@ -878,6 +893,8 @@ fun ChartColumn(
     isSquareChart: Boolean = false,      // kept for API compatibility (ignored – we always draw square box)
     content: @Composable () -> Unit
 ) {
+    val typography = adaptiveTypography()
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -887,7 +904,7 @@ fun ChartColumn(
         // ── Title ────────────────────────────────────────────────────────────────
         Text(
             text = title,
-            style = CustomTypography.statsValueNormal,
+            style = typography.statsValueNormal,
             color = Color.DarkGray,
             textAlign = TextAlign.Center,
             modifier = Modifier

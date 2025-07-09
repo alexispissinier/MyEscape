@@ -34,6 +34,7 @@ import com.myescape.presentation.auth.AuthViewModel
 import com.myescape.core.navigation.Routes
 import com.myescape.R
 import com.myescape.core.theme.CustomTypography
+import com.myescape.core.theme.adaptiveTypography
 
 @Composable
 fun LoginScreen(
@@ -41,6 +42,7 @@ fun LoginScreen(
     viewModel: AuthViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val typography = adaptiveTypography()
 
     Box(
         modifier = Modifier
@@ -72,7 +74,7 @@ fun LoginScreen(
 
             Text(
                 text = "Toutes les salles d’escape game dans votre poche !",
-                style = CustomTypography.loginHeader,
+                style = typography.loginHeader,
                 color = Color.White,
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth()
@@ -82,7 +84,7 @@ fun LoginScreen(
 
             Text(
                 text = "Trouvez en un clic votre prochaine salle d'escape game puis enregistrez et partagez vos scores avec vos amis.",
-                style = CustomTypography.loginSubheader,
+                style = typography.loginSubheader,
                 color = Color.White,
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth()

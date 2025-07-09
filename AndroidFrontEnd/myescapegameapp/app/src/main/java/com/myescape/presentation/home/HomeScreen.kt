@@ -60,6 +60,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.gson.Gson
+import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.domain.models.toEscapeRoomItem
@@ -94,6 +95,7 @@ fun HomeScreen(
 
     val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
     val nearByRoomsData by viewModel.nearbyRooms.collectAsState()
+    val typography = adaptiveTypography()
 
     val locationPermissionLauncher = rememberLauncherForActivityResult (
         contract = ActivityResultContracts.RequestPermission()
@@ -137,7 +139,7 @@ fun HomeScreen(
                             text = "Hello Kshitij",
                             modifier = Modifier.padding(start = 16.dp),
                             color = AppColor.homeTitle,
-                            style = CustomTypography.homeHeader
+                            style = typography.homeHeader
                         )
                     },
                     actions = {
@@ -394,9 +396,11 @@ fun SearchBar(onClick: () -> Unit) {
 
 @Composable
 fun Section(title: String, content: @Composable () -> Unit) {
+    val typography = adaptiveTypography()
+
     Text(
         text = title,
-        style = CustomTypography.homeSectionHeader,
+        style = typography.homeSectionHeader,
         color = AppColor.homeSectionTitle,
     )
     Spacer(modifier = Modifier.height(24.dp))
