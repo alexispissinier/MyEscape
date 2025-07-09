@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
+import com.google.gson.Gson
 import com.myescape.R
 import com.myescape.core.navigation.Routes
 import com.myescape.domain.models.EscapeRoomItem
@@ -100,7 +101,8 @@ fun RoomDetail(
                 Text(detail.name ?: "NA", fontSize = 24.sp, fontWeight = FontWeight.Bold)
 
                 TextButton(onClick = {
-                    navController.navigate(Routes.CompanyDetail)
+                    val companyJson = Uri.encode(Gson().toJson(detail.company))
+                    navController.navigate(Routes.CompanyDetailRoute(companyJson))
                 }, contentPadding = PaddingValues(0.dp)) {
                     Text(
                         text = detail.companyName ?: "NA",
@@ -127,14 +129,72 @@ fun RoomDetail(
                     }
 
                     detail.company?.instagramURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
-                            Icon(Icons.Default.CameraAlt, contentDescription = "Instagram", tint = Color.Red)
+                        IconButton(onClick = {
+                            com.myescape.presentation.company.openUrl(
+                                context,
+                                url
+                            )
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.instagram), // you need to add this icon
+                                contentDescription = "Instagram",
+                            )
                         }
                     }
 
                     detail.company?.facebookURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
-                            Icon(Icons.Default.Facebook, contentDescription = "Facebook", tint = Color.Red)
+                        IconButton(onClick = {
+                            com.myescape.presentation.company.openUrl(
+                                context,
+                                url
+                            )
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.facebook), // you need to add this icon
+                                contentDescription = "Facebook",
+                            )
+                        }
+                    }
+
+                    detail.company?.tripadvisorURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        IconButton(onClick = {
+                            com.myescape.presentation.company.openUrl(
+                                context,
+                                url
+                            )
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.tripadvisor), // you need to add this icon
+                                contentDescription = "TripAdvisor",
+                            )
+                        }
+                    }
+
+                    detail.company?.youtubeURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        IconButton(onClick = {
+                            com.myescape.presentation.company.openUrl(
+                                context,
+                                url
+                            )
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.youtube), // you need to add this icon
+                                contentDescription = "YouTube",
+                            )
+                        }
+                    }
+
+                    detail.company?.twitterURL?.takeIf { it.isNotBlank() }?.let { url ->
+                        IconButton(onClick = {
+                            com.myescape.presentation.company.openUrl(
+                                context,
+                                url
+                            )
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.x), // you need to add this icon
+                                contentDescription = "Twitter",
+                            )
                         }
                     }
                 }

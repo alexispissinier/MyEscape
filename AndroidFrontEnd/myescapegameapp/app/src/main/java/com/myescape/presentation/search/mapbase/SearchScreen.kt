@@ -41,6 +41,8 @@ import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.myescape.core.util.GlobalLoader
+import com.myescape.core.util.LocationManager
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hiltViewModel()) {
@@ -175,10 +177,8 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                         ) {
                             items(filteredList) {
                                 RoomItem(
-                                    title = it.name ?: "",
-                                    genre = it.themeList.joinToString(" | "),
-                                    difficulty = it.difficulty ?: "",
-                                    distance = "3.2 km"
+                                    item = it,
+                                    userLocation = LocationManager.lastLocation
                                 )
                             }
                         }

@@ -13,6 +13,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.myescape.R
 import com.myescape.core.navigation.NavGraph
+import com.myescape.core.util.LocationManager
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -28,6 +29,10 @@ class MainActivity : ComponentActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        LocationManager.initialize(applicationContext)
+
+
         setContent {
             MyEscapeGameTheme {
                 MyEscapeGameTheme {

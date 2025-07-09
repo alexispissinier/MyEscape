@@ -10,16 +10,29 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 
-class LocationManager(private val context: Context) {
+object LocationManager {
+    private var appContext: Context? = null
 
-    // ✅ Publicly accessible last known location
+    // ✅ Shared last known location across entire app
     var lastLocation: Location? = null
         private set
+
+    // Call this once, ideally from Application class or Hilt Module
+    fun initialize(context: Context) {
+        appContext = context.applicationContext
+    }
 
     /**
      * Requests current location once, updates `lastLocation` if successful.
      */
     fun getCurrentLocation(callback: (Location?) -> Unit) {
+        val context = appContext
+        if (context == null) {
+            Log.e("LocationManager", "❌ LocationManager not initialized!")
+            callback(null)
+            return
+        }
+
         val fineGranted = ContextCompat.checkSelfPermission(
             context, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
@@ -42,7 +55,7 @@ class LocationManager(private val context: Context) {
             cancellationToken.token
         ).addOnSuccessListener { location ->
             if (location != null) {
-                lastLocation = location // ✅ Store for reuse
+                lastLocation = location // ✅ Cache it
             }
             callback(location)
         }.addOnFailureListener { exception ->

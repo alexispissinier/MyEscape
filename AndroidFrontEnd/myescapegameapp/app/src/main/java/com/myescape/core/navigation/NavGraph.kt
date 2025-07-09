@@ -18,6 +18,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.google.gson.Gson
 import com.myescape.core.util.GlobalLoader
+import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.presentation.auth.AuthViewModel
 import com.myescape.presentation.company.CompanyDetail
@@ -97,8 +98,13 @@ fun NavGraph(
             RoomDetail(navController, room)
         }
 
-        composable(Routes.CompanyDetail) {
-            CompanyDetail(navController)
+        composable(
+            route = Routes.CompanyDetailBase,
+            arguments = listOf(navArgument("companyJson") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val companyJson = backStackEntry.arguments?.getString("companyJson")
+            val company = Gson().fromJson(companyJson, EscapeRoomCompany::class.java)
+            CompanyDetail(navController, company)
         }
 
         composable(Routes.ProfileScreen) {

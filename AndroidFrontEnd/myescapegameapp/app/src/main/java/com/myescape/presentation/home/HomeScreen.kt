@@ -102,8 +102,7 @@ fun HomeScreen(
         if (isGranted) {
            // Toast.makeText(context, "Permission granted", Toast.LENGTH_SHORT).show()
             // Start location updates here if needed
-            val locationManager = LocationManager(context)
-            locationManager.getCurrentLocation { location ->
+            LocationManager.getCurrentLocation { location ->
                 if (location != null) {
                     Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                     viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
@@ -117,8 +116,7 @@ fun HomeScreen(
     // ✅ Trigger on first appearance
     LaunchedEffect(Unit) {
         if (permissionState.status.isGranted) {
-            val locationManager = LocationManager(context)
-            locationManager.getCurrentLocation { location ->
+            LocationManager.getCurrentLocation { location ->
                 if (location != null) {
                     Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                     viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)

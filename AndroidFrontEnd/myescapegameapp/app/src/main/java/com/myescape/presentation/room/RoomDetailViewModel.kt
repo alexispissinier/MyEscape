@@ -60,7 +60,9 @@ class RoomDetailViewModel @Inject constructor(
                 facebookURL = company.FacebookURL ?: "",
                 tripadvisorURL = company.TripadvisorURL ?: "",
                 youtubeURL = company.YoutubeURL ?: "",
-                twitterURL = company.TwitterURL ?: ""
+                twitterURL = company.TwitterURL ?: "",
+                rooms = emptyList(),
+                imageUrl = ""
             )
         }
 

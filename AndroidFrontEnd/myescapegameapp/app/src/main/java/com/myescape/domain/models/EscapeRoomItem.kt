@@ -39,5 +39,7 @@ data class EscapeRoomCompany(
     val facebookURL: String?,
     val tripadvisorURL: String?,
     val youtubeURL: String?,
-    val twitterURL: String?
+    val twitterURL: String?,
+    val imageUrl: String?,
+    val rooms: List<EscapeRoomItem>
 )
