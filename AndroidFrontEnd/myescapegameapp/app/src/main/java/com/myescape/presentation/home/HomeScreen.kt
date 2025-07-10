@@ -70,6 +70,7 @@ import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
 import com.myescape.presentation.ReusableComponents.ThemeCard
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
+import com.myescape.presentation.favorite.FavoriteManager
 import kotlinx.coroutines.flow.filterNotNull
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
@@ -78,7 +79,7 @@ fun HomeScreen(
     navController: NavController,
     onSelectSearchTab: () -> Unit,
     // ViewModel is passed as a dependency, Hilt will provide it
-    viewModel: HomeViewModel = hiltViewModel()
+    viewModel: HomeViewModel = hiltViewModel(),
 ) {
     // Observe the state flows from the ViewModel
     val isLoadingRecomendation by viewModel.isLoadingRecomendation.collectAsState()
@@ -459,7 +460,6 @@ fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController
                 onClick = {
                     val roomJson = Uri.encode(Gson().toJson(item)) // Replace `room` with your EscapeRoomItem instance
                     navController.navigate(Routes.RoomDetailRoute(roomJson))
-                    //navController.navigate(Routes.RoomDetail)
                 }
             )
         }

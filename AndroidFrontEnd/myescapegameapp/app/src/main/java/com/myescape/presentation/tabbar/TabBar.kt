@@ -219,7 +219,7 @@ fun ContentScreen(
                 }
             }
         } else {
-            FavoriteScreen()
+            FavoriteScreen(navController)
         }
     }
 }

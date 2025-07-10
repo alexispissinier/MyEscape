@@ -48,11 +48,14 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.gson.Gson
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.myescape.R
+import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
@@ -287,7 +290,8 @@ fun CompanyDetail(
                     detail.rooms.forEach { room ->
                         RoomItem(
                             item = room,
-                            userLocation = LocationManager.lastLocation
+                            userLocation = LocationManager.lastLocation,
+                            navController = navController
                         )
                     }
                 }
@@ -312,23 +316,26 @@ fun openMap(context: Context, address: String) {
 @Composable
 fun RoomItem(
     item: EscapeRoomItem,
-    userLocation: Location?
+    userLocation: Location?,
+    navController: NavController
 ) {
-
     val distanceKm = remember(item.latitude, item.longitude, userLocation) {
         getDistanceInKm(userLocation, item.latitude, item.longitude)
     }
 
     Log.d("RoomItem", "User location: ${userLocation?.latitude}, ${userLocation?.longitude}")
     Log.d("RoomItem", "Room: ${item.name}, lat=${item.latitude}, lon=${item.longitude}")
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable {
+                val roomJson = Uri.encode(Gson().toJson(item))
+                navController.navigate(Routes.RoomDetailRoute(roomJson))
+            }
             .padding(horizontal = 0.dp, vertical = 12.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        Row(modifier = Modifier.fillMaxWidth()) {
             AsyncImage(
                 model = item.imageUrl,
                 contentDescription = item.name,
@@ -424,11 +431,11 @@ fun RoomItem(
         Divider(
             color = Color(0xFFE5E5E5),
             thickness = 1.dp,
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
+
 
 
 @Composable
@@ -466,7 +473,7 @@ fun CompanyMapView(
                     Log.e("CompanyMapView", "Map style resource not found", e)
                 }
 
-                val boundsBuilder = com.google.android.gms.maps.model.LatLngBounds.Builder()
+                val boundsBuilder = LatLngBounds.Builder()
 
                 // Add each marker directly without clustering
                 rooms.forEach { room ->

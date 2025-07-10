@@ -1,5 +1,6 @@
 package com.myescape.presentation.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.ApolloResponse
@@ -10,6 +11,7 @@ import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.graphql.GetThemeQuery
 import com.myescape.presentation.ReusableComponents.ThemeItem
+import com.myescape.presentation.favorite.FavoriteManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +25,8 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val homeRepository: HomeRepository // HomeRepository is injected by Hilt
+    private val homeRepository: HomeRepository,
+    private val favoriteManager: FavoriteManager// HomeRepository is injected by Hilt
 ) : ViewModel() {
 
     //Recommendation
@@ -65,6 +68,17 @@ class HomeViewModel @Inject constructor(
      *
      * @param userId The ID of the user for whom to fetch recommendations.
      */
+
+    init {
+        Log.d("HomeViewModel", "init block called")
+        fetchFavorites()
+    }
+    private fun fetchFavorites() {
+        viewModelScope.launch {
+            favoriteManager.fetchFavorites()
+        }
+    }
+
     fun getRecommendations(userId: String) {
         // Reset error state before starting a new fetch operation
         _error.value = null

@@ -178,7 +178,8 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                             items(filteredList) {
                                 RoomItem(
                                     item = it,
-                                    userLocation = LocationManager.lastLocation
+                                    userLocation = LocationManager.lastLocation,
+                                    navController = navController
                                 )
                             }
                         }

@@ -8,6 +8,7 @@ import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.Room_by_pkQuery
 import com.myescape.graphql.Room_by_pkQuery.*
+import com.myescape.presentation.favorite.FavoriteManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,13 +18,26 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RoomDetailViewModel @Inject constructor(
-    private val roomRepository: RoomDetailRepository // HomeRepository is injected by Hilt
+    private val roomRepository: RoomDetailRepository, // HomeRepository is injected by Hilt
+    private val favoriteManager: FavoriteManager
 ) : ViewModel() {
     private val _isLoadingRoomDetail = MutableStateFlow(true)
     val isLoadingRoomDetail: StateFlow<Boolean> = _isLoadingRoomDetail
 
     private val _roomDetail = MutableStateFlow<EscapeRoomItem?>(null)
     val roomDetail: StateFlow<EscapeRoomItem?> = _roomDetail.asStateFlow()
+
+    val favoriteRoomIds: StateFlow<List<String>> = favoriteManager.favoriteRoomIds
+
+    fun toggleFavorite(roomId: String) {
+        viewModelScope.launch {
+            favoriteManager.toggleFavorite(roomId)
+        }
+    }
+
+    fun isFavorite(roomId: String): Boolean {
+        return favoriteManager.isRoomFavorite(roomId)
+    }
 
     fun loadRoomDetail(roomId: String) {
         viewModelScope.launch {

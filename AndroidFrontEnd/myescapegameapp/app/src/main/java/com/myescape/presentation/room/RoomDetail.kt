@@ -3,6 +3,7 @@ package com.myescape.presentation.room
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Facebook
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Phone
@@ -31,6 +33,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,7 +55,9 @@ import com.google.gson.Gson
 import com.myescape.R
 import com.myescape.core.navigation.Routes
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.presentation.favorite.FavoriteManager
 import com.myescape.presentation.home.HomeViewModel
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -232,12 +240,11 @@ fun RoomDetail(
                             Spacer(Modifier.height(6.dp))
                         }
                     }
-                    IconButton(
-                        onClick = {},
+                    FavoriteToggleButton(
+                        roomId = room.id ?: "",
+                        viewModel = viewModel,
                         modifier = Modifier.align(Alignment.TopEnd)
-                    ) {
-                        Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = Color.White)
-                    }
+                    )
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -439,4 +446,39 @@ fun RoomProgressItem(title: String, progress: Int) {
         }
     }
 }
+
+@Composable
+fun FavoriteToggleButton(
+    roomId: String,
+    viewModel: RoomDetailViewModel,
+    modifier: Modifier = Modifier
+) {
+    val favoriteIds by viewModel.favoriteRoomIds.collectAsState()
+    val isFavorite = favoriteIds.contains(roomId)
+
+    val scope = rememberCoroutineScope()
+
+    // Logging
+    LaunchedEffect(favoriteIds, roomId) {
+        Log.d("FavoriteToggle", "Room ID: $roomId")
+        Log.d("FavoriteToggle", "Favorites Loaded: ${favoriteIds} items")
+        Log.d("FavoriteToggle", "Is favorite: $isFavorite")
+    }
+
+    IconButton(
+        onClick = {
+            scope.launch {
+                viewModel.toggleFavorite(roomId)
+            }
+        },
+        modifier = modifier
+    ) {
+        Icon(
+            imageVector = Icons.Default.Favorite,
+            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+            tint = if (isFavorite) Color.Red else Color.White
+        )
+    }
+}
+
 
