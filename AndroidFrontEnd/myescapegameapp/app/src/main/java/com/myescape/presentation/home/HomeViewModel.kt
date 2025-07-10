@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.api.ApolloResponse
 import com.myescape.R
 import com.myescape.core.theme.AppColor
+import com.myescape.core.util.AuthManager
+import com.myescape.core.util.AuthUserInfo
 import com.myescape.data.repositoryImpl.HomeRepository
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.ExecutegetRecommendationQuery
@@ -60,6 +62,22 @@ class HomeViewModel @Inject constructor(
     private val _error = MutableStateFlow<String?>(null)
     // Expose error as an immutable StateFlow for observing in the UI.
     val error: StateFlow<String?> = _error
+    private val _userInfo = MutableStateFlow<AuthUserInfo?>(null)
+    val userInfo: StateFlow<AuthUserInfo?> = _userInfo.asStateFlow()
+
+    init {
+        fetchUserInfo()
+    }
+
+    private fun fetchUserInfo() {
+        viewModelScope.launch {
+            try {
+                _userInfo.value = AuthManager.getUserInfo() // 👈 suspend call
+            } catch (e: Exception) {
+                _error.value = "Failed to load user info: ${e.message}"
+            }
+        }
+    }
 
     /**
      * Fetches recommendations for a given user ID.

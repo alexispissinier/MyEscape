@@ -97,7 +97,7 @@ fun HomeScreen(
     val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
     val nearByRoomsData by viewModel.nearbyRooms.collectAsState()
     val typography = adaptiveTypography()
-
+    val userInfo by viewModel.userInfo.collectAsState()
     val locationPermissionLauncher = rememberLauncherForActivityResult (
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
@@ -137,7 +137,7 @@ fun HomeScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = "Hello Kshitij",
+                            text = stringResource(id = R.string.greeting) + " " + (userInfo?.name ?: ""),
                             modifier = Modifier.padding(start = 16.dp),
                             color = AppColor.homeTitle,
                             style = typography.homeHeader
@@ -146,24 +146,34 @@ fun HomeScreen(
                     actions = {
                         IconButton(
                             onClick = {
-                                navController.navigate(
-                                    Routes.ProfileScreen
-                                )
-                            }, modifier = Modifier.padding(end = 16.dp)
+                                navController.navigate(Routes.ProfileScreen)
+                            },
+                            modifier = Modifier.padding(end = 16.dp)
                         ) {
-                            // Check if imageUrl is null or empty
-                            val imageUrl: String? = null // replace with dynamic value later
+                            val userInfo = viewModel.userInfo.collectAsState().value // Or pass it directly
+                            val imageUrl = userInfo?.profilePicture?.let { picture ->
+                                if ("gravatar.com" in picture) {
+                                    Uri.parse(picture).getQueryParameter("d")
+                                } else picture
+                            }
+                            val fallbackInitial = userInfo?.name
+                                ?.trim()
+                                ?.takeIf { it.isNotBlank() }
+                                ?.firstOrNull()
+                                ?.uppercaseChar()
+                                ?.toString()
+                                ?: "M"
 
                             if (imageUrl.isNullOrBlank()) {
                                 Box(
                                     modifier = Modifier
-                                        .size(32.dp)
+                                        .size(40.dp)
                                         .clip(CircleShape)
-                                        .background(Color.Red),
+                                        .background(AppColor.PrimaryRed),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "K", // First letter of name
+                                        text = fallbackInitial,
                                         color = Color.White,
                                         style = MaterialTheme.typography.bodyMedium
                                     )
@@ -173,7 +183,7 @@ fun HomeScreen(
                                     painter = rememberAsyncImagePainter(imageUrl),
                                     contentDescription = "Profile",
                                     modifier = Modifier
-                                        .size(45.dp)
+                                        .size(40.dp)
                                         .clip(CircleShape)
                                 )
                             }
@@ -195,7 +205,9 @@ fun HomeScreen(
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
 
-                SearchBar(onClick = { onSelectSearchTab() })
+                SearchBar(onClick = {
+                    onSelectSearchTab()
+                })
 
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -373,25 +385,29 @@ fun SkeletonRoomCard() {
 
 @Composable
 fun SearchBar(onClick: () -> Unit) {
-    OutlinedTextField(
-        value = "",
-        onValueChange = {},
-        readOnly = true,
-        placeholder = { Text("Find a room near you") },
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.LightGray, shape = RoundedCornerShape(12.dp))
+            .background(AppColor.offWhite, shape = RoundedCornerShape(12.dp))
             .clickable {
                 Log.d("SearchBar", "Search clicked")
                 onClick()
-            },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-        shape = RoundedCornerShape(12.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            unfocusedBorderColor = Color.Transparent,
-            focusedBorderColor = Color.Gray
-        )
-    )
+            }
+            .padding(12.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = null,
+                tint = Color.Gray
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(id = R.string.find_a_room_near_you),
+                color = Color.Gray
+            )
+        }
+    }
 }
 
 

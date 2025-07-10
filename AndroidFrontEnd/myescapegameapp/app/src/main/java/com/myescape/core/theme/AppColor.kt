@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 object AppColor {
     val PrimaryRed = Color(0xFF980722)
+    val offWhite = Color(0xFFEEEEEE)
     val PrimaryPink = Color(0xFFFCDDEC)
     val ChartEasy = Color(0xFFF1A2A2)
     val ChartMedium = Color(0xFFDA9E50)
