@@ -387,7 +387,7 @@ fun SearchBar(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFFEEEEEE), shape = RoundedCornerShape(12.dp))
+            .background(AppColor.offWhite, shape = RoundedCornerShape(12.dp))
             .clickable {
                 Log.d("SearchBar", "Search clicked")
                 onClick()

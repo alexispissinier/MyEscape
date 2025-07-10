@@ -36,7 +36,11 @@ data class CustomTypography(
     val statsPercentageLabel: TextStyle,
     val statsPercentageSubLabel: TextStyle,
     val historyHeader: TextStyle,
-    val historySubheader: TextStyle
+    val historySubheader: TextStyle,
+    val redAddRoomTitle: TextStyle,
+    val txtAddRoomPlaceholder: TextStyle,
+    val headerAddRoom: TextStyle,
+    val addRoomButtonTitle: TextStyle,
 )
 // Optional helper to keep styles clean
 private fun TextStyle.withFont() = this.copy(fontFamily = SourceSansPro)
@@ -97,13 +101,37 @@ fun adaptiveTypography(): CustomTypography {
             textDecoration = TextDecoration.Underline
         ),
         statsHeaderBold = baseStyle(17.sp, FontWeight.SemiBold, scale).copy(color = Color.White),
-        statsTitleBold = baseStyle(20.sp, FontWeight.SemiBold, scale).copy(color = AppColor.textDark),
+        statsTitleBold = baseStyle(
+            20.sp,
+            FontWeight.SemiBold,
+            scale
+        ).copy(color = AppColor.textDark),
         statsHeaderNormal = baseStyle(17.sp, FontWeight.Normal, scale).copy(color = Color.White),
         statsValueNormal = baseStyle(17.sp, FontWeight.Normal, scale).copy(color = Color.White),
         statsPercentageLabel = baseStyle(30.sp, FontWeight.Bold, scale).copy(color = Color.White),
-        statsPercentageSubLabel = baseStyle(13.sp, FontWeight.Normal, scale).copy(color = Color.White),
-        historyHeader = baseStyle(20.sp, FontWeight.SemiBold, scale).copy(color = AppColor.textDark),
-        historySubheader = baseStyle(16.sp, FontWeight.Normal, scale).copy(color = AppColor.textLight),
+        statsPercentageSubLabel = baseStyle(
+            13.sp,
+            FontWeight.Normal,
+            scale
+        ).copy(color = Color.White),
+        historyHeader = baseStyle(
+            20.sp,
+            FontWeight.SemiBold,
+            scale
+        ).copy(color = AppColor.textDark),
+        historySubheader = baseStyle(
+            16.sp,
+            FontWeight.Normal,
+            scale
+        ).copy(color = AppColor.textLight),
+        headerAddRoom = baseStyle(18.sp, FontWeight.Black, scale).copy(color = AppColor.PrimaryRed),
+        txtAddRoomPlaceholder = baseStyle(16.sp, FontWeight.Black, scale).copy(
+            color = Color(
+                0xFF7E8389
+            )
+        ),
+        redAddRoomTitle = baseStyle(24.sp, FontWeight.SemiBold, scale).copy(color = Color.Black),
+        addRoomButtonTitle = baseStyle(20.sp, FontWeight.SemiBold, scale).copy(color = AppColor.PrimaryRed),
     )
 }
 fun baseStyle(fontSize: TextUnit, weight: FontWeight, scale: Float) = TextStyle(
