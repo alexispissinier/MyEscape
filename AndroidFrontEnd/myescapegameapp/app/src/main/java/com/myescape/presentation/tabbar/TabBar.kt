@@ -181,9 +181,8 @@ fun ContentScreen(
                 }
             }
         } else {
-            AddRoom(navController)
+            AddRoom(navController) // Direct usage from tab
         }
-
         3 -> if (isGuest) {
             LaunchedEffect(Unit) {
                 navController.navigate(Routes.Login) {
@@ -192,7 +191,7 @@ fun ContentScreen(
             }
         } else {
             val statsViewModel: StatsViewModel = hiltViewModel()
-            StatsScreen(statsViewModel)
+            StatsScreen(navController, statsViewModel)
         }
 
         4 -> if (isGuest) {

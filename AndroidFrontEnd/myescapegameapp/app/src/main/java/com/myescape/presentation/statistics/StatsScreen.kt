@@ -1,6 +1,7 @@
 package com.myescape.presentation.statistics
 
 import android.graphics.Typeface
+import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,6 +53,7 @@ import android.graphics.Color as AndroidColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.viewinterop.AndroidView
@@ -61,7 +63,10 @@ import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
+import androidx.core.app.ComponentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.components.XAxis
@@ -70,6 +75,8 @@ import com.github.mikephil.charting.data.*
 import com.github.mikephil.charting.formatter.DefaultValueFormatter
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
+import com.google.gson.Gson
+import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.DifficultyEnum
@@ -81,6 +88,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun StatsScreen(
+    navController: NavController,
     viewModel: StatsViewModel = hiltViewModel()
 ) {
     // State to manage the selected tab
@@ -93,6 +101,8 @@ fun StatsScreen(
     val formattedDate = convertDateFormat(kpis?.lastGameDate)
     var showDialog by remember { mutableStateOf(false) }
     val typography = adaptiveTypography()
+
+
 
     // Fetch statistics and played history when the screen is launched
     LaunchedEffect(Unit) {
@@ -323,7 +333,10 @@ fun StatsScreen(
                                         gameName = item.room.RoomName ?: "Unknown Game",
                                         gameDate = item.gameDate?.toString() ?: "",
                                         address = item.room.location?.address ?: "Unknown Address",
-                                        onClick = { /* TODO: navigate */ }
+                                        onClick = {
+                                            val json = Uri.encode(Gson().toJson(item))
+                                            navController.navigate("addRoom?roomPlayedJson=$json")
+                                        }
                                     )
                                 }
                             }

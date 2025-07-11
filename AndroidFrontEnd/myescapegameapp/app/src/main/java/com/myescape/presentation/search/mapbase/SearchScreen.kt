@@ -170,11 +170,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 
                             Spacer(modifier = Modifier.width(12.dp))
 
-                            IconButton(onClick = { /* Preferences */
-                                SearchQueryManager.initialLoad()
-                                viewModel.updateCount()
-                                navController.navigate(Routes.FilterScreen)
-                            }) {
+                            IconButton(onClick = { /* Preferences */ }) {
                                 Icon(
                                     imageVector = Icons.Default.Tune,
                                     contentDescription = "Preferences",
@@ -228,7 +224,6 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 onToggle = { isMapView = it }
             )
         }
-
     }
 }
 
@@ -255,7 +250,6 @@ fun RoomMapView(
                 mapView.getMapAsync { googleMap ->
                     MapsInitializer.initialize(ctx)
 
-                    // Map UI settings
                     googleMap.uiSettings.isZoomControlsEnabled = false
                     googleMap.uiSettings.isMapToolbarEnabled = false
                     googleMap.setInfoWindowAdapter(null)
@@ -272,16 +266,13 @@ fun RoomMapView(
                         Log.e("RoomMapView", "Map style resource not found", e)
                     }
 
-                    // Cluster setup
                     val clusterManager = ClusterManager<ClusterItem>(ctx, googleMap)
                     clusterManager.renderer = CustomRenderer(ctx, googleMap, clusterManager)
 
-                    // Add all room markers
+                    // Add markers
                     rooms.forEach { room ->
                         val item = object : ClusterItem {
-                            override fun getPosition(): LatLng =
-                                LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
-
+                            override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
                             override fun getTitle(): String? = room.name
                             override fun getSnippet(): String? = room.companyName
                             override fun getZIndex(): Float? = null
@@ -289,26 +280,21 @@ fun RoomMapView(
                         clusterManager.addItem(item)
                     }
 
-                    // Handle marker click
+                    // Handle marker taps
                     clusterManager.setOnClusterItemClickListener { item ->
                         val match = rooms.find {
-                            it.latitude == item.position.latitude &&
-                                    it.longitude == item.position.longitude
+                            it.latitude == item.position.latitude && it.longitude == item.position.longitude
                         }
                         selectedRoom.value = match
-                        true // prevent default marker behavior
+                        true // prevent default behavior
                     }
 
                     googleMap.setOnCameraIdleListener(clusterManager)
                     googleMap.setOnMarkerClickListener(clusterManager)
                     clusterManager.cluster()
 
-                    // Zoom logic: start wide, then zoom in
-                    googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
-                    googleMap.animateCamera(
-                        CameraUpdateFactory.newLatLngZoom(center, 12f),
-                        2000,
-                        null
+                    googleMap.moveCamera(
+                        CameraUpdateFactory.newLatLngZoom(center, 13f)
                     )
                 }
 
@@ -317,7 +303,7 @@ fun RoomMapView(
             update = { it.onResume() }
         )
 
-        // Bottom room preview when marker is tapped
+        // ✅ Show popup at the bottom when a marker is tapped
         selectedRoom.value?.let { room ->
             Box(
                 modifier = Modifier

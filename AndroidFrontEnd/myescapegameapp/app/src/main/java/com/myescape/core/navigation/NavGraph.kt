@@ -20,6 +20,7 @@ import com.google.gson.Gson
 import com.myescape.core.util.GlobalLoader
 import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.graphql.UsersQuery
 import com.myescape.presentation.auth.AuthViewModel
 import com.myescape.presentation.company.CompanyDetail
 import com.myescape.presentation.favorite.FavoriteScreen
@@ -78,18 +79,24 @@ fun NavGraph(
         composable(Routes.TabBar) {
             Tabbar(navController, isGuest = authViewModel.isGuest())
         }
-        composable(Routes.AddRoom) {
-            AddRoom(navController)
-        }
-        composable(Routes.Home) {
-            HomeScreen(
-                navController,
-                onSelectSearchTab = {
-                    Log.d("Tabbar", "Switching tab to Search (index 1)")
-
+        composable(
+            route = "addRoom?roomPlayedJson={roomPlayedJson}",
+            arguments = listOf(
+                navArgument("roomPlayedJson") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
                 }
             )
-        }
+        ) { backStackEntry ->
+            val json = backStackEntry.arguments?.getString("roomPlayedJson")
+            val roomPlayed: UsersQuery.Item1? = json?.let {
+                try {
+                    Gson().fromJson(it, UsersQuery.Item1::class.java)
+                } catch (e: Exception) {
+                    null
+                }
+            }
 
         composable(
             route = Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
