@@ -13,4 +13,5 @@ object Routes {
     const val StatsScreen = "StatsScreen"
     const val FavoriteScreen = "FavoriteScreen"
     const val ProfileScreen = "ProfileScreen"
+    const val FilterScreen = "FilterScreen"
 }

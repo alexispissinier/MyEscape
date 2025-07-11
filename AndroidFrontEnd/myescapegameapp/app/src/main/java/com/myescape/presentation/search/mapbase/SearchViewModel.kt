@@ -1,10 +1,13 @@
 package com.myescape.presentation.search.mapbase
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.myescape.core.util.LocationManager
 import com.myescape.data.repositoryImpl.HomeRepository
 import com.myescape.data.repositoryImpl.SearchRepository
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.presentation.search.filters.SearchQueryManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +23,9 @@ class SearchViewModel @Inject constructor(
     // Expose isLoading as an immutable StateFlow for observing in the UI.
     val isLoadingRooms: StateFlow<Boolean> = _isLoadingRooms
 
+    private val _totalRoomsCount = MutableStateFlow(0)
+    val totalRoomsCount: StateFlow<Int> = _totalRoomsCount
+
     // MutableStateFlow to hold any error messages.
     // It's nullable because there might not be an error.
     private val _error = MutableStateFlow<String?>(null)
@@ -29,6 +35,17 @@ class SearchViewModel @Inject constructor(
     private val _allRooms = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
     val allRooms: StateFlow<List<EscapeRoomItem>> = _allRooms.asStateFlow()
 
+    private val _allTempRooms = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
+    val allTempRooms: StateFlow<List<EscapeRoomItem>> = _allTempRooms.asStateFlow()
+
+
+    init {
+        getAllRooms()
+    }
+
+    fun updateCount() {
+        _totalRoomsCount.value = _allRooms.value.count()
+    }
 
     fun getAllRooms() {
         _isLoadingRooms.value = true
@@ -36,20 +53,20 @@ class SearchViewModel @Inject constructor(
 
         val hasFilter = false
 
-        val request = AllRoomsRequest(
-            skip = 0,
-            top = 10000,
-            count = true,
-            orderby = "search.score() desc",
-            filter = "",
-            search = "*",
-            searchMode = "any" // replace with actual filter string
+        val request = SearchQueryManager.buildQueryMap(
+            centerLat = LocationManager.lastLocation?.latitude ?: 0.0,
+            centerLng = LocationManager.lastLocation?.longitude ?: 0.0
         )
-
+        Log.d("Search", "getAllRooms Request: $request")
         viewModelScope.launch {
             try {
                 val rooms = searchRepository.getAllRooms(request)
+                _totalRoomsCount.value = rooms.count()
                 _allRooms.value = removeDuplicateRooms(rooms)
+
+                Log.d("SearchCount", "getAllRooms: ${_totalRoomsCount.value}")
+                Log.d("SearchCount", "getAllRooms main: ${totalRoomsCount.value}")
+
             } catch (e: Exception) {
                 _error.value = "Nearby fetch error: ${e.localizedMessage ?: "Unknown error"}"
             } finally {
@@ -59,6 +76,36 @@ class SearchViewModel @Inject constructor(
     }
     private fun removeDuplicateRooms(rooms: List<EscapeRoomItem>): List<EscapeRoomItem> {
         return rooms.distinctBy { "${it.latitude}-${it.longitude}" }
+    }
+
+    fun tempToFinal() {
+        SearchQueryManager.applyChanges()
+        _allRooms.value = _allTempRooms.value
+    }
+
+    fun getAllRoomsTemp() {
+//        _isLoadingRooms.value = true
+
+        val request = SearchQueryManager.buildQueryMap(
+            centerLat = LocationManager.lastLocation?.latitude ?: 0.0,
+            centerLng = LocationManager.lastLocation?.longitude ?: 0.0
+        )
+        Log.d("Search", "getAllRooms Request: $request")
+        viewModelScope.launch {
+            try {
+                val rooms = searchRepository.getAllRooms(request)
+                _totalRoomsCount.value = rooms.count()
+                _allTempRooms.value = removeDuplicateRooms(rooms)
+
+                Log.d("SearchCount", "getAllRooms: ${_totalRoomsCount.value}")
+                Log.d("SearchCount", "getAllRooms main: ${totalRoomsCount.value}")
+
+            } catch (e: Exception) {
+//                _error.value = "Nearby fetch error: ${e.localizedMessage ?: "Unknown error"}"
+            } finally {
+//                _isLoadingRooms.value = false
+            }
+        }
     }
 }
 

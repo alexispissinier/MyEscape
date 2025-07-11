@@ -20,7 +20,7 @@ extension Router {
     
     static func showSearchOptions(searchResponseModel: SearchResponseModel?, handlerDismiss: ((SearchResponseModel?) -> Void)?) {
         let searchFilter: SearchFilterVC = .create(with: .search, identifier: "SearchFilterVC")
-//        searchFilter.modalPresentationStyle = .overFullScreen
+        searchFilter.modalPresentationStyle = .overFullScreen
         searchFilter.handlerDismiss = handlerDismiss
         searchFilter.searchResponseModel = searchResponseModel
         present(searchFilter)

@@ -30,6 +30,8 @@ import com.myescape.presentation.login.LoginScreen
 import com.myescape.presentation.profile.ProfileScreen
 import com.myescape.presentation.room.AddRoom
 import com.myescape.presentation.room.RoomDetail
+import com.myescape.presentation.search.filters.SearchFilterScreen
+import com.myescape.presentation.search.mapbase.SearchViewModel
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.presentation.tabbar.Tabbar
 import okhttp3.Route
@@ -117,6 +119,12 @@ fun NavGraph(
             } else {
                 ProfileScreen(navController)
             }
+        }
+
+        composable(Routes.FilterScreen) { backStackEntry ->
+            val parentEntry = remember { navController.getBackStackEntry(Routes.TabBar) }
+            val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
+            SearchFilterScreen(navController, viewModel)
         }
     }
 }

@@ -323,9 +323,6 @@ fun RoomItem(
         getDistanceInKm(userLocation, item.latitude, item.longitude)
     }
 
-    Log.d("RoomItem", "User location: ${userLocation?.latitude}, ${userLocation?.longitude}")
-    Log.d("RoomItem", "Room: ${item.name}, lat=${item.latitude}, lon=${item.longitude}")
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -360,27 +357,27 @@ fun RoomItem(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
+                    text = item.companyName ?: "",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray
+                )
+
+                Text(
                     text = item.themeList.joinToString(),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )
 
+
+
                 item.difficulty?.let { difficultyStr ->
                     val difficultyEnum = DifficultyEnum.fromRawValue(difficultyStr)
                     difficultyEnum?.let { diff ->
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(diff.color))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Text(
-                                text = diff.displayTitle,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color.White
-                            )
-                        }
+                        Text(
+                            text = diff.displayTitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(diff.color)
+                        )
                     }
                 }
             }

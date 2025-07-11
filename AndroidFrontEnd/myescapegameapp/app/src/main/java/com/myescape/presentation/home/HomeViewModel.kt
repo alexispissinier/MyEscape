@@ -14,6 +14,7 @@ import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.graphql.GetThemeQuery
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.favorite.FavoriteManager
+import com.myescape.presentation.search.filters.SearchQueryManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -144,8 +145,9 @@ class HomeViewModel @Inject constructor(
                     val tempThemeList = getFilteredAndMappedThemes(
                         themesData = response.data?.themes
                     )
+                    SearchQueryManager.allThemeList = response.data?.themes?.items?.map { it.Theme ?: "" } ?: emptyList()
 
-                    _themes.value = tempThemeList ?: emptyList()
+                        _themes.value = tempThemeList ?: emptyList()
                 } else if (response.errors != null) {
                     _error.value = response.errors?.joinToString { it.message }
                 } else {

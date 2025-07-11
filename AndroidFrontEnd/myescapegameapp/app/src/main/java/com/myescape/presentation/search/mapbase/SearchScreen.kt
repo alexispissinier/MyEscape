@@ -55,9 +55,11 @@ import com.google.maps.android.clustering.Cluster
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.view.DefaultClusterRenderer
+import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.AppColor
 import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
+import com.myescape.presentation.search.filters.SearchQueryManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,9 +83,9 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
     }
 
     // Fetch location on first launch
-    LaunchedEffect(Unit) {
-        viewModel.getAllRooms()
-    }
+//    LaunchedEffect(Unit) {
+//
+//    }
 
     Box(
         modifier = Modifier
@@ -115,14 +117,15 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 
             else -> {
                 if (isMapView) {
-                    val centerLatLng = LatLng(
-                        roomData.first().latitude ?: 0.0,
-                        roomData.first().longitude ?: 0.0
-                    )
+                    val centerLatLng = LocationManager.lastLocation?.let {
+                        LatLng(it.latitude, it.longitude)
+                    } ?: LatLng(0.0, 0.0)
+
                     RoomMapView(
                         rooms = roomData,
                         center = centerLatLng,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        navController = navController
                     )
                 } else {
                     Column(
@@ -167,7 +170,11 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 
                             Spacer(modifier = Modifier.width(12.dp))
 
-                            IconButton(onClick = { /* Preferences */ }) {
+                            IconButton(onClick = { /* Preferences */
+                                SearchQueryManager.initialLoad()
+                                viewModel.updateCount()
+                                navController.navigate(Routes.FilterScreen)
+                            }) {
                                 Icon(
                                     imageVector = Icons.Default.Tune,
                                     contentDescription = "Preferences",
@@ -221,6 +228,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 onToggle = { isMapView = it }
             )
         }
+
     }
 }
 
@@ -230,6 +238,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 fun RoomMapView(
     rooms: List<EscapeRoomItem>,
     center: LatLng,
+    navController: NavController,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -246,11 +255,12 @@ fun RoomMapView(
                 mapView.getMapAsync { googleMap ->
                     MapsInitializer.initialize(ctx)
 
+                    // Map UI settings
                     googleMap.uiSettings.isZoomControlsEnabled = false
                     googleMap.uiSettings.isMapToolbarEnabled = false
-                    googleMap.setInfoWindowAdapter(null) // ❌ disable default info windows
+                    googleMap.setInfoWindowAdapter(null)
 
-                    // Optional map style
+                    // Optional custom map style
                     try {
                         val success = googleMap.setMapStyle(
                             MapStyleOptions.loadRawResourceStyle(ctx, R.raw.map_style)
@@ -262,13 +272,16 @@ fun RoomMapView(
                         Log.e("RoomMapView", "Map style resource not found", e)
                     }
 
+                    // Cluster setup
                     val clusterManager = ClusterManager<ClusterItem>(ctx, googleMap)
                     clusterManager.renderer = CustomRenderer(ctx, googleMap, clusterManager)
 
-                    // Add markers
+                    // Add all room markers
                     rooms.forEach { room ->
                         val item = object : ClusterItem {
-                            override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
+                            override fun getPosition(): LatLng =
+                                LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
+
                             override fun getTitle(): String? = room.name
                             override fun getSnippet(): String? = room.companyName
                             override fun getZIndex(): Float? = null
@@ -276,21 +289,26 @@ fun RoomMapView(
                         clusterManager.addItem(item)
                     }
 
-                    // Handle marker taps
+                    // Handle marker click
                     clusterManager.setOnClusterItemClickListener { item ->
                         val match = rooms.find {
-                            it.latitude == item.position.latitude && it.longitude == item.position.longitude
+                            it.latitude == item.position.latitude &&
+                                    it.longitude == item.position.longitude
                         }
                         selectedRoom.value = match
-                        true // prevent default behavior
+                        true // prevent default marker behavior
                     }
 
                     googleMap.setOnCameraIdleListener(clusterManager)
                     googleMap.setOnMarkerClickListener(clusterManager)
                     clusterManager.cluster()
 
-                    googleMap.moveCamera(
-                        CameraUpdateFactory.newLatLngZoom(center, 13f)
+                    // Zoom logic: start wide, then zoom in
+                    googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
+                    googleMap.animateCamera(
+                        CameraUpdateFactory.newLatLngZoom(center, 12f),
+                        2000,
+                        null
                     )
                 }
 
@@ -299,7 +317,7 @@ fun RoomMapView(
             update = { it.onResume() }
         )
 
-        // ✅ Show popup at the bottom when a marker is tapped
+        // Bottom room preview when marker is tapped
         selectedRoom.value?.let { room ->
             Box(
                 modifier = Modifier
@@ -308,8 +326,9 @@ fun RoomMapView(
                     .padding(bottom = 16.dp)
             ) {
                 RoomItem(
-                    room,
-                    userLocation = LocationManager.lastLocation
+                    item = room,
+                    userLocation = LocationManager.lastLocation,
+                    navController = navController
                 )
             }
         }
