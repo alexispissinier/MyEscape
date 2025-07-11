@@ -98,40 +98,41 @@ fun NavGraph(
                 }
             }
 
-        composable(
-            route = Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
-            arguments = listOf(navArgument("roomJson") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val roomJson = backStackEntry.arguments?.getString("roomJson")
-            val room = Gson().fromJson(roomJson, EscapeRoomItem::class.java)
-            RoomDetail(navController, room)
-        }
-
-        composable(
-            route = Routes.CompanyDetailBase,
-            arguments = listOf(navArgument("companyJson") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val companyJson = backStackEntry.arguments?.getString("companyJson")
-            val company = Gson().fromJson(companyJson, EscapeRoomCompany::class.java)
-            CompanyDetail(navController, company)
-        }
-
-        composable(Routes.ProfileScreen) {
-            if (authViewModel.isGuest()) {
-                LaunchedEffect(Unit) {
-                    navController.navigate(Routes.Login) {
-                        popUpTo(Routes.ProfileScreen) { inclusive = true }
-                    }
-                }
-            } else {
-                ProfileScreen(navController)
+            composable(
+                route = Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
+                arguments = listOf(navArgument("roomJson") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val roomJson = backStackEntry.arguments?.getString("roomJson")
+                val room = Gson().fromJson(roomJson, EscapeRoomItem::class.java)
+                RoomDetail(navController, room)
             }
-        }
 
-        composable(Routes.FilterScreen) { backStackEntry ->
-            val parentEntry = remember { navController.getBackStackEntry(Routes.TabBar) }
-            val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
-            SearchFilterScreen(navController, viewModel)
+            composable(
+                route = Routes.CompanyDetailBase,
+                arguments = listOf(navArgument("companyJson") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val companyJson = backStackEntry.arguments?.getString("companyJson")
+                val company = Gson().fromJson(companyJson, EscapeRoomCompany::class.java)
+                CompanyDetail(navController, company)
+            }
+
+            composable(Routes.ProfileScreen) {
+                if (authViewModel.isGuest()) {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Routes.Login) {
+                            popUpTo(Routes.ProfileScreen) { inclusive = true }
+                        }
+                    }
+                } else {
+                    ProfileScreen(navController)
+                }
+            }
+
+            composable(Routes.FilterScreen) { backStackEntry ->
+                val parentEntry = remember { navController.getBackStackEntry(Routes.TabBar) }
+                val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
+                SearchFilterScreen(navController, viewModel)
+            }
         }
     }
 }
