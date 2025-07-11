@@ -67,72 +67,87 @@ fun NavGraph(
     NavHost(
         navController = navController,
         startDestination = Routes.Splash
-    ) {
-        composable(Routes.Splash) {
-            SplashScreen()
+    )
+    {
+        composable(com.myescape.core.navigation.Routes.Splash) {
+            com.myescape.presentation.splash.SplashScreen()
         }
 
-        composable(Routes.Login) {
-            LoginScreen(navController)
+        composable(com.myescape.core.navigation.Routes.Login) {
+            com.myescape.presentation.login.LoginScreen(navController)
         }
 
-        composable(Routes.TabBar) {
-            Tabbar(navController, isGuest = authViewModel.isGuest())
+        composable(com.myescape.core.navigation.Routes.TabBar) {
+            com.myescape.presentation.tabbar.Tabbar(
+                navController,
+                isGuest = authViewModel.isGuest()
+            )
         }
         composable(
             route = "addRoom?roomPlayedJson={roomPlayedJson}",
-            arguments = listOf(
-                navArgument("roomPlayedJson") {
-                    type = NavType.StringType
+            arguments = kotlin.collections.listOf(
+                androidx.navigation.navArgument("roomPlayedJson") {
+                    type = androidx.navigation.NavType.StringType
                     nullable = true
                     defaultValue = null
                 }
             )
         ) { backStackEntry ->
             val json = backStackEntry.arguments?.getString("roomPlayedJson")
-            val roomPlayed: UsersQuery.Item1? = json?.let {
+            val roomPlayed: com.myescape.graphql.UsersQuery.Item1? = json?.let {
                 try {
-                    Gson().fromJson(it, UsersQuery.Item1::class.java)
+                    com.google.gson.Gson().fromJson(it, com.myescape.graphql.UsersQuery.Item1::class.java)
                 } catch (e: Exception) {
                     null
                 }
             }
 
-            composable(
-                route = Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
-                arguments = listOf(navArgument("roomJson") { type = NavType.StringType })
-            ) { backStackEntry ->
-                val roomJson = backStackEntry.arguments?.getString("roomJson")
-                val room = Gson().fromJson(roomJson, EscapeRoomItem::class.java)
-                RoomDetail(navController, room)
-            }
+            com.myescape.presentation.room.AddRoom(
+                navController = navController,
+                roomPlayed = roomPlayed
+            )
+        }
+        composable(
+            route = com.myescape.core.navigation.Routes.RoomDetailBase, // <- "roomDetail/{roomJson}"
+            arguments = kotlin.collections.listOf(androidx.navigation.navArgument("roomJson") {
+                type = androidx.navigation.NavType.StringType
+            })
+        ) { backStackEntry ->
+            val roomJson = backStackEntry.arguments?.getString("roomJson")
+            val room = com.google.gson.Gson()
+                .fromJson(roomJson, com.myescape.domain.models.EscapeRoomItem::class.java)
+            com.myescape.presentation.room.RoomDetail(navController, room)
+        }
 
-            composable(
-                route = Routes.CompanyDetailBase,
-                arguments = listOf(navArgument("companyJson") { type = NavType.StringType })
-            ) { backStackEntry ->
-                val companyJson = backStackEntry.arguments?.getString("companyJson")
-                val company = Gson().fromJson(companyJson, EscapeRoomCompany::class.java)
-                CompanyDetail(navController, company)
-            }
+        composable(
+            route = com.myescape.core.navigation.Routes.CompanyDetailBase,
+            arguments = kotlin.collections.listOf(androidx.navigation.navArgument("companyJson") {
+                type = androidx.navigation.NavType.StringType
+            })
+        ) { backStackEntry ->
+            val companyJson = backStackEntry.arguments?.getString("companyJson")
+            val company = com.google.gson.Gson()
+                .fromJson(companyJson, com.myescape.domain.models.EscapeRoomCompany::class.java)
+            com.myescape.presentation.company.CompanyDetail(navController, company)
+        }
 
-            composable(Routes.ProfileScreen) {
-                if (authViewModel.isGuest()) {
-                    LaunchedEffect(Unit) {
-                        navController.navigate(Routes.Login) {
-                            popUpTo(Routes.ProfileScreen) { inclusive = true }
+        composable(com.myescape.core.navigation.Routes.ProfileScreen) {
+            if (authViewModel.isGuest()) {
+                androidx.compose.runtime.LaunchedEffect(kotlin.Unit) {
+                    navController.navigate(com.myescape.core.navigation.Routes.Login) {
+                        popUpTo(com.myescape.core.navigation.Routes.ProfileScreen) {
+                            inclusive = true
                         }
                     }
-                } else {
-                    ProfileScreen(navController)
                 }
+            } else {
+                com.myescape.presentation.profile.ProfileScreen(navController)
             }
-
-            composable(Routes.FilterScreen) { backStackEntry ->
-                val parentEntry = remember { navController.getBackStackEntry(Routes.TabBar) }
-                val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
-                SearchFilterScreen(navController, viewModel)
-            }
+        }
+        composable(Routes.FilterScreen) { backStackEntry ->
+            val parentEntry = remember { navController.getBackStackEntry(Routes.TabBar) }
+            val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
+            SearchFilterScreen(navController, viewModel)
         }
     }
 }

@@ -170,7 +170,11 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 
                             Spacer(modifier = Modifier.width(12.dp))
 
-                            IconButton(onClick = { /* Preferences */ }) {
+                            IconButton(onClick = { /* Preferences */
+                                SearchQueryManager.initialLoad()
+                                viewModel.updateCount()
+                                navController.navigate(Routes.FilterScreen)
+                            }) {
                                 Icon(
                                     imageVector = Icons.Default.Tune,
                                     contentDescription = "Preferences",
@@ -293,8 +297,18 @@ fun RoomMapView(
                     googleMap.setOnMarkerClickListener(clusterManager)
                     clusterManager.cluster()
 
-                    googleMap.moveCamera(
-                        CameraUpdateFactory.newLatLngZoom(center, 13f)
+                    // Zoom logic: start wide, then zoom in
+
+                    googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
+
+                    googleMap.animateCamera(
+
+                        CameraUpdateFactory.newLatLngZoom(center, 12f),
+
+                        2000,
+
+                        null
+
                     )
                 }
 
