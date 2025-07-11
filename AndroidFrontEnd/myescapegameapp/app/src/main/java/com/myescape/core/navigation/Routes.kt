@@ -5,7 +5,7 @@ object Routes {
     const val Login = "login"
     const val Home = "home"
     const val TabBar = "tabbar"
-    const val AddRoom = "AddRoom"
+    const val AddRoom = "AddRoom?roomPlayedJson={roomPlayedJson}"
     fun RoomDetailRoute(roomJson: String): String = "roomDetail/$roomJson"
     const val RoomDetailBase = "roomDetail/{roomJson}"
     fun CompanyDetailRoute(companyJson: String): String = "CompanyDetail/$companyJson"

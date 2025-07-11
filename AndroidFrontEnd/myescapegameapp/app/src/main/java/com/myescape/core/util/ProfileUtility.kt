@@ -26,15 +26,18 @@ object ProfileUtility {
 
     fun showDatePicker(context: Context, onDateSelected: (String) -> Unit) {
         val calendar = Calendar.getInstance()
-        DatePickerDialog(
-            context,
-            { _, year, month, dayOfMonth ->
-                onDateSelected(String.format("%02d/%02d/%04d", dayOfMonth, month + 1, year))
-            },
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH),
-            calendar.get(Calendar.DAY_OF_MONTH)
-        ).show()
+
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val listener = DatePickerDialog.OnDateSetListener { _, selectedYear, selectedMonth, selectedDay ->
+            onDateSelected(String.format("%02d/%02d/%04d", selectedDay, selectedMonth + 1, selectedYear))
+        }
+
+        val datePicker = DatePickerDialog(context, listener, year, month, day)
+        datePicker.datePicker.maxDate = System.currentTimeMillis() // ✅ today and before only
+        datePicker.show()
     }
 
     fun openTerms(context: Context) {

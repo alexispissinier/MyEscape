@@ -122,7 +122,8 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                     RoomMapView(
                         rooms = roomData,
                         center = centerLatLng,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        navController = navController
                     )
                 } else {
                     Column(
@@ -230,6 +231,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 fun RoomMapView(
     rooms: List<EscapeRoomItem>,
     center: LatLng,
+    navController: NavController,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -309,7 +311,8 @@ fun RoomMapView(
             ) {
                 RoomItem(
                     room,
-                    userLocation = LocationManager.lastLocation
+                    userLocation = LocationManager.lastLocation,
+                    navController = navController
                 )
             }
         }

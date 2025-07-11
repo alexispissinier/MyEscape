@@ -1,15 +1,25 @@
 package com.myescape.presentation.room
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apollographql.apollo.exception.ApolloException
 import com.myescape.core.util.AuthManager
 import com.myescape.data.repositoryImpl.AddRoomRepository
+import com.myescape.domain.models.EscapeRoomCompany
+import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.graphql.UsersQuery
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.myescape.network.mediaBaseUrl
+import com.myescape.network.mediaUrlPostfix
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+import java.util.UUID
 
 @HiltViewModel
 class AddRoomViewModel @Inject constructor(
@@ -35,9 +45,47 @@ class AddRoomViewModel @Inject constructor(
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
 
-    private val mediaBaseUrl = "https://yourbloburl.com/media/"
-    private val mediaUrlPostfix = "?sv=...&sp=rw" // Replace with actual postfix
 
+    val searchQuery = MutableStateFlow("")
+    val searchResults = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
+    val formattedDate: StateFlow<String> = date
+        .map { raw ->
+            try {
+                val parsed = OffsetDateTime.parse(raw)
+                parsed.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+            } catch (e: DateTimeParseException) {
+                raw // fallback to raw if parsing fails
+            }
+        }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            ""
+        )
+    init {
+        viewModelScope.launch {
+            searchQuery
+                .debounce(300)
+                .filter { it.length >= 2 }
+                .distinctUntilChanged()
+                .collectLatest { query ->
+                    try {
+                        _isLoading.value = true
+                        val results = repository.searchRoomByName(query)
+                        searchResults.value = results
+                    } catch (e: Exception) {
+                        Log.e("AddRoomVM", "Search failed: ${e.localizedMessage}")
+                        _error.value = "Search error: ${e.localizedMessage}"
+                    } finally {
+                        _isLoading.value = false
+                    }
+                }
+        }
+    }
+
+    fun updateSearchQuery(input: String) {
+        searchQuery.value = input
+    }
     fun submitRoom(isEdit: Boolean, roomUserId: String? = null) {
         viewModelScope.launch {
             _isLoading.value = true
@@ -54,7 +102,7 @@ class AddRoomViewModel @Inject constructor(
 
                 // Upload image if needed
                 if (imageBitmap.value != null) {
-                    val imgName = java.util.UUID.randomUUID().toString()
+                    val imgName = UUID.randomUUID().toString()
                     val blobUrl = "$mediaBaseUrl$imgName.png$mediaUrlPostfix"
                     val success = repository.uploadRoomPhoto(blobUrl, imageBitmap.value!!)
                     if (!success) throw Exception("Image upload failed")
@@ -115,5 +163,56 @@ class AddRoomViewModel @Inject constructor(
     fun resetFlags() {
         _isSuccess.value = false
         _error.value = null
+    }
+
+    fun clearSearchState() {
+        searchQuery.value = ""
+        searchResults.value = emptyList()
+    }
+}
+data class SuggestRequestModel(
+    val search: String,
+    val select: String,
+    val top: Int,
+    val suggesterName: String,
+    val fuzzy: Boolean
+)
+
+object RoomMapper {
+
+    fun fromItem1(item: UsersQuery.Item1): EscapeRoomItem {
+
+        val room = item.room
+        val company = room.company
+
+        return EscapeRoomItem(
+            id = room.ID.toString(),
+            name = room.RoomName.orEmpty(),
+            imageUrl = room.roomMedia?.items?.first()?.URLmedia.orEmpty(),
+            companyName = company?.CompanyName.orEmpty(),
+
+            // ✅ Company info if available
+            company = null,
+            duration = item.gameDuration,
+            rating = item.gameRating?.toDouble(),
+
+            latitude = null,
+            longitude = null,
+            minPlayers = null,
+            maxPlayers = null,
+            difficulty = room.Difficulty.orEmpty(),
+            isAdaptableDifficulty = null,
+            minAge = null,
+            fouille = null,
+            manipulation = null,
+            reflexion = null,
+            price = null,
+            priceMax = null,
+            numberOfRating = room.NbOfRating ?: 0,
+            themeList = room.theme?.items?.map { it.Theme.orEmpty() } ?: emptyList(),
+            languageList = emptyList(),
+            description = null,
+            address = room.location?.address.orEmpty(),
+        )
     }
 }
