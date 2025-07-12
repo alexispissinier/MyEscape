@@ -82,6 +82,7 @@ import coil.compose.rememberAsyncImagePainter
 import com.myescape.R
 import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.adaptiveTypography
+import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
 import com.myescape.core.util.ProfileUtility
 import com.myescape.core.util.capitalizeFirstChar
@@ -114,6 +115,7 @@ fun AddRoom(
     val selectedRoomName = remember { mutableStateOf(room ?: "") }
     val showRoomSearch = remember { mutableStateOf(false) }
     val isEditMode = roomPlayed != null
+    val isSubmitEnabled by viewModel.isSubmitEnabled.collectAsState()
 
     // Prepopulate ViewModel fields for Edit
     LaunchedEffect(roomPlayed) {
@@ -135,6 +137,7 @@ fun AddRoom(
             viewModel.resetFlags()
         }
     }
+    val showDeleteConfirmation = remember { mutableStateOf(false) }
     val bitmapState = remember { mutableStateOf<Bitmap?>(null) }
     val imageBitmap by viewModel.imageBitmap.collectAsState()
     val imageUrl by viewModel.imageUrl.collectAsState()
@@ -544,20 +547,25 @@ fun AddRoom(
                             roomUserId = roomPlayed?.ID.toString()
                         )
                     },
+                    enabled = isSubmitEnabled, // ✅ Enable/disable based on form validation
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp), // ✅ Height 50px
-                    shape = RoundedCornerShape(8.dp), // ✅ Corner radius 8px
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD08591))
+                        .height(50.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        AppColor.PrimaryRed
+                    )
                 ) {
                     Text(
-                        if (isEditMode) stringResource(id = R.string.modify).capitalizeFirstChar() else stringResource(
-                            id = R.string.submit
-                        ).capitalizeFirstChar(),
+                        text = if (isEditMode)
+                            stringResource(id = R.string.modify).capitalizeFirstChar()
+                        else
+                            stringResource(id = R.string.submit).capitalizeFirstChar(),
                         style = typography.addRoomButtonTitle,
                         color = Color.White
                     )
                 }
+
 
                 // Cancel Button
                 if (!isEditMode) {
@@ -580,12 +588,12 @@ fun AddRoom(
 
                     OutlinedButton(
                         onClick = {
-                            roomPlayed?.ID.toString()?.let { viewModel.deleteRoom(it) }
+                            showDeleteConfirmation.value = true // 👈 Show the dialog first
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp), // ✅ Height
-                        shape = RoundedCornerShape(8.dp), // ✅ Corner radius
+                            .height(50.dp),
+                        shape = RoundedCornerShape(8.dp),
                         border = BorderStroke(1.dp, Color.Red)
                     ) {
                         Text(
@@ -597,6 +605,28 @@ fun AddRoom(
 
                 }
 
+            }
+            if (showDeleteConfirmation.value) {
+                AlertDialog(
+                    onDismissRequest = { showDeleteConfirmation.value = false },
+                    title = { Text(stringResource(id = R.string.delete).capitalizeFirstChar()) },
+                    text = { Text(stringResource(id = R.string.delete_room_confirmation)) },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showDeleteConfirmation.value = false
+                                roomPlayed?.ID.toString()?.let { viewModel.deleteRoom(it) }
+                            }
+                        ) {
+                            Text(stringResource(id = R.string.delete).capitalizeFirstChar(), color = Color.Red)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showDeleteConfirmation.value = false }) {
+                            Text(stringResource(id = R.string.cancel).capitalizeFirstChar())
+                        }
+                    }
+                )
             }
             if (showPreview.value) {
                 ImagePreviewDialog(
@@ -633,6 +663,7 @@ fun AddRoom(
                 )
             }
         }
+        GlobalLoader(isVisible = isLoading)
     }
 
 }
