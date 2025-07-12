@@ -20,7 +20,10 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.util.UUID
-
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.SharingStarted
 @HiltViewModel
 class AddRoomViewModel @Inject constructor(
     private val repository: AddRoomRepository
@@ -35,6 +38,8 @@ class AddRoomViewModel @Inject constructor(
     val teammates = MutableStateFlow<List<String>>(emptyList())
     val imageBitmap = MutableStateFlow<Bitmap?>(null)
     val imageUrl = MutableStateFlow("")
+
+    private var originalRoom: UsersQuery.Item1? = null
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
@@ -82,6 +87,48 @@ class AddRoomViewModel @Inject constructor(
                 }
         }
     }
+    val isSubmitEnabled: StateFlow<Boolean> = combine(
+        combine(
+            roomId,
+            duration,
+            date,
+            ::Triple
+        ),
+        combine(
+            isWin,
+            rating,
+            imageUrl,
+            teammates
+        ) { a, b, c, d -> listOf(a, b, c, d) }
+    ) { (roomIdValue, durationValue, dateValue), rest ->
+        val isWinValue = rest[0] as Boolean?
+        val ratingValue = rest[1] as Int
+        val imageUrlValue = rest[2] as String
+        val teammatesValue = rest[3] as List<String>
+
+        if (originalRoom == null) {
+            roomIdValue?.isNotBlank() == true &&
+                    durationValue.isNotBlank() &&
+                    durationValue.toIntOrNull() != null &&
+                    dateValue.isNotBlank()
+        } else {
+            val orig = originalRoom!!
+            val anyChanged = roomIdValue != orig.room.ID.toString() ||
+                    dateValue != orig.gameDate.toString() ||
+                    durationValue != orig.gameDuration.toString() ||
+                    isWinValue != (orig.gameResult?.lowercase() == "win") ||
+                    ratingValue != (orig.gameRating ?: 5) ||
+                    imageUrlValue.isNotBlank() && imageUrlValue != orig.gameImage.orEmpty() ||
+                    teammatesValue.joinToString(";") != (orig.friends.orEmpty())
+
+            anyChanged
+        }
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        initialValue = false
+    )
+
 
     fun updateSearchQuery(input: String) {
         searchQuery.value = input

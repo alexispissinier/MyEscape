@@ -18,6 +18,7 @@
     <string name="delete_account">Supprimer mon compte</string>
     <string name="greeting">Bonjour</string>
     <string name="description">Description</string>
+    <string name="delete_room_confirmation">Etes vous sur de vouloir supprimer cette partie ?</string>
 
     <string name="easy">Facile</string>
     <string name="medium">Intermédiaire</string>
