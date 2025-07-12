@@ -36,7 +36,7 @@ class SearchViewModel @Inject constructor(
     val allRooms: StateFlow<List<EscapeRoomItem>> = _allRooms.asStateFlow()
 
     private val _allTempRooms = MutableStateFlow<List<EscapeRoomItem>>(emptyList())
-    val allTempRooms: StateFlow<List<EscapeRoomItem>> = _allTempRooms.asStateFlow()
+//    val allTempRooms: StateFlow<List<EscapeRoomItem>> = _allTempRooms.asStateFlow()
 
 
     init {
@@ -62,7 +62,7 @@ class SearchViewModel @Inject constructor(
             try {
                 val rooms = searchRepository.getAllRooms(request)
                 _totalRoomsCount.value = rooms.count()
-                _allRooms.value = removeDuplicateRooms(rooms)
+                _allRooms.value = rooms
 
                 Log.d("SearchCount", "getAllRooms: ${_totalRoomsCount.value}")
                 Log.d("SearchCount", "getAllRooms main: ${totalRoomsCount.value}")
@@ -74,7 +74,7 @@ class SearchViewModel @Inject constructor(
             }
         }
     }
-    private fun removeDuplicateRooms(rooms: List<EscapeRoomItem>): List<EscapeRoomItem> {
+    fun removeDuplicateRooms(rooms: List<EscapeRoomItem>): List<EscapeRoomItem> {
         return rooms.distinctBy { "${it.latitude}-${it.longitude}" }
     }
 
