@@ -17,9 +17,11 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.myescape.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,18 +31,22 @@ import com.myescape.core.theme.AppColor
 import com.myescape.presentation.company.DifficultyEnum
 import com.myescape.presentation.search.mapbase.SearchViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.debounce
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, FlowPreview::class)
 @Composable
 fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel) {
 
     val numberOfResult by viewModel.totalRoomsCount.collectAsState()
+    val isLoading by viewModel.isLoadingRooms.collectAsState()
     val minPlayers = remember { mutableStateOf(SearchQueryManager.tempState.minPlayers ?: 0) }
     val maxPrice = remember { mutableStateOf(SearchQueryManager.tempState.maxPrice ?: 150) }
     val minAge = remember { mutableStateOf(SearchQueryManager.tempState.minAge ?: 0) }
     val selectedDifficulties = remember { mutableStateListOf<String>().apply { addAll(SearchQueryManager.tempState.difficultyList) } }
     val selectedThemes = remember { mutableStateListOf<String>().apply { addAll(SearchQueryManager.tempState.themeList) } }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val shouldTriggerSearch = remember { mutableStateOf(false) }
 
     fun updateManagerState() {
         SearchQueryManager.editMinPlayers(minPlayers.value)
@@ -49,10 +55,33 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
         SearchQueryManager.editDifficultyList(selectedDifficulties)
         SearchQueryManager.editThemeList(selectedThemes)
 
+        shouldTriggerSearch.value = true
         // 👉 Add API call here to update result list and count
 
-        viewModel.getAllRoomsTemp()
+//        viewModel.getAllRoomsTemp()
     }
+// Added debounce to stop triggering too many calls
+    LaunchedEffect(shouldTriggerSearch.value) {
+        snapshotFlow { shouldTriggerSearch.value }
+            .debounce(1500L)
+            .collect { trigger ->
+                if (trigger) {
+                    // Apply temp state to SearchQueryManager
+                    SearchQueryManager.editMinPlayers(minPlayers.value)
+                    SearchQueryManager.editMaxPrice(maxPrice.value)
+                    SearchQueryManager.editMinAge(minAge.value)
+                    SearchQueryManager.editDifficultyList(selectedDifficulties)
+                    SearchQueryManager.editThemeList(selectedThemes)
+
+                    // Call API
+                    viewModel.getAllRoomsTemp()
+
+                    // Reset flag
+                    shouldTriggerSearch.value = false
+                }
+            }
+    }
+
 
     Scaffold(
         containerColor = Color.White,
@@ -60,14 +89,29 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
             Box(modifier = Modifier.padding(24.dp)) {
                 Button(
                     onClick = {
-                        viewModel.tempToFinal()
-                        backDispatcher?.onBackPressed()
-                              },
+                        if (!isLoading) {
+                            viewModel.tempToFinal()
+                            backDispatcher?.onBackPressed()
+                        }
+                    },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7B0D04)),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = !isLoading
                 ) {
-                    Text("Show $numberOfResult Results", color = Color.White, fontSize = 18.sp)
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            color = Color.White,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    } else {
+                        Text(
+                            stringResource(R.string.filters_show_results, numberOfResult),
+                            color = Color.White,
+                            fontSize = 18.sp
+                        )
+                    }
                 }
             }
         }
@@ -89,8 +133,8 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
                 Icon(imageVector = Icons.Default.Close, contentDescription = null, modifier = Modifier.clickable {
                     backDispatcher?.onBackPressed()
                 })
-                Text("Filters", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Color(0xFF7B0D04))
-                Text("Reset", fontWeight = FontWeight.Medium, color = Color.DarkGray, modifier = Modifier.clickable {
+                Text(stringResource(R.string.filters_title), fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Color(0xFF7B0D04))
+                Text(stringResource(R.string.filters_reset), fontWeight = FontWeight.Medium, color = Color.DarkGray, modifier = Modifier.clickable {
                     minPlayers.value = 0
                     maxPrice.value = 150
                     minAge.value = 0
@@ -102,7 +146,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            FilterStepper("Number of Players", minPlayers.value, onMinus = {
+            FilterStepper(stringResource(R.string.filters_number_of_players), minPlayers.value, onMinus = {
                 if (minPlayers.value > 0) minPlayers.value--
                 updateManagerState()
             }, onPlus = {
@@ -112,13 +156,13 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text("Difficulty", fontWeight = FontWeight.Bold, color = Color.DarkGray)
+            Text(stringResource(R.string.filters_difficulty), fontWeight = FontWeight.Bold, color = Color.DarkGray)
             Spacer(modifier = Modifier.height(14.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(DifficultyEnum.entries) { difficulty ->
                     val selected = difficulty.rawValue in selectedDifficulties
                     FilterChip(
-                        label = difficulty.displayTitle,
+                        label = stringResource(id = difficulty.displayTitle) ,
                         selected = selected,
                         color = Color(difficulty.color),
                         onClick = {
@@ -132,7 +176,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text("Theme", fontWeight = FontWeight.Bold, color = Color.DarkGray)
+            Text(stringResource(R.string.filters_theme), fontWeight = FontWeight.Bold, color = Color.DarkGray)
             Spacer(modifier = Modifier.height(14.dp))
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -154,7 +198,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text("Maximum price", fontWeight = FontWeight.Bold, color = Color.DarkGray)
+            Text(stringResource(R.string.filters_max_price), fontWeight = FontWeight.Bold, color = Color.DarkGray)
             Spacer(modifier = Modifier.height(10.dp))
             Slider(
                 value = maxPrice.value.toFloat(),
@@ -169,7 +213,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            FilterStepper("Minimum Age", minAge.value, onMinus = {
+            FilterStepper(stringResource(R.string.filters_min_age), minAge.value, onMinus = {
                 if (minAge.value > 0) minAge.value--
                 updateManagerState()
             }, onPlus = {

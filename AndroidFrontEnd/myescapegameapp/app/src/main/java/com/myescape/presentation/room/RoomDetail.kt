@@ -8,6 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -77,6 +79,7 @@ fun RoomDetail(
     }
 
     Scaffold(
+        modifier = Modifier.background(Color.White),
         topBar = {
             TopAppBar(
                 title = { /* Optional Title */ },
@@ -105,6 +108,7 @@ fun RoomDetail(
                     .padding(padding)
                     .verticalScroll(scrollState)
                     .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .background(Color.White)
             ) {
                 Text(detail.name ?: "NA", fontSize = 24.sp, fontWeight = FontWeight.Bold)
 
@@ -127,7 +131,7 @@ fun RoomDetail(
                             openUrl(context, url)
                         }, contentPadding = PaddingValues(0.dp)) {
                             Text(
-                                text = "Visit Site",
+                                text = stringResource(id = R.string.visit_site),
                                 color = Color.Red,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Medium,
@@ -146,6 +150,7 @@ fun RoomDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.instagram), // you need to add this icon
                                 contentDescription = "Instagram",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -160,6 +165,7 @@ fun RoomDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.facebook), // you need to add this icon
                                 contentDescription = "Facebook",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -174,6 +180,7 @@ fun RoomDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.tripadvisor), // you need to add this icon
                                 contentDescription = "TripAdvisor",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -188,6 +195,7 @@ fun RoomDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.youtube), // you need to add this icon
                                 contentDescription = "YouTube",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -202,6 +210,7 @@ fun RoomDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.x), // you need to add this icon
                                 contentDescription = "Twitter",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -250,15 +259,17 @@ fun RoomDetail(
                 Spacer(Modifier.height(12.dp))
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()), // Enable horizontal scrolling
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     detail.duration?.let {
                         InfoChip("$it min", Color(0xFF980722)) // Dark Red
                     }
 
                     detail.minPlayers?.let {
-                        InfoChip("$it Players", Color(0xFFA33E51)) // Maroon
+                        InfoChip("$it ${stringResource(id = R.string.players)}", Color(0xFFA33E51)) // Maroon
                     }
 
                     detail.price?.takeIf { it.isNotBlank() }?.let {
@@ -266,27 +277,28 @@ fun RoomDetail(
                     }
 
                     detail.minAge?.let {
-                        InfoChip("$it years min", Color(0xFFFF8BA1)) // Light Pink
+                        InfoChip("$it ${stringResource(id = R.string.min_years)}", Color(0xFFFF8BA1)) // Light Pink
                     }
                 }
+
 
                 Spacer(Modifier.height(20.dp))
 
                 detail.fouille?.let { value ->
-                    RoomProgressItem(title = "Search", progress = value)
+                    RoomProgressItem(title = stringResource(id = R.string.search), progress = value)
                 }
 
                 detail.manipulation?.let { value ->
-                    RoomProgressItem(title = "Handling", progress = value)
+                    RoomProgressItem(title = stringResource(id = R.string.handling), progress = value)
                 }
 
                 detail.reflexion?.let { value ->
-                    RoomProgressItem(title = "Reflection", progress = value)
+                    RoomProgressItem(title = stringResource(id = R.string.reflection), progress = value)
                 }
 
                 Spacer(Modifier.height(20.dp))
                 if (detail.languageList.isNotEmpty()) {
-                    Text("Available languages", fontWeight = FontWeight.Bold)
+                    Text(stringResource(id = R.string.available_languages), fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(5.dp))
                     val flagMap = mapOf(
                         "en" to "\uD83C\uDDEC\uD83C\uDDE7", // 🇬🇧 UK (English)
@@ -308,7 +320,7 @@ fun RoomDetail(
                     Spacer(Modifier.height(8.dp))
                 }
                 if (detail.isAdaptableDifficulty ?: false) {
-                    Text("Adjustable difficulty", fontWeight = FontWeight.Bold)
+                    Text( stringResource(id = R.string.adjustable_difficulty), fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(20.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -341,7 +353,7 @@ fun RoomDetail(
                             .height(48.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
                     ) {
-                        Text("Reserve", color = Color.White)
+                        Text(stringResource(id = R.string.reserve), color = Color.White)
                     }
                 }
 
@@ -353,10 +365,10 @@ fun RoomDetail(
                         .padding(vertical = 20.dp)
                 )
 
-                Text("Description", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(id = R.string.description), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = detail.description ?: "No description available.",
+                    text = detail.description ?: stringResource(id = R.string.no_description),
                     fontSize = 16.sp
                 )
 

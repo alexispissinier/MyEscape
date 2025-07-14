@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -80,6 +81,7 @@ fun CompanyDetail(
     }
 
     Scaffold(
+        modifier = Modifier.background(Color.White),
         topBar = {
             TopAppBar(
                 title = {},
@@ -123,7 +125,7 @@ fun CompanyDetail(
                 ) {
                     detail.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
                         TextButton(onClick = { openUrl(context, url) }) {
-                            Text(text = "Visit Site", style = typography.underlinePlain)
+                            Text(text = stringResource(id = R.string.visit_site), style = typography.underlinePlain)
                         }
                     }
 
@@ -132,6 +134,7 @@ fun CompanyDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.instagram), // you need to add this icon
                                 contentDescription = "Instagram",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -141,6 +144,7 @@ fun CompanyDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.facebook), // you need to add this icon
                                 contentDescription = "Facebook",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -150,6 +154,7 @@ fun CompanyDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.tripadvisor), // you need to add this icon
                                 contentDescription = "TripAdvisor",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -159,6 +164,7 @@ fun CompanyDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.youtube), // you need to add this icon
                                 contentDescription = "YouTube",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -168,6 +174,7 @@ fun CompanyDetail(
                             Icon(
                                 painter = painterResource(id = R.drawable.x), // you need to add this icon
                                 contentDescription = "Twitter",
+                                tint = Color.Unspecified
                             )
                         }
                     }
@@ -277,14 +284,14 @@ fun CompanyDetail(
 
                 // About section
                 if (!detail.description.isNullOrBlank()) {
-                    Text("About", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    Text(stringResource(id = R.string.about), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Text(detail.description!!, fontSize = 16.sp)
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
                 // All Rooms
                 if (detail.rooms.isNotEmpty()) {
-                    Text("All rooms", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    Text(stringResource(id = R.string.all_rooms), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Spacer(modifier = Modifier.height(8.dp))
 
                     detail.rooms.forEach { room ->
@@ -374,7 +381,7 @@ fun RoomItem(
                     val difficultyEnum = DifficultyEnum.fromRawValue(difficultyStr)
                     difficultyEnum?.let { diff ->
                         Text(
-                            text = diff.displayTitle,
+                            text = stringResource(id = diff.displayTitle) ,
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(diff.color)
                         )
@@ -506,11 +513,11 @@ fun CompanyMapView(
 }
 
 
-enum class DifficultyEnum(val rawValue: String, val displayTitle: String, val color: Long) {
-    Easy("1", "Easy", 0xFFF1A2A2),
-    Medium("2", "Medium", 0xFFDA9E50),
-    Hard("3", "Hard", 0xFF7B0D04),
-    Expert("4", "Expert", 0xFF000000);
+enum class DifficultyEnum(val rawValue: String, val displayTitle: Int, val color: Long) {
+    Easy("1", R.string.easy, 0xFFF1A2A2),
+    Medium("2", R.string.medium, 0xFFDA9E50),
+    Hard("3", R.string.hard, 0xFF7B0D04),
+    Expert("4", R.string.expert, 0xFF000000);
 
     companion object {
         fun fromRawValue(value: String): DifficultyEnum? =

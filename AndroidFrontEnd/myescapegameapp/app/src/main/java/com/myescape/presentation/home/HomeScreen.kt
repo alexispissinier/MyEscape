@@ -71,6 +71,7 @@ import com.myescape.presentation.ReusableComponents.ThemeCard
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
 import com.myescape.presentation.favorite.FavoriteManager
+import com.myescape.presentation.search.filters.SearchQueryManager
 import kotlinx.coroutines.flow.filterNotNull
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
@@ -259,7 +260,11 @@ fun HomeScreen(
                             // and no loading/error state. No UI elements for recommendations will be shown.
                             HorizontalThemeList(
                                 items = themeData ?: emptyList(),
-                                navController = navController
+                                navController = navController,
+                                onThemeClick = {
+                                    SearchQueryManager.editThemeListToFinalFromHome(listOf(it.name))
+                                    onSelectSearchTab()
+                                }
                             )
                         }
                     }
@@ -426,45 +431,24 @@ fun Section(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-fun HorizontalItemList(items: List<String>, navController: NavController) {
-    LazyRow {
-        items(items) { item ->
-            Card(
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .padding(end = 12.dp)
-                    .size(width = 200.dp, height = 160.dp)
-                    .clickable {
-//                        navController.navigate(Sc.RoomDetail.createRoute(item))
-                    }
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Gray),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(item, color = Color.White)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun HorizontalThemeList(items: List<ThemeItem>, navController: NavController) {
+fun HorizontalThemeList(
+    items: List<ThemeItem>,
+    navController: NavController,
+    onThemeClick: (ThemeItem) -> Unit
+) {
     LazyRow(contentPadding = PaddingValues(horizontal = 1.dp)) {
         items(items) { item ->
             ThemeCard(
                 themeItem = item,
                 modifier = Modifier.padding(end = 12.dp),
                 onClick = {
-
+                    onThemeClick(item) // 🔔 Invoke callback
                 }
             )
         }
     }
 }
+
 
 @Composable
 fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController) {

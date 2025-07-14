@@ -137,4 +137,34 @@
     <string name="minimum_age">Âge minimum</string>
     <string name="show">Afficher</string>
     <string name="results">Résultats</string>
+
+    <!-- Recherche -->
+    <string name="search_title">Recherche</string>
+    <string name="search_placeholder">Par lieu, par thématique</string>
+    <string name="search_filter_icon_desc">Préférences</string>
+    <string name="no_rooms_found">Aucune escape room trouvée à proximité.</string>
+    <string name="unknown_room">Salle inconnue</string>
+    <string name="unknown_company">Entreprise inconnue</string>
+    <string name="close">Fermer</string>
+
+    <!-- Search Filter -->
+    <string name="filters_title">Filtres</string>
+    <string name="filters_reset">Réinitialiser</string>
+    <string name="filters_show_results">Afficher %1$d résultats</string>
+    <string name="filters_number_of_players">Nombre de joueurs</string>
+    <string name="filters_min_age">Âge minimum</string>
+    <string name="filters_difficulty">Difficulté</string>
+    <string name="filters_theme">Thème</string>
+    <string name="filters_max_price">Prix maximum</string>
+    <string name="filters_price_format">%1$d €</string>
+
+    <string name="back">Retour</string>
+    <string name="search_address">Adresse</string>
+    <string name="min_years">ans min</string>
+    <string name="no_description">Aucune description disponible.</string>
+    <string name="add_favorite">Ajouté aux favoris</string>
+    <string name="remove_favorite">Supprimé des favoris</string>
+    <string name="adjustable_difficulty">Difficulté modulable</string>
+
+
 </resources>

@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base App Theme -->
+    <!-- Base App Theme - forced light mode -->
     <style name="Theme.MyEscapeGame" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize colors if needed -->
+        <!-- Always use light mode -->
+        <item name="android:forceDarkAllowed">false</item>
+
+        <!-- Set background -->
         <item name="android:windowBackground">#640E0A</item>
+
+        <!-- Optional: ensure status and navigation bar don't darken -->
+        <item name="android:statusBarColor">#640E0A</item>
+        <item name="android:navigationBarColor">#640E0A</item>
     </style>
 
     <!-- Splash screen theme -->
@@ -12,6 +19,7 @@
         <item name="windowSplashScreenAnimatedIcon">@drawable/splashimage</item>
         <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
 
+        <!-- Use light mode theme after splash -->
         <item name="postSplashScreenTheme">@style/Theme.MyEscapeGame</item>
     </style>
 </resources>

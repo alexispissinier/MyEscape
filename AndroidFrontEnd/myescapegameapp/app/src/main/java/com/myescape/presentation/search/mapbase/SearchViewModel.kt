@@ -84,7 +84,7 @@ class SearchViewModel @Inject constructor(
     }
 
     fun getAllRoomsTemp() {
-//        _isLoadingRooms.value = true
+        _isLoadingRooms.value = true
 
         val request = SearchQueryManager.buildQueryMap(
             centerLat = LocationManager.lastLocation?.latitude ?: 0.0,
@@ -95,7 +95,7 @@ class SearchViewModel @Inject constructor(
             try {
                 val rooms = searchRepository.getAllRooms(request)
                 _totalRoomsCount.value = rooms.count()
-                _allTempRooms.value = removeDuplicateRooms(rooms)
+                _allTempRooms.value = rooms
 
                 Log.d("SearchCount", "getAllRooms: ${_totalRoomsCount.value}")
                 Log.d("SearchCount", "getAllRooms main: ${totalRoomsCount.value}")
@@ -103,7 +103,7 @@ class SearchViewModel @Inject constructor(
             } catch (e: Exception) {
 //                _error.value = "Nearby fetch error: ${e.localizedMessage ?: "Unknown error"}"
             } finally {
-//                _isLoadingRooms.value = false
+                _isLoadingRooms.value = false
             }
         }
     }

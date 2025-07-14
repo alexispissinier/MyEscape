@@ -30,19 +30,33 @@ object SearchQueryManager {
     }
 
     fun editMinPlayers(min: Int?) {
+        if (min == 0) {
+            tempState.minPlayers = null
+        }
         tempState.minPlayers = min
     }
 
     fun editMaxPrice(price: Int?) {
+        if (price == 150) {
+            tempState.maxPrice = null
+        }
         tempState.maxPrice = price
     }
 
     fun editMinAge(age: Int?) {
+        if (age == 0) {
+            tempState.minAge = null
+        }
         tempState.minAge = age
     }
 
     fun editThemeList(themes: List<String>) {
         tempState.themeList = themes
+    }
+
+    fun editThemeListToFinalFromHome(themes: List<String>) {
+        tempState.themeList = themes
+        finalState.themeList = themes
     }
 
     fun editDifficultyList(difficulties: List<String>) {
@@ -74,14 +88,17 @@ object SearchQueryManager {
         val filterConditions = mutableListOf<String>()
 
         tempState.minPlayers?.let {
+            if (tempState.minPlayers != 0)
             filterConditions.add("MinPlayers ge $it")
         }
 
         tempState.maxPrice?.let {
+            if (tempState.maxPrice != 150)
             filterConditions.add("PriceMax le $it")
         }
 
         tempState.minAge?.let {
+            if (tempState.minAge != 0)
             filterConditions.add("MinAge le $it")
         }
 

@@ -37,9 +37,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import android.graphics.Canvas
 import android.graphics.Paint
+import androidx.compose.animation.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -48,6 +62,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
+import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.MapStyleOptions
@@ -62,16 +77,19 @@ import com.myescape.core.theme.AppColor
 import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
 import com.myescape.presentation.search.filters.SearchQueryManager
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
 
 @Composable
 fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hiltViewModel()) {
     var isMapView by remember { mutableStateOf(true) }
     var searchQuery by remember { mutableStateOf("") }
-    val context = LocalContext.current
 
-    val errorMessage by viewModel.error.collectAsState()
     val isLoadingRooms by viewModel.isLoadingRooms.collectAsState()
     val allRoomData by viewModel.allRooms.collectAsState()
+
+    val selectedRoom = remember { mutableStateOf<EscapeRoomItem?>(null) }
 
     val filteredList = if (searchQuery.isBlank()) {
         allRoomData
@@ -88,32 +106,48 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
         LatLng(it.latitude, it.longitude)
     } ?: LatLng(0.0, 0.0)
 
-    val hasLoadedRooms = remember { mutableStateOf(false) }
-    LaunchedEffect(isLoadingRooms) {
-        if (!isLoadingRooms && !hasLoadedRooms.value) {
-            hasLoadedRooms.value = true
-        }
+    val hasLoadedRooms = remember(filteredListMap) { mutableStateOf(filteredListMap.isNotEmpty()) }
+
+    // 👇 Slide sheet animation state (global)
+    val coroutineScope = rememberCoroutineScope()
+    val sheetOffsetY = remember { androidx.compose.animation.core.Animatable(1000f) }
+
+    // 👇 Compute rooms at same location when selectedRoom changes
+    val sameLocationGroupedRooms = remember(selectedRoom.value, allRoomData) {
+        selectedRoom.value?.let { selected ->
+            val lat = selected.latitude
+            val lng = selected.longitude
+            allRoomData
+                .filter { it.latitude == lat && it.longitude == lng }
+                .groupBy { it.companyName.orEmpty() }
+        } ?: emptyMap()
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // 🗺️ Always show map as background
+        // 🗺️ Map in background
         RoomMapView(
             rooms = filteredListMap,
             center = centerLatLng,
             navController = navController,
             shouldAnimateZoom = hasLoadedRooms.value,
+            selectedRoom = selectedRoom,
+            onRoomSelected = {
+                Log.d("Room detail", "SearchScreen: $it")
+                selectedRoom.value = it
+                coroutineScope.launch { sheetOffsetY.animateTo(0f) }
+            },
             modifier = Modifier.fillMaxSize()
         )
 
+        // 🧱 White list view if not map
         if (!isMapView) {
-            // 🧱 Full white overlay with list view
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.White)
                     .systemBarsPadding()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 72.dp, bottom = 16.dp)
+                    .padding(16.dp)
+                    .padding(top = 52.dp, bottom = 16.dp)
             ) {
                 SearchHeader(
                     searchQuery = searchQuery,
@@ -128,7 +162,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = "Search results",
+                    text = stringResource(id = R.string.search_results),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
@@ -147,13 +181,13 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 }
             }
         } else {
-            // 🔍 Floating header on top of map
+            // 🔍 Floating search on map
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.TopCenter)
-                    .padding(top = 72.dp)
-                    .padding(horizontal = 16.dp)
+                    .padding(WindowInsets.statusBars.asPaddingValues())
+                    .padding(top = 52.dp, start = 16.dp, end = 16.dp)
             ) {
                 SearchHeader(
                     searchQuery = searchQuery,
@@ -167,7 +201,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             }
         }
 
-        // ⬆️ Toggle switch over everything
+        // ⬆️ Toggle switch
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -182,10 +216,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             )
         }
 
-        // 🔄 Global loader (if needed)
-        GlobalLoader(isVisible = isLoadingRooms)
-
-        // ❌ Optional: handle empty state
+        // ❌ Empty state
         if (!isLoadingRooms && allRoomData.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -195,14 +226,32 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 contentAlignment = Alignment.TopCenter
             ) {
                 Text(
-                    text = "No escape rooms found nearby.",
+                    text = stringResource(id = R.string.no_rooms_found) ,
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center
                 )
             }
         }
+
+        // 🔽 Room detail bottom sheet
+        selectedRoom.value?.let { room ->
+            RoomSelectionDetail(
+                selectedRoom = room,
+                navController = navController,
+                sheetOffsetY = sheetOffsetY,
+                roomGroupedByCompany = sameLocationGroupedRooms,
+                onClose = {
+                    selectedRoom.value = null
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+            )
+        }
+
+        GlobalLoader(isVisible = isLoadingRooms)
     }
 }
+
 
 @Composable
 fun RoomMapView(
@@ -210,11 +259,11 @@ fun RoomMapView(
     center: LatLng,
     navController: NavController,
     modifier: Modifier = Modifier,
-    shouldAnimateZoom: Boolean = false
+    shouldAnimateZoom: Boolean = false,
+    selectedRoom: MutableState<EscapeRoomItem?>,
+    onRoomSelected: (EscapeRoomItem) -> Unit
 ) {
     val context = LocalContext.current
-    val selectedRoom = remember { mutableStateOf<EscapeRoomItem?>(null) }
-
     val mapView = remember {
         MapView(context).apply {
             onCreate(null)
@@ -225,97 +274,96 @@ fun RoomMapView(
     var googleMapRef by remember { mutableStateOf<GoogleMap?>(null) }
     var clusterManager by remember { mutableStateOf<ClusterManager<ClusterItem>?>(null) }
     var isInitialZoomDone by rememberSaveable { mutableStateOf(false) }
+    val isMapReady = remember { mutableStateOf(false) }
 
-    // 1. Initialize GoogleMap and ClusterManager ONCE
-    LaunchedEffect(Unit) {
-        mapView.getMapAsync { googleMap ->
+    // ✅ 1. Initialize map and clusterManager safely
+    DisposableEffect (mapView) {
+        val mapReadyCallback = OnMapReadyCallback { googleMap ->
             googleMapRef = googleMap
-
-            MapsInitializer.initialize(context)
-            googleMap.uiSettings.isZoomControlsEnabled = false
-            googleMap.uiSettings.isMapToolbarEnabled = false
-            googleMap.setInfoWindowAdapter(null)
+            isMapReady.value = true
 
             try {
-                val success = googleMap.setMapStyle(
+                MapsInitializer.initialize(context)
+                googleMap.uiSettings.isZoomControlsEnabled = false
+                googleMap.uiSettings.isMapToolbarEnabled = false
+                googleMap.setMapStyle(
                     MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
                 )
-                if (!success) Log.e("RoomMapView", "Map style parsing failed.")
             } catch (e: Resources.NotFoundException) {
-                Log.e("RoomMapView", "Map style resource not found", e)
+                Log.e("RoomMapView", "Map style not found", e)
             }
 
-            val manager = ClusterManager<ClusterItem>(context, googleMap).also {
-                it.renderer = CustomRenderer(context, googleMap, it)
+            // ✅ Delay attaching ClusterManager until mapView is properly attached
+            mapView.post {
+                val manager = ClusterManager<ClusterItem>(context, googleMap).apply {
+                    renderer = CustomRenderer(context, googleMap, this)
 
-                it.setOnClusterItemClickListener { item ->
-                    val match = rooms.find {
-                        it.latitude == item.position.latitude && it.longitude == item.position.longitude
+                    setOnClusterItemClickListener { item ->
+                        val match = rooms.find {
+                            it.latitude == item.position.latitude &&
+                                    it.longitude == item.position.longitude
+                        }
+                        match?.let {
+                            Log.d("RoomMapView", "Pin tapped: $it")
+                            onRoomSelected(it)
+                        }
+                        true
                     }
-                    selectedRoom.value = match
-                    true
+
+                    googleMap.setOnCameraIdleListener(this)
+                    googleMap.setOnMarkerClickListener(this)
                 }
 
-                googleMap.setOnCameraIdleListener(it)
-                googleMap.setOnMarkerClickListener(it)
+                clusterManager = manager
             }
+        }
 
-            clusterManager = manager
+        mapView.getMapAsync(mapReadyCallback)
+
+        onDispose {
+            // Cleanup if needed in future
         }
     }
 
-    // 2. Animate zoom once after rooms loaded
-    LaunchedEffect(shouldAnimateZoom, googleMapRef) {
-        if (shouldAnimateZoom && !isInitialZoomDone && googleMapRef != null) {
-            googleMapRef!!.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
-            googleMapRef!!.animateCamera(
-                CameraUpdateFactory.newLatLngZoom(center, 12f),
-                2000,
-                null
-            )
+    // ✅ 2. Animate camera zoom once after map is ready
+    LaunchedEffect(isMapReady.value, shouldAnimateZoom) {
+        if (isMapReady.value && shouldAnimateZoom && !isInitialZoomDone) {
+            googleMapRef?.apply {
+                moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
+                animateCamera(CameraUpdateFactory.newLatLngZoom(center, 12f), 2000, null)
+            }
             isInitialZoomDone = true
         }
     }
 
-    // 3. Re-cluster pins when rooms change
-    LaunchedEffect(rooms, clusterManager) {
-        clusterManager?.let { manager ->
-            manager.clearItems()
-            rooms.forEach { room ->
-                val item = object : ClusterItem {
-                    override fun getPosition(): LatLng = LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
-                    override fun getTitle(): String? = room.name
-                    override fun getSnippet(): String? = room.companyName
-                    override fun getZIndex(): Float? = null
+    // ✅ 3. Add markers when map is ready and rooms loaded
+    LaunchedEffect(isMapReady.value, rooms, clusterManager) {
+        if (isMapReady.value && clusterManager != null && rooms.isNotEmpty()) {
+            clusterManager?.let { manager ->
+                manager.clearItems()
+                rooms.forEach { room ->
+                    val item = object : ClusterItem {
+                        override fun getPosition(): LatLng =
+                            LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
+
+                        override fun getTitle(): String? = room.name
+                        override fun getSnippet(): String? = room.companyName
+                        override fun getZIndex(): Float? = null
+                    }
+                    manager.addItem(item)
                 }
-                manager.addItem(item)
-            }
-            manager.cluster()
-        }
-    }
-
-    Box(modifier = modifier) {
-        AndroidView(
-            factory = { mapView },
-            modifier = Modifier.fillMaxSize()
-        )
-
-        selectedRoom.value?.let { room ->
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 16.dp)
-            ) {
-                RoomItem(
-                    item = room,
-                    userLocation = LocationManager.lastLocation,
-                    navController = navController
-                )
+                manager.cluster()
             }
         }
     }
+
+    // ✅ 4. Render map
+    AndroidView(
+        factory = { mapView },
+        modifier = modifier
+    )
 }
+
 
 
 @Composable
@@ -351,7 +399,7 @@ fun ToggleSwitch(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Map",
+                    text = stringResource(id = R.string.map_segment) ,
                     color = if (isMapView) Color.White else selectedColor,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium
@@ -368,7 +416,7 @@ fun ToggleSwitch(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "List",
+                    text = stringResource(id = R.string.list_segment) ,
                     color = if (!isMapView) Color.White else selectedColor,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium
@@ -454,11 +502,10 @@ fun SearchHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(top = 10.dp) // space below the toggle
+            .padding(top = 10.dp)
     ) {
         Text(
-            text = "Research",
+            text = stringResource(id = R.string.search_title),
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontWeight = FontWeight.Black
             ),
@@ -476,12 +523,13 @@ fun SearchHeader(
                     Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray)
                 },
                 placeholder = {
-                    Text("Par lieu, par thématique", color = Color.Gray)
+                    Text(stringResource(id = R.string.search_placeholder), color = Color.Gray)
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .height(48.dp),
-                shape = RoundedCornerShape(12.dp),
+                    .height(48.dp)
+                    .shadow(elevation = 4.dp, shape = RoundedCornerShape(12.dp), clip = true), // ✅ Rounded shadow
+                shape = RoundedCornerShape(12.dp), // Same as shadow shape
                 colors = TextFieldDefaults.textFieldColors(
                     containerColor = Color(0xFFF1F1F1),
                     unfocusedIndicatorColor = Color.Transparent,
@@ -490,16 +538,27 @@ fun SearchHeader(
                 singleLine = true
             )
 
+
             Spacer(modifier = Modifier.width(12.dp))
 
-            IconButton(onClick = onFilterClick) {
-                Icon(
-                    imageVector = Icons.Default.Tune,
-                    contentDescription = "Preferences",
-                    tint = Color(0xFF7B0D04),
-                    modifier = Modifier.size(24.dp)
-                )
+            Surface(
+                modifier = Modifier.size(48.dp),
+                shape = CircleShape,
+                color = Color.White,
+                shadowElevation = 6.dp, // 👈 This applies the shadow
+            ) {
+                IconButton(onClick = onFilterClick, modifier = Modifier.fillMaxSize()) {
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = stringResource(id = R.string.search_filter_icon_desc),
+                        tint = Color(0xFF7B0D04),
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
+
         }
     }
 }
+
+
