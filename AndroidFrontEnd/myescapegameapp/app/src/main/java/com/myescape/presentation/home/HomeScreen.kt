@@ -3,15 +3,8 @@ package com.myescape.presentation.home
 import android.Manifest
 import android.net.Uri
 import android.util.Log
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,7 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -34,24 +26,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.myescape.R
-import com.myescape.core.navigation.Routes
 import com.myescape.core.theme.AppColor
-import com.myescape.core.theme.CustomTypography
-import com.myescape.core.theme.MyEscapeTypoGraphy
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -60,19 +47,17 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.gson.Gson
+import com.myescape.core.navigation.Route
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomItem
-import com.myescape.domain.models.toEscapeRoomItem
 //import com.myescape.Manifest
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.presentation.ReusableComponents.EscapeRoomHorizontal
 import com.myescape.presentation.ReusableComponents.ThemeCard
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
-import com.myescape.presentation.favorite.FavoriteManager
 import com.myescape.presentation.search.filters.SearchQueryManager
-import kotlinx.coroutines.flow.filterNotNull
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
@@ -82,6 +67,8 @@ fun HomeScreen(
     // ViewModel is passed as a dependency, Hilt will provide it
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
+    var isFirstLaunch by rememberSaveable { mutableStateOf(true) }
+
     // Observe the state flows from the ViewModel
     val isLoadingRecomendation by viewModel.isLoadingRecomendation.collectAsState()
     val recommendationsRoomsData by viewModel.recommendationsRoom.collectAsState()
@@ -110,6 +97,7 @@ fun HomeScreen(
                 if (location != null) {
                     Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                     viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+
                 }
             }
         } else {
@@ -118,17 +106,25 @@ fun HomeScreen(
     }
 
     // ✅ Trigger on first appearance
-    LaunchedEffect(Unit) {
-        if (permissionState.status.isGranted) {
-            LocationManager.getCurrentLocation { location ->
-                if (location != null) {
-                    Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
-                    viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+    if (isFirstLaunch) {
+        LaunchedEffect(Unit) {
+            isFirstLaunch = false // mark it handled
+
+            if (permissionState.status.isGranted) {
+                LocationManager.getCurrentLocation { location ->
+                    if (location != null) {
+                        Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
+                        viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+                        viewModel.getRecommendations(lat = location.latitude, lon = location.longitude)
+
+                    }
                 }
             }
+
+
+            viewModel.fetchFavorites()
+            viewModel.getThemes()
         }
-        viewModel.getRecommendations("google-oauth2|118338039035205348081")
-        viewModel.getThemes()
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -147,7 +143,7 @@ fun HomeScreen(
                     actions = {
                         IconButton(
                             onClick = {
-                                navController.navigate(Routes.ProfileScreen)
+                                navController.navigate(Route.Profile.route)
                             },
                             modifier = Modifier.padding(end = 16.dp)
                         ) {
@@ -284,25 +280,6 @@ fun HomeScreen(
                                 }
                             }
 
-                        }
-
-                        errorMessage != null -> {
-                            // Show error message if API call fails
-//                        Log.d("errorMessage", "errorMessage: $isLoading")
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = "Error: $errorMessage",
-                                    color = Color.Red,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.padding(bottom = 8.dp)
-                                )
-                                Button(onClick = { viewModel.getRecommendations("someUserId") }) {
-                                    Text("Retry")
-                                }
-                            }
                         }
                         // If data is received and no error, we simply acknowledge the API call was made
                         // No data is displayed on the UI as per the request.
@@ -459,7 +436,7 @@ fun HorizontalRoomList(items: List<EscapeRoomItem>, navController: NavController
                 modifier = Modifier.padding(end = 12.dp),
                 onClick = {
                     val roomJson = Uri.encode(Gson().toJson(item)) // Replace `room` with your EscapeRoomItem instance
-                    navController.navigate(Routes.RoomDetailRoute(roomJson))
+                    navController.navigate(Route.RoomDetail.route + "?roomJson=$roomJson")
                 }
             )
         }

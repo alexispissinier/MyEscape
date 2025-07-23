@@ -76,7 +76,7 @@ import com.github.mikephil.charting.formatter.DefaultValueFormatter
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.google.gson.Gson
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.Route
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.DifficultyEnum
@@ -335,7 +335,7 @@ fun StatsScreen(
                                         address = item.room.location?.address ?: "Unknown Address",
                                         onClick = {
                                             val json = Uri.encode(Gson().toJson(item))
-                                            navController.navigate("addRoom?roomPlayedJson=$json")
+                                            navController.navigate(Route.AddRoom.route + "/$json")
                                         }
                                     )
                                 }

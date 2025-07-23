@@ -1,6 +1,7 @@
 package com.myescape.presentation.tabbar
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -20,7 +21,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavController
 import com.myescape.presentation.room.AddRoom
 import com.myescape.presentation.favorite.FavoriteScreen
 import com.myescape.presentation.home.HomeScreen
@@ -28,180 +28,277 @@ import com.myescape.presentation.search.mapbase.SearchScreen
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.myescape.core.navigation.Routes
-import com.myescape.presentation.statistics.StatsViewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
+import com.google.gson.Gson
+import com.myescape.core.navigation.AuthState
+import com.myescape.core.navigation.Route
+import com.myescape.domain.models.EscapeRoomCompany
+import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.graphql.UsersQuery
+import com.myescape.presentation.company.CompanyDetail
+import com.myescape.presentation.login.LoginScreen
+import com.myescape.presentation.profile.ProfileScreen
+import com.myescape.presentation.room.RoomDetail
+import com.myescape.presentation.search.filters.SearchFilterScreen
+import com.myescape.presentation.search.mapbase.SearchViewModel
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @Composable
-fun Tabbar(navController: NavController, isGuest: Boolean = false) {
+fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
     val navItemList = listOf(
-        BottomNavItem(stringResource(id = R.string.home), Icons.Filled.Home, "home"),
-        BottomNavItem(stringResource(id = R.string.search), Icons.Filled.Search, "search"),
-        BottomNavItem(stringResource(id = R.string.room), Icons.Filled.Add, "add"),
-        BottomNavItem(stringResource(id = R.string.stats), Icons.Filled.Info, "stats"),
-        BottomNavItem(stringResource(id = R.string.favorite), Icons.Filled.Favorite, "favourite")
+        BottomNavItem(stringResource(id = R.string.home), Icons.Filled.Home, Route.Home.route),
+        BottomNavItem(stringResource(id = R.string.search), Icons.Filled.Search, Route.Search.route),
+        BottomNavItem(stringResource(id = R.string.room), Icons.Filled.Add, Route.AddRoom.route),
+        BottomNavItem(stringResource(id = R.string.stats), Icons.Filled.Info, Route.Stats.route),
+        BottomNavItem(stringResource(id = R.string.favorite), Icons.Filled.Favorite, Route.Favorite.route)
+    )
+    val noBottomBarRoutes = listOf(
+        Route.Filter.route,
+        Route.Profile.route,
+        Route.Login.route,
+        Route.AddRoom.route,
+        Route.RoomDetail.route,
+        Route.CompanyDetail.route
     )
 
-    val tabBarBackStackEntry = navController.getBackStackEntry(Routes.TabBar)
-
-    val savedStateHandle = remember(tabBarBackStackEntry) {
-        tabBarBackStackEntry.savedStateHandle
-    }
-
-    val selectedItem = rememberSaveable {
-        mutableStateOf(savedStateHandle.get<Int>("selected_tab") ?: 0)
-    }
-
-    // Update saved tab index on change
-    LaunchedEffect(selectedItem.value) {
-        savedStateHandle["selected_tab"] = selectedItem.value
-    }
+    val currentBackStack by navController.currentBackStackEntryAsState()
+    val currentRoute = currentBackStack?.destination?.route
 
     Scaffold(
         bottomBar = {
-            Box {
-                // Tab Bar Background
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(75.dp)
-                        .align(Alignment.BottomCenter),
-                    color = Color(0xFFFBFBFB),
-                    shadowElevation = 6.dp
-                ) {
-                    Row(
+            if (noBottomBarRoutes.none { currentRoute?.startsWith(it) == true }) {
+                Box {
+                    // Custom BottomBar
+                    Surface(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceAround,
-                        verticalAlignment = Alignment.CenterVertically
+                            .fillMaxWidth()
+                            .height(75.dp)
+                            .align(Alignment.BottomCenter),
+                        color = Color(0xFFFBFBFB),
+                        shadowElevation = 6.dp
                     ) {
-                        navItemList.forEachIndexed { index, item ->
-                            if (index == 2) {
-                                Spacer(modifier = Modifier.weight(1f)) // Space for center FAB
-                            } else {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clickable {
-                                            selectedItem.value = index
-                                        }
-                                ) {
-                                    Icon(
-                                        imageVector = item.icon,
-                                        contentDescription = item.title,
-                                        modifier = Modifier.size(28.dp),
-                                        tint = if (selectedItem.value == index) Color(0xFF980722) else Color(0xFF2C3A4B)
-                                    )
-                                    Text(
-                                        text = item.title,
-                                        fontSize = 14.sp,
-                                        color = if (selectedItem.value == index) Color(0xFF980722) else Color(0xFF2C3A4B)
-                                    )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceAround,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            navItemList.forEachIndexed { index, item ->
+                                if (index == 2) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                } else {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .clickable {
+                                                if (currentRoute != item.route) {
+                                                    navController.navigate(item.route) {
+                                                        popUpTo(navController.graph.startDestinationId) {
+                                                            saveState = true
+                                                        }
+                                                        launchSingleTop = true
+                                                        restoreState = true
+                                                    }
+                                                }
+                                            }
+                                    ) {
+                                        Icon(
+                                            imageVector = item.icon,
+                                            contentDescription = item.title,
+                                            modifier = Modifier.size(28.dp),
+                                            tint = if (currentRoute == item.route) Color(0xFF980722) else Color(
+                                                0xFF2C3A4B
+                                            )
+                                        )
+                                        Text(
+                                            text = item.title,
+                                            fontSize = 14.sp,
+                                            color = if (currentRoute == item.route) Color(0xFF980722) else Color(
+                                                0xFF2C3A4B
+                                            )
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
-                }
 
-                // Floating Action Button
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .offset(y = (-18).dp)
-                        .size(80.dp)
-                        .background(Color(0xFFFBFBFB), CircleShape)
-                        .padding(10.dp)
-                        .shadow(8.dp, CircleShape)
-                ) {
-                    FloatingActionButton(
-                        onClick = {
-                            if (isGuest) {
-                                navController.navigate(Routes.Login) {
-                                    popUpTo(Routes.AddRoom) { inclusive = true }
-                                }
-                            } else {
-                                navController.navigate(Routes.AddRoom)
-                                // ❌ No selectedItem change
-                            }
-                        },
-                        containerColor = Color(0xFF980722),
-                        contentColor = Color(0xFF980722),
-                        shape = CircleShape,
-                        modifier = Modifier.fillMaxSize()
+                    // Floating Button
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .offset(y = (-18).dp)
+                            .size(80.dp)
+                            .background(Color(0xFFFBFBFB), CircleShape)
+                            .padding(10.dp)
+                            .shadow(8.dp, CircleShape)
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Add,
-                            contentDescription = stringResource(id = R.string.room),
-                            modifier = Modifier.size(36.dp),
-                            tint = Color.White
-                        )
+                        FloatingActionButton(
+                            onClick = {
+                                if (isGuest) {
+                                    navController.navigate(Route.Login.route)
+                                } else {
+                                    navController.navigate(Route.AddRoom.route)
+                                }
+                            },
+                            containerColor = Color(0xFF980722),
+                            contentColor = Color.White,
+                            shape = CircleShape,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Add,
+                                contentDescription = stringResource(id = R.string.room),
+                                modifier = Modifier.size(36.dp)
+                            )
+                        }
                     }
                 }
             }
         }
     ) { innerPadding ->
-        ContentScreen(
-            modifier = Modifier.padding(innerPadding),
-            selectedItem = selectedItem, // now passing the whole state
+        NavHost(
             navController = navController,
-            isGuest = isGuest
-        )
+            startDestination = Route.Home.route,
+            modifier = Modifier.fillMaxSize()//Modifier.padding(innerPadding)
+        ) {
+            Log.d("TAG", "Tabbar: $innerPadding")
+            composable(Route.Home.route) {
+                HomeScreen(
+                    navController = navController,
+                    onSelectSearchTab = {
+                        navController.navigate(Route.Search.route) {
+                            popUpTo(navController.graph.startDestinationId) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
+            }
+            composable(Route.Search.route) {
+                SearchScreen(navController = navController)
+            }
 
-    }
-}
-
-
-@Composable
-fun ContentScreen(
-    modifier: Modifier = Modifier,
-    selectedItem: MutableState<Int>,
-    navController: NavController,
-    isGuest: Boolean = false
-) {
-    when (selectedItem.value) {
-        0 -> HomeScreen(
-            navController = navController,
-            onSelectSearchTab = {
-                selectedItem.value = 1
-            } // ✅ Switch to Search tab
-        )
-
-        1 -> SearchScreen(navController)
-
-        2 -> if (isGuest) {
-            LaunchedEffect(Unit) {
-                navController.navigate(Routes.Login) {
-                    popUpTo(Routes.AddRoom) { inclusive = true }
+            composable(
+                route = Route.AddRoom.route + "/{roomJson}",
+                arguments = listOf(
+                    navArgument("roomJson") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                        nullable = true
+                    }
+                )
+            ) { backStackEntry ->
+                val roomJson = backStackEntry.arguments?.getString("roomJson")
+                val room = remember(roomJson) {
+                    roomJson?.let {
+                        try {
+                            Gson().fromJson(it,  UsersQuery.Item1::class.java)
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                }
+                if (room == null) {
+                    AddRoom(navController = navController)
+                } else {
+                    AddRoom(navController = navController, roomPlayed = room)
                 }
             }
-        } else {
-            AddRoom(navController) // Direct usage from tab
-        }
-        3 -> if (isGuest) {
-            LaunchedEffect(Unit) {
-                navController.navigate(Routes.Login) {
-                    popUpTo(Routes.AddRoom) { inclusive = true }
-                }
-            }
-        } else {
-            val statsViewModel: StatsViewModel = hiltViewModel()
-            StatsScreen(navController, statsViewModel)
-        }
 
-        4 -> if (isGuest) {
-            LaunchedEffect(Unit) {
-                navController.navigate(Routes.Login) {
-                    popUpTo(Routes.AddRoom) { inclusive = true }
+            composable(Route.Stats.route) {
+                if (isGuest) {
+                    AuthState.disableGuestMode()
+                } else {
+                    StatsScreen(navController, hiltViewModel())
                 }
             }
-        } else {
-            FavoriteScreen(navController)
+            composable(Route.Favorite.route) {
+                if (isGuest) {
+                    AuthState.disableGuestMode()
+                } else {
+                    FavoriteScreen(navController)
+                }
+            }
+            composable(Route.Login.route) {
+                AuthState.disableGuestMode()
+            }
+            composable(Route.Filter.route) {
+                val parentEntry = remember {
+                    navController.getBackStackEntry(Route.Search.route)
+                }
+                val viewModel = hiltViewModel<SearchViewModel>(parentEntry)
+                SearchFilterScreen(navController = navController, viewModel = viewModel)
+            }
+            composable(Route.Profile.route) {
+                if (isGuest) {
+                    AuthState.disableGuestMode()
+                } else {
+                    ProfileScreen(navController)
+                }
+            }
+
+            composable(
+                route = Route.RoomDetail.route + "?roomJson={roomJson}",
+                arguments = listOf(navArgument("roomJson") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                    nullable = true
+                })
+            ) { backStackEntry ->
+                val roomJson = backStackEntry.arguments?.getString("roomJson")
+                val room = remember(roomJson) {
+                    roomJson?.let {
+                        try {
+                            Gson().fromJson(it, EscapeRoomItem::class.java)
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                }
+
+                if (room != null) {
+                    RoomDetail(navController = navController, room = room)
+                }
+            }
+
+            composable(
+                route = Route.CompanyDetail.route + "/{companyJson}",
+                arguments = listOf(navArgument("companyJson") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                    nullable = true
+                })
+            ) { backStackEntry ->
+                val companyJson = backStackEntry.arguments?.getString("companyJson")
+                val company = remember(companyJson) {
+                    companyJson?.let {
+                        try {
+                            Gson().fromJson(it, EscapeRoomCompany::class.java)
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                }
+
+                if (company != null) {
+                    CompanyDetail(navController = navController, company = company)
+                }
+            }
+
+
         }
     }
 }

@@ -84,7 +84,9 @@ fun FavoriteScreen(
 
         if (isLoading) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+                CircularProgressIndicator(
+                    color = Color(0xFF980722)
+                )
             }
         } else {
             if (favorites.isEmpty()) {

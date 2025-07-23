@@ -72,7 +72,7 @@ import com.google.maps.android.clustering.Cluster
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.view.DefaultClusterRenderer
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.Route
 import com.myescape.core.theme.AppColor
 import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
@@ -155,7 +155,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                     onFilterClick = {
                         SearchQueryManager.initialLoad()
                         viewModel.updateCount()
-                        navController.navigate(Routes.FilterScreen)
+                        navController.navigate(Route.Filter.route)
                     }
                 )
 
@@ -195,7 +195,7 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                     onFilterClick = {
                         SearchQueryManager.initialLoad()
                         viewModel.updateCount()
-                        navController.navigate(Routes.FilterScreen)
+                        navController.navigate(Route.Filter.route)
                     }
                 )
             }

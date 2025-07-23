@@ -11,8 +11,10 @@ import com.myescape.core.theme.MyEscapeGameTheme
 import com.myescape.presentation.splash.SplashViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.myescape.R
-import com.myescape.core.navigation.NavGraph
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.myescape.core.navigation.AppEntryPoint
 import com.myescape.core.util.LocationManager
 
 @AndroidEntryPoint
@@ -29,14 +31,20 @@ class MainActivity : ComponentActivity() {
         }
 
         super.onCreate(savedInstanceState)
-
+//// Set immersive mode globally
+//        WindowCompat.setDecorFitsSystemWindows(window, false)
+//        WindowInsetsControllerCompat(window, window.decorView).apply {
+//            hide(WindowInsetsCompat.Type.systemBars())
+//            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+//        }
         LocationManager.initialize(applicationContext)
 
 
         setContent {
             MyEscapeGameTheme {
                 MyEscapeGameTheme {
-                    NavGraph(splashViewModel = splashViewModel)
+//                    NavGraph(splashViewModel = splashViewModel)
+                    AppEntryPoint()
                 }
             }
         }

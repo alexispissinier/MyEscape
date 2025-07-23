@@ -8,6 +8,7 @@ import com.myescape.domain.models.toEscapeRoomItem
 import com.myescape.graphql.ExecutegetRecommendationQuery
 import com.myescape.graphql.GetThemeQuery
 import com.myescape.presentation.home.NearbyRoomRequest
+import com.myescape.presentation.home.RecommendationRequest
 
 import javax.inject.Inject
 
@@ -16,8 +17,13 @@ class HomeRepository @Inject constructor(
     private val apiService: ApiInterface // Inject your Retrofit interface
 ) {
 
-    suspend fun getRecommendations(userId: String): ApolloResponse<ExecutegetRecommendationQuery.Data> {
-        return apolloClient.query(ExecutegetRecommendationQuery(userId)).execute()
+    suspend fun getRecommendations(body: RecommendationRequest): List<EscapeRoomItem> {
+        val response = apiService.getRecommendation(body)
+        val roomList = mutableListOf<EscapeRoomItem>()
+        response.value.forEach { roomItem ->
+            roomList.add(roomItem.toEscapeRoomItem())
+        }
+        return roomList
     }
 
     suspend fun getThemes(): ApolloResponse<GetThemeQuery.Data> {

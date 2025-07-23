@@ -34,7 +34,7 @@ class HomeViewModel @Inject constructor(
 
     //Recommendation
     // MutableStateFlow to hold the loading state. True when data is being fetched, false otherwise.
-    private val _isLoadingRecomendation = MutableStateFlow(false)
+    private val _isLoadingRecomendation = MutableStateFlow(true)
     // Expose isLoading as an immutable StateFlow for observing in the UI.
     val isLoadingRecomendation: StateFlow<Boolean> = _isLoadingRecomendation
 
@@ -68,6 +68,8 @@ class HomeViewModel @Inject constructor(
 
     init {
         fetchUserInfo()
+//        getThemes()
+
     }
 
     private fun fetchUserInfo() {
@@ -88,50 +90,38 @@ class HomeViewModel @Inject constructor(
      * @param userId The ID of the user for whom to fetch recommendations.
      */
 
-    init {
-        Log.d("HomeViewModel", "init block called")
-        fetchFavorites()
+    override fun onCleared() {
+        super.onCleared()
+        // Clean up stuff like cached data or disposables
     }
-    private fun fetchFavorites() {
+
+    fun fetchFavorites() {
         viewModelScope.launch {
             favoriteManager.fetchFavorites()
         }
     }
 
-    fun getRecommendations(userId: String) {
-        // Reset error state before starting a new fetch operation
+    fun getRecommendations(lat: Double, lon: Double) {
+
+        _isLoadingRecomendation.value = true
         _error.value = null
-        _isLoadingRecomendation.value = true // Set loading to true as soon as the fetch operation starts
+
+        val request = RecommendationRequest(
+            scoringParameters = listOf("location:$lat,$lon")
+        )
 
         viewModelScope.launch {
             try {
-                // Call the repository to get recommendations
-                val response: ApolloResponse<ExecutegetRecommendationQuery.Data> = homeRepository.getRecommendations(userId)
-
-                // Check if the response contains data
-                if (response.data != null) {
-
-                    val list = response.data?.executegetRecommendation?.map { recommendation ->
-                        mapToRecommendationItem(recommendation)
-                    } ?: emptyList()
-                    _recommendationsRoom.value = list
-
-                } else if (response.errors != null) {
-                    // Fix: Assign response.errors to a local variable to enable smart cast
-                    val errors = response.errors
-                    _error.value = errors?.joinToString { it.message }
-                } else {
-                    // Handle cases where neither data nor specific errors are present
-                    _error.value = "An unknown error occurred."
-                }
+                val rooms = homeRepository.getRecommendations(request)
+                _recommendationsRoom.value = rooms
             } catch (e: Exception) {
-                // Catch any network or other exceptions and update the error StateFlow
-                _error.value = "Network error: ${e.localizedMessage ?: "Unknown error"}"
+                _error.value = "Nearby fetch error: ${e.localizedMessage ?: "Unknown error"}"
             } finally {
-                // Ensure loading state is set to false regardless of success or failure
                 _isLoadingRecomendation.value = false
             }
         }
+
+
     }
 
     fun getThemes() {
@@ -222,4 +212,12 @@ data class NearbyRoomRequest(
     val orderby: String,
     val filter: String = "MinPlayers ge 5 and PriceMax ge 0 and (Difficulty eq '1' or Difficulty eq '3')  and MinAge ge 0 and themes/any(theme: theme/Theme eq 'Aventure')",
     val count: Boolean = true
+)
+
+data class RecommendationRequest(
+    val search: String = "*",
+    val select: String = "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID,MinPlayers,PriceMax,MinAge",
+    val top: Int = 10,
+    val scoringProfile: String = "recommendationProfile",
+    var scoringParameters : List<String> = emptyList(),
 )

@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.myescape.presentation.auth.AuthViewModel
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.Route
 import com.myescape.R
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
@@ -105,9 +105,8 @@ fun LoginScreen(
                     viewModel.login(
                         context = context,
                         onSuccess = {
-                            navController.navigate(Routes.TabBar) {
-                                popUpTo(Routes.Login) { inclusive = true }
-                            }
+
+
                         },
                         onFailure = { dialog ->
                             dialog.show()
@@ -131,9 +130,10 @@ fun LoginScreen(
             TextButton(
                 onClick = {
                     viewModel.enableGuestMode()
-                    navController.navigate(Routes.TabBar) {
-                        popUpTo(Routes.Login) { inclusive = true }
-                    }
+
+//                    navController.navigate(Routes.TabBar) {
+//                        popUpTo(Routes.Login) { inclusive = true }
+//                    }
                 }
             ) {
                 Text(

@@ -54,19 +54,19 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.myescape.R
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.Route
 import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.MyEscapeTypoGraphy
 import com.myescape.core.util.ProfileUtility
 import com.myescape.presentation.auth.AuthRepository
+import com.myescape.presentation.auth.AuthViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
-fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hiltViewModel()) {
+fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hiltViewModel(), authModel: AuthViewModel = hiltViewModel()) {
     val context = LocalContext.current
-    val helper = AuthRepository(context)
     var showLogoutDialog by remember { mutableStateOf(false) }
 
     val userInfo by viewModel.userInfo.collectAsState()
@@ -260,11 +260,20 @@ fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hi
             confirmButton = {
                 TextButton(onClick = {
                     showLogoutDialog = false
-                    helper.logout(context, onSuccess = {
-                        navController.navigate(Routes.Login) {
-                            popUpTo(0) { inclusive = true }
+                    authModel.logout(
+                        context = context,
+                        onSuccess = {
+
+                        },
+                        onFailure = {
+
                         }
-                    }, onFailure = {})
+                    )
+//                    helper.logout(context, onSuccess = {
+//                        navController.navigate(Routes.Login) {
+//                            popUpTo(0) { inclusive = true }
+//                        }
+//                    }, onFailure = {})
                 }) {
                     Text(stringResource(id = R.string.yes))
                 }

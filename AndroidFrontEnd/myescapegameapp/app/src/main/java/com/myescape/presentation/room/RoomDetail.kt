@@ -55,7 +55,8 @@ import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.google.gson.Gson
 import com.myescape.R
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.AuthState
+import com.myescape.core.navigation.Route
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.presentation.favorite.FavoriteManager
 import com.myescape.presentation.home.HomeViewModel
@@ -98,7 +99,9 @@ fun RoomDetail(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator()
+                CircularProgressIndicator(
+                    color = Color(0xFF980722)
+                )
             }
         } else {
             val detail = roomDetail!!
@@ -114,7 +117,7 @@ fun RoomDetail(
 
                 TextButton(onClick = {
                     val companyJson = Uri.encode(Gson().toJson(detail.company))
-                    navController.navigate(Routes.CompanyDetailRoute(companyJson))
+                    navController.navigate(Route.CompanyDetail.route + "/$companyJson")
                 }, contentPadding = PaddingValues(0.dp)) {
                     Text(
                         text = detail.companyName ?: "NA",
@@ -479,8 +482,12 @@ fun FavoriteToggleButton(
 
     IconButton(
         onClick = {
-            scope.launch {
-                viewModel.toggleFavorite(roomId)
+            if (AuthState.isGuestEnabled.value) {
+                AuthState.disableGuestMode()
+            } else {
+                scope.launch {
+                    viewModel.toggleFavorite(roomId)
+                }
             }
         },
         modifier = modifier

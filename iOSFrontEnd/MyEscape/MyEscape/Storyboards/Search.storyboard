@@ -34,7 +34,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UqG-oU-1c0">
-                                <rect key="frame" x="50" y="193" width="293" height="466"/>
+                                <rect key="frame" x="50" y="188.33333333333334" width="293" height="475.33333333333326"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Localisation" translatesAutoresizingMaskIntoConstraints="NO" id="Rf0-FN-WmL">
                                         <rect key="frame" x="81.666666666666657" y="48" width="130" height="130"/>
@@ -44,19 +44,19 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Activer votre localisation" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rep-Qa-CaW">
-                                        <rect key="frame" x="24" y="223" width="245" height="56"/>
+                                        <rect key="frame" x="24" y="222.99999999999997" width="245" height="60.666666666666657"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="24"/>
                                         <color key="textColor" name="Text2C3A4BColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Veuillez autoriser l'utilisation de votre position pour afficher les escapes proches sur la carte." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qKP-kG-usG">
-                                        <rect key="frame" x="24" y="294" width="245" height="56"/>
+                                        <rect key="frame" x="24" y="298.66666666666663" width="245" height="60.666666666666686"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="16"/>
                                         <color key="textColor" red="0.039215686270000001" green="0.1215686275" blue="0.2666666667" alpha="1" colorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cb4-5k-8fU">
-                                        <rect key="frame" x="40" y="370" width="213" height="56"/>
+                                        <rect key="frame" x="40" y="379.33333333333326" width="213" height="56"/>
                                         <color key="backgroundColor" red="0.36470588240000001" green="0.0078431372550000003" blue="0.0078431372550000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="56" id="UgI-P1-bga"/>
@@ -473,7 +473,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Filters" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FCe-i4-i2o">
-                                        <rect key="frame" x="169.33333333333334" y="10.999999999999998" width="54.333333333333343" height="23.333333333333329"/>
+                                        <rect key="frame" x="168.33333333333334" y="9.9999999999999982" width="56.333333333333343" height="25.333333333333329"/>
                                         <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="20"/>
                                         <color key="textColor" name="AppRedColor"/>
                                         <nil key="highlightedColor"/>

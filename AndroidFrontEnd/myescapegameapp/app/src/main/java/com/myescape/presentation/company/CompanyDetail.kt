@@ -56,7 +56,7 @@ import com.google.gson.Gson
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.myescape.R
-import com.myescape.core.navigation.Routes
+import com.myescape.core.navigation.Route
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
@@ -335,7 +335,7 @@ fun RoomItem(
             .fillMaxWidth()
             .clickable {
                 val roomJson = Uri.encode(Gson().toJson(item))
-                navController.navigate(Routes.RoomDetailRoute(roomJson))
+                navController.navigate(Route.RoomDetail.route + "?roomJson=$roomJson")
             }
             .padding(horizontal = 0.dp, vertical = 12.dp)
     ) {

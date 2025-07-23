@@ -112,4 +112,5 @@ dependencies {
     //Compose Maps
     implementation(libs.mpandroidchart)
 
+    implementation(libs.navigation.compose)
 }
