@@ -57,6 +57,7 @@ import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager
 import com.myescape.R
 import com.myescape.core.navigation.Route
+import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
@@ -254,10 +255,10 @@ fun CompanyDetail(
                         ) {
                             Icon(
                                 Icons.Default.LocationOn,
-                                tint = Color.Red,
+                                tint = AppColor.PrimaryRed,
                                 contentDescription = null
                             )
-                            Text(addr, color = Color.Red)
+                            Text(addr, color = AppColor.PrimaryRed)
                         }
                     }
 
@@ -275,8 +276,8 @@ fun CompanyDetail(
                                 context.startActivity(intent)
                             }
                     ) {
-                        Icon(Icons.Default.Phone, tint = Color.Red, contentDescription = null)
-                        Text(phone, color = Color.Red)
+                        Icon(Icons.Default.Phone, tint = AppColor.PrimaryRed, contentDescription = null)
+                        Text(phone, color = AppColor.PrimaryRed)
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                 }

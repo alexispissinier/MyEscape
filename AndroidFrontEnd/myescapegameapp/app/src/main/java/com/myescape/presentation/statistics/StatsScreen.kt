@@ -322,8 +322,7 @@ fun StatsScreen(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .background(Color(0xFFF4F4F4)),
-//                                contentPadding = PaddingValues(16.dp),
-//                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                // optional: contentPadding = PaddingValues(bottom = 50.dp) also works
                             ) {
                                 items(roomUserItems) { item ->
                                     val isWin = item.gameResult == "WIN"
@@ -339,7 +338,13 @@ fun StatsScreen(
                                         }
                                     )
                                 }
+
+                                // ✅ This adds 50dp space after the last item
+                                item {
+                                    Spacer(modifier = Modifier.height(100.dp))
+                                }
                             }
+
                         }
                     }
                 }

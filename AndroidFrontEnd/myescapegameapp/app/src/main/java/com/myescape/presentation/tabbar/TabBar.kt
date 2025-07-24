@@ -1,6 +1,7 @@
 package com.myescape.presentation.tabbar
 
 import android.annotation.SuppressLint
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -148,7 +149,8 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
                                 if (isGuest) {
                                     navController.navigate(Route.Login.route)
                                 } else {
-                                    navController.navigate(Route.AddRoom.route)
+                                    val json = ""
+                                    navController.navigate(Route.AddRoom.route + "/$json")
                                 }
                             },
                             containerColor = Color(0xFF980722),

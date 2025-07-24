@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.RectangleShape
@@ -65,6 +66,7 @@ import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
@@ -85,6 +87,10 @@ import kotlin.math.roundToInt
 fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hiltViewModel()) {
     var isMapView by remember { mutableStateOf(true) }
     var searchQuery by remember { mutableStateOf("") }
+    val hasZoomedOnce = rememberSaveable { mutableStateOf(false) }
+    val savedCameraPosition = rememberSaveable {
+        mutableStateOf<CameraPosition?>(null)
+    }
 
     val isLoadingRooms by viewModel.isLoadingRooms.collectAsState()
     val allRoomData by viewModel.allRooms.collectAsState()
@@ -129,12 +135,19 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             rooms = filteredListMap,
             center = centerLatLng,
             navController = navController,
-            shouldAnimateZoom = hasLoadedRooms.value,
+            shouldAnimateZoom = !hasZoomedOnce.value,
             selectedRoom = selectedRoom,
+            savedCameraPosition = savedCameraPosition.value,
+            onCameraIdle = { camera ->
+                savedCameraPosition.value = camera
+            },
             onRoomSelected = {
                 Log.d("Room detail", "SearchScreen: $it")
                 selectedRoom.value = it
                 coroutineScope.launch { sheetOffsetY.animateTo(0f) }
+            },
+            onZoomCompleted = {
+                hasZoomedOnce.value = true // ✅ persist after first zoom
             },
             modifier = Modifier.fillMaxSize()
         )
@@ -232,22 +245,22 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                 )
             }
         }
-
-        // 🔽 Room detail bottom sheet
-        selectedRoom.value?.let { room ->
-            RoomSelectionDetail(
-                selectedRoom = room,
-                navController = navController,
-                sheetOffsetY = sheetOffsetY,
-                roomGroupedByCompany = sameLocationGroupedRooms,
-                onClose = {
-                    selectedRoom.value = null
-                },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-            )
+        if (isMapView) {
+            // 🔽 Room detail bottom sheet
+            selectedRoom.value?.let { room ->
+                RoomSelectionDetail(
+                    selectedRoom = room,
+                    navController = navController,
+                    sheetOffsetY = sheetOffsetY,
+                    roomGroupedByCompany = sameLocationGroupedRooms,
+                    onClose = {
+                        selectedRoom.value = null
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                )
+            }
         }
-
         GlobalLoader(isVisible = isLoadingRooms)
     }
 }
@@ -260,8 +273,11 @@ fun RoomMapView(
     navController: NavController,
     modifier: Modifier = Modifier,
     shouldAnimateZoom: Boolean = false,
+    savedCameraPosition: CameraPosition? = null,
+    onCameraIdle: (CameraPosition) -> Unit = {},
     selectedRoom: MutableState<EscapeRoomItem?>,
-    onRoomSelected: (EscapeRoomItem) -> Unit
+    onRoomSelected: (EscapeRoomItem) -> Unit,
+    onZoomCompleted: () -> Unit
 ) {
     val context = LocalContext.current
     val mapView = remember {
@@ -275,6 +291,8 @@ fun RoomMapView(
     var clusterManager by remember { mutableStateOf<ClusterManager<ClusterItem>?>(null) }
     var isInitialZoomDone by rememberSaveable { mutableStateOf(false) }
     val isMapReady = remember { mutableStateOf(false) }
+    val currentRoomsState = rememberUpdatedState(rooms)
+
 
     // ✅ 1. Initialize map and clusterManager safely
     DisposableEffect (mapView) {
@@ -299,14 +317,14 @@ fun RoomMapView(
                     renderer = CustomRenderer(context, googleMap, this)
 
                     setOnClusterItemClickListener { item ->
-                        val match = rooms.find {
+                        val match = currentRoomsState.value.find {
                             it.latitude == item.position.latitude &&
                                     it.longitude == item.position.longitude
                         }
                         match?.let {
                             Log.d("RoomMapView", "Pin tapped: $it")
                             onRoomSelected(it)
-                        }
+                        } ?: Log.w("RoomMapView", "❌ No match found for pin at ${item.position}")
                         true
                     }
 
@@ -315,6 +333,13 @@ fun RoomMapView(
                 }
 
                 clusterManager = manager
+
+                // ✅ Set listener AFTER clusterManager is ready
+                googleMap.setOnMarkerClickListener(manager)
+                googleMap.setOnCameraIdleListener {
+                    clusterManager?.onCameraIdle()
+                    googleMap.cameraPosition?.let { onCameraIdle(it) }
+                }
             }
         }
 
@@ -326,15 +351,26 @@ fun RoomMapView(
     }
 
     // ✅ 2. Animate camera zoom once after map is ready
-    LaunchedEffect(isMapReady.value, shouldAnimateZoom) {
-        if (isMapReady.value && shouldAnimateZoom && !isInitialZoomDone) {
-            googleMapRef?.apply {
-                moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
-                animateCamera(CameraUpdateFactory.newLatLngZoom(center, 12f), 2000, null)
+    LaunchedEffect(isMapReady.value) {
+        if (isMapReady.value) {
+            googleMapRef?.let { map ->
+                if (shouldAnimateZoom) {
+                    map.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
+                    map.animateCamera(
+                        CameraUpdateFactory.newLatLngZoom(center, 12f),
+                        2000,
+                        object : GoogleMap.CancelableCallback {
+                            override fun onFinish() = onZoomCompleted()
+                            override fun onCancel() {}
+                        }
+                    )
+                } else if (savedCameraPosition != null) {
+                    map.moveCamera(CameraUpdateFactory.newCameraPosition(savedCameraPosition))
+                }
             }
-            isInitialZoomDone = true
         }
     }
+
 
     // ✅ 3. Add markers when map is ready and rooms loaded
     LaunchedEffect(isMapReady.value, rooms, clusterManager) {

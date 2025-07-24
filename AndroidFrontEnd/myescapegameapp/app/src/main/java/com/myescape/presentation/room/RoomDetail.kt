@@ -57,6 +57,7 @@ import com.google.gson.Gson
 import com.myescape.R
 import com.myescape.core.navigation.AuthState
 import com.myescape.core.navigation.Route
+import com.myescape.core.theme.AppColor
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.presentation.favorite.FavoriteManager
 import com.myescape.presentation.home.HomeViewModel
@@ -135,7 +136,7 @@ fun RoomDetail(
                         }, contentPadding = PaddingValues(0.dp)) {
                             Text(
                                 text = stringResource(id = R.string.visit_site),
-                                color = Color.Red,
+                                color = AppColor.PrimaryRed,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Medium,
                                 textDecoration = TextDecoration.Underline
@@ -227,8 +228,8 @@ fun RoomDetail(
                             openMap(context, addr)
                         }
                     ) {
-                        Icon(Icons.Default.LocationOn, tint = Color.Red, contentDescription = null)
-                        Text(addr, color = Color.Red)
+                        Icon(Icons.Default.LocationOn, tint = AppColor.PrimaryRed, contentDescription = null)
+                        Text(addr, color = AppColor.PrimaryRed)
                     }
                 }
 
@@ -333,13 +334,13 @@ fun RoomDetail(
                     val emptyStars = 5 - fullStars - if (hasHalfStar) 1 else 0
 
                     repeat(fullStars) {
-                        Icon(Icons.Default.Star, contentDescription = null, tint = Color.Red)
+                        Icon(Icons.Default.Star, contentDescription = null, tint = AppColor.PrimaryRed)
                     }
                     if (hasHalfStar) {
-                        Icon(Icons.AutoMirrored.Filled.StarHalf, contentDescription = null, tint = Color.Red)
+                        Icon(Icons.AutoMirrored.Filled.StarHalf, contentDescription = null, tint = AppColor.PrimaryRed)
                     }
                     repeat(emptyStars) {
-                        Icon(Icons.Default.StarOutline, contentDescription = null, tint = Color.Red)
+                        Icon(Icons.Default.StarOutline, contentDescription = null, tint = AppColor.PrimaryRed)
                     }
                     Spacer(Modifier.width(8.dp))
                     Text("${detail.numberOfRating?.toInt() ?: 0} Reviews")
@@ -495,7 +496,7 @@ fun FavoriteToggleButton(
         Icon(
             imageVector = Icons.Default.Favorite,
             contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-            tint = if (isFavorite) Color.Red else Color.White
+            tint = if (isFavorite) AppColor.PrimaryRed else Color.White
         )
     }
 }

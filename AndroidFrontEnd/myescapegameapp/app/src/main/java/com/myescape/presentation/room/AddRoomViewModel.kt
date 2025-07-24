@@ -233,7 +233,7 @@ object RoomMapper {
         val company = room.company
 
         return EscapeRoomItem(
-            id = room.ID.toString(),
+            id = item.roomID.toString(),
             name = room.RoomName.orEmpty(),
             imageUrl = room.roomMedia?.items?.first()?.URLmedia.orEmpty(),
             companyName = company?.CompanyName.orEmpty(),

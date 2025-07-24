@@ -45,7 +45,7 @@ sealed class Route(val route: String) {
     object Login : Route("login")
     object Home : Route("home")
     object Search : Route("search")
-    object AddRoom : Route("AddRoom?roomPlayedJson={roomPlayedJson}")
+    object AddRoom : Route("AddRoom?roomJson={roomJson}")
     object Stats : Route("StatsScreen")
     object Favorite : Route("FavoriteScreen")
     object Profile : Route("ProfileScreen")
