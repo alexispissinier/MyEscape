@@ -5,8 +5,8 @@
     <string name="com_auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
 
     <!-- Location -->
-    <string name="Activer_votre_localisation_title">Activer votre localisation</string>
-    <string name="Activer_votre_localisation_description">Veuillez autoriser lutilisation de votre position pour afficher les escapes proches sur la carte.</string>
+    <string name="Activer_votre_localisation_title">Localisation autorisation requise</string>
+    <string name="Activer_votre_localisation_description">Pour accéder aux salles proches de vous, laccès à la localisation est requise</string>
 
     <string name="home">Accueil</string>
     <string name="search">Recherche</string>
@@ -15,7 +15,7 @@
     <string name="logout">Me déconnecter</string>
     <string name="terms">Mentions légales et conditions d’utilisation</string>
     <string name="contact_us">Contactez-nous</string>
-    <string name="delete_account">Supprimer mon compte</string>
+    <string name="delete_account">Supprimer le compte</string>
     <string name="greeting">Bonjour</string>
     <string name="description">Description</string>
     <string name="delete_room_confirmation">Etes vous sur de vouloir supprimer cette partie ?</string>
@@ -150,7 +150,7 @@
     <!-- Search Filter -->
     <string name="filters_title">Filtres</string>
     <string name="filters_reset">Réinitialiser</string>
-    <string name="filters_show_results">Afficher %1$d résultats</string>
+    <string name="filters_show_results">Voir les %1$d Résultats</string>
     <string name="filters_number_of_players">Nombre de joueurs</string>
     <string name="filters_min_age">Âge minimum</string>
     <string name="filters_difficulty">Difficulté</string>
@@ -166,5 +166,8 @@
     <string name="remove_favorite">Supprimé des favoris</string>
     <string name="adjustable_difficulty">Difficulté modulable</string>
 
+    <!-- Login -->
+    <string name="Continue">Continuer</string>
+    <string name="BrowseAsGuest">Continuer en tant qu’invité</string>
 
 </resources>

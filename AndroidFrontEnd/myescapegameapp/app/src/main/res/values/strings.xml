@@ -142,7 +142,7 @@
 
     <!-- Search -->
     <string name="search_title">Research</string>
-    <string name="search_placeholder">Par lieu, par thématique</string>
+    <string name="search_placeholder">By location, by theme</string>
     <string name="search_filter_icon_desc">Preferences</string>
     <string name="no_rooms_found">No escape rooms found nearby.</string>
     <string name="unknown_room">Unknown Room</string>
@@ -169,5 +169,8 @@
     <string name="remove_favorite">Remove from favorites</string>
     <string name="adjustable_difficulty">Adjustable difficulty</string>
 
+    <!-- Login -->
+    <string name="Continue">Continue</string>
+    <string name="BrowseAsGuest">Browse As Guest</string>
 
 </resources>

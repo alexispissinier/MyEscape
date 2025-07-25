@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -120,7 +121,7 @@ fun LoginScreen(
                     .height(50.dp)
             ) {
                 Text(
-                    text = "Continuer",
+                    text = stringResource(id = R.string.Continue),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.White
@@ -137,7 +138,7 @@ fun LoginScreen(
                 }
             ) {
                 Text(
-                    text = "Parcourir en tant qu’invité",
+                    text = stringResource(id = R.string.BrowseAsGuest),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color.White

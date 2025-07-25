@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -559,13 +560,20 @@ fun SearchHeader(
                     Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray)
                 },
                 placeholder = {
-                    Text(stringResource(id = R.string.search_placeholder), color = Color.Gray)
+                    Text(
+                        text = stringResource(id = R.string.search_placeholder),
+                        style = MaterialTheme.typography.bodyLarge, // ✅ proper baseline
+                        color = Color.Gray
+                    )
                 },
+                textStyle = MaterialTheme.typography.bodyLarge.copy( // ✅ consistent text style
+                    lineHeight = 20.sp // optional: increases spacing
+                ),
                 modifier = Modifier
                     .weight(1f)
-                    .height(48.dp)
-                    .shadow(elevation = 4.dp, shape = RoundedCornerShape(12.dp), clip = true), // ✅ Rounded shadow
-                shape = RoundedCornerShape(12.dp), // Same as shadow shape
+                    .heightIn(min = 56.dp) // ✅ standard height
+                    .shadow(4.dp, shape = RoundedCornerShape(12.dp), clip = true),
+                shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.textFieldColors(
                     containerColor = Color(0xFFF1F1F1),
                     unfocusedIndicatorColor = Color.Transparent,
@@ -573,6 +581,8 @@ fun SearchHeader(
                 ),
                 singleLine = true
             )
+
+
 
 
             Spacer(modifier = Modifier.width(12.dp))

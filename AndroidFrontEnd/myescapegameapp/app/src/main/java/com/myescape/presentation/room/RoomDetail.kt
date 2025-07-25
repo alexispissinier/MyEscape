@@ -343,7 +343,7 @@ fun RoomDetail(
                         Icon(Icons.Default.StarOutline, contentDescription = null, tint = AppColor.PrimaryRed)
                     }
                     Spacer(Modifier.width(8.dp))
-                    Text("${detail.numberOfRating?.toInt() ?: 0} Reviews")
+                    Text("${detail.numberOfRating?.toInt() ?: 0} ${stringResource(id = R.string.reviews)}")
                 }
 
                 Spacer(Modifier.height(20.dp))
