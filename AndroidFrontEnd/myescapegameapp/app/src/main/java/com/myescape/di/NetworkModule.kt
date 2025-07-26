@@ -3,6 +3,8 @@ package com.myescape.di
 import android.util.Log
 import com.apollographql.apollo.network.http.HttpInterceptor
 import com.myescape.data.network.ApiInterface
+import com.myescape.data.network.Auth0Api
+import com.myescape.network.auth0TokenURL
 import com.myescape.network.baseUrl
 import com.myescape.network.subscriptionKey
 import dagger.Module
@@ -68,5 +70,16 @@ object NetworkModule {
     @Singleton
     fun getApiClient(retrofit: Retrofit): ApiInterface =
         retrofit.create(ApiInterface::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAuth0Api(): Auth0Api {
+        val retrofit = Retrofit.Builder()
+            .baseUrl("https://dev-bj2yzfekcc3lydv8.us.auth0.com/") // ✅ Must end with '/'
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+        return retrofit.create(Auth0Api::class.java)
+    }
 
 }

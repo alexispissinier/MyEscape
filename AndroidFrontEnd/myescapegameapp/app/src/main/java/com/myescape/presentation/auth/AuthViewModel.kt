@@ -3,12 +3,33 @@ package com.myescape.presentation.auth
 
 import android.app.AlertDialog
 import android.content.Context
+import android.util.Log
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.auth0.android.callback.Callback
+import com.auth0.android.request.Request
+import com.myescape.R
 import com.myescape.core.navigation.AuthState
+import com.myescape.core.util.AuthManager
+import com.myescape.network.auth0Audience
+import com.myescape.network.auth0ClientID
+import com.myescape.network.auth0ClientSecret
+import com.myescape.network.auth0TokenURL
+import com.myescape.network.userManagementBaseURL
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import okhttp3.Call
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.RequestBody
+import okhttp3.Response
+import okio.IOException
+import org.json.JSONObject
 import javax.inject.Inject
 
 @HiltViewModel
@@ -24,6 +45,9 @@ class AuthViewModel @Inject constructor(
 
     fun isAuthenticated(): Boolean = repository.isAuthenticated()
 
+
+    private val _isDeletingUser = mutableStateOf(false)
+    val isDeletingUser: State<Boolean> get() = _isDeletingUser
 
     fun enableGuestMode() {
         _isGuestEnabledStatus.value = true
@@ -72,4 +96,35 @@ class AuthViewModel @Inject constructor(
             )
         }
     }
+    fun deleteUser(onComplete: () -> Unit = {}) {
+        viewModelScope.launch {
+            _isDeletingUser.value = true // Start loader
+
+            try {
+                val token = repository.getManagementToken()
+
+                if (token != null) {
+                    val userId = AuthManager.getUserId() ?: ""
+                    val success = repository.deleteUser(userId, token)
+
+                    if (success) {
+                        _isAuthenticatedStatus.value = false
+                        AuthState.logout()
+                        disableGuestMode()
+                        onComplete() // Callback to update UI (e.g. dismiss dialog)
+                    } else {
+                        Log.e("ProfileViewModel", "❌ Failed to delete user")
+                    }
+                } else {
+                    Log.e("ProfileViewModel", "❌ Failed to get Auth0 management token")
+                }
+            } catch (e: Exception) {
+                Log.e("ProfileViewModel", "❌ Exception during user deletion: ${e.message}", e)
+            } finally {
+                _isDeletingUser.value = false // Stop loader
+            }
+        }
+    }
+
 }
+

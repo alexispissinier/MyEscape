@@ -9,11 +9,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import android.util.Log
+import androidx.compose.ui.platform.LocalContext
 import com.myescape.core.util.AuthManager
 import com.myescape.core.util.AuthUserInfo
+import com.myescape.presentation.auth.AuthRepository
 
 @HiltViewModel
-class ProfileViewModel @Inject constructor() : ViewModel() {
+class ProfileViewModel @Inject constructor(
+    private val authRepository: AuthRepository
+) : ViewModel() {
 
     private val _userInfo = MutableStateFlow<AuthUserInfo?>(null)
     val userInfo: StateFlow<AuthUserInfo?> = _userInfo.asStateFlow()
@@ -33,4 +37,5 @@ class ProfileViewModel @Inject constructor() : ViewModel() {
             }
         }
     }
+
 }

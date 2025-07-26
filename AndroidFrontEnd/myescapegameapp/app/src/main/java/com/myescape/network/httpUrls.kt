@@ -29,3 +29,23 @@ val subscriptionKey: String
         "bc19dcf13e754aed8f95ff7896072988"
     else
         "aada2cd75643490980a5e64827ed35ab"
+
+// Auth0 Token URL
+val auth0TokenURL: String
+    get() = "https://dev-bj2yzfekcc3lydv8.us.auth0.com/oauth/token"
+
+// Auth0 Client ID
+val auth0ClientID: String
+    get() = "n4WyKrXP4ijf6tWvUwBmT5WL59fY7bHN"
+
+// Auth0 Client Secret
+val auth0ClientSecret: String
+    get() = "loIYs1zn2XcFIp3zMc0pYe-W-4ELxdkC_mNdoS8cDSn1Sb5Mk2zRKUkDqwsEo-9W"
+
+// Auth0 Audience
+val auth0Audience: String
+    get() = "https://dev-bj2yzfekcc3lydv8.us.auth0.com/api/v2/"
+
+// User Management Base URL
+val userManagementBaseURL: String
+    get() = "https://auth.myescapegame.fr/api/v2/users/"

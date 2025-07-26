@@ -57,6 +57,7 @@ import com.myescape.R
 import com.myescape.core.navigation.Route
 import com.myescape.core.theme.AppColor
 import com.myescape.core.theme.MyEscapeTypoGraphy
+import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.ProfileUtility
 import com.myescape.presentation.auth.AuthRepository
 import com.myescape.presentation.auth.AuthViewModel
@@ -68,6 +69,8 @@ import com.myescape.presentation.auth.AuthViewModel
 fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hiltViewModel(), authModel: AuthViewModel = hiltViewModel()) {
     val context = LocalContext.current
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showDeleteUserDialog by remember { mutableStateOf(false) }
+
 
     val userInfo by viewModel.userInfo.collectAsState()
 
@@ -213,7 +216,7 @@ fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hi
                     .fillMaxWidth()
                     .padding(vertical = 16.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable { deleteAccountTapped() }
+                    .clickable { showDeleteUserDialog = true  }
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -285,6 +288,30 @@ fun ProfileScreen(navController: NavController, viewModel: ProfileViewModel = hi
             }
         )
     }
+
+    // Delete user Confirmation Dialog
+    if (showDeleteUserDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteUserDialog = false },
+            title = { Text(stringResource(id = R.string.delete_account)) },
+            text = { Text(stringResource(id = R.string.delete_confirmation)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDeleteUserDialog = false
+                    authModel.deleteUser()
+                }) {
+                    Text(stringResource(id = R.string.yes))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteUserDialog = false }) {
+                    Text(stringResource(id = R.string.no))
+                }
+            }
+        )
+    }
+    GlobalLoader(isVisible = authModel.isDeletingUser.value)
+
 }
 
 
@@ -324,9 +351,3 @@ fun ProfileActionButton(icon: ImageVector, text: String, onClick: () -> Unit) {
     }
 
 }
-
-//Button Actions
-fun deleteAccountTapped() {
-    println("Delete account tapped!")
-}
-
