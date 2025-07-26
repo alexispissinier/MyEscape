@@ -293,7 +293,7 @@ fun CompanyDetail(
                 // All Rooms
                 if (detail.rooms.isNotEmpty()) {
                     Text(stringResource(id = R.string.all_rooms), fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(15.dp))
 
                     detail.rooms.forEach { room ->
                         RoomItem(
@@ -301,6 +301,7 @@ fun CompanyDetail(
                             userLocation = LocationManager.lastLocation,
                             navController = navController
                         )
+                        Spacer(modifier = Modifier.height(12.dp))
                     }
                 }
             }
@@ -338,14 +339,15 @@ fun RoomItem(
                 val roomJson = Uri.encode(Gson().toJson(item))
                 navController.navigate(Route.RoomDetail.route + "?roomJson=$roomJson")
             }
-            .padding(horizontal = 0.dp, vertical = 12.dp)
+//            .padding(vertical = 12.dp)
     ) {
+        Spacer(modifier = Modifier.width(15.dp))
         Row(modifier = Modifier.fillMaxWidth()) {
             AsyncImage(
                 model = item.imageUrl,
                 contentDescription = item.name,
                 modifier = Modifier
-                    .size(72.dp)
+                    .size(100.dp) // ⬆️ Increased image size
                     .clip(RoundedCornerShape(10.dp)),
                 contentScale = ContentScale.Crop
             )
@@ -362,7 +364,7 @@ fun RoomItem(
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp)) // ⬆️ More spacing
 
                 Text(
                     text = item.companyName ?: "",
@@ -370,19 +372,21 @@ fun RoomItem(
                     color = Color.Gray
                 )
 
+                Spacer(modifier = Modifier.height(5.dp))
+
                 Text(
                     text = item.themeList.joinToString(),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )
 
-
+                Spacer(modifier = Modifier.height(5.dp))
 
                 item.difficulty?.let { difficultyStr ->
                     val difficultyEnum = DifficultyEnum.fromRawValue(difficultyStr)
                     difficultyEnum?.let { diff ->
                         Text(
-                            text = stringResource(id = diff.displayTitle) ,
+                            text = stringResource(id = diff.displayTitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(diff.color)
                         )
@@ -392,9 +396,19 @@ fun RoomItem(
 
             Column(
                 horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.Center,
                 modifier = Modifier.align(Alignment.CenterVertically)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "${item.numberOfRating ?: 0} avis",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray
+                )
+
+                Spacer(modifier = Modifier.height(3.dp))
+
+                // Stars Row
+                Row {
                     repeat(5) { i ->
                         val rating = item.rating ?: 0.0
                         val filled = rating >= (i + 1)
@@ -411,17 +425,9 @@ fun RoomItem(
                             modifier = Modifier.size(16.dp)
                         )
                     }
-
-                    Spacer(modifier = Modifier.width(4.dp))
-
-                    Text(
-                        text = "${item.numberOfRating ?: 0} avis",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
-                    )
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = "${distanceKm ?: "–"} km",
@@ -431,7 +437,7 @@ fun RoomItem(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(15.dp))
 
         Divider(
             color = Color(0xFFE5E5E5),
@@ -440,6 +446,7 @@ fun RoomItem(
         )
     }
 }
+
 
 
 

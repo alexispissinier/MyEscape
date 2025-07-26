@@ -29,7 +29,9 @@ import com.myescape.presentation.search.mapbase.SearchScreen
 import com.myescape.presentation.statistics.StatsScreen
 import com.myescape.R
 import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -54,12 +56,13 @@ import com.myescape.presentation.search.mapbase.SearchViewModel
 @Composable
 fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
     val navItemList = listOf(
-        BottomNavItem(stringResource(id = R.string.home), Icons.Filled.Home, Route.Home.route),
-        BottomNavItem(stringResource(id = R.string.search), Icons.Filled.Search, Route.Search.route),
-        BottomNavItem(stringResource(id = R.string.room), Icons.Filled.Add, Route.AddRoom.route),
-        BottomNavItem(stringResource(id = R.string.stats), Icons.Filled.Info, Route.Stats.route),
-        BottomNavItem(stringResource(id = R.string.favorite), Icons.Filled.Favorite, Route.Favorite.route)
+        BottomNavItem(stringResource(id = R.string.home), painterResource(id = R.drawable.ic_home), Route.Home.route),
+        BottomNavItem(stringResource(id = R.string.search), painterResource(id = R.drawable.map_icon), Route.Search.route),
+        BottomNavItem(stringResource(id = R.string.room), painterResource(id = R.drawable.ic_add), Route.AddRoom.route),
+        BottomNavItem(stringResource(id = R.string.stats), painterResource(id = R.drawable.stats_icon), Route.Stats.route),
+        BottomNavItem(stringResource(id = R.string.favorite), painterResource(id = R.drawable.ic_favorite), Route.Favorite.route)
     )
+
     val noBottomBarRoutes = listOf(
         Route.Filter.route,
         Route.Profile.route,
@@ -113,13 +116,12 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
                                             }
                                     ) {
                                         Icon(
-                                            imageVector = item.icon,
+                                            painter = item.iconPainter,
                                             contentDescription = item.title,
                                             modifier = Modifier.size(28.dp),
-                                            tint = if (currentRoute == item.route) Color(0xFF980722) else Color(
-                                                0xFF2C3A4B
-                                            )
+                                            tint = if (currentRoute == item.route) Color(0xFF980722) else Color(0xFF2C3A4B)
                                         )
+
                                         Text(
                                             text = item.title,
                                             fontSize = 14.sp,
@@ -305,4 +307,8 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
     }
 }
 
-data class BottomNavItem(val title: String, val icon: ImageVector, val route: String)
+data class BottomNavItem(
+    val title: String,
+    val iconPainter: Painter,
+    val route: String
+)

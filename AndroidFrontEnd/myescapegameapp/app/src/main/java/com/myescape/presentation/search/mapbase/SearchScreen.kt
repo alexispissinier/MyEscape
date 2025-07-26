@@ -181,9 +181,11 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
 
+                Spacer(modifier = Modifier.height(10.dp))
+
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(filteredList) {
                         RoomItem(

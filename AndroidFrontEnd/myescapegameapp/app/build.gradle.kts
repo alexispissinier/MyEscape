@@ -100,6 +100,8 @@ dependencies {
 
     //Apollo
     implementation(libs.apollo.runtime)
+    implementation(libs.apollo.normalized.cache)
+    implementation(libs.apollo.normalized.cache.sql)
 
     //Location
     implementation(libs.accompanist.permissions)

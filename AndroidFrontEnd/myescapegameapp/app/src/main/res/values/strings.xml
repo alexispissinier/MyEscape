@@ -20,10 +20,10 @@
     <string name="greeting">Hello</string>
     <string name="description">Description</string>
 
-    <string name="easy">Easy</string>
-    <string name="medium">Medium</string>
-    <string name="hard">Hard</string>
-    <string name="expert">Expert</string>
+    <string name="easy">🔒Easy</string>
+    <string name="medium">🔒🔒Medium</string>
+    <string name="hard">🔒🔒🔒Hard</string>
+    <string name="expert">🔒🔒🔒🔒Expert</string>
 
     <string name="reviews">Reviews</string>
     <string name="visit_site">Visit Site</string>

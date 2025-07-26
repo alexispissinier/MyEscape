@@ -76,6 +76,9 @@ lifecycle-compose = {group = "androidx.lifecycle", name = "lifecycle-runtime-com
 
 #apollo
 apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.ref = "apollo" }
+apollo-normalized-cache = { module = "com.apollographql.apollo:apollo-normalized-cache", version.ref = "apollo" }
+apollo-normalized-cache-sql = { module = "com.apollographql.apollo:apollo-normalized-cache-sqlite", version.ref = "apollo" }
+
 
 #Location
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
@@ -99,7 +102,6 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin-kapt-ver
 
 #apollo
 apollo = { id = "com.apollographql.apollo", version.ref = "apollo" }
-
 
 
 

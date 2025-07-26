@@ -51,6 +51,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import android.graphics.Color as AndroidColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -80,10 +81,12 @@ import com.myescape.core.navigation.Route
 import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.DifficultyEnum
+import com.myescape.domain.models.GraphByDate
 import java.text.ParseException
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+import java.util.Calendar
 import kotlin.math.roundToInt
 
 @Composable
@@ -92,7 +95,7 @@ fun StatsScreen(
     viewModel: StatsViewModel = hiltViewModel()
 ) {
     // State to manage the selected tab
-    var selectedTab by remember { mutableStateOf("STATS") }
+    var selectedTab by rememberSaveable { mutableStateOf("STATS") }
     val gameStats by viewModel.gameStats.collectAsState()
     val roomUserItems by viewModel.roomUserItems.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -473,8 +476,28 @@ fun StatRow(
 fun StatsTabContent(gameStats: GameData?) {
     if (gameStats == null) return
 
-    val wins = gameStats.graphByDate?.map { (it.nbPlayedWin ?: 0).toFloat() } ?: emptyList()
-    val losses = gameStats.graphByDate?.map { (it.nbPlayedLost ?: 0).toFloat() } ?: emptyList()
+    val monthFormatter = SimpleDateFormat("MMM yyyy", Locale.getDefault()) // For labels like "Jun 2025"
+    val parseFormatter = SimpleDateFormat("yyyy-MM", Locale.getDefault()) // Matches your input format: "2025-06"
+
+    val groupedByMonth = gameStats.graphByDate
+        ?.groupBy { entry ->
+            val date = parseFormatter.parse(entry.date)
+            val calendar = Calendar.getInstance().apply { time = date!! }
+            calendar.set(Calendar.DAY_OF_MONTH, 1) // Normalize to start of month
+            calendar.time
+        }
+        ?.toSortedMap()
+        ?.map { (monthDate, entries) ->
+            monthFormatter.format(monthDate) to entries
+        }
+        ?: emptyList()
+
+    val xLabels = groupedByMonth.map { it.first }
+    val wins = groupedByMonth.map { it.second.sumOf { it.nbPlayedWin ?: 0 }.toFloat() }
+    val losses = groupedByMonth.map { it.second.sumOf { it.nbPlayedLost ?: 0 }.toFloat() }
+
+
+
 
     // This should be inside a scrollable container to avoid overflow!
     Column(
@@ -530,10 +553,7 @@ fun StatsTabContent(gameStats: GameData?) {
                 label2 = stringResource(id = R.string.losses).capitalizeFirstChar(),
                 color1 = AppColor.PrimaryRed,
                 color2 = AppColor.PrimaryPink,
-                xLabels = gameStats?.graphByDate?.map {
-                    // Format date to "MMM-yy"
-                    formatDateToMonthYear(it.date)
-                }.orEmpty()
+                xLabels = xLabels
             )
         }
 
@@ -1038,17 +1058,19 @@ fun CurvedLineChartWithLegend(
 
             val dataSet1 = LineDataSet(entries1, label1).apply {
                 color = color1.toArgb()
+                mode = LineDataSet.Mode.CUBIC_BEZIER
                 setCircleColor(color1.toArgb())
-                lineWidth = 2f
-                circleRadius = 4f
+                lineWidth = 6f
+                circleRadius = 10f
                 valueTextColor = AndroidColor.TRANSPARENT
             }
 
             val dataSet2 = LineDataSet(entries2, label2).apply {
                 color = color2.toArgb()
+                mode = LineDataSet.Mode.CUBIC_BEZIER
                 setCircleColor(color2.toArgb())
-                lineWidth = 2f
-                circleRadius = 4f
+                lineWidth = 6f
+                circleRadius = 10f
                 valueTextColor = AndroidColor.TRANSPARENT
             }
 

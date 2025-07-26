@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import com.myescape.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -158,11 +159,14 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
 
             Text(stringResource(R.string.filters_difficulty), fontWeight = FontWeight.Bold, color = Color.DarkGray)
             Spacer(modifier = Modifier.height(14.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(DifficultyEnum.entries) { difficulty ->
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DifficultyEnum.entries.forEach { difficulty ->
                     val selected = difficulty.rawValue in selectedDifficulties
                     FilterChip(
-                        label = stringResource(id = difficulty.displayTitle) ,
+                        label = stringResource(id = difficulty.displayTitle),
                         selected = selected,
                         color = Color(difficulty.color),
                         onClick = {
@@ -173,6 +177,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
                     )
                 }
             }
+
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -196,7 +201,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(30.dp))
 
             Text(stringResource(R.string.filters_max_price), fontWeight = FontWeight.Bold, color = Color.DarkGray)
             Spacer(modifier = Modifier.height(10.dp))
@@ -211,7 +216,7 @@ fun SearchFilterScreen(navController: NavController, viewModel: SearchViewModel)
             )
             Text(text = "${maxPrice.value} €", fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.End))
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             FilterStepper(stringResource(R.string.filters_min_age), minAge.value, onMinus = {
                 if (minAge.value > 0) minAge.value--
@@ -232,16 +237,35 @@ fun FilterStepper(label: String, value: Int, onMinus: () -> Unit, onPlus: () -> 
         Text(label, fontWeight = FontWeight.Bold, color = Color.DarkGray)
         Spacer(modifier = Modifier.height(15.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onMinus, modifier = Modifier.background(Color(0xFF7B0D04), CircleShape)) {
+            IconButton(
+                onClick = onMinus,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFF7B0D04))
+            ) {
                 Icon(Icons.Default.Remove, contentDescription = null, tint = Color.White)
             }
-            Text(text = "$value", modifier = Modifier.padding(horizontal = 16.dp))
-            IconButton(onClick = onPlus, modifier = Modifier.background(Color(0xFF7B0D04), CircleShape)) {
+
+            Text(
+                text = "$value",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = AppColor.PrimaryRed,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+
+            IconButton(
+                onClick = onPlus,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFF7B0D04))
+            ) {
                 Icon(Icons.Default.Add, contentDescription = null, tint = Color.White)
             }
         }
     }
 }
+
 
 @Composable
 fun FilterChip(label: String, selected: Boolean, color: Color, onClick: () -> Unit) {
