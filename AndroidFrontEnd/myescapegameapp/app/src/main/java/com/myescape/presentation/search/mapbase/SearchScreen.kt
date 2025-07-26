@@ -233,21 +233,21 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
         }
 
         // ❌ Empty state
-        if (!isLoadingRooms && allRoomData.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White)
-                    .padding(top = 160.dp),
-                contentAlignment = Alignment.TopCenter
-            ) {
-                Text(
-                    text = stringResource(id = R.string.no_rooms_found) ,
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
+//        if (!isLoadingRooms && allRoomData.isEmpty()) {
+//            Box(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .background(Color.White)
+//                    .padding(top = 160.dp),
+//                contentAlignment = Alignment.TopCenter
+//            ) {
+//                Text(
+//                    text = stringResource(id = R.string.no_rooms_found) ,
+//                    style = MaterialTheme.typography.bodyLarge,
+//                    textAlign = TextAlign.Center
+//                )
+//            }
+//        }
         if (isMapView) {
             // 🔽 Room detail bottom sheet
             selectedRoom.value?.let { room ->

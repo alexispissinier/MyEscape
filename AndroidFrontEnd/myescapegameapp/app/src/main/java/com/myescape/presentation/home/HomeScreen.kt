@@ -413,7 +413,7 @@ fun HorizontalThemeList(
     navController: NavController,
     onThemeClick: (ThemeItem) -> Unit
 ) {
-    LazyRow(contentPadding = PaddingValues(horizontal = 1.dp)) {
+    LazyRow(contentPadding = PaddingValues(horizontal = 0.dp)) {
         items(items) { item ->
             ThemeCard(
                 themeItem = item,

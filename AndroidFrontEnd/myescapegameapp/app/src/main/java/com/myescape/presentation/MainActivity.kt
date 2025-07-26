@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
         }
 
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 //// Set immersive mode globally
 //        WindowCompat.setDecorFitsSystemWindows(window, false)
 //        WindowInsetsControllerCompat(window, window.decorView).apply {

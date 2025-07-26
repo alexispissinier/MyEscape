@@ -142,7 +142,7 @@ fun RoomSelectionDetail(
             // 🏷️ Room list
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(roomsForCompany) { room ->
                     RoomItem(

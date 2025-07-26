@@ -62,6 +62,7 @@ class SearchViewModel @Inject constructor(
             try {
                 val rooms = searchRepository.getAllRooms(request)
                 _totalRoomsCount.value = rooms.count()
+                _allTempRooms.value = rooms
                 _allRooms.value = rooms
 
                 Log.d("SearchCount", "getAllRooms: ${_totalRoomsCount.value}")

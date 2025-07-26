@@ -24,14 +24,13 @@ fun ThemeCard(
 ) {
     Column(
         modifier = modifier
-            .padding(horizontal = 8.dp)
             .width(120.dp)
             .clickable { onClick() },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .size(110.dp)
+                .size(120.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(themeItem.backgroundColor),
             contentAlignment = Alignment.Center
@@ -43,7 +42,7 @@ fun ThemeCard(
             )
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Text(
             text = themeItem.name,
