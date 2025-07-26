@@ -14,6 +14,8 @@ data class GameData(
 
     @SerializedName("GraphByDifficulty")
     val graphByDifficulty: List<GraphByDifficulty>?
+
+
 )
 
 data class KPIs(

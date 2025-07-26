@@ -82,6 +82,7 @@ import com.myescape.core.theme.CustomTypography
 import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.DifficultyEnum
 import com.myescape.domain.models.GraphByDate
+import com.myescape.domain.models.KPIs
 import java.text.ParseException
 import java.time.LocalDate
 import java.time.YearMonth
@@ -294,7 +295,8 @@ fun StatsScreen(
                         if (isLoading) {
                             SkeletonStatsScreen()
                         } else {
-                            StatsTabContent(gameStats)
+                            val safeStats = gameStats ?: emptyGameData()
+                            StatsTabContent(safeStats)
                         }
                     }
 
@@ -393,6 +395,31 @@ fun StatsScreen(
 
         }
         }
+}
+fun emptyGameData(): GameData {
+    return GameData(
+        id = "0",
+        kpis = KPIs(
+            nbGame = 0,
+            nbGameWin = 0,
+            nbGameLost = 0,
+            bestTime = 0,
+            lastGameDate = "n/a",
+            successRate = 0,
+            totalTime = 0,
+            nbCompany = 0,
+            city = 0,
+            favoriteTheme = "n/a",
+            difficulty = "n/a",
+            winSerie = 0,
+            currentWinSerie = 0,
+            nbTeammate = 0,
+            nbDepartment = 0,
+            territoryRate = 0
+        ),
+        graphByDate = emptyList(),
+        graphByDifficulty = emptyList()
+    )
 }
 
 @Composable
