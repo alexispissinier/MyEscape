@@ -18,10 +18,14 @@ import com.myescape.R
 import com.auth0.android.callback.Callback
 import com.auth0.android.authentication.AuthenticationException
 import com.auth0.android.authentication.storage.CredentialsManagerException
+import com.myescape.data.network.ApiInterface
+import com.myescape.data.network.Auth0Api
+import com.myescape.network.auth0ClientSecret
 
 @Singleton
 class AuthRepository @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val api: Auth0Api // <-- Add this
 ) {
     val auth0 = Auth0.getInstance(
         clientId = context.getString(R.string.com_auth0_client_id),
@@ -108,4 +112,32 @@ class AuthRepository @Inject constructor(
                 }
             })
     }
+
+
+    suspend fun getManagementToken(): String? {
+        return try {
+            val body = mapOf(
+                "client_id" to com.myescape.network.auth0ClientID,
+                "client_secret" to com.myescape.network.auth0ClientSecret,
+                "audience" to com.myescape.network.auth0Audience,
+                "grant_type" to "client_credentials"
+            )
+            val response = api.getManagementToken(body)
+            response.access_token
+        } catch (e: Exception) {
+            Log.e("AuthRepository", "Error getting management token", e)
+            null
+        }
+    }
+
+    suspend fun deleteUser(userId: String, token: String): Boolean {
+        return try {
+            val response = api.deleteUser(userId, "Bearer $token")
+            response.code() == 204
+        } catch (e: Exception) {
+            Log.e("AuthRepository", "Error deleting user", e)
+            false
+        }
+    }
+
 }
