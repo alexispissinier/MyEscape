@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MyEscape</string>
+    <string name="app_name">My Escape Game</string>
     <string name="com_auth0_domain">dev-bj2yzfekcc3lydv8.us.auth0.com</string>
     <string name="com_auth0_client_id">HKs0DQWRj8EpwBu3LVJXE8vArUwZmgMf</string>
 

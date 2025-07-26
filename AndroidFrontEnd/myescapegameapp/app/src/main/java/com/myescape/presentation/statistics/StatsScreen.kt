@@ -307,7 +307,7 @@ fun StatsScreen(
                                 contentPadding = PaddingValues(16.dp)
                             ) {
                                 items(3) {
-                                    SkeletonRoomCard()
+                                    SkeletonRoomRow()
                                 }
                             }
                         } else if (roomUserItems.isEmpty()) {
@@ -395,6 +395,17 @@ fun StatsScreen(
         }
 }
 
+@Composable
+fun SkeletonRoomRow() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth() // ✅ Stretch to full width
+            .height(140.dp) // ✅ Maintain height
+            .padding(vertical = 8.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .shimmerEffect()
+    )
+}
 
 @Composable
 fun TabButton(text: String, selected: Boolean, onClick: (String) -> Unit) {
