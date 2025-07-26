@@ -107,7 +107,7 @@
     <string name="france">France</string>
     <string name="regions">Régions</string>
     <string name="cities_visited">Villes visitées</string>
-    <string name="success_rate">Taux de réussite</string>
+    <string name="success_rate">Réussite</string>
     <string name="games_played_per_month">Parties jouées par mois</string>
     <string name="games_played_per_difficulty">Parties jouées par difficulté</string>
     <string name="feature_coming_soon_title">Fonctionnalité bientôt disponible !</string>
