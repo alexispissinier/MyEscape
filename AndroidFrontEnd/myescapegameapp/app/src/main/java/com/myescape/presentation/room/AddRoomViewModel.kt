@@ -67,6 +67,7 @@ class AddRoomViewModel @Inject constructor(
             SharingStarted.Eagerly,
             ""
         )
+
     init {
         viewModelScope.launch {
             searchQuery

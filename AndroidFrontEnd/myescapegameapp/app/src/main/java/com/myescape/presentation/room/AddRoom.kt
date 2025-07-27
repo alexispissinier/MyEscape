@@ -361,7 +361,7 @@ fun AddRoom(
                     value = date,
                     onValueChange = {},
                     readOnly = true,
-                    placeholder = { Text("dd/mm/yyyy", style = typography.txtAddRoomPlaceholder) },
+                    placeholder = { Text(stringResource(id = R.string.date_format), style = typography.txtAddRoomPlaceholder) },
                     trailingIcon = {
                         IconButton(onClick = {
                             ProfileUtility.showDatePicker(context) { selectedDate ->

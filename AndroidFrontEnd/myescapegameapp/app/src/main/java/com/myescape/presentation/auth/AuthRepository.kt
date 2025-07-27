@@ -133,9 +133,19 @@ class AuthRepository @Inject constructor(
     suspend fun deleteUser(userId: String, token: String): Boolean {
         return try {
             val response = api.deleteUser(userId, "Bearer $token")
-            response.code() == 204
+            if (response.isSuccessful && response.code() == 204) {
+                Log.d("AuthRepository", "User deleted successfully")
+                credentialsManager.clearCredentials()
+                true
+            } else {
+                Log.w(
+                    "AuthRepository",
+                    "Failed to delete user: HTTP ${response.code()} - ${response.message()}"
+                )
+                false
+            }
         } catch (e: Exception) {
-            Log.e("AuthRepository", "Error deleting user", e)
+            Log.e("AuthRepository", "Exception while deleting user", e)
             false
         }
     }

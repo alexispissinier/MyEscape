@@ -3,8 +3,11 @@ package com.myescape.core.util
 import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.util.Log
+import android.widget.Toast
+import androidx.compose.material3.AlertDialog
 import com.auth0.android.Auth0
 import com.auth0.android.authentication.AuthenticationAPIClient
 import com.auth0.android.authentication.storage.CredentialsManagerException
@@ -31,10 +34,18 @@ object ProfileUtility {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val listener = DatePickerDialog.OnDateSetListener { _, selectedYear, selectedMonth, selectedDay ->
-            onDateSelected(String.format("%02d/%02d/%04d", selectedDay, selectedMonth + 1, selectedYear))
-        }
-
+        val listener =
+            DatePickerDialog.OnDateSetListener { _, selectedYear, selectedMonth, selectedDay ->
+                // Format as yyyy-MM-dd
+                onDateSelected(
+                    String.format(
+                        "%04d-%02d-%02d",
+                        selectedYear,
+                        selectedMonth + 1,
+                        selectedDay
+                    )
+                )
+            }
         val datePicker = DatePickerDialog(context, listener, year, month, day)
         datePicker.datePicker.maxDate = System.currentTimeMillis() // ✅ today and before only
         datePicker.show()
@@ -59,16 +70,50 @@ object ProfileUtility {
     fun openContactUs(context: Context) {
         val email = "contact@myescapegame.fr"
 
-        // Intent to send email via any app
-        val intent = Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse("mailto:$email")
+        val emailApps = listOf(
+            Triple("Gmail", "com.google.android.gm", "googlegmail://co?to=$email"),
+            Triple("Outlook", "com.microsoft.office.outlook", "ms-outlook://compose?to=$email"),
+            Triple(
+                "Yahoo Mail",
+                "com.yahoo.mobile.client.android.mail",
+                "ymail://mail/compose?to=$email"
+            ),
+            Triple("Spark", "com.readdle.spark", "readdle-spark://compose?recipient=$email"),
+            Triple("Default", "", "mailto:$email")
+        )
+
+        val packageManager = context.packageManager
+
+        val availableApps = emailApps.filter { (_, packageName, _) ->
+            packageName.isEmpty() || try {
+                packageManager.getPackageInfo(packageName, 0)
+                true
+            } catch (_: PackageManager.NameNotFoundException) {
+                false
+            }
         }
 
-        if (intent.resolveActivity(context.packageManager) != null) {
-            context.startActivity(Intent.createChooser(intent, "Send Email"))
-        } else {
-            // Optionally show a Toast or Snackbar: no email app found
+        if (availableApps.isEmpty()) {
+            Toast.makeText(context, "No email app available", Toast.LENGTH_SHORT).show()
+            return
         }
+
+        val appNames = availableApps.map { it.first }.toTypedArray()
+
+        // ✅ This is the correct classic AlertDialog for non-Compose use
+        androidx.appcompat.app.AlertDialog.Builder(context)
+            .setTitle("Contact using")
+            .setItems(appNames) { _, which ->
+                val uri = Uri.parse(availableApps[which].third)
+                val intent = Intent(Intent.ACTION_VIEW, uri)
+                try {
+                    context.startActivity(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(context, "Unable to open email app", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }
 
@@ -132,6 +177,7 @@ object AuthManager {
             null
         }
     }
+
     private fun extractUserInfoFromIdToken(idToken: String): Quad<String?, String?, String?, String?> {
         return try {
             val parts = idToken.split(".")
@@ -180,5 +226,6 @@ data class AuthUserInfo(
     val email: String?,
     val profilePicture: String?
 )
+
 data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
 
