@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,7 +20,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
+import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.presentation.company.getDistanceInKm
 
 object EscapeRoomHorizontal {
 
@@ -95,9 +98,22 @@ object EscapeRoomHorizontal {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+
+                    val distanceKm = remember(roomItem.latitude, roomItem.longitude, LocationManager.lastLocation) {
+                        getDistanceInKm(
+                            LocationManager.lastLocation,
+                            roomItem.latitude,
+                            roomItem.longitude
+                        )
+                    }
+
+                    val displayDistance = distanceKm?.toDoubleOrNull()?.let {
+                        if (it < 1.0) "${(it * 1000).toInt()} m" else String.format("%.1f km", it)
+                    } ?: "–"
+
                     Text(
-                        text = String.format("%.1fkm", roomItem.latitude?.coerceAtMost(10000.0)),
-                        style = MaterialTheme.typography.bodySmall,
+                        text = displayDistance,
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                         color = Color.White.copy(alpha = 0.9f),
                         textAlign = TextAlign.End
                     )

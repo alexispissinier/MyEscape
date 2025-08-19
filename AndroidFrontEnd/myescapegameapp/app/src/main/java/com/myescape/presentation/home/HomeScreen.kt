@@ -97,7 +97,7 @@ fun HomeScreen(
                 if (location != null) {
                     Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                     viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
-
+                    viewModel.getRecommendations(lat = location.latitude, lon = location.longitude)
                 }
             }
         } else {
