@@ -25,6 +25,7 @@ class HomeBaseVC: UIViewController {
         searchTf.text = "Find a room near you"~
         searchTf.searchTextField.font = UIFont.SourceSansProRegular(ofSize: 16)
         searchTf.searchTextField.textColor = .hexStringToUIColor(hexStr: "7E8389")
+        searchTf.searchTextField.clearButtonMode = .never 
         self.setDependency()
         self.viewModel.triggerIsloadingsForSkeleton()
         self.loadCards()
