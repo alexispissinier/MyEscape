@@ -20,7 +20,8 @@ import androidx.compose.ui.draw.clip
 fun ThemeCard(
     themeItem: ThemeItem,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit = {}
+    backgroundColor: Color,
+    onClick: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -32,7 +33,7 @@ fun ThemeCard(
             modifier = Modifier
                 .size(120.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(themeItem.backgroundColor),
+                .background(backgroundColor), // ✅ use passed backgroundColor
             contentAlignment = Alignment.Center
         ) {
             Image(
@@ -48,7 +49,7 @@ fun ThemeCard(
             text = themeItem.name,
             style = MaterialTheme.typography.bodySmall,
             fontSize = 14.sp,
-            color = Color(0xFF2D3E50), // matches the label color from screenshot
+            color = Color(0xFF2D3E50), // matches your label color
             maxLines = 1
         )
     }

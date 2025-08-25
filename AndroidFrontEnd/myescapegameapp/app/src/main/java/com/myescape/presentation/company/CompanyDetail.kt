@@ -122,18 +122,25 @@ fun CompanyDetail(
                 // Social + Website
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     detail.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
                         TextButton(onClick = { openUrl(context, url) }) {
-                            Text(text = stringResource(id = R.string.visit_site), style = typography.underlinePlain)
+                            Text(
+                                text = stringResource(id = R.string.visit_site),
+                                style = typography.underlinePlain,
+                                color = AppColor.PrimaryRed
+                            )
                         }
                     }
 
                     detail.instagramURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.instagram), // you need to add this icon
+                                painter = painterResource(id = R.drawable.instagram),
                                 contentDescription = "Instagram",
                                 tint = Color.Unspecified
                             )
@@ -141,9 +148,12 @@ fun CompanyDetail(
                     }
 
                     detail.facebookURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.facebook), // you need to add this icon
+                                painter = painterResource(id = R.drawable.facebook),
                                 contentDescription = "Facebook",
                                 tint = Color.Unspecified
                             )
@@ -151,9 +161,12 @@ fun CompanyDetail(
                     }
 
                     detail.tripadvisorURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.tripadvisor), // you need to add this icon
+                                painter = painterResource(id = R.drawable.tripadvisor),
                                 contentDescription = "TripAdvisor",
                                 tint = Color.Unspecified
                             )
@@ -161,9 +174,12 @@ fun CompanyDetail(
                     }
 
                     detail.youtubeURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.youtube), // you need to add this icon
+                                painter = painterResource(id = R.drawable.youtube),
                                 contentDescription = "YouTube",
                                 tint = Color.Unspecified
                             )
@@ -171,15 +187,19 @@ fun CompanyDetail(
                     }
 
                     detail.twitterURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = { openUrl(context, url) }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.x), // you need to add this icon
+                                painter = painterResource(id = R.drawable.x),
                                 contentDescription = "Twitter",
                                 tint = Color.Unspecified
                             )
                         }
                     }
                 }
+
 
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -429,8 +449,9 @@ fun RoomItem(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
+                if (distanceKm != null)
                 Text(
-                    text = "${distanceKm ?: "–"} km",
+                    text = "$distanceKm km",
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                     color = Color(0xFF2B2D3A)
                 )

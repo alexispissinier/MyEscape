@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -407,6 +408,13 @@ fun Section(title: String, content: @Composable () -> Unit) {
     Spacer(modifier = Modifier.height(24.dp))
 }
 
+// Define your app red colors
+private val appRedColors = listOf(
+    Color(0xFFEF9292),
+    Color(0xFFFF8BA1),
+    Color(0xFF7B0D04)
+)
+
 @Composable
 fun HorizontalThemeList(
     items: List<ThemeItem>,
@@ -414,17 +422,19 @@ fun HorizontalThemeList(
     onThemeClick: (ThemeItem) -> Unit
 ) {
     LazyRow(contentPadding = PaddingValues(horizontal = 0.dp)) {
-        items(items) { item ->
+        itemsIndexed(items) { index, item ->   // 👈 use itemsIndexed to get index
+            val bgColor = appRedColors[index % appRedColors.size]  // cycle colors
+
             ThemeCard(
                 themeItem = item,
                 modifier = Modifier.padding(end = 12.dp),
-                onClick = {
-                    onThemeClick(item) // 🔔 Invoke callback
-                }
+                backgroundColor = bgColor, // pass color
+                onClick = { onThemeClick(item) }
             )
         }
     }
 }
+
 
 
 @Composable

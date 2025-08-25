@@ -6,7 +6,7 @@
 
     <!-- Location -->
     <string name="Activer_votre_localisation_title">Localisation autorisation requise</string>
-    <string name="Activer_votre_localisation_description">Pour accéder aux salles proches de vous, laccès à la localisation est requise</string>
+    <string name="Activer_votre_localisation_description">Pour accéder aux salles proches de vous l’accès à la localisation est requise</string>
 
     <string name="home">Accueil</string>
     <string name="search">Recherche</string>
@@ -79,7 +79,7 @@
     <string name="delete">Supprimer</string>
     <string name="add_a_part">Ajouter une partie</string>
     <string name="edit_a_part">Modifier une partie</string>
-    <string name="no_favorite_available">Aucun favori disponible</string>
+    <string name="no_favorite_available">Aucun favoris disponible</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
     <string name="find_a_room">Trouver une salle</string>

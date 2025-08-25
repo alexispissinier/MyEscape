@@ -42,8 +42,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -82,10 +84,13 @@ import com.myescape.core.util.LocationManager
 import com.myescape.presentation.search.filters.SearchQueryManager
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import androidx.compose.runtime.State
+import androidx.compose.ui.focus.onFocusChanged
 
 
 @Composable
 fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hiltViewModel()) {
+
     var isMapView by remember { mutableStateOf(true) }
     var searchQuery by remember { mutableStateOf("") }
     val hasZoomedOnce = rememberSaveable { mutableStateOf(false) }
@@ -165,11 +170,23 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             ) {
                 SearchHeader(
                     searchQuery = searchQuery,
-                    onSearchQueryChange = { searchQuery = it },
+                    onSearchQueryChange = {  newQuery ->
+                        if (selectedRoom.value != null) {
+                            selectedRoom.value = null
+                        }
+                        searchQuery = newQuery
+                    },
                     onFilterClick = {
+                        Log.d("Search screen", "SearchScreen:fsf df")
                         SearchQueryManager.initialLoad()
                         viewModel.updateCount()
                         navController.navigate(Route.Filter.route)
+                    },
+                    onKeyboardShown = {
+                        // Reset the selected room when the user starts typing
+                        if (selectedRoom.value != null) {
+                            selectedRoom.value = null
+                        }
                     }
                 )
 
@@ -207,11 +224,22 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
             ) {
                 SearchHeader(
                     searchQuery = searchQuery,
-                    onSearchQueryChange = { searchQuery = it },
+                    onSearchQueryChange = { newQuery ->
+                        if (selectedRoom.value != null) {
+                            selectedRoom.value = null
+                        }
+                        searchQuery = newQuery
+                    },
                     onFilterClick = {
                         SearchQueryManager.initialLoad()
                         viewModel.updateCount()
                         navController.navigate(Route.Filter.route)
+                    },
+                    onKeyboardShown = {
+                        // Reset the selected room when the user starts typing
+                        if (selectedRoom.value != null) {
+                            selectedRoom.value = null
+                        }
                     }
                 )
             }
@@ -269,6 +297,93 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 }
 
 
+// --- Cluster Item wrapper ---
+// --- Cluster Item wrapper ---
+data class RoomClusterItem(val room: EscapeRoomItem) : ClusterItem {
+    override fun getPosition(): LatLng =
+        LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
+
+    override fun getTitle(): String? = room.name
+    override fun getSnippet(): String? = room.companyName
+    override fun getZIndex(): Float? = null // ✅ required by your ClusterItem version
+}
+
+// --- Renderer ---
+class CustomRenderer(
+    private val context: Context,
+    map: GoogleMap,
+    clusterManager: ClusterManager<ClusterItem>,
+    private val selectedRoom: State<EscapeRoomItem?>
+) : DefaultClusterRenderer<ClusterItem>(context, map, clusterManager) {
+
+    private val normalIcon: BitmapDescriptor by lazy {
+        bitmapFromVector(context, R.drawable.mappin, size = 96)
+    }
+
+    private val selectedIcon: BitmapDescriptor by lazy {
+        bitmapFromVector(context, R.drawable.mappinselect, size = 116) // bigger when selected
+    }
+
+    override fun onBeforeClusterItemRendered(item: ClusterItem, markerOptions: MarkerOptions) {
+        val isSelected = isSelectedItem(item)
+        markerOptions.icon(if (isSelected) selectedIcon else normalIcon)
+        markerOptions.zIndex(if (isSelected) 1f else 0f)
+    }
+
+    override fun onClusterItemUpdated(item: ClusterItem, marker: Marker) {
+        val isSelected = isSelectedItem(item)
+        marker.setIcon(if (isSelected) selectedIcon else normalIcon)
+        marker.zIndex = if (isSelected) 1f else 0f
+    }
+
+    override fun onBeforeClusterRendered(cluster: Cluster<ClusterItem>, markerOptions: MarkerOptions) {
+        markerOptions.icon(createClusterIcon(cluster.size))
+    }
+
+    override fun onClusterUpdated(cluster: Cluster<ClusterItem>, marker: Marker) {
+        marker.setIcon(createClusterIcon(cluster.size))
+    }
+
+    private fun isSelectedItem(item: ClusterItem): Boolean {
+        val selected = selectedRoom.value ?: return false
+        return (item as? RoomClusterItem)?.room?.id == selected.id
+    }
+
+    private fun createClusterIcon(count: Int): BitmapDescriptor {
+        val diameter = 100
+        val bitmap = Bitmap.createBitmap(diameter, diameter, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+
+        val circlePaint = Paint().apply {
+            color = AppColor.PrimaryRed.toArgb() // uses your Compose color
+            isAntiAlias = true
+        }
+        canvas.drawCircle(diameter / 2f, diameter / 2f, diameter / 2f, circlePaint)
+
+        val textPaint = Paint().apply {
+            color = Color.White.toArgb()
+            textSize = 36f
+            textAlign = Paint.Align.CENTER
+            isAntiAlias = true
+        }
+        canvas.drawText(count.toString(), diameter / 2f, diameter / 2f + 12f, textPaint)
+
+        return BitmapDescriptorFactory.fromBitmap(bitmap)
+    }
+}
+
+// --- Helper to convert vector to bitmap ---
+fun bitmapFromVector(context: Context, vectorResId: Int, size: Int = 64): BitmapDescriptor {
+    val drawable = ContextCompat.getDrawable(context, vectorResId)!!
+    val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    drawable.setBounds(0, 0, canvas.width, canvas.height)
+    drawable.draw(canvas)
+    return BitmapDescriptorFactory.fromBitmap(bitmap)
+}
+
+// --- Map Composable ---
+@SuppressLint("MissingPermission")
 @Composable
 fun RoomMapView(
     rooms: List<EscapeRoomItem>,
@@ -294,11 +409,9 @@ fun RoomMapView(
     var clusterManager by remember { mutableStateOf<ClusterManager<ClusterItem>?>(null) }
     var isInitialZoomDone by rememberSaveable { mutableStateOf(false) }
     val isMapReady = remember { mutableStateOf(false) }
-    val currentRoomsState = rememberUpdatedState(rooms)
-
 
     // ✅ 1. Initialize map and clusterManager safely
-    DisposableEffect (mapView) {
+    DisposableEffect(mapView) {
         val mapReadyCallback = OnMapReadyCallback { googleMap ->
             googleMapRef = googleMap
             isMapReady.value = true
@@ -306,7 +419,9 @@ fun RoomMapView(
             try {
                 MapsInitializer.initialize(context)
                 googleMap.uiSettings.isZoomControlsEnabled = false
-                googleMap.uiSettings.isMapToolbarEnabled = false
+                googleMap.uiSettings.isMapToolbarEnabled = true
+                googleMap.isMyLocationEnabled = true   // ✅ Blue dot
+                googleMap.uiSettings.isMyLocationButtonEnabled = false
                 googleMap.setMapStyle(
                     MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
                 )
@@ -317,17 +432,19 @@ fun RoomMapView(
             // ✅ Delay attaching ClusterManager until mapView is properly attached
             mapView.post {
                 val manager = ClusterManager<ClusterItem>(context, googleMap).apply {
-                    renderer = CustomRenderer(context, googleMap, this)
+                    renderer = CustomRenderer(
+                        context, googleMap, this,
+                        selectedRoom = selectedRoom
+                    )
 
                     setOnClusterItemClickListener { item ->
-                        val match = currentRoomsState.value.find {
-                            it.latitude == item.position.latitude &&
-                                    it.longitude == item.position.longitude
+                        val room = (item as? RoomClusterItem)?.room
+                        if (room != null) {
+                            Log.d("RoomMapView", "Pin tapped: $room")
+                            onRoomSelected(room)
+                        } else {
+                            Log.w("RoomMapView", "❌ No match found for pin at ${item.position}")
                         }
-                        match?.let {
-                            Log.d("RoomMapView", "Pin tapped: $it")
-                            onRoomSelected(it)
-                        } ?: Log.w("RoomMapView", "❌ No match found for pin at ${item.position}")
                         true
                     }
 
@@ -349,7 +466,7 @@ fun RoomMapView(
         mapView.getMapAsync(mapReadyCallback)
 
         onDispose {
-            // Cleanup if needed in future
+            // cleanup if needed
         }
     }
 
@@ -358,51 +475,77 @@ fun RoomMapView(
         if (isMapReady.value) {
             googleMapRef?.let { map ->
                 if (shouldAnimateZoom) {
+                    Log.d("RoomMapView", "Animating zoom to center: $center")
                     map.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 5f))
                     map.animateCamera(
                         CameraUpdateFactory.newLatLngZoom(center, 12f),
                         2000,
                         object : GoogleMap.CancelableCallback {
-                            override fun onFinish() = onZoomCompleted()
-                            override fun onCancel() {}
+                            override fun onFinish() {
+                                Log.d("RoomMapView", "Zoom animation finished")
+                                onZoomCompleted()
+                            }
+                            override fun onCancel() {
+                                Log.d("RoomMapView", "Zoom animation cancelled")
+                            }
                         }
                     )
                 } else if (savedCameraPosition != null) {
+                    Log.d("RoomMapView", "Restoring saved camera position")
                     map.moveCamera(CameraUpdateFactory.newCameraPosition(savedCameraPosition))
                 }
             }
         }
     }
 
-
     // ✅ 3. Add markers when map is ready and rooms loaded
     LaunchedEffect(isMapReady.value, rooms, clusterManager) {
         if (isMapReady.value && clusterManager != null && rooms.isNotEmpty()) {
+            Log.d("RoomMapView", "Adding markers for ${rooms.size} rooms")
             clusterManager?.let { manager ->
                 manager.clearItems()
                 rooms.forEach { room ->
-                    val item = object : ClusterItem {
-                        override fun getPosition(): LatLng =
-                            LatLng(room.latitude ?: 0.0, room.longitude ?: 0.0)
-
-                        override fun getTitle(): String? = room.name
-                        override fun getSnippet(): String? = room.companyName
-                        override fun getZIndex(): Float? = null
-                    }
-                    manager.addItem(item)
+                    manager.addItem(RoomClusterItem(room))
                 }
                 manager.cluster()
             }
         }
     }
 
-    // ✅ 4. Render map
-    AndroidView(
-        factory = { mapView },
-        modifier = modifier
-    )
-}
+    // ✅ 4. Re-render markers when selection changes
+    LaunchedEffect(selectedRoom.value) {
+        Log.d("RoomMapView", "Selected room changed: ${selectedRoom.value}")
+        clusterManager?.cluster()
+    }
 
+    // ✅ 5. Render map
+    Box(modifier = modifier.fillMaxSize()) {
+        // The map
+        AndroidView(
+            factory = { mapView },
+            modifier = Modifier.matchParentSize()
+        )
+
+        // Custom recenter button
+        FloatingActionButton(
+            onClick = {
+                googleMapRef?.let { map ->
+                    val location = map.myLocation
+                    if (location != null) {
+                        val latLng = LatLng(location.latitude, location.longitude)
+                        map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+                    }
+                }
+            },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(horizontal = 20.dp, vertical = 100.dp)
+        ) {
+            Icon(Icons.Default.MyLocation , contentDescription = "My Location")
+        }
+    }
+
+}
 
 
 @Composable
@@ -467,76 +610,13 @@ fun ToggleSwitch(
 
 }
 
-class CustomRenderer(
-    context: Context,
-    map: GoogleMap,
-    clusterManager: ClusterManager<ClusterItem>
-) : DefaultClusterRenderer<ClusterItem>(context, map, clusterManager) {
-
-    private val markerIcon: BitmapDescriptor = bitmapFromVector(context, R.drawable.mappin)
-
-    override fun onBeforeClusterItemRendered(item: ClusterItem, markerOptions: MarkerOptions) {
-        markerOptions.icon(markerIcon)
-    }
-
-    override fun onBeforeClusterRendered(
-        cluster: Cluster<ClusterItem>,
-        markerOptions: MarkerOptions
-    ) {
-        markerOptions.icon(createClusterIcon(cluster.size))
-    }
-
-    // ✅ Fix: update cluster icon during zoom transitions
-    override fun onClusterUpdated(cluster: Cluster<ClusterItem>, marker: Marker) {
-        marker.setIcon(createClusterIcon(cluster.size))
-    }
-
-    private fun createClusterIcon(count: Int): BitmapDescriptor {
-        val diameter = 100
-        val bitmap = Bitmap.createBitmap(diameter, diameter, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-
-        // Red circle
-        val circlePaint = Paint().apply {
-            color = AppColor.PrimaryRed.toArgb()
-            isAntiAlias = true
-        }
-        canvas.drawCircle(diameter / 2f, diameter / 2f, diameter / 2f, circlePaint)
-
-        // White count text
-        val textPaint = Paint().apply {
-            color = Color.White.toArgb()
-            textSize = 36f
-            textAlign = Paint.Align.CENTER
-            isAntiAlias = true
-        }
-        canvas.drawText(count.toString(), diameter / 2f, diameter / 2f + 12f, textPaint)
-
-        return BitmapDescriptorFactory.fromBitmap(bitmap)
-    }
-
-    private fun bitmapFromVector(context: Context, @DrawableRes vectorResId: Int): BitmapDescriptor {
-        val drawable = ContextCompat.getDrawable(context, vectorResId)
-            ?: throw IllegalArgumentException("Drawable not found")
-
-        val width = drawable.intrinsicWidth
-        val height = drawable.intrinsicHeight
-
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        drawable.setBounds(0, 0, canvas.width, canvas.height)
-        drawable.draw(canvas)
-
-        return BitmapDescriptorFactory.fromBitmap(bitmap)
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchHeader(
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    onFilterClick: () -> Unit
+    onFilterClick: () -> Unit,
+    onKeyboardShown: () -> Unit ,
 ) {
     Column(
         modifier = Modifier
@@ -559,22 +639,40 @@ fun SearchHeader(
                 value = searchQuery,
                 onValueChange = onSearchQueryChange,
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray)
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = null,
+                        tint = Color.Gray
+                    )
+                },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { onSearchQueryChange("") }) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                tint = Color.Gray
+                            )
+                        }
+                    }
                 },
                 placeholder = {
                     Text(
                         text = stringResource(id = R.string.search_placeholder),
-                        style = MaterialTheme.typography.bodyLarge, // ✅ proper baseline
+                        style = MaterialTheme.typography.bodyLarge,
                         color = Color.Gray
                     )
                 },
-                textStyle = MaterialTheme.typography.bodyLarge.copy( // ✅ consistent text style
-                    lineHeight = 20.sp // optional: increases spacing
-                ),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 56.dp) // ✅ standard height
-                    .shadow(4.dp, shape = RoundedCornerShape(12.dp), clip = true),
+                    .heightIn(min = 56.dp)
+                    .shadow(4.dp, shape = RoundedCornerShape(12.dp), clip = true)
+                    .onFocusChanged() { focusState ->
+                        if (focusState.isFocused) {
+                            onKeyboardShown() // ✅ fire callback when user taps field
+                        }
+                    },
                 shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.textFieldColors(
                     containerColor = Color(0xFFF1F1F1),
@@ -584,29 +682,40 @@ fun SearchHeader(
                 singleLine = true
             )
 
-
-
-
             Spacer(modifier = Modifier.width(12.dp))
 
-            Surface(
-                modifier = Modifier.size(48.dp),
-                shape = CircleShape,
-                color = Color.White,
-                shadowElevation = 6.dp, // 👈 This applies the shadow
+            Box(
+                modifier = Modifier.size(48.dp) // keep outer box same as button
             ) {
-                IconButton(onClick = onFilterClick, modifier = Modifier.fillMaxSize()) {
-                    Icon(
-                        imageVector = Icons.Default.Tune,
-                        contentDescription = stringResource(id = R.string.search_filter_icon_desc),
-                        tint = Color(0xFF7B0D04),
-                        modifier = Modifier.size(24.dp)
-                    )
+                Surface(
+                    modifier = Modifier.matchParentSize(),
+                    shape = CircleShape,
+                    color = Color.White,
+                    shadowElevation = 6.dp
+                ) {
+                    IconButton(
+                        onClick = onFilterClick,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Tune,
+                            contentDescription = stringResource(id = R.string.search_filter_icon_desc),
+                            tint = AppColor.PrimaryRed,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
+                if (SearchQueryManager.isFilterApplied())
+                // 🔴 Badge (top-right corner)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = (-4).dp, y = 4.dp) // tweak positioning
+                        .size(10.dp)
+                        .background(AppColor.PrimaryRed, CircleShape)
+                )
             }
 
         }
     }
 }
-
-

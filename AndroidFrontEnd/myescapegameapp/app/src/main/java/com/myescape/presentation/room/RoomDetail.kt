@@ -59,6 +59,7 @@ import com.myescape.core.navigation.AuthState
 import com.myescape.core.navigation.Route
 import com.myescape.core.theme.AppColor
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.presentation.company.openUrl
 import com.myescape.presentation.favorite.FavoriteManager
 import com.myescape.presentation.home.HomeViewModel
 import kotlinx.coroutines.launch
@@ -111,7 +112,7 @@ fun RoomDetail(
                 modifier = Modifier
                     .padding(padding)
                     .verticalScroll(scrollState)
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = 2.dp)
                     .background(Color.White)
             ) {
                 Text(detail.name ?: "NA", fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -129,11 +130,15 @@ fun RoomDetail(
                     )
                 }
 
-                Row {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     detail.company?.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        TextButton(onClick = {
-                            openUrl(context, url)
-                        }, contentPadding = PaddingValues(0.dp)) {
+                        TextButton(
+                            onClick = { openUrl(context, url) },
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
                             Text(
                                 text = stringResource(id = R.string.visit_site),
                                 color = AppColor.PrimaryRed,
@@ -145,14 +150,12 @@ fun RoomDetail(
                     }
 
                     detail.company?.instagramURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = {
-                            com.myescape.presentation.company.openUrl(
-                                context,
-                                url
-                            )
-                        }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.instagram), // you need to add this icon
+                                painter = painterResource(id = R.drawable.instagram),
                                 contentDescription = "Instagram",
                                 tint = Color.Unspecified
                             )
@@ -160,14 +163,12 @@ fun RoomDetail(
                     }
 
                     detail.company?.facebookURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = {
-                            com.myescape.presentation.company.openUrl(
-                                context,
-                                url
-                            )
-                        }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.facebook), // you need to add this icon
+                                painter = painterResource(id = R.drawable.facebook),
                                 contentDescription = "Facebook",
                                 tint = Color.Unspecified
                             )
@@ -175,14 +176,12 @@ fun RoomDetail(
                     }
 
                     detail.company?.tripadvisorURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = {
-                            com.myescape.presentation.company.openUrl(
-                                context,
-                                url
-                            )
-                        }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.tripadvisor), // you need to add this icon
+                                painter = painterResource(id = R.drawable.tripadvisor),
                                 contentDescription = "TripAdvisor",
                                 tint = Color.Unspecified
                             )
@@ -190,14 +189,12 @@ fun RoomDetail(
                     }
 
                     detail.company?.youtubeURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = {
-                            com.myescape.presentation.company.openUrl(
-                                context,
-                                url
-                            )
-                        }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.youtube), // you need to add this icon
+                                painter = painterResource(id = R.drawable.youtube),
                                 contentDescription = "YouTube",
                                 tint = Color.Unspecified
                             )
@@ -205,20 +202,19 @@ fun RoomDetail(
                     }
 
                     detail.company?.twitterURL?.takeIf { it.isNotBlank() }?.let { url ->
-                        IconButton(onClick = {
-                            com.myescape.presentation.company.openUrl(
-                                context,
-                                url
-                            )
-                        }) {
+                        IconButton(
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.x), // you need to add this icon
+                                painter = painterResource(id = R.drawable.x),
                                 contentDescription = "Twitter",
                                 tint = Color.Unspecified
                             )
                         }
                     }
                 }
+
 
                 // Tapable address row
                 detail.address?.let { addr ->
@@ -471,7 +467,7 @@ fun FavoriteToggleButton(
 ) {
     val favoriteIds by viewModel.favoriteRoomIds.collectAsState()
     val isFavorite = favoriteIds.contains(roomId)
-
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     // Logging
@@ -487,7 +483,10 @@ fun FavoriteToggleButton(
                 AuthState.disableGuestMode()
             } else {
                 scope.launch {
-                    viewModel.toggleFavorite(roomId)
+                    viewModel.toggleFavorite(
+                        context = context,
+                        roomId = roomId
+                    )
                 }
             }
         },

@@ -1,5 +1,7 @@
 package com.myescape.presentation.room
 
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myescape.data.repositoryImpl.HomeRepository
@@ -15,7 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
+import androidx.compose.ui.platform.LocalContext
 @HiltViewModel
 class RoomDetailViewModel @Inject constructor(
     private val roomRepository: RoomDetailRepository, // HomeRepository is injected by Hilt
@@ -29,9 +31,13 @@ class RoomDetailViewModel @Inject constructor(
 
     val favoriteRoomIds: StateFlow<List<String>> = favoriteManager.favoriteRoomIds
 
-    fun toggleFavorite(roomId: String) {
+
+    fun toggleFavorite(context: Context, roomId: String) {
         viewModelScope.launch {
-            favoriteManager.toggleFavorite(roomId)
+            favoriteManager.toggleFavorite(
+                context = context,
+                roomId = roomId
+            )
         }
     }
 

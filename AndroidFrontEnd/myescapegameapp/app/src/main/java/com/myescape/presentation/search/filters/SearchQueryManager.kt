@@ -129,5 +129,19 @@ object SearchQueryManager {
             searchMode = "any"
         )
     }
+
+    fun isFilterApplied(): Boolean {
+        val state = finalState
+
+        return when {
+            !state.searchTerm.isNullOrBlank() -> true
+            state.minPlayers != null && state.minPlayers != 0 -> true
+            state.maxPrice != null && state.maxPrice != 150 -> true
+            state.minAge != null && state.minAge != 0 -> true
+            state.themeList.isNotEmpty() -> true
+            state.difficultyList.isNotEmpty() -> true
+            else -> false
+        }
+    }
 }
 

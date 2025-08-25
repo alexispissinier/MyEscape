@@ -1,5 +1,6 @@
 package com.myescape.presentation.favorite
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myescape.data.repositoryImpl.RoomDetailRepository
@@ -13,7 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoriteScreenViewModel @Inject constructor(
-    private val repository: RoomDetailRepository
+    private val repository: RoomDetailRepository,
+    private val favoriteManager: FavoriteManager
 ) : ViewModel() {
 
     private val _isLoading = MutableStateFlow(false)
@@ -39,6 +41,25 @@ class FavoriteScreenViewModel @Inject constructor(
                 _isLoading.value = false
             }
         }
+    }
+    fun toggleFavorite(context: Context, roomId: String) {
+        viewModelScope.launch {
+            try {
+                viewModelScope.launch {
+                    favoriteManager.toggleFavorite(
+                        context = context,
+                        roomId = roomId
+                    )
+                }
+                removeFavoriteLocally(roomId)
+            } catch (e: Exception) {
+                // Handle gracefully (show toast/snackbar if needed)
+            }
+        }
+    }
+
+    fun removeFavoriteLocally(roomId: String) {
+        _favoriteRooms.value = _favoriteRooms.value.filterNot { it.id == roomId }
     }
 
     private fun mapToEscapeRoomItem(data: RoomUsersQuery.Room): EscapeRoomItem {

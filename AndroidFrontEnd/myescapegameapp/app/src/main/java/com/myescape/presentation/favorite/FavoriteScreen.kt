@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,7 +49,13 @@ import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.presentation.company.CompanyDetailViewModel
 import com.myescape.presentation.company.RoomItem
+import androidx.compose.material3.*
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.myescape.domain.models.EscapeRoomItem
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoriteScreen(
     navController: NavController,
@@ -57,6 +64,10 @@ fun FavoriteScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val favorites by viewModel.favoriteRooms.collectAsState()
     val userLocation = remember { LocationManager.lastLocation }
+    val context = LocalContext.current
+
+    // Track item pending deletion
+    var pendingDelete by remember { mutableStateOf<EscapeRoomItem?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.loadFavorites()
@@ -82,14 +93,14 @@ fun FavoriteScreen(
                 .padding(top = 24.dp, bottom = 12.dp)
         )
 
-        if (isLoading) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(
-                    color = Color(0xFF980722)
-                )
+        when {
+            isLoading -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Color(0xFF980722))
+                }
             }
-        } else {
-            if (favorites.isEmpty()) {
+
+            favorites.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         text = stringResource(id = R.string.no_favorite_available),
@@ -97,23 +108,86 @@ fun FavoriteScreen(
                         fontSize = 16.sp
                     )
                 }
-            } else {
+            }
+
+            else -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(favorites, key = { it.id }) { room ->
-                        RoomItem(
-                            item = room,
-                            userLocation = userLocation,
-                            navController = navController
+                        val dismissState = rememberSwipeToDismissBoxState(
+                            confirmValueChange = { value ->
+                                if (value == SwipeToDismissBoxValue.EndToStart) {
+                                    pendingDelete = room // 👈 ask confirmation
+                                    false // don’t auto-dismiss
+                                } else false
+                            }
+                        )
+
+                        SwipeToDismissBox(
+                            state = dismissState,
+                            enableDismissFromStartToEnd = false,
+                            backgroundContent = {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(Color.Red)
+                                        .padding(horizontal = 20.dp),
+                                    contentAlignment = Alignment.CenterEnd
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Unfavorite",
+                                        tint = Color.White
+                                    )
+                                }
+                            },
+                            content = {
+                                Surface(
+                                    color = Color.White,
+                                    tonalElevation = 2.dp,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    RoomItem(
+                                        item = room,
+                                        userLocation = userLocation,
+                                        navController = navController
+                                    )
+                                }
+                            }
                         )
                     }
                 }
             }
         }
     }
+
+    // 🔔 Show confirmation dialog
+    if (pendingDelete != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Remove Favorite") },
+            text = { Text("Are you sure you want to remove this room from favorites?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingDelete?.let {
+                        viewModel.toggleFavorite(context, it.id)
+                    }
+                    pendingDelete = null
+                }) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
 }
+
 
 
 
