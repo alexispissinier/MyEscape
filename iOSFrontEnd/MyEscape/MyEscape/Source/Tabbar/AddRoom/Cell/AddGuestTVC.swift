@@ -7,7 +7,7 @@
 
 import UIKit
 
-class AddGuestTVC: UITableViewCell, CardTableViewCell {
+class AddGuestTVC: UITableViewCell, CardTableViewCell, UITextFieldDelegate {
     @IBOutlet weak var btnAdd: UIButton!
     @IBOutlet weak var txtName: UITextField!
     @IBOutlet weak var lblHeading: UILabel!
@@ -50,6 +50,21 @@ class AddGuestTVC: UITableViewCell, CardTableViewCell {
     @IBAction func addPressed(_ sender: UIButton) {
         self.addNamePressed?(self.txtName.text)
         self.txtName.text = ""
+    }
+    func textFieldShouldEndEditing(_ textField: UITextField) -> Bool {
+        return true
+    }
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if (self.txtName.text?.count ?? 0) > 2 {
+            self.addNamePressed?(self.txtName.text)
+            self.txtName.text = ""
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    //call any function
+                self.txtName.becomeFirstResponder()
+             }
+        }
+        return false
     }
 }
 extension AddGuestTVC {

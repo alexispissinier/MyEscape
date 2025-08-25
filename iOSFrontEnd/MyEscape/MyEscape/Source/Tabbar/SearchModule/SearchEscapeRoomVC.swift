@@ -258,7 +258,7 @@ class SearchEscapeRoomVC: UIViewController {
                 }
         
         let iconGenerator = GMUDefaultClusterIconGenerator(buckets: [99999], backgroundColors: [UIColor.appRed])
-        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 20)
+        let algorithm = GMUNonHierarchicalDistanceBasedAlgorithm(clusterDistancePoints: 100)
         let renderer = GMUDefaultClusterRenderer(mapView: mpView, clusterIconGenerator: iconGenerator)
         clusterManager = GMUClusterManager(map: mpView, algorithm: algorithm ?? GMUNonHierarchicalDistanceBasedAlgorithm(), renderer: renderer)
         
@@ -307,7 +307,7 @@ class SearchEscapeRoomVC: UIViewController {
                 
                 
                 CATransaction.begin()
-                CATransaction.setValue(2.0, forKey: kCATransactionAnimationDuration)
+                CATransaction.setValue(1.0, forKey: kCATransactionAnimationDuration)
                 self?.mpView.animate(to: camera)
                 CATransaction.commit()
             }
@@ -335,8 +335,8 @@ class SearchEscapeRoomVC: UIViewController {
         self.loadCardsForSelected(for: companyId)
         let probableHeight = CGFloat((self.viewModel.getListForCompany(idCompany: companyId).count*108)+44+40)
         var heightActual = CGFloat(0)
-        if probableHeight > self.mpView.frame.height-CGFloat(300) {
-            heightActual = self.mpView.frame.height-CGFloat(300)
+        if probableHeight > CGFloat(300) {
+            heightActual = CGFloat(300)
         } else {
             heightActual = CGFloat(probableHeight)
         }
@@ -499,9 +499,9 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
     }
     
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
-      mapView.animate(toLocation: marker.position)
+//      mapView.animate(toLocation: marker.position)
       if let _ = marker.userData as? GMUCluster {
-        mapView.animate(toZoom: mapView.camera.zoom + 1)
+//        mapView.animate(toZoom: mapView.camera.zoom + 1)
         NSLog("Did tap cluster")
         return true
       }
@@ -512,11 +512,11 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
             self.showRooms(for: loc.companyID ?? "")
         }
         
-        let mapInsets = UIEdgeInsets(top: 20.0, left: 0.0, bottom: 250, right: 0.0)
-        self.mpView.padding = mapInsets
-        
-        let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 13.0)
-        self.mpView.animate(to: camera)
+//        let mapInsets = UIEdgeInsets(top: 20.0, left: 0.0, bottom: 250, right: 0.0)
+//        self.mpView.padding = mapInsets
+//        
+//        let camera = GMSCameraPosition.camera(withLatitude: marker.position.latitude, longitude: marker.position.longitude, zoom: 13.0)
+//        self.mpView.animate(to: camera)
         
         if let loc : Value = marker.userData as? Value, let locPrev : Value = mapView.selectedMarker?.userData as? Value {
             if loc.id == locPrev.id {
@@ -622,6 +622,7 @@ extension SearchEscapeRoomVC: UITextFieldDelegate {
         if self.viewModel.isLoading.value {
             return false
         }
+        self.unselectMarker()
 //        if self.segmentVW.selectedSegmentIndex == 0 {
 //            self.selectList()
 //            self.segmentVW.selectedSegmentIndex = 1

@@ -59,7 +59,7 @@ class DatePickerViewController: UIViewController {
         datePicker?.date = Date().addDay(n: 1)
         datePicker?.maximumDate = Date()
         datePicker?.locale = .current
-        datePicker?.preferredDatePickerStyle = .inline
+        datePicker?.preferredDatePickerStyle = .wheels
         datePicker?.addTarget(self, action: #selector(handleDateSelection), for: .valueChanged)
         addDatePickerAsSubview()
     }
