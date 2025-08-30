@@ -1901,7 +1901,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = AQN8NLZ8FH;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MyEscape/Info.plist;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "My Escape requires access to your photo library so that you can select picture of played room.";

@@ -178,13 +178,16 @@
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lpP-zu-X7P">
-                                                        <rect key="frame" x="54" y="86.666666666666657" width="0.0" height="0.0"/>
+                                                        <rect key="frame" x="54" y="86.666666666666657" width="112" height="0.0"/>
                                                         <fontDescription key="fontDescription" name="SourceSansPro-Bold" family="Source Sans Pro" pointSize="16"/>
                                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10/02/2022" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5ja-rz-87i">
-                                                        <rect key="frame" x="174.33333333333334" y="77.666666666666657" width="65.666666666666657" height="17.666666666666671"/>
+                                                        <rect key="frame" x="170" y="77.666666666666657" width="70" height="17.666666666666671"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="70" id="N2W-DN-fkQ"/>
+                                                        </constraints>
                                                         <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="14"/>
                                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <nil key="highlightedColor"/>
@@ -208,6 +211,7 @@
                                                     <constraint firstItem="CWG-pS-1PT" firstAttribute="centerY" secondItem="Y7L-WI-JT4" secondAttribute="centerY" id="PsH-vN-I85"/>
                                                     <constraint firstItem="FCb-eE-2TU" firstAttribute="centerY" secondItem="FVl-Ve-6oj" secondAttribute="centerY" id="QVo-nK-Ath"/>
                                                     <constraint firstItem="aQh-EP-tw3" firstAttribute="trailing" secondItem="Nyp-Wa-cha" secondAttribute="trailing" id="Qbu-ku-vPe"/>
+                                                    <constraint firstItem="5ja-rz-87i" firstAttribute="leading" secondItem="lpP-zu-X7P" secondAttribute="trailing" constant="4" id="Ss1-FL-4Dd"/>
                                                     <constraint firstItem="CWG-pS-1PT" firstAttribute="leading" secondItem="Y7L-WI-JT4" secondAttribute="trailing" constant="12" id="TdU-hq-v5O"/>
                                                     <constraint firstItem="aQh-EP-tw3" firstAttribute="centerY" secondItem="FCb-eE-2TU" secondAttribute="centerY" id="ZS8-Cu-tQQ"/>
                                                     <constraint firstItem="Jcb-9p-dIE" firstAttribute="top" secondItem="FVl-Ve-6oj" secondAttribute="bottom" constant="10" id="ZTf-Hv-nWH"/>
