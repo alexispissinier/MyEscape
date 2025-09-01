@@ -13,6 +13,7 @@ class SearchRoomVC: UIViewController {
     var handlerDismiss: ((Value?) -> Void)?
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var searchTextField: PaddedTextField!
+    @IBOutlet weak var animateVw: UIActivityIndicatorView!
     
     private var viewModel: SearchRoomViewModel!
     private var searchWorkItem: DispatchWorkItem?
@@ -75,13 +76,15 @@ class SearchRoomVC: UIViewController {
     
     private func addLoaderView() {
         tblView.isHidden = true
-//        animateVw?.play()
+        animateVw?.startAnimating()
+        animateVw.isHidden = false
     }
     private func removeLoaderView() {
         if arrRoom.count > 0 {
             tblView.isHidden = false
         }
-//        animateVw?.pause()
+        animateVw?.stopAnimating()
+        animateVw.isHidden = true
     }
     
     @IBAction func btnBackPressed(_ sender: UIButton) {
@@ -126,6 +129,7 @@ extension SearchRoomVC: UITextFieldDelegate{
             tblView.isHidden = true
             return
         }
+        self.viewModel.isLoading.update(with: true)
         searchWorkItem = DispatchWorkItem { [weak self] in
             self?.viewModel.searchByName(str: text)
         }

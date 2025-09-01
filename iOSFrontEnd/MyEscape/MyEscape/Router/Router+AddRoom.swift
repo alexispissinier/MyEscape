@@ -8,13 +8,14 @@
 import Foundation
 import UIKit
 import MyEscapeAPI
+import CommonData
 
 extension Router {
-    static func addEscapeRoom(roomPlayed: UsersQuery.Data.Users.Item.RoomUser.Item? = nil) {
+    static func addEscapeRoom(roomPlayed: UsersQuery.Data.Users.Item.RoomUser.Item? = nil, roomObj: Value? = nil) {
         let addRoomVC: AddRoomVC = .create(with: .addRoom)
         addRoomVC.setDependancy(viewModel: AddRoomVCViewModel())
         addRoomVC.roomPLayed = roomPlayed
-
+        addRoomVC.roomObj = roomObj
         let navController = UINavigationController(rootViewController: addRoomVC)
         navController.modalPresentationStyle = .fullScreen
         navController.setNavigationBarHidden(true, animated: false) // Hides the top bar

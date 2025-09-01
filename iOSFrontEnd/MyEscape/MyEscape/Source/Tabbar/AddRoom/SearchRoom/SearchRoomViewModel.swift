@@ -27,7 +27,7 @@ class SearchRoomViewModel: SearchRoomViewModelProtocol {
     }
     
     func searchByName(str: String) {
-        self.isLoading.update(with: true)
+//        self.isLoading.update(with: true)
         
         RemoteDataSource.getSuggestionByName(with: SuggestRequestModel(search: str, select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID", top: 20, suggesterName: "sg", fuzzy: true) ) { response in
             self.searchResponseModel = response

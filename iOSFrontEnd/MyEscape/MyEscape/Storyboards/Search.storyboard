@@ -152,7 +152,7 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1ZN-se-KvW">
                                         <rect key="frame" x="24" y="147" width="319" height="48"/>
                                         <subviews>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Par lieu, par thématique" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="85K-GW-SaM">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Par lieu, par thématique" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="85K-GW-SaM">
                                                 <rect key="frame" x="40" y="0.0" width="279" height="48"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
@@ -632,6 +632,10 @@
                                     <outlet property="delegate" destination="CSr-Kh-jlM" id="i1R-MV-Kbl"/>
                                 </connections>
                             </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="IJN-o2-qoG">
+                                <rect key="frame" x="186.66666666666666" y="248" width="20" height="20"/>
+                                <color key="color" name="AppRedColor"/>
+                            </activityIndicatorView>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Search by name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="sI6-qG-Mfs" customClass="PaddedTextField" customModule="MyEscape" customModuleProvider="target">
                                 <rect key="frame" x="10" y="193" width="373" height="40"/>
                                 <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -670,6 +674,7 @@
                             <constraint firstItem="sI6-qG-Mfs" firstAttribute="top" secondItem="XW3-D0-iMJ" secondAttribute="top" constant="75" id="70K-56-jlW"/>
                             <constraint firstItem="f6s-lL-9aK" firstAttribute="leading" secondItem="Y29-h9-Igs" secondAttribute="leading" id="CHB-hY-ele"/>
                             <constraint firstItem="sI6-qG-Mfs" firstAttribute="leading" secondItem="XW3-D0-iMJ" secondAttribute="leading" constant="10" id="Iob-Fm-VVl"/>
+                            <constraint firstItem="IJN-o2-qoG" firstAttribute="top" secondItem="sI6-qG-Mfs" secondAttribute="bottom" constant="15" id="JMV-6t-P0V"/>
                             <constraint firstItem="kil-g3-soa" firstAttribute="top" secondItem="sI6-qG-Mfs" secondAttribute="top" id="PJL-UT-UQN"/>
                             <constraint firstItem="4Nx-a4-w9C" firstAttribute="leading" secondItem="XW3-D0-iMJ" secondAttribute="leading" id="ShW-iC-n2d"/>
                             <constraint firstItem="XW3-D0-iMJ" firstAttribute="trailing" secondItem="sI6-qG-Mfs" secondAttribute="trailing" constant="10" id="USw-Sp-Deu"/>
@@ -679,6 +684,7 @@
                             <constraint firstItem="kil-g3-soa" firstAttribute="trailing" secondItem="sI6-qG-Mfs" secondAttribute="trailing" id="ecD-dZ-lll"/>
                             <constraint firstAttribute="bottom" secondItem="4Nx-a4-w9C" secondAttribute="bottom" id="i1Z-9f-CeR"/>
                             <constraint firstAttribute="trailing" secondItem="f6s-lL-9aK" secondAttribute="trailing" id="m4l-BZ-EQc"/>
+                            <constraint firstItem="IJN-o2-qoG" firstAttribute="centerX" secondItem="Y29-h9-Igs" secondAttribute="centerX" id="pmk-Xf-uAf"/>
                             <constraint firstItem="4Nx-a4-w9C" firstAttribute="top" secondItem="sI6-qG-Mfs" secondAttribute="bottom" id="wbG-mM-M7y"/>
                             <constraint firstItem="XW3-D0-iMJ" firstAttribute="trailing" secondItem="4Nx-a4-w9C" secondAttribute="trailing" id="xSV-hu-fyF"/>
                         </constraints>
@@ -686,6 +692,7 @@
                     <nil key="simulatedTopBarMetrics"/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
+                        <outlet property="animateVw" destination="IJN-o2-qoG" id="raX-Sd-ikW"/>
                         <outlet property="searchTextField" destination="sI6-qG-Mfs" id="MHO-IF-3c3"/>
                         <outlet property="tblView" destination="4Nx-a4-w9C" id="sdh-sc-8tT"/>
                     </connections>

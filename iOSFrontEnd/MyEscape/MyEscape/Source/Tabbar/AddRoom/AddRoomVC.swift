@@ -16,7 +16,7 @@ class AddRoomVC: UIViewController {
     private var viewModel: AddRoomVCViewModelProtocol!
     public var roomPLayed : UsersQuery.Data.Users.Item.RoomUser.Item?
     private var roomName: String = ""
-    private var roomObj: Value?
+    public var roomObj: Value?
     private var roomImageName: String = "" //NSUUID().uuidString
     private var isPhotoUpdated = false
     
@@ -40,6 +40,10 @@ class AddRoomVC: UIViewController {
         // Do any additional setup after loading the view.
         if self.roomPLayed != nil {
             self.populateFields()
+        } else {
+            if self.roomObj != nil {
+                self.roomName = self.roomObj?.roomName ?? ""
+            }
         }
         self.bind()
         self.loadCards()

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import MyEscapeAPI
 
 // MARK: - SearchResponseModel
 public struct SearchResponseModel: Codable {
@@ -60,6 +61,23 @@ public struct Value: Codable {
         case description = "Description"
         case themes
     }
+    
+    public init(room: Room_by_pkQuery.Data.Room_by_pk, roomId: String) {
+           self.searchScore = 0
+           self.id = roomId
+           self.latitude = room.location?.latitude ?? ""
+           self.longitude = room.location?.longitude ?? ""
+           self.roomName = room.roomName ?? ""
+           self.urLmedia = room.roomMedia?.items.first?.uRLmedia ?? ""
+           self.difficulty = room.difficulty ?? ""
+           self.avgRating = room.avgRating ?? 0
+           self.nbOfRating = room.nbOfRating ?? 0
+           self.companyName = room.company?.companyName ?? ""
+           self.companyID = room.company?.id ?? ""
+           self.address = room.location?.address ?? ""
+           self.description = room.description ?? ""
+           self.themes = room.theme?.items.map { Theme(theme: $0.theme ?? "") } ?? []
+       }
 }
 
 // MARK: - Theme

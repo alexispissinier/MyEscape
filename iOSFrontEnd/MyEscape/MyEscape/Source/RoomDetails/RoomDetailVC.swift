@@ -214,6 +214,13 @@ extension RoomDetailVC{
                     } else {
                         UIApplication.shared.openURL(url)
                     }
+                },
+                tappedOnAddToPlayed: {
+                    if SessionManager.shared.isLoggedIn{
+                        Router.addEscapeRoom(roomObj: self.viewModel?.getRoomAsValue())
+                    } else {
+                        SessionManager.shared.requireLogin(from: self)
+                    }
                 }
                 )
         ))

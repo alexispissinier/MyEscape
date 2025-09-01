@@ -27,7 +27,7 @@ extension Router {
         controller.pickedImg = image
         controller.pickedImgServerURL = URL(string: imageURL ?? "")
         if let nav = navController {
-            nav.pushViewController(controller, animated: true)
+            nav.pushViewController(controller, animated: false)
         } else {
             pushController(controller)
         }

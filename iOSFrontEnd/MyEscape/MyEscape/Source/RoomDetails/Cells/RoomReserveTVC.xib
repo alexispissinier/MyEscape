@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -33,36 +33,62 @@
                                     <constraint firstAttribute="height" constant="1" id="2H9-nH-krR"/>
                                 </constraints>
                             </view>
-                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NXD-Xa-wAI">
-                                <rect key="frame" x="72.666666666666686" y="21" width="127" height="37"/>
-                                <color key="backgroundColor" red="0.36470588240000001" green="0.0078431372550000003" blue="0.0078431372550000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="37" id="0S4-O4-Phf"/>
-                                    <constraint firstAttribute="width" constant="127" id="pJa-zD-T7x"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="18"/>
-                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" title="Réserver"/>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                        <integer key="value" value="8"/>
-                                    </userDefinedRuntimeAttribute>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
-                                        <real key="value" value="8"/>
-                                    </userDefinedRuntimeAttribute>
-                                </userDefinedRuntimeAttributes>
-                                <connections>
-                                    <action selector="btnReserveClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="r9J-yF-o1U"/>
-                                </connections>
-                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="maK-sn-5Nv">
+                                <rect key="frame" x="0.0" y="21" width="272" height="37"/>
+                                <subviews>
+                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NXD-Xa-wAI">
+                                        <rect key="frame" x="0.0" y="0.0" width="126" height="37"/>
+                                        <color key="backgroundColor" red="0.36470588240000001" green="0.0078431372550000003" blue="0.0078431372550000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="37" id="0S4-O4-Phf"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="18"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Réserver"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                <real key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="btnReserveClicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="r9J-yF-o1U"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="omK-Re-qTv">
+                                        <rect key="frame" x="146" y="0.0" width="126" height="37"/>
+                                        <color key="backgroundColor" red="0.36470588240000001" green="0.0078431372550000003" blue="0.0078431372550000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="37" id="CqP-7w-OHJ"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="18"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Réserver"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
+                                                <real key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="btnAddPartPressed:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="IZ7-Ec-o2c"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="NXD-Xa-wAI" firstAttribute="centerY" secondItem="YSB-8w-xqH" secondAttribute="centerY" id="6X3-QM-P3v"/>
                             <constraint firstAttribute="trailing" secondItem="vWd-by-KcH" secondAttribute="trailing" id="Wby-4p-l0P"/>
+                            <constraint firstItem="maK-sn-5Nv" firstAttribute="centerY" secondItem="YSB-8w-xqH" secondAttribute="centerY" id="bpp-uO-vl5"/>
                             <constraint firstAttribute="height" constant="79" id="bxB-Sz-xHB"/>
                             <constraint firstItem="vWd-by-KcH" firstAttribute="leading" secondItem="YSB-8w-xqH" secondAttribute="leading" id="gMV-tG-Ebd"/>
-                            <constraint firstItem="NXD-Xa-wAI" firstAttribute="centerX" secondItem="YSB-8w-xqH" secondAttribute="centerX" id="pEK-QM-6eD"/>
+                            <constraint firstAttribute="trailing" secondItem="maK-sn-5Nv" secondAttribute="trailing" id="lDA-O4-UQN"/>
+                            <constraint firstItem="maK-sn-5Nv" firstAttribute="leading" secondItem="YSB-8w-xqH" secondAttribute="leading" id="m6c-W5-PSH"/>
                             <constraint firstAttribute="bottom" secondItem="vWd-by-KcH" secondAttribute="bottom" id="tvQ-jN-ZY1"/>
                         </constraints>
                     </view>
@@ -76,6 +102,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="btnAddPart" destination="omK-Re-qTv" id="a78-Js-L8Q"/>
                 <outlet property="btnReserve" destination="NXD-Xa-wAI" id="Mdc-Xf-ATp"/>
             </connections>
             <point key="canvasLocation" x="204.58015267175571" y="-20.070422535211268"/>

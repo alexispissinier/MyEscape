@@ -506,6 +506,7 @@ extension SearchEscapeRoomVC: GMSMapViewDelegate {
         return true
       }
       NSLog("Did tap marker")
+        self.tfSearch.resignFirstResponder()
         isShowingRooms = true
         if let loc : Value = marker.userData as? Value {
             self.viewModel.getListOfCompanyAt(latitude: loc.latitude ?? "", longitude: loc.longitude ?? "")
@@ -630,6 +631,7 @@ extension SearchEscapeRoomVC: UITextFieldDelegate {
         return true
     }
     @IBAction func textUpdateInSearch(_ sender: UITextField) {
+        self.unselectMarker()
         self.showMarkerOnMap()
         self.loadCards()
     }

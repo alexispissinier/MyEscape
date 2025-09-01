@@ -49,6 +49,7 @@ protocol RoomDetailVCViewModelProtocol {
     func getNumberOfRating()->Int?
     func getAvgRating()->Double?
     func getRoomId()->String?
+    func getRoomAsValue() -> Value?
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
@@ -207,4 +208,14 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     func getRoomId()->String? {
         return roomFromPreviousScreen?.id
     }
+    
+    func getRoomAsValue() -> Value?  {
+        if let detail = roomDetail.value {
+            return Value(room: detail, roomId: self.roomFromPreviousScreen?.id ?? "")
+        } else {
+            return nil
+        }
+    }
 }
+
+

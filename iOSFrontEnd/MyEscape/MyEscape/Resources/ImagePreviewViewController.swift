@@ -38,7 +38,7 @@ class ImagePreviewViewController: UIViewController, UIScrollViewDelegate {
     }
 
     @IBAction func btnCloseTapped(_ sender: Any) {
-        self.navigationController?.popViewController(animated: true)
+        self.navigationController?.popViewController(animated: false)
     }
 
     // MARK: - UIScrollViewDelegate
