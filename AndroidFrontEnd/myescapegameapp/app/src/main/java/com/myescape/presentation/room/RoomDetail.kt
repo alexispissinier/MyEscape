@@ -345,17 +345,56 @@ fun RoomDetail(
                 Spacer(Modifier.height(20.dp))
 
                 // Reserve Button
-                detail.company?.websiteURL?.takeIf { it.isNotBlank() }?.let { url ->
-                    Button(
-                        onClick = { openUrl(context, url) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
-                    ) {
-                        Text(stringResource(id = R.string.reserve), color = Color.White)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 40.dp), // 40dp leading & trailing
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    val websiteUrl = detail.company?.websiteURL
+
+                    if (!websiteUrl.isNullOrBlank()) {
+                        // Website button
+                        Button(
+                            onClick = { openUrl(context, websiteUrl) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
+                        ) {
+                            Text(stringResource(id = R.string.reserve), color = Color.White)
+                        }
+
+                        // Add Game button
+                        Button(
+                            onClick = {
+                                val json = Uri.encode(Gson().toJson(room)) // EscapeRoomItem
+                                navController.navigate("addRoomWithPrefill?selectedRoomJson=$json")
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
+                        ) {
+                            Text(stringResource(id = R.string.add_a_game), color = Color.White)
+                        }
+                    } else {
+                        // Only Add Game button (full width)
+                        Button(
+                            onClick = {
+                                val json = Uri.encode(Gson().toJson(room)) // EscapeRoomItem
+                                navController.navigate("addRoomWithPrefill?selectedRoomJson=$json")
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B0013))
+                        ) {
+                            Text(stringResource(id = R.string.add_a_game), color = Color.White)
+                        }
                     }
                 }
+
 
                 HorizontalDivider(
                     color = Color.LightGray,

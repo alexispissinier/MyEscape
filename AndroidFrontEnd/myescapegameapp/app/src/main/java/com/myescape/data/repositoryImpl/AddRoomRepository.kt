@@ -46,7 +46,7 @@ class AddRoomRepository @Inject constructor(
         gameResult: String,
         gameRating: Int,
         gameImage: String,
-        friendsStr: String
+        friendsStr: String?
     ): ApolloResponse<ExecuteinsertRoomPlayedMutation.Data> {
         val mutation = ExecuteinsertRoomPlayedMutation(
             userId = userId,
@@ -80,7 +80,7 @@ class AddRoomRepository @Inject constructor(
         gameResult: String,
         gameRating: Int,
         gameImage: String,
-        friendsStr: String
+        friendsStr: String?
     ): ApolloResponse<ExecuteupdateRoomPlayedMutation.Data> {
         val mutation = ExecuteupdateRoomPlayedMutation(
             idRoomUser = roomUserId,

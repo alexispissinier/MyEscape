@@ -46,6 +46,7 @@ import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.UsersQuery
 import com.myescape.presentation.company.CompanyDetail
+import com.myescape.presentation.company.RoomItem
 import com.myescape.presentation.login.LoginScreen
 import com.myescape.presentation.profile.ProfileScreen
 import com.myescape.presentation.room.RoomDetail
@@ -68,6 +69,7 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
         Route.Profile.route,
         Route.Login.route,
         Route.AddRoom.route,
+        "addRoomWithPrefill",
         Route.RoomDetail.route,
         Route.CompanyDetail.route
     )
@@ -220,6 +222,26 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
                 } else {
                     AddRoom(navController = navController, roomPlayed = room)
                 }
+            }
+            composable(
+                route = "addRoomWithPrefill?selectedRoomJson={selectedRoomJson}",
+                arguments = listOf(
+                    navArgument("selectedRoomJson") {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = ""
+                    }
+                )
+            ) { backStackEntry ->
+                val selectedRoomJson = backStackEntry.arguments?.getString("selectedRoomJson")
+                val selectedRoom = selectedRoomJson?.takeIf { it.isNotBlank() }?.let {
+                    runCatching { Gson().fromJson(it, EscapeRoomItem::class.java) }.getOrNull()
+                }
+
+                AddRoom(
+                    navController = navController,
+                    preselectedRoom = selectedRoom // ✅ only for this flow
+                )
             }
 
             composable(Route.Stats.route) {

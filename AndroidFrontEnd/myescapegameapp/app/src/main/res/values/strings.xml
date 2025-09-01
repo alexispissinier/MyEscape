@@ -32,6 +32,8 @@
     <string name="reflection">Reflection</string>
     <string name="available_languages">Available languages</string>
     <string name="reserve">Reserve</string>
+    <string name="add_a_game">Add a game</string>
+
 
     <string name="players">Players</string>
     <string name="years_min">Years min</string>
@@ -83,6 +85,8 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="find_a_room">Find a room</string>
+    <string name="search_room">Searching rooms</string>
+
     <string name="date_format">dd/MM/yyyy</string>
     <string name="delete_room_confirmation">Are you sure you want to delete this part?</string>
 

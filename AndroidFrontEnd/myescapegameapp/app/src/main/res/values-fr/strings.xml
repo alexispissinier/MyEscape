@@ -32,6 +32,7 @@
     <string name="reflection">Réflexion</string>
     <string name="available_languages">Langues disponibles</string>
     <string name="reserve">Réserver</string>
+    <string name="add_a_game">Ajouter la partie</string>
 
     <string name="players">Joueurs</string>
     <string name="years_min">Ans min</string>
@@ -82,6 +83,8 @@
     <string name="no_favorite_available">Aucun favoris disponible</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
+    <string name="search_room">Recherche de salles...</string>
+
     <string name="find_a_room">Trouver une salle</string>
     <string name="date_format">dd/MM/yyyy</string>
 

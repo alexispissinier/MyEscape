@@ -144,9 +144,10 @@ class AddRoomViewModel @Inject constructor(
                     AuthManager.extractUserIdFromIdToken(it.idToken ?: "")
                 } ?: throw Exception("User ID not found")
 
-                val gameResult = if (isWin.value == true) "win" else "loose"
+                val gameResult = if (isWin.value == true) "WIN" else "LOST"
                 val durationInt = duration.value.toIntOrNull() ?: 0
-                val friendsStr = teammates.value.joinToString(";")
+                val friendsStr: String? = teammates.value.takeIf { it.isNotEmpty() }?.joinToString(";")
+
 
                 // Upload image if needed
                 if (imageBitmap.value != null) {
@@ -165,7 +166,7 @@ class AddRoomViewModel @Inject constructor(
                         gameResult = gameResult,
                         gameRating = rating.value,
                         gameImage = imageUrl.value,
-                        friendsStr = friendsStr
+                        friendsStr = friendsStr ?: null
                     )
                 } else {
                     repository.addRoomToPlayed(
@@ -176,7 +177,7 @@ class AddRoomViewModel @Inject constructor(
                         gameResult = gameResult,
                         gameRating = rating.value,
                         gameImage = imageUrl.value,
-                        friendsStr = friendsStr
+                        friendsStr = friendsStr ?: null
                     )
                 }
 
