@@ -38,6 +38,7 @@ fun RoomSearchScreen(
 ) {
     val query by viewModel.searchQuery.collectAsState()
     val results by viewModel.searchResults.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
     val typography = adaptiveTypography()
 
     LazyColumn(
@@ -48,13 +49,13 @@ fun RoomSearchScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            // Top Bar
+            // 🔹 Top Bar
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 IconButton(onClick = {
-                    viewModel.clearSearchState() // ✅ Clear state on close
+                    viewModel.clearSearchState()
                     onDismiss()
                 }) {
                     Icon(Icons.Default.Close, contentDescription = "Close")
@@ -69,6 +70,7 @@ fun RoomSearchScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // 🔹 Search Box
             OutlinedTextField(
                 value = query,
                 onValueChange = viewModel::updateSearchQuery,
@@ -101,7 +103,33 @@ fun RoomSearchScreen(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        if (query.length >= 2 && results.isEmpty()) {
+        // 🔹 Loader cell (subtle at top of list)
+        if (isLoading) {
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                        color = AppColor.textLight
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        stringResource(id = R.string.search_room),
+                        style = typography.historySubheader,
+                        color = AppColor.textLight
+                    )
+                }
+            }
+        }
+
+        // 🔹 No results (only show when not loading)
+        if (query.length >= 2 && results.isEmpty() && !isLoading) {
             item {
                 Column(
                     modifier = Modifier
@@ -119,17 +147,18 @@ fun RoomSearchScreen(
                     Text("No rooms found.", color = Color.Gray)
                 }
             }
-        } else {
-            items(results) { room ->
-                RoomSearchResultItem(
-                    room = room,
-                    onClick = {
-                        viewModel.clearSearchState() // ✅ Clear state on selection
-                        onRoomSelected(room)
-                        onDismiss()
-                    }
-                )
-            }
+        }
+
+        // 🔹 Results
+        items(results) { room ->
+            RoomSearchResultItem(
+                room = room,
+                onClick = {
+                    viewModel.clearSearchState()
+                    onRoomSelected(room)
+                    onDismiss()
+                }
+            )
         }
     }
 }

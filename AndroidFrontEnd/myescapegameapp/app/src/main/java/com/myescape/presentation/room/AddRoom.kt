@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -71,6 +72,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -86,6 +88,7 @@ import com.myescape.core.util.GlobalLoader
 import com.myescape.core.util.LocationManager
 import com.myescape.core.util.ProfileUtility
 import com.myescape.core.util.capitalizeFirstChar
+import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.UsersQuery
 import com.myescape.presentation.company.RoomItem
 import java.io.File
@@ -95,7 +98,8 @@ import java.io.File
 @Composable
 fun AddRoom(
     navController: NavController,
-    roomPlayed: UsersQuery.Item1? = null, // ✅ Optional: for Edit Mode
+    roomPlayed: UsersQuery.Item1? = null,       // For edit mode
+    preselectedRoom: EscapeRoomItem? = null,    // For create mode with prefill
     viewModel: AddRoomViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -112,39 +116,49 @@ fun AddRoom(
     val teammates by viewModel.teammates.collectAsState()
 
     var localTeammate by remember { mutableStateOf("") }
-    val selectedRoomName = remember { mutableStateOf(room ?: "") }
+    val selectedRoomName = remember { mutableStateOf("") }
     val showRoomSearch = remember { mutableStateOf(false) }
     val isEditMode = roomPlayed != null
     val isSubmitEnabled by viewModel.isSubmitEnabled.collectAsState()
 
-    // Prepopulate ViewModel fields for Edit
-    LaunchedEffect(roomPlayed) {
-        roomPlayed?.let { played ->
-            viewModel.roomId.value = played.room.ID.toString()
-            viewModel.date.value = played.gameDate.toString()
-            viewModel.duration.value = played.gameDuration.toString()
-            viewModel.isWin.value = played.gameResult?.lowercase() == "win"
-            viewModel.rating.value = played.gameRating ?: 5
-            viewModel.imageUrl.value = played.gameImage ?: ""
-            viewModel.teammates.value = played.friends?.split(";") ?: emptyList()
+    val typography = adaptiveTypography()
+    val showDeleteConfirmation = remember { mutableStateOf(false) }
+    val imageBitmap by viewModel.imageBitmap.collectAsState()
+    val imageUrl by viewModel.imageUrl.collectAsState()
+    val showPreview = remember { mutableStateOf(false) }
+    var photoUri by remember { mutableStateOf<Uri?>(null) }
+
+    // ✅ Prepopulate ViewModel fields
+    LaunchedEffect(roomPlayed, preselectedRoom) {
+        when {
+            roomPlayed != null -> {
+                // Edit existing playthrough
+                viewModel.roomId.value = roomPlayed.room.ID.toString()
+                viewModel.date.value = roomPlayed.gameDate.toString()
+                viewModel.duration.value = roomPlayed.gameDuration.toString()
+                viewModel.isWin.value = roomPlayed.gameResult?.lowercase() == "win"
+                viewModel.rating.value = roomPlayed.gameRating ?: 5
+                viewModel.imageUrl.value = roomPlayed.gameImage ?: ""
+                viewModel.teammates.value = roomPlayed.friends?.split(";") ?: emptyList()
+                selectedRoomName.value = roomPlayed.room.RoomName ?: ""
+            }
+            preselectedRoom != null -> {
+                // Create mode, prefill with selected room
+                viewModel.roomId.value = preselectedRoom.id
+                selectedRoomName.value = preselectedRoom.name.orEmpty()
+            }
         }
     }
-    val typography = adaptiveTypography()
-    // Navigate back on success
+
+    // ✅ Navigate back on success
     LaunchedEffect(isSuccess) {
         if (isSuccess) {
             navController.popBackStack()
             viewModel.resetFlags()
         }
     }
-    val showDeleteConfirmation = remember { mutableStateOf(false) }
-    val bitmapState = remember { mutableStateOf<Bitmap?>(null) }
-    val imageBitmap by viewModel.imageBitmap.collectAsState()
-    val imageUrl by viewModel.imageUrl.collectAsState()
-    val viewModel = hiltViewModel<AddRoomViewModel>()
-    val showPreview = remember { mutableStateOf(false) }
-    var photoUri by remember { mutableStateOf<Uri?>(null) }
-// Gallery picker
+
+    // Gallery picker
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -153,6 +167,7 @@ fun AddRoom(
             viewModel.imageBitmap.value = bitmap
         }
     }
+
     fun createImageUri(context: Context): Uri? {
         val imageFile = File(
             context.cacheDir,
@@ -164,7 +179,8 @@ fun AddRoom(
             imageFile
         )
     }
-// Camera capture
+
+    // Camera capture
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture()
     ) { success ->
@@ -179,6 +195,7 @@ fun AddRoom(
             viewModel.imageBitmap.value = bitmap
         }
     }
+
 
 // Dialog to choose source
     val showPickerDialog = remember { mutableStateOf(false) }
@@ -483,6 +500,18 @@ fun AddRoom(
                                 style = typography.txtAddRoomPlaceholder
                             )
                         },
+                        singleLine = true, // ✅ Prevent multi-line input
+                        keyboardOptions = KeyboardOptions.Default.copy(
+                            imeAction = ImeAction.Done // ✅ Show "Done" instead of newline
+                        ),
+                        keyboardActions = KeyboardActions (
+                            onDone = {
+                                if (localTeammate.isNotBlank()) {
+                                    viewModel.teammates.value = teammates + localTeammate
+                                    localTeammate = "" // ✅ Clear field after adding
+                                }
+                            }
+                        ),
                         modifier = Modifier
                             .weight(1f) // ✅ Take remaining width, leave space for icon
                             .background(
