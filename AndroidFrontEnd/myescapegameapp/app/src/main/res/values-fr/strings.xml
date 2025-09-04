@@ -9,7 +9,13 @@
     <string name="Activer_votre_localisation_description">Pour accéder aux salles proches de vous l’accès à la localisation est requise</string>
 
     <string name="home">Accueil</string>
-    <string name="search">Recherche</string>
+    <string name="search">Carte</string>
+    <string name="searchTab">Recherche</string>
+    <string name="Fouille">Fouille</string>
+    <string name="selectImage">Sélectionner l’image</string>
+    <string name="camera">Prendre une photo</string>
+    <string name="gallery">Photothèque</string>
+    <string name="achievement">TROPHES</string>
     <string name="stats">Stats</string>
     <string name="favorite">Favoris</string>
     <string name="logout">Me déconnecter</string>
@@ -92,7 +98,7 @@
 
     <!-- Stats -->
     <string name="games_played">Parties jouées</string>
-    <string name="victories">Victoires</string>
+    <string name="victories">Réussies</string>
     <string name="losses">Défaites</string>
     <string name="best_time">Meilleur temps</string>
     <string name="last_game">Dernière partie</string>

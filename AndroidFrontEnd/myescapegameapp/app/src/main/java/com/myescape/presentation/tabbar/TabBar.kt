@@ -58,7 +58,7 @@ import com.myescape.presentation.search.mapbase.SearchViewModel
 fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
     val navItemList = listOf(
         BottomNavItem(stringResource(id = R.string.home), painterResource(id = R.drawable.ic_home), Route.Home.route),
-        BottomNavItem(stringResource(id = R.string.search), painterResource(id = R.drawable.map_icon), Route.Search.route),
+        BottomNavItem(stringResource(id = R.string.searchTab), painterResource(id = R.drawable.map_icon), Route.Search.route),
         BottomNavItem(stringResource(id = R.string.room), painterResource(id = R.drawable.ic_add), Route.AddRoom.route),
         BottomNavItem(stringResource(id = R.string.stats), painterResource(id = R.drawable.stats_icon), Route.Stats.route),
         BottomNavItem(stringResource(id = R.string.favorite), painterResource(id = R.drawable.ic_favorite), Route.Favorite.route)

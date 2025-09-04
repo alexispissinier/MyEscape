@@ -211,7 +211,7 @@ fun AddRoom(
                     title = {
                         Text(
                             text = if (isEditMode) stringResource(id = R.string.edit_a_part).capitalizeFirstChar()
-                            else stringResource(id = R.string.add_a_part).capitalizeFirstChar(),
+                            else stringResource(id = R.string.add_a_game).capitalizeFirstChar(),
                             style = typography.redAddRoomTitle
                         )
                     },
@@ -667,13 +667,13 @@ fun AddRoom(
             if (showPickerDialog.value) {
                 AlertDialog(
                     onDismissRequest = { showPickerDialog.value = false },
-                    title = { Text("Select Image Source") },
+                    title = { Text(stringResource(id = R.string.selectImage)) },
                     confirmButton = {
                         TextButton(onClick = {
                             showPickerDialog.value = false
                             galleryLauncher.launch("image/*")
                         }) {
-                            Text("Gallery")
+                            Text(stringResource(id = R.string.gallery))
                         }
                     },
                     dismissButton = {
@@ -685,7 +685,7 @@ fun AddRoom(
                                 cameraLauncher.launch(uri) // ✅ pass URI here
                             }
                         }) {
-                            Text("Camera")
+                            Text(stringResource(id = R.string.camera))
                         }
 
                     }

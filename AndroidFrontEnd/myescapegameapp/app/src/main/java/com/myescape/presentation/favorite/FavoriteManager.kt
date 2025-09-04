@@ -5,9 +5,11 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.ui.res.stringResource
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.ApolloResponse
 import com.apollographql.apollo.exception.ApolloHttpException
+import com.myescape.R
 import com.myescape.core.util.AuthManager
 import com.myescape.data.network.ApiInterface
 import com.myescape.graphql.ExecuteupsertFavouriteRoomMutation
@@ -64,7 +66,7 @@ class FavoriteManager @Inject constructor(
         Handler(Looper.getMainLooper()).post {
             Toast.makeText(
                 context,
-                if (isFav) "Removed from favorites" else "Added to favorites",
+                if (isFav) context.getString(R.string.remove_favorite) else context.getString( R.string.add_favorite),
                 Toast.LENGTH_SHORT
             ).show()
         }
