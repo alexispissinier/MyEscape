@@ -115,6 +115,7 @@ class StatisticVC: UIViewController {
         vwProgress.setProgress(progress: (Double(self.viewModel.objGameStats.value?.KPIs?.sucessRate ?? 0)/100.0))
         vwProgress.title = "success_rate"~
         self.btnHistorique.setTitle("history"~)
+        self.btnAchievement.setTitle("Achievement"~, for: .normal)
     }
 }
 extension StatisticVC{

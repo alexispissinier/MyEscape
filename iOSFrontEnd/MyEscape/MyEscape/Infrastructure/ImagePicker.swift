@@ -15,18 +15,18 @@ class ImagePicker: NSObject {
         guard let onController = onController else { return }
         let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         alertController.addAction(.init(
-            title: "Take photo", style: .default,
+            title: "Take photo"~, style: .default,
             handler: { [weak self] _ in
                 self?.openCamera()
             }
         ))
         alertController.addAction(.init(
-            title: "Photo Library", style: .default,
+            title: "Photo Library"~, style: .default,
             handler: { [weak self] _ in
                 self?.openPhotoGallery()
             }
         ))
-        alertController.addAction(.init(title: "Cancel", style: .cancel))
+        alertController.addAction(.init(title: "Cancel"~, style: .cancel))
         alertController.popoverPresentationController?.sourceView = onController.view
         onController.present(alertController, animated: true)
     }

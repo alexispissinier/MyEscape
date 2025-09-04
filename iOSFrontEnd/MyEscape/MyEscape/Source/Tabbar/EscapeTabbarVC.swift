@@ -36,7 +36,7 @@ class EscapeTabbarVC: UITabBarController {
     }
     func updateTabNames() {
         tabBar.items?[0].title = "Home"~
-        tabBar.items?[1].title = "Search"~
+        tabBar.items?[1].title = "SearchTab"~
         tabBar.items?[3].title = "Stats"~
         tabBar.items?[4].title = "Favorite"~
     }

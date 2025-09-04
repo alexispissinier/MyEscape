@@ -9,7 +9,7 @@
 "DeleteAccount" = "Delete Account";
 "Greeting" = "Hello";
 "Description" = "Description";
-"Add the part" = "Add the part";
+"Add the part" = "Add a game";
 
 "Easy" = "Easy";
 "Medium" = "Medium";
@@ -20,6 +20,11 @@
 "Visit Site"="Visit Site";
 "Difficulty"="Difficulty";
 "Search"="Search";
+"SearchTab"="Search";
+"Fouille" = "Search";
+"Take photo" = "Take photo";
+"Photo Library" = "Photo Library";
+"Achievement" = "Achievement";
 "Handling"="Handling";
 "Reflection"="Reflection";
 "Available languages"="Available languages";
@@ -71,8 +76,8 @@
 "Teammate Name" = "Teammate Name";
 "Modify" = "Modify";
 "Delete" = "Delete";
-"Add a part" = "Add a part";
-"Edit a part" = "Edit a part";
+"Add a part" = "Add a game";
+"Edit a part" = "Edit a game";
 "No Favorite available" = "No Favorite available";
 "Yes" = "Yes";
 "No" = "No";

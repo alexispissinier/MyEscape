@@ -32,7 +32,7 @@ class DatePickerViewController: UIViewController {
         
         btnDone.frame = CGRect(x: UIScreen.main.bounds.width-120, y: 400, width: 80 , height: 40)
         btnDone.titleLabel?.font = .SourceSansProBold(ofSize: 18)
-        btnDone.setTitle("Done"~, for: .normal)
+        btnDone.setTitle("OK"~, for: .normal)
         btnDone.contentHorizontalAlignment = .right
         btnDone.setTitleColor(.appRed, for: .normal)
         btnDone.backgroundColor = .clear

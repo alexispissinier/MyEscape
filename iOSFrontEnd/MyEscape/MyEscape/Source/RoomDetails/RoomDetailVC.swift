@@ -146,7 +146,7 @@ extension RoomDetailVC{
             sections.append(CardTableViewSection(
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
-                    titleProgress: "Search"~, progress: fouille
+                    titleProgress: "Fouille"~, progress: fouille
                     )
             ))
         }

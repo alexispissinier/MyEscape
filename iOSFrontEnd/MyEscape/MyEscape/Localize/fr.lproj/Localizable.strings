@@ -20,6 +20,11 @@
 "Visit Site"="Voir le site";
 "Difficulty"="Difficulté";
 "Search"="Carte";
+"SearchTab"="Recherche";
+"Fouille" = "Fouille";
+"Take photo" = "Prendre une photo";
+"Photo Library" = "Photothèque";
+"Achievement" = "TROPHES";
 "Handling"="Manipulation";
 "Reflection"="Reflexion";
 "Available languages"="Langues disponibles";
@@ -93,7 +98,7 @@
 
 //Stats controller
 "games_played" = "Parties jouées";
-"victories" = "Réussites";
+"victories" = "Réussies";
 "losses" = "Perdues";
 "best_time" = "Meilleur temps";
 "last_game" = "Dernière partie";

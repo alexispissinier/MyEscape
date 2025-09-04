@@ -1894,6 +1894,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9E9BE1F9A99E9519562B339F /* Pods-MyEscape.debug.xcconfig */;
 			buildSettings = {
+				ARCHS = (
+					"$(ARCHS_STANDARD)",
+					x86_64,
+				);
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MyEscape/MyEscape.entitlements;
@@ -1931,6 +1935,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 0BAE840F45EA2D3F3407F796 /* Pods-MyEscape.release.xcconfig */;
 			buildSettings = {
+				ARCHS = (
+					"$(ARCHS_STANDARD)",
+					x86_64,
+				);
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MyEscape/MyEscape.entitlements;
