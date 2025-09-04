@@ -11,6 +11,12 @@
     <!-- Localization -->
     <string name="home">Home</string>
     <string name="search">Search</string>
+    <string name="searchTab">Search</string>
+    <string name="Fouille">search</string>
+    <string name="selectImage">Select Image</string>
+    <string name="camera">Take photo</string>
+    <string name="gallery">Photothèque</string>
+    <string name="achievement">ACHIEVEMENT</string>
     <string name="stats">Stats</string>
     <string name="favorite">Favorite</string>
     <string name="logout">Logout</string>
@@ -79,8 +85,8 @@
     <string name="teammate_name">Teammate Name</string>
     <string name="modify">Modify</string>
     <string name="delete">Delete</string>
-    <string name="add_a_part">Add a part</string>
-    <string name="edit_a_part">Edit a part</string>
+    <string name="add_a_part">Add a game</string>
+    <string name="edit_a_part">Edit a game</string>
     <string name="no_favorite_available">No Favorite available</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>

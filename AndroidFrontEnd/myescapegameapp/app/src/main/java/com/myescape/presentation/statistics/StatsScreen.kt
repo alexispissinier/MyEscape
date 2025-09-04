@@ -162,7 +162,7 @@ fun StatsScreen(
                             Spacer(modifier = Modifier.width(16.dp))
 
                             TabButton(
-                                text = "ACHIEVEMENT",
+                                text = stringResource(id = R.string.achievement),
                                 selected = false, // Always false to avoid selecting
                                 onClick = {
                                     showDialog = true

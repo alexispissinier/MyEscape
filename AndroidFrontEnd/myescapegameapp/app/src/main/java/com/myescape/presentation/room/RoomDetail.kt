@@ -285,7 +285,7 @@ fun RoomDetail(
                 Spacer(Modifier.height(20.dp))
 
                 detail.fouille?.let { value ->
-                    RoomProgressItem(title = stringResource(id = R.string.search), progress = value)
+                    RoomProgressItem(title = stringResource(id = R.string.Fouille), progress = value)
                 }
 
                 detail.manipulation?.let { value ->
