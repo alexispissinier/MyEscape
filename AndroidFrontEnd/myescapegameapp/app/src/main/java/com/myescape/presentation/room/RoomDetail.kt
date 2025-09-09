@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -116,6 +117,9 @@ fun RoomDetail(
                     .background(Color.White)
             ) {
                 Text(detail.name ?: "NA", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+
+                if (detail.status == "CLOSED")
+                    ClosedRoomView()
 
                 TextButton(onClick = {
                     val companyJson = Uri.encode(Gson().toJson(detail.company))
@@ -497,6 +501,51 @@ fun RoomProgressItem(title: String, progress: Int) {
         }
     }
 }
+
+@Composable
+fun ClosedRoomView() {
+    Box(
+        modifier = Modifier
+            .height(68.dp)
+            .fillMaxWidth()
+            .padding( vertical = 10.dp)
+            .border(
+                width = 1.dp,
+                color = Color(0xFFE22323),
+                shape = RoundedCornerShape(6.dp)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.closedroom),
+                contentDescription = "Closed Room",
+                modifier = Modifier.size(20.dp)
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = stringResource(id = R.string.ClosedRoom),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFE22323)
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Image(
+                painter = painterResource(id = R.drawable.closedroom),
+                contentDescription = "Closed Room",
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
 
 @Composable
 fun FavoriteToggleButton(

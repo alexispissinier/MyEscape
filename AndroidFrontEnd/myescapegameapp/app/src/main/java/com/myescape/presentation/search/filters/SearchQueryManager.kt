@@ -114,6 +114,7 @@ object SearchQueryManager {
             }
             filterConditions.add("($difficultyExpr)")
         }
+        filterConditions.add("Status eq 'OPEN'")
 
         val filter = if (filterConditions.isNotEmpty()) {
             filterConditions.joinToString(" and ")

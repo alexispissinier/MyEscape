@@ -183,4 +183,7 @@
     <string name="Continue">Continue</string>
     <string name="BrowseAsGuest">Browse As Guest</string>
 
+    <string name="ClosedRoom">Room closed</string>
+    <string name="ClosedCompany">Company closed</string>
+
 </resources>

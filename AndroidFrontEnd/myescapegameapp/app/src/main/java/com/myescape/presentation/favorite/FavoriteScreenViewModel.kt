@@ -87,7 +87,8 @@ class FavoriteScreenViewModel @Inject constructor(
             languageList = emptyList(),
             address = data.location?.address,
             description = null,
-            company = null // You can map to company object if needed
+            company = null, // You can map to company object if needed
+            status = null
         )
     }
 

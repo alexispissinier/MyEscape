@@ -210,7 +210,7 @@ data class NearbyRoomRequest(
     val skip: Int = 0,
     val top: Int = 10000,
     val orderby: String,
-    val filter: String = "MinPlayers ge 5 and PriceMax ge 0 and (Difficulty eq '1' or Difficulty eq '3')  and MinAge ge 0 and themes/any(theme: theme/Theme eq 'Aventure')",
+    val filter: String = "Status eq 'OPEN'",//"MinPlayers ge 5 and PriceMax ge 0 and (Difficulty eq '1' or Difficulty eq '3')  and MinAge ge 0 and themes/any(theme: theme/Theme eq 'Aventure')",
     val count: Boolean = true
 )
 
@@ -220,4 +220,5 @@ data class RecommendationRequest(
     val top: Int = 10,
     val scoringProfile: String = "recommendationProfile",
     var scoringParameters : List<String> = emptyList(),
+    val filter: String = "Status eq 'OPEN'"
 )

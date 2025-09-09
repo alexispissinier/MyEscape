@@ -262,6 +262,7 @@ object RoomMapper {
             languageList = emptyList(),
             description = null,
             address = room.location?.address.orEmpty(),
+            status = null
         )
     }
 }

@@ -61,7 +61,8 @@ class CompanyDetailViewModel @Inject constructor(
                 languageList = emptyList(),
                 address = room.location?.address,
                 description = null,
-                company = null // Already nested under company
+                company = null, // Already nested under company
+                status = room.Status
             )
         } ?: emptyList()
 
