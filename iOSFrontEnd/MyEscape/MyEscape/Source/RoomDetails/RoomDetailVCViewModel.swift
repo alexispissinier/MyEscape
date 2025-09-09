@@ -50,6 +50,7 @@ protocol RoomDetailVCViewModelProtocol {
     func getAvgRating()->Double?
     func getRoomId()->String?
     func getRoomAsValue() -> Value?
+    func isRoomClosed()->Bool?
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
@@ -207,6 +208,9 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     func getRoomId()->String? {
         return roomFromPreviousScreen?.id
+    }
+    func isRoomClosed()->Bool? {
+        return roomDetail.value?.status == "CLOSED"
     }
     
     func getRoomAsValue() -> Value?  {

@@ -54,6 +54,22 @@ extension CompanyDetailVC{
         var sections = [CardTableViewSection]()
         
         sections.append(CardTableViewSection(
+            CompanyImageNameTVC.self,
+            item: CompanyImageNameTVC.UiModel(
+                imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName())
+        ))
+        
+        if self.viewModel?.isCompanyClosed() ?? false {
+            sections.append(CardTableViewSection(
+                RoomClosedTVC.self,
+                item: RoomClosedTVC.UiModel(
+                    strTitle: "Company closed"
+                )
+            )
+            )
+        }
+        
+        sections.append(CardTableViewSection(
             CompanyDetailTopTVC.self,
             item: CompanyDetailTopTVC.UiModel(
                 imgUrl: self.viewModel?.getCompanyImage(), companyName: self.viewModel?.getCompanyName(), companyURL: self.viewModel?.getCompanySiteUrl(), instagramUrl: self.viewModel?.getInstagramLink(), facebookUrl: self.viewModel?.getFacebookLink(), youtubeUrl: self.viewModel?.getYoutubeLink(), tripAdvisorUrl: self.viewModel?.getTripAdvisorLink(), twitterUrl: self.viewModel?.getTwitterLink(), latitude: 48.854985, longitude: 2.292787, locationList: self.viewModel?.getCompanyLocations() ?? [], selectVisitSiteTapped: {

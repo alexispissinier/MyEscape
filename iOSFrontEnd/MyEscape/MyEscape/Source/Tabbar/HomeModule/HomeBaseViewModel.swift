@@ -88,7 +88,8 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
                 select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID",
                 scoringProfile: "recommendationProfile",
                 scoringParameters: ["location:\(latitude),\(longitude)"],
-                top: 10
+                top: 10,
+                filter: "Status eq 'OPEN'"
             )
         ) { response in
             self.roomRecommendedList = response.value ?? []
@@ -137,7 +138,7 @@ class HomeBaseViewModel: HomeBaseViewModelProtocol {
                 count: true,
                 orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc",
                 select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes",
-                filter: nil
+                filter: "Status eq 'OPEN'"
             )
         ) { response in
             let duration = Date().timeIntervalSince(startTime)

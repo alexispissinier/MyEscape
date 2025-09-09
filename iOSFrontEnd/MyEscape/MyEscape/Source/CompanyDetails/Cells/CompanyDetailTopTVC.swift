@@ -11,8 +11,6 @@ import GoogleMaps
 import Kingfisher
 
 class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
-    @IBOutlet weak var imgCompany: UIImageView!
-    @IBOutlet weak var lblCompanyName: UILabel!
     @IBOutlet weak var vwStars: CosmosView!
     @IBOutlet weak var vwInstagram: UIView!
     @IBOutlet weak var vwFacebook: UIView!
@@ -55,8 +53,6 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? CompanyDetailTopTVC.UiModel else { return }
-        self.lblCompanyName.text = uiModel.companyName
-        self.imgCompany.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
         
         self.vwInstagram.isHidden = uiModel.instagramUrl == nil
         self.vwTwitter.isHidden = uiModel.twitterUrl == nil

@@ -16,10 +16,10 @@ class RoomDetailVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         // Do any additional setup after loading the view.
         self.bind()
-//        self.loadCards()
+        //        self.loadCards()
         self.viewModel?.getRoomDetail()
         tableView.contentInset.bottom = 100
     }
@@ -36,7 +36,7 @@ class RoomDetailVC: UIViewController {
     func bind() {
         viewModel?.isLoading.bind {[weak self]  loading in
             if loading{
-//                self?.btnContinue.showLoader(userInteraction: false)
+                //                self?.btnContinue.showLoader(userInteraction: false)
                 ProgressHUD.animate()
             }else{
                 // self?.loadCards()
@@ -52,6 +52,22 @@ class RoomDetailVC: UIViewController {
 extension RoomDetailVC{
     private func loadCards() {
         var sections = [CardTableViewSection]()
+        
+        sections.append(CardTableViewSection(
+            RoomNameTVC.self,
+            item: RoomNameTVC.UiModel(
+                roomName: self.viewModel?.getRoomName())
+        )
+        )
+        if self.viewModel?.isRoomClosed() ?? false {
+            sections.append(CardTableViewSection(
+                RoomClosedTVC.self,
+                item: RoomClosedTVC.UiModel(
+                    strTitle: "Room closed"
+                )
+            )
+            )
+        }
         
         sections.append(CardTableViewSection(
             RoomNameRateTVC.self,
@@ -101,7 +117,7 @@ extension RoomDetailVC{
                     mapItem.name = self.viewModel?.getRoomName()
                     mapItem.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey : MKLaunchOptionsDirectionsModeDriving])
                 }
-                )
+            )
         ))
         sections.append(CardTableViewSection(
             RoomPhotoTVC.self,
@@ -138,7 +154,7 @@ extension RoomDetailVC{
                 item: RoomDetailTagsTVC.UiModel(
                     arrTags: arrTags,
                     arrColorCode: ["980722", "A33E51", "EF9292", "FF8BA1"]
-                    )
+                )
             ))
         }
         
@@ -147,7 +163,7 @@ extension RoomDetailVC{
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
                     titleProgress: "Fouille"~, progress: fouille
-                    )
+                )
             ))
         }
         
@@ -165,7 +181,7 @@ extension RoomDetailVC{
                 RoomProgressTVC.self,
                 item: RoomProgressTVC.UiModel(
                     titleProgress: "Reflection"~, progress: reflexion
-                    )
+                )
             ))
         }
         
@@ -187,7 +203,7 @@ extension RoomDetailVC{
                     strDifficulty: "Modular difficulty"~, tappedOnInfo: {
                         
                     }
-                    )
+                )
             ))
         }
         
@@ -198,7 +214,7 @@ extension RoomDetailVC{
                 strReviews: "\(self.viewModel?.getNumberOfRating() ?? 0) "+"Reviews"~, reviewValue: self.viewModel?.getRateValue(), tappedOnReview: {
                     
                 }
-                )
+            )
         ))
         
         sections.append(CardTableViewSection(
@@ -222,7 +238,7 @@ extension RoomDetailVC{
                         SessionManager.shared.requireLogin(from: self)
                     }
                 }
-                )
+            )
         ))
         
         sections.append(CardTableViewSection(
@@ -231,7 +247,7 @@ extension RoomDetailVC{
                 title: "Description"~, detail: self.viewModel?.getRoomDescription(), onExpandTapped: {
                     
                 }
-                )
+            )
         ))
         
         tableView.reloadCards(for: sections)

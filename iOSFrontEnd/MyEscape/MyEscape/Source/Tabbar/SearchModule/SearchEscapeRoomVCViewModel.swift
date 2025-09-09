@@ -34,7 +34,14 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
     func getDataForLocation(latitude: String, longitude: String) {
         self.isLoading.update(with: true)
         
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 0, top: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID, address, Description", filter: FilterManager.sharedInstance.makeSearchStringFromFilters()) ) { response in
+        var strFilter = (FilterManager.sharedInstance.makeSearchStringFromFilters() ?? "")
+        if strFilter.isEmpty {
+            strFilter.append("Status eq 'CLOSED'")
+        } else {
+            strFilter.append(" and Status eq 'OPEN'")
+        }
+        
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 0, top: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID, address, Description", filter: strFilter) ) { response in
             self.searchResponseModel = response
             self.locationList.update(with: self.removeDuplicateElements( rooms: self.searchResponseModel?.value ?? [] ))
             self.isLoading.update(with: false)

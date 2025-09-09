@@ -150,3 +150,5 @@
 
 
 "deleteConfirmation" = "Are you sure you want to delete your account?.\nThis will permanently erase all your data from the app";
+"Room closed" = "Room closed";
+"Company closed" = "Company closed";

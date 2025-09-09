@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -12,9 +12,6 @@
     <customFonts key="customFonts">
         <array key="SourceSansPro-Regular.otf">
             <string>SourceSansPro-Regular</string>
-        </array>
-        <array key="SourceSansPro-Semibold.otf">
-            <string>SourceSansPro-Semibold</string>
         </array>
     </customFonts>
     <objects>
@@ -31,32 +28,13 @@
                         <rect key="frame" x="0.0" y="0.0" width="443" height="1350"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="zeW-Mf-vB3">
-                                <rect key="frame" x="0.0" y="0.0" width="443" height="258"/>
+                                <rect key="frame" x="0.0" y="0.0" width="443" height="179"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D4m-ej-2MD">
-                                        <rect key="frame" x="0.0" y="0.0" width="443" height="157"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="443" height="39"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The One Escape" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Th-2e-VCZ">
-                                                <rect key="frame" x="164" y="49.000000000000007" width="255" height="30.333333333333336"/>
-                                                <fontDescription key="fontDescription" name="SourceSansPro-Semibold" family="Source Sans Pro" pointSize="24"/>
-                                                <color key="textColor" red="0.17254901959999999" green="0.2274509804" blue="0.29411764709999999" alpha="1" colorSpace="calibratedRGB"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="trj-fq-KRa">
-                                                <rect key="frame" x="24" y="10" width="130" height="108"/>
-                                                <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="130" id="EEB-2r-wH0"/>
-                                                    <constraint firstAttribute="height" constant="108" id="VIU-qE-Ex0"/>
-                                                </constraints>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="number" keyPath="vwCornerRadius">
-                                                        <real key="value" value="8"/>
-                                                    </userDefinedRuntimeAttribute>
-                                                </userDefinedRuntimeAttributes>
-                                            </imageView>
                                             <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Lzi-is-Qzt">
-                                                <rect key="frame" x="24" y="128" width="297" height="24"/>
+                                                <rect key="frame" x="24" y="10" width="297" height="24"/>
                                                 <subviews>
                                                     <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="shK-cA-ZrU">
                                                         <rect key="frame" x="-90" y="0.0" width="90" height="24"/>
@@ -257,19 +235,14 @@
                                         </subviews>
                                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="0.10000000000000001" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
-                                            <constraint firstItem="trj-fq-KRa" firstAttribute="top" secondItem="D4m-ej-2MD" secondAttribute="top" constant="10" id="Fms-ng-WON"/>
-                                            <constraint firstItem="trj-fq-KRa" firstAttribute="leading" secondItem="D4m-ej-2MD" secondAttribute="leading" constant="24" id="Gbq-mE-wDg"/>
                                             <constraint firstAttribute="bottom" secondItem="Lzi-is-Qzt" secondAttribute="bottom" constant="5" id="SzS-IR-aLk"/>
-                                            <constraint firstItem="2Th-2e-VCZ" firstAttribute="centerY" secondItem="trj-fq-KRa" secondAttribute="centerY" id="ZZb-wh-TPY"/>
-                                            <constraint firstAttribute="trailing" secondItem="2Th-2e-VCZ" secondAttribute="trailing" constant="24" id="anO-M1-cv6"/>
-                                            <constraint firstItem="2Th-2e-VCZ" firstAttribute="leading" secondItem="trj-fq-KRa" secondAttribute="trailing" constant="10" id="f7e-dI-rJI"/>
-                                            <constraint firstItem="Lzi-is-Qzt" firstAttribute="top" secondItem="trj-fq-KRa" secondAttribute="bottom" constant="10" id="pAE-D1-JeU"/>
                                             <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Lzi-is-Qzt" secondAttribute="trailing" constant="20" id="q2v-un-nWy"/>
                                             <constraint firstItem="Lzi-is-Qzt" firstAttribute="leading" secondItem="D4m-ej-2MD" secondAttribute="leading" constant="24" id="rhX-24-Ejb"/>
+                                            <constraint firstItem="Lzi-is-Qzt" firstAttribute="top" secondItem="D4m-ej-2MD" secondAttribute="top" constant="10" id="zK1-DR-QKF"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ekD-9D-n7M">
-                                        <rect key="frame" x="0.0" y="157" width="443" height="101"/>
+                                        <rect key="frame" x="0.0" y="39" width="443" height="140"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ykm-hW-OM8" customClass="GMSMapView">
                                                 <rect key="frame" x="24" y="10" width="395" height="120"/>
@@ -308,8 +281,6 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
-                <outlet property="imgCompany" destination="trj-fq-KRa" id="TMt-Vs-lKk"/>
-                <outlet property="lblCompanyName" destination="2Th-2e-VCZ" id="xgJ-ch-FSF"/>
                 <outlet property="lblVisitSite" destination="J6V-Kb-J0X" id="Bpe-eN-BH4"/>
                 <outlet property="mapVw" destination="ykm-hW-OM8" id="irV-9h-HAn"/>
                 <outlet property="vwFacebook" destination="Nfs-Pe-qPZ" id="mui-pa-OEc"/>
@@ -323,11 +294,6 @@
             <point key="canvasLocation" x="-51.145038167938928" y="-32.394366197183103"/>
         </tableViewCell>
     </objects>
-    <designables>
-        <designable name="ICS-Cn-EBI">
-            <size key="intrinsicContentSize" width="88" height="16"/>
-        </designable>
-    </designables>
     <resources>
         <image name="FacebookIcon" width="20" height="20"/>
         <image name="InstagramIcon" width="20" height="20"/>
@@ -341,7 +307,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray6Color">
-            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

@@ -47,18 +47,21 @@ public struct RecommendationRequestModel: Codable {
     public var scoringProfile: String?
     public var scoringParameters: [String]?
     public var top: Int?
+    public var filter: String?
     
     public init(
         search: String? = nil,
         select: String? = nil,
         scoringProfile: String? = nil,
         scoringParameters: [String]? = nil,
-        top: Int? = nil
+        top: Int? = nil,
+        filter: String? = nil
     ) {
         self.search = search
         self.select = select
         self.scoringProfile = scoringProfile
         self.scoringParameters = scoringParameters
         self.top = top
+        self.filter = filter
     }
 }

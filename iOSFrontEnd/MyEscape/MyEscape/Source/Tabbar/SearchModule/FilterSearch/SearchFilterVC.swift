@@ -80,7 +80,13 @@ class SearchFilterVC: UIViewController {
         
         let apiCount = currentAPICount + 1
         currentAPICount = currentAPICount + 1
-        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 0, top: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID, address, Description", filter: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers()) ) {[weak self] response in
+        var strFilter = (FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() ?? "")
+        if strFilter.isEmpty {
+            strFilter.append("Status eq 'OPEN'")
+        } else {
+            strFilter.append(" and Status eq 'OPEN'")
+        }
+        RemoteDataSource.getSearchData(with: SearchRequestModel(skip: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 0, top: FilterManager.sharedInstance.makeSearchStringFromFiltersForNumbers() == "" ? nil : 10000, count: true, orderby: "geo.distance(GPS, geography'POINT(\(latitude) \(longitude))') asc", select: "ID , latitude , longitude, RoomName, CompanyName, URLmedia,Difficulty,AvgRating,NbOfRating,themes, companyID, address, Description", filter: strFilter) ) {[weak self] response in
             if apiCount != self?.currentAPICount {
                 return
             }

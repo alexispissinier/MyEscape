@@ -9,8 +9,7 @@ import UIKit
 import Cosmos
 
 class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
-
-    @IBOutlet weak var lblRoomName: UILabel!
+    
     @IBOutlet weak var lblVisitSite: UILabel!
     @IBOutlet weak var lblCompanyName: UILabel!
     var selectCompanyTapped: (() -> Void)?
@@ -40,9 +39,7 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
     
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomNameRateTVC.UiModel else { return }
-        
-        self.lblRoomName.text = uiModel.roomName
-        
+
         self.vwInstagram.isHidden = uiModel.instagramUrl == nil
         self.vwTwitter.isHidden = uiModel.twitterUrl == nil
         self.vwYoutube.isHidden = uiModel.youtubeUrl == nil

@@ -34,6 +34,7 @@ protocol CompanyDetailVCViewModelProtocol {
     func getCompanySiteUrl()->String
     func getCompanyRooms()->[CompanyByPKQuery.Data.Company_by_pk.Room.Item]
     func getCompanyLocations()-> [LocationForRoom]
+    func isCompanyClosed()->Bool?
 }
 
 class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
@@ -136,6 +137,9 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
         return companyDetail.value == nil ? (companyFromPreviousScreen?.websiteURL ?? "") : (companyDetail.value?.websiteURL ?? "")
     }
     
+    func isCompanyClosed()->Bool? {
+        return companyDetail.value?.status == "CLOSED"
+    }
 }
 class LocationForRoom {
     var location: CompanyByPKQuery.Data.Company_by_pk.Room.Item?
