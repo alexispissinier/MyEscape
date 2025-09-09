@@ -350,7 +350,8 @@ fun mapToRecommendationItem(data: ExecutegetRecommendationQuery.ExecutegetRecomm
         address = "",
         description = "",
         company = null,
-        numberOfRating = data.NbOfRating
+        numberOfRating = data.NbOfRating,
+        status = null
     )
 }
 

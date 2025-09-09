@@ -61,7 +61,8 @@ fun NearbyRoomItem.toEscapeRoomItem(): EscapeRoomItem {
         address = "",
         description = "",
         company = null,
-        numberOfRating = this.NbOfRating
+        numberOfRating = this.NbOfRating,
+        status = null
     )
 }
 

@@ -179,4 +179,7 @@
     <string name="Continue">Continuer</string>
     <string name="BrowseAsGuest">Continuer en tant qu’invité</string>
 
+    <string name="ClosedRoom">Salle fermée</string>
+    <string name="ClosedCompany">Enseigne fermée</string>
+
 </resources>

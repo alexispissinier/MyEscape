@@ -117,7 +117,8 @@ class RoomDetailViewModel @Inject constructor(
             languageList = languages,
             address = address,
             description = data.Description,
-            company = company
+            company = company,
+            status = data.Status
         )
     }
 

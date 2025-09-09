@@ -24,7 +24,8 @@ data class EscapeRoomItem(
     val languageList: List<String>,
     val address: String?,
     val description: String?,
-    val company: EscapeRoomCompany? = null
+    val company: EscapeRoomCompany? = null,
+    val status: String?,
 )
 
 

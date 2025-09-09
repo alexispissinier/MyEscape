@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -63,6 +64,7 @@ import com.myescape.core.theme.adaptiveTypography
 import com.myescape.core.util.LocationManager
 import com.myescape.domain.models.EscapeRoomCompany
 import com.myescape.domain.models.EscapeRoomItem
+import com.myescape.presentation.room.ClosedRoomView
 import com.myescape.presentation.search.mapbase.RoomMapView
 import kotlin.math.log
 
@@ -118,6 +120,9 @@ fun CompanyDetail(
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
+
+                if (detail.status == "CLOSED")
+                    ClosedCompanyView()
 
                 // Social + Website
                 Row(
@@ -235,7 +240,8 @@ fun CompanyDetail(
                             address = room.address,
                             description = room.description,
                             companyName = detail.companyName,
-                            company = null
+                            company = null,
+                            status = detail.status
                         )
                     } else null
                 }.distinctBy { Pair(it.latitude, it.longitude) }
@@ -339,6 +345,50 @@ fun openMap(context: Context, address: String) {
     intent.setPackage("com.google.android.apps.maps")
     if (intent.resolveActivity(context.packageManager) != null) {
         context.startActivity(intent)
+    }
+}
+
+@Composable
+fun ClosedCompanyView() {
+    Box(
+        modifier = Modifier
+            .height(68.dp)
+            .fillMaxWidth()
+            .padding( vertical = 10.dp)
+            .border(
+                width = 1.dp,
+                color = Color(0xFFE22323),
+                shape = RoundedCornerShape(6.dp)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.closedroom),
+                contentDescription = "Closed Room",
+                modifier = Modifier.size(20.dp)
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = stringResource(id = R.string.ClosedCompany),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFE22323)
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Image(
+                painter = painterResource(id = R.drawable.closedroom),
+                contentDescription = "Closed Room",
+                modifier = Modifier.size(20.dp)
+            )
+        }
     }
 }
 
