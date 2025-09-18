@@ -336,3 +336,8 @@ extension String {
     public var trimmedString: String {return trimmingCharacters(in: .whitespacesAndNewlines)}
     public var toInt: Int? {return Int(self)}
 }
+extension String {
+    func ensureMediaUrlPostfix(_ postfix: String) -> String {
+        return self.contains(postfix) ? self : self + postfix
+    }
+}

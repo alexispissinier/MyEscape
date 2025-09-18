@@ -16,7 +16,7 @@ query CompanyByPK($companyId: UUID!) {
                 displayOrder
             }
         }
-        room {
+        room(filter: { Status: { eq: "OPEN" } }) {
             items {
                 ID
                 RoomName

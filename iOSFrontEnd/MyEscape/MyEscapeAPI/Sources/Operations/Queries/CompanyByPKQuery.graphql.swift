@@ -7,7 +7,7 @@ public class CompanyByPKQuery: GraphQLQuery {
   public static let operationName: String = "CompanyByPK"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query CompanyByPK($companyId: UUID!) { company_by_pk(ID: $companyId) { __typename CompanyName Status Description Phone WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL companyMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } room { __typename items { __typename ID RoomName Status Difficulty NbOfRating AvgRating location { __typename address latitude longitude GPS } theme { __typename items { __typename Theme } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } } ID } }"#
+      #"query CompanyByPK($companyId: UUID!) { company_by_pk(ID: $companyId) { __typename CompanyName Status Description Phone WebsiteURL InstagramURL FacebookURL TripadvisorURL YoutubeURL TwitterURL companyMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } room(filter: { Status: { eq: "OPEN" } }) { __typename items { __typename ID RoomName Status Difficulty NbOfRating AvgRating location { __typename address latitude longitude GPS } theme { __typename items { __typename Theme } } roomMedia(filter: { displayOrder: { eq: 1 } }) { __typename items { __typename URLmedia displayOrder } } } } ID } }"#
     ))
 
   public var companyId: UUID
@@ -51,7 +51,7 @@ public class CompanyByPKQuery: GraphQLQuery {
         .field("YoutubeURL", String?.self),
         .field("TwitterURL", String?.self),
         .field("companyMedia", CompanyMedia?.self, arguments: ["filter": ["displayOrder": ["eq": 1]]]),
-        .field("room", Room?.self),
+        .field("room", Room?.self, arguments: ["filter": ["Status": ["eq": "OPEN"]]]),
         .field("ID", MyEscapeAPI.UUID.self),
       ] }
 
