@@ -15,7 +15,7 @@
     <string name="Fouille">search</string>
     <string name="selectImage">Select Image</string>
     <string name="camera">Take photo</string>
-    <string name="gallery">Photothèque</string>
+    <string name="gallery">Photo Library</string>
     <string name="achievement">ACHIEVEMENT</string>
     <string name="stats">Stats</string>
     <string name="favorite">Favorite</string>
@@ -37,7 +37,7 @@
     <string name="handling">Handling</string>
     <string name="reflection">Reflection</string>
     <string name="available_languages">Available languages</string>
-    <string name="reserve">Reserve</string>
+    <string name="reserve">Book</string>
     <string name="add_a_game">Add a game</string>
 
 
@@ -118,7 +118,7 @@
     <string name="escape_games_played">Escape games played</string>
     <string name="france">France</string>
     <string name="regions">Regions</string>
-    <string name="cities_visited">Cities visited</string>
+    <string name="cities_visited">Visited Cities</string>
     <string name="success_rate">Success rate</string>
     <string name="games_played_per_month">Games played per month</string>
     <string name="games_played_per_difficulty">Games played per difficulty</string>
@@ -185,5 +185,8 @@
 
     <string name="ClosedRoom">Room closed</string>
     <string name="ClosedCompany">Company closed</string>
+
+    <string name="DeleteFavoriteConfirmationTitle">Remove Favorite</string>
+    <string name="DeleteFavoriteConfirmationDescription">Are you sure you want to remove this room from favorites?</string>
 
 </resources>

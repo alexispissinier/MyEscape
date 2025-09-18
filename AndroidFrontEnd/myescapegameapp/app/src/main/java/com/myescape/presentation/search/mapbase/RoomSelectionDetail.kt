@@ -65,8 +65,7 @@ fun RoomSelectionDetail(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val density = LocalDensity.current
-    val screenHeightPx = LocalConfiguration.current.screenHeightDp.dp
-    val maxHeight = with(density) { (screenHeightPx * 0.5f).toPx() }
+    val maxHeight = with(density) { 400.dp.toPx() }
 
     val companyNames = roomGroupedByCompany.keys.toList()
     var selectedCompany by remember(companyNames) {

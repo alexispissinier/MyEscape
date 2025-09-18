@@ -167,8 +167,8 @@ fun FavoriteScreen(
     if (pendingDelete != null) {
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Remove Favorite") },
-            text = { Text("Are you sure you want to remove this room from favorites?") },
+            title = { Text(stringResource(id = R.string.DeleteFavoriteConfirmationTitle)) },
+            text = { Text(stringResource(id = R.string.DeleteFavoriteConfirmationDescription)) },
             confirmButton = {
                 TextButton(onClick = {
                     pendingDelete?.let {
@@ -176,12 +176,12 @@ fun FavoriteScreen(
                     }
                     pendingDelete = null
                 }) {
-                    Text("Delete")
+                    Text(stringResource(id = R.string.delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.cancel))
                 }
             }
         )

@@ -114,6 +114,10 @@ fun SearchScreen(navController: NavController, viewModel: SearchViewModel = hilt
 
     val filteredListMap = viewModel.removeDuplicateRooms(filteredList)
 
+    LaunchedEffect(filteredList, filteredListMap) {
+        Log.d("SearchScreen", "filteredList size=${filteredList.size}, filteredListMap size=${filteredListMap.size}")
+    }
+
     val centerLatLng = LocationManager.lastLocation?.let {
         LatLng(it.latitude, it.longitude)
     } ?: LatLng(0.0, 0.0)
@@ -324,6 +328,7 @@ class CustomRenderer(
         bitmapFromVector(context, R.drawable.mappinselect, size = 116) // bigger when selected
     }
 
+
     override fun onBeforeClusterItemRendered(item: ClusterItem, markerOptions: MarkerOptions) {
         val isSelected = isSelectedItem(item)
         markerOptions.icon(if (isSelected) selectedIcon else normalIcon)
@@ -333,7 +338,7 @@ class CustomRenderer(
     override fun onClusterItemUpdated(item: ClusterItem, marker: Marker) {
         val isSelected = isSelectedItem(item)
         marker.setIcon(if (isSelected) selectedIcon else normalIcon)
-        marker.zIndex = if (isSelected) 1f else 0f
+        marker.zIndex = if (isSelected) 0f else 1f
     }
 
     override fun onBeforeClusterRendered(cluster: Cluster<ClusterItem>, markerOptions: MarkerOptions) {
@@ -485,6 +490,7 @@ fun RoomMapView(
                                 Log.d("RoomMapView", "Zoom animation finished")
                                 onZoomCompleted()
                             }
+
                             override fun onCancel() {
                                 Log.d("RoomMapView", "Zoom animation cancelled")
                             }
@@ -500,17 +506,24 @@ fun RoomMapView(
 
     // ✅ 3. Add markers when map is ready and rooms loaded
     LaunchedEffect(isMapReady.value, rooms, clusterManager) {
-        if (isMapReady.value && clusterManager != null && rooms.isNotEmpty()) {
-            Log.d("RoomMapView", "Adding markers for ${rooms.size} rooms")
+        if (isMapReady.value && clusterManager != null) {
             clusterManager?.let { manager ->
                 manager.clearItems()
-                rooms.forEach { room ->
-                    manager.addItem(RoomClusterItem(room))
+
+                if (rooms.isNotEmpty()) {
+                    Log.d("RoomMapView", "Adding markers for ${rooms.size} rooms")
+                    rooms.forEach { room ->
+                        manager.addItem(RoomClusterItem(room))
+                    }
+                } else {
+                    Log.d("RoomMapView", "No rooms found, clearing markers")
                 }
+
                 manager.cluster()
             }
         }
     }
+
 
     // ✅ 4. Re-render markers when selection changes
     LaunchedEffect(selectedRoom.value) {
@@ -541,7 +554,7 @@ fun RoomMapView(
                 .align(Alignment.BottomEnd)
                 .padding(horizontal = 20.dp, vertical = 100.dp)
         ) {
-            Icon(Icons.Default.MyLocation , contentDescription = "My Location")
+            Icon(Icons.Default.MyLocation, contentDescription = "My Location")
         }
     }
 

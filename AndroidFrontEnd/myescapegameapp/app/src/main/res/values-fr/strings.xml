@@ -182,4 +182,7 @@
     <string name="ClosedRoom">Salle fermée</string>
     <string name="ClosedCompany">Enseigne fermée</string>
 
+    <string name="DeleteFavoriteConfirmationTitle">Supprimer des favoris</string>
+    <string name="DeleteFavoriteConfirmationDescription">Etes-vous de vouloir supprimer des favoris?</string>
+
 </resources>

@@ -90,6 +90,7 @@ import com.myescape.core.util.ProfileUtility
 import com.myescape.core.util.capitalizeFirstChar
 import com.myescape.domain.models.EscapeRoomItem
 import com.myescape.graphql.UsersQuery
+import com.myescape.network.mediaUrlPostfix
 import com.myescape.presentation.company.RoomItem
 import java.io.File
 
@@ -444,10 +445,9 @@ fun AddRoom(
                                     }
                             )
                         }
-
                         imageUrl.isNotBlank() -> {
                             AsyncImage(
-                                model = imageUrl,
+                                model = imageUrl.ensureMediaUrlPostfix(mediaUrlPostfix),
                                 contentDescription = "Selected image",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
@@ -660,7 +660,7 @@ fun AddRoom(
             if (showPreview.value) {
                 ImagePreviewDialog(
                     imageBitmap = imageBitmap,
-                    imageUrl = imageUrl,
+                    imageUrl = imageUrl.ensureMediaUrlPostfix(mediaUrlPostfix),
                     onDismissRequest = { showPreview.value = false }
                 )
             }
@@ -695,6 +695,10 @@ fun AddRoom(
         GlobalLoader(isVisible = isLoading)
     }
 
+}
+
+fun String.ensureMediaUrlPostfix(postfix: String): String {
+    return if (this.contains(postfix)) this else this + postfix
 }
 
 @Composable
