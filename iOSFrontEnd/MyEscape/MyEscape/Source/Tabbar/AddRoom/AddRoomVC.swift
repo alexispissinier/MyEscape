@@ -141,7 +141,7 @@ class AddRoomVC: UIViewController {
         if isValidInputFields() {
             if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
                 let imgUrl = NSUUID().uuidString
-                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png"
+                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png" + AppConfig.mediaURLPostfix
                 self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
             } else {
                 self.saveRoomDetails()
@@ -162,7 +162,7 @@ class AddRoomVC: UIViewController {
         if isValidInputFieldsForEdit() {
             if self.isPhotoUpdated, let imgTemp = self.imagePicker?.lastSelectedImage {
                 let imgUrl = NSUUID().uuidString
-                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png"
+                self.roomImageName = AppConfig.mediaStorageBaseURL + "\(imgUrl).png" + AppConfig.mediaURLPostfix
                 self.viewModel.uploadRoomPhoto(with: imgUrl, img: imgTemp)
                 
             } else {
@@ -315,10 +315,10 @@ extension AddRoomVC{
             
             sections.append(CardTableViewSection(
                 RoomUploadImageTVC.self,
-                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName+RemoteDataSource.urlPostFixForMedia, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName.ensureMediaUrlPostfix(AppConfig.mediaURLPostfix), selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
                     self.imagePicker?.openImagePicker()
                 }, imageTapped: {
-                    Router.openImagePreview(imageURL: self.roomImageName+RemoteDataSource.urlPostFixForMedia, image: self.imagePicker?.lastSelectedImage, navController: self.navigationController)
+                    Router.openImagePreview(imageURL: self.roomImageName.ensureMediaUrlPostfix(AppConfig.mediaURLPostfix), image: self.imagePicker?.lastSelectedImage, navController: self.navigationController)
 
                 })
             ))
@@ -404,10 +404,10 @@ extension AddRoomVC{
             ))
             sections.append(CardTableViewSection(
                 RoomUploadImageTVC.self,
-                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName+RemoteDataSource.urlPostFixForMedia, selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
+                item: RoomUploadImageTVC.UiModel(image: roomImageName == "" ? nil : self.roomImageName.ensureMediaUrlPostfix(AppConfig.mediaURLPostfix), selectedImage: self.imagePicker?.lastSelectedImage, onCameraTap: {
                     self.imagePicker?.openImagePicker()
                 }, imageTapped: {
-                    Router.openImagePreview(imageURL: self.roomImageName+RemoteDataSource.urlPostFixForMedia, image: self.imagePicker?.lastSelectedImage, navController: self.navigationController)
+                    Router.openImagePreview(imageURL: self.roomImageName.ensureMediaUrlPostfix(AppConfig.mediaURLPostfix), image: self.imagePicker?.lastSelectedImage, navController: self.navigationController)
                 })
             ))
             

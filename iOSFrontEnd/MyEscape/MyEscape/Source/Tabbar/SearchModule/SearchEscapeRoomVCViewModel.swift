@@ -36,7 +36,7 @@ class SearchEscapeRoomVCViewModel: SearchEscapeRoomVCViewModelProtocol  {
         
         var strFilter = (FilterManager.sharedInstance.makeSearchStringFromFilters() ?? "")
         if strFilter.isEmpty {
-            strFilter.append("Status eq 'CLOSED'")
+            strFilter.append("Status eq 'OPEN'")
         } else {
             strFilter.append(" and Status eq 'OPEN'")
         }
