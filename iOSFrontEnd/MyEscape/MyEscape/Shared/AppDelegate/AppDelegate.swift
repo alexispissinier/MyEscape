@@ -7,7 +7,6 @@
 
 import UIKit
 import GoogleMaps
-import CommonData
 import ProgressHUD
 
 @main

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import CommonData
+
 
 class FilterManager: NSObject {
     

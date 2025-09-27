@@ -6,7 +6,6 @@
 //
 
 import UIKit
-//import CommonData
 class Router {
     private static let shared = Router()
     private var rootNavigationController: UINavigationController!

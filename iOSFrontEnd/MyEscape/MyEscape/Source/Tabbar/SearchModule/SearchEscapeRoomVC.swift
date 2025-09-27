@@ -9,7 +9,6 @@ import UIKit
 import GoogleMaps
 import MyEscapeAPI
 import GoogleMapsUtils
-import CommonData
 import ProgressHUD
 
 class SearchEscapeRoomVC: UIViewController {

@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import CommonData
 
 class SearchRoomTVC: UITableViewCell {
     @IBOutlet weak var lblTitle: UILabel!

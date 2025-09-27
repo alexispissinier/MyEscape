@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import CommonData
 
 class SearchFilterVC: UIViewController {
     @IBOutlet private weak var tableView: CardTableView!

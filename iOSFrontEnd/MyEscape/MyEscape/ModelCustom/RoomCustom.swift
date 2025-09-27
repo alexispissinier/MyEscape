@@ -7,7 +7,6 @@
 
 import Foundation
 import MyEscapeAPI
-import CommonData
 
 struct RoomCustom {
     public var id: String?

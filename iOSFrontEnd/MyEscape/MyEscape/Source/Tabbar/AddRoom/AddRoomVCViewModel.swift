@@ -8,7 +8,6 @@
 import Foundation
 import MyEscapeAPI
 import Loaf
-import CommonData
 
 protocol AddRoomVCViewModelProtocol {
     var isLoading: Bindable<Bool> { get }

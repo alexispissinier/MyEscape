@@ -7,7 +7,6 @@
 
 import Foundation
 import MyEscapeAPI
-import CommonData
 
 protocol SearchRoomViewModelProtocol {
     var isLoading: Bindable<Bool> { get }

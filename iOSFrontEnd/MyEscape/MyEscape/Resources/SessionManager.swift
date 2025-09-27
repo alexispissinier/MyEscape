@@ -6,7 +6,6 @@
 //
 import Foundation
 import Auth0
-import CommonData
 
 class SessionManager {
     static let shared = SessionManager()

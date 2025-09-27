@@ -6,7 +6,6 @@
 //
 
 import Foundation
-//import CommonData
 
 extension Notification.Name {
 //    static let itineraryEventAdded = Notification.Name("itineraryEventAdded")

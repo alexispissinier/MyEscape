@@ -7,7 +7,6 @@
 
 import UIKit
 import Auth0
-import CommonData
 class LoginBaseVC: UIViewController {
 
     override func viewDidLoad() {

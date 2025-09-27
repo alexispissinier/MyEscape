@@ -8,7 +8,6 @@
 import UIKit
 import Loaf
 import ProgressHUD
-import CommonData
 import MyEscapeAPI
 
 class AddRoomVC: UIViewController {

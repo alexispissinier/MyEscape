@@ -6,9 +6,7 @@
 //
 
 import Foundation
-import CommonData
 import JWTDecode
-import CommonData
 import MyEscapeAPI
 protocol SearchEscapeRoomVCViewModelProtocol {
     func getDataForLocation(latitude: String, longitude: String)

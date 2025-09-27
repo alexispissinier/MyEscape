@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CommonData
 import UIKit
 
 protocol ProfileViewModelProtocol {

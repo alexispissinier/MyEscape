@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import CommonData
 
 class SearchRoomVC: UIViewController {
     

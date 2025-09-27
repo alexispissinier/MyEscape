@@ -8,7 +8,6 @@
 import Foundation
 import UIKit
 import MyEscapeAPI
-import CommonData
 
 extension Router {
     static func addEscapeRoom(roomPlayed: UsersQuery.Data.Users.Item.RoomUser.Item? = nil, roomObj: Value? = nil) {

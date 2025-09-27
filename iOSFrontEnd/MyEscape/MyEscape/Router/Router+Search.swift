@@ -7,7 +7,6 @@
 
 import Foundation
 import UIKit
-import CommonData
 
 extension Router {
     static func showAskLocationPermissionPopup(handlerDismiss: (() -> Void)?) {
