@@ -149,7 +149,7 @@
 
     <!-- Recherche -->
     <string name="search_title">Recherche</string>
-    <string name="search_placeholder">Par lieu, par thématique</string>
+    <string name="search_placeholder">Nom de la salle</string>
     <string name="search_filter_icon_desc">Préférences</string>
     <string name="no_rooms_found">Aucune escape room trouvée à proximité.</string>
     <string name="unknown_room">Salle inconnue</string>
@@ -183,6 +183,6 @@
     <string name="ClosedCompany">Enseigne fermée</string>
 
     <string name="DeleteFavoriteConfirmationTitle">Supprimer des favoris</string>
-    <string name="DeleteFavoriteConfirmationDescription">Etes-vous de vouloir supprimer des favoris?</string>
+    <string name="DeleteFavoriteConfirmationDescription">Etes-vous sûr de vouloir supprimer des favoris ?</string>
 
 </resources>

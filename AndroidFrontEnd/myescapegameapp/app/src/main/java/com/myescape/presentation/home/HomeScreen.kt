@@ -9,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -59,77 +60,70 @@ import com.myescape.presentation.ReusableComponents.ThemeCard
 import com.myescape.presentation.ReusableComponents.ThemeItem
 import com.myescape.presentation.ReusableComponents.shimmerEffect
 import com.myescape.presentation.search.filters.SearchQueryManager
+import com.google.accompanist.swiperefresh.SwipeRefresh
+import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
+
+
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
     onSelectSearchTab: () -> Unit,
-    // ViewModel is passed as a dependency, Hilt will provide it
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     var isFirstLaunch by rememberSaveable { mutableStateOf(true) }
 
-    // Observe the state flows from the ViewModel
     val isLoadingRecomendation by viewModel.isLoadingRecomendation.collectAsState()
     val recommendationsRoomsData by viewModel.recommendationsRoom.collectAsState()
-    val errorMessage by viewModel.error.collectAsState()
 
     val isLoadingTheme by viewModel.isLoadingTheme.collectAsState()
     val themeData by viewModel.themes.collectAsState()
 
-    val context = LocalContext.current
-//    val locationStatus by rememberLocationManager(context)
+    val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
+    val nearByRoomsData by viewModel.nearbyRooms.collectAsState()
+
+    val typography = adaptiveTypography()
+    val userInfo by viewModel.userInfo.collectAsState()
+
     val permissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
     val showLocationDialog = remember { mutableStateOf(true) }
 
-    val isLoadingNearBy by viewModel.isLoadingNearbyRooms.collectAsState()
-    val nearByRoomsData by viewModel.nearbyRooms.collectAsState()
-    val typography = adaptiveTypography()
-    val userInfo by viewModel.userInfo.collectAsState()
-    val locationPermissionLauncher = rememberLauncherForActivityResult (
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        Log.d("dsds", "📢 Permission result: $isGranted")
         if (isGranted) {
-           // Toast.makeText(context, "Permission granted", Toast.LENGTH_SHORT).show()
-            // Start location updates here if needed
             LocationManager.getCurrentLocation { location ->
                 if (location != null) {
-                    Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                     viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
                     viewModel.getRecommendations(lat = location.latitude, lon = location.longitude)
                 }
             }
-        } else {
-            //Toast.makeText(context, "Permission denied", Toast.LENGTH_SHORT).show()
         }
     }
 
-    // ✅ Trigger on first appearance
+    // Trigger first launch
     if (isFirstLaunch) {
         LaunchedEffect(Unit) {
-            isFirstLaunch = false // mark it handled
-
+            isFirstLaunch = false
             if (permissionState.status.isGranted) {
                 LocationManager.getCurrentLocation { location ->
                     if (location != null) {
-                        Log.d("dsds", "Fetched: ${location.latitude}, ${location.longitude}")
                         viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
                         viewModel.getRecommendations(lat = location.latitude, lon = location.longitude)
-
                     }
                 }
             }
-
-
             viewModel.fetchFavorites()
             viewModel.getThemes()
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // 👇 independent refresh state (not tied to isLoading flags)
+    var isRefreshing by remember { mutableStateOf(false) }
+    val swipeRefreshState = rememberSwipeRefreshState(isRefreshing)
 
+    Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -143,12 +137,9 @@ fun HomeScreen(
                     },
                     actions = {
                         IconButton(
-                            onClick = {
-                                navController.navigate(Route.Profile.route)
-                            },
+                            onClick = { navController.navigate(Route.Profile.route) },
                             modifier = Modifier.padding(end = 16.dp)
                         ) {
-                            val userInfo = viewModel.userInfo.collectAsState().value // Or pass it directly
                             val imageUrl = userInfo?.profilePicture?.let { picture ->
                                 if ("gravatar.com" in picture) {
                                     Uri.parse(picture).getQueryParameter("d")
@@ -195,124 +186,91 @@ fun HomeScreen(
             },
             containerColor = Color.White
         ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .padding(innerPadding)
-                    .padding(horizontal = 16.dp)
-                    .verticalScroll(rememberScrollState())
+            SwipeRefresh(
+                state = swipeRefreshState,
+                onRefresh = {
+                    isRefreshing = true
+                    viewModel.getThemes()
+                    LocationManager.getCurrentLocation { location ->
+                        if (location != null) {
+                            viewModel.getNearbyRooms(lat = location.latitude, lon = location.longitude)
+                            viewModel.getRecommendations(lat = location.latitude, lon = location.longitude)
+                        }
+                    }
+                }
             ) {
-                Spacer(modifier = Modifier.height(16.dp))
-
-                SearchBar(onClick = {
-                    onSelectSearchTab()
-                })
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Section(title = stringResource(id = R.string.nearby)) {
-                    when {
-                        isLoadingNearBy -> {
-                            LazyRow(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-//                                .padding(horizontal = 1.dp)
-                            ) {
-                                items(3) {
-                                    SkeletonRoomCard()
-                                }
-                            }
-
-                        }
-                        // If data is received and no error, we simply acknowledge the API call was made
-                        // No data is displayed on the UI as per the request.
-                        else -> {
-                            // This block will be reached if data is loaded successfully or if there are no recommendations
-                            // and no loading/error state. No UI elements for recommendations will be shown.
-                            HorizontalRoomList(
-                                items = nearByRoomsData ?: emptyList(),
-                                navController = navController
-                            )
-                        }
+                // 👇 Auto-stop refresh when all loaders finish
+                LaunchedEffect(isLoadingRecomendation, isLoadingTheme, isLoadingNearBy) {
+                    if (!isLoadingRecomendation && !isLoadingTheme && !isLoadingNearBy) {
+                        isRefreshing = false
                     }
                 }
 
-                Section(title = stringResource(id = R.string.popular_themes)) {
-                    when {
-                        isLoadingTheme -> {
-                            LazyRow(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-//                                .padding(horizontal = 1.dp)
-                            ) {
-                                items(3) {
-                                    SkeletonRoomCard()
-                                }
-                            }
+                LazyColumn (
+                    modifier = Modifier
+                        .padding(innerPadding)
+                        .padding(horizontal = 16.dp),
+                    contentPadding = PaddingValues(bottom = 80.dp)
+                ) {
+                    item {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        SearchBar { onSelectSearchTab() }
+                        Spacer(modifier = Modifier.height(24.dp))
+                    }
 
+                    item {
+                        Section(title = stringResource(id = R.string.nearby)) {
+                            if (isLoadingNearBy) {
+                                LazyRow { items(3) { SkeletonRoomCard() } }
+                            } else {
+                                HorizontalRoomList(
+                                    items = nearByRoomsData ?: emptyList(),
+                                    navController = navController
+                                )
+                            }
                         }
-                        // If data is received and no error, we simply acknowledge the API call was made
-                        // No data is displayed on the UI as per the request.
-                        else -> {
-                            // This block will be reached if data is loaded successfully or if there are no recommendations
-                            // and no loading/error state. No UI elements for recommendations will be shown.
-                            HorizontalThemeList(
-                                items = themeData ?: emptyList(),
-                                navController = navController,
-                                onThemeClick = {
-                                    SearchQueryManager.editThemeListToFinalFromHome(listOf(it.name))
-                                    onSelectSearchTab()
-                                }
-                            )
+                    }
+
+                    item {
+                        Section(title = stringResource(id = R.string.popular_themes)) {
+                            if (isLoadingTheme) {
+                                LazyRow { items(3) { SkeletonRoomCard() } }
+                            } else {
+                                HorizontalThemeList(
+                                    items = themeData ?: emptyList(),
+                                    navController = navController,
+                                    onThemeClick = {
+                                        SearchQueryManager.editThemeListToFinalFromHome(listOf(it.name))
+                                        onSelectSearchTab()
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    item {
+                        Section(title = stringResource(id = R.string.recommended_for_you)) {
+                            if (isLoadingRecomendation) {
+                                LazyRow { items(3) { SkeletonRoomCard() } }
+                            } else {
+                                HorizontalRoomList(
+                                    items = recommendationsRoomsData ?: emptyList(),
+                                    navController = navController
+                                )
+                            }
                         }
                     }
                 }
-
-                // Handle API call state, but do not display data
-                Section(title = stringResource(id = R.string.recommended_for_you)) {
-                    when {
-                        isLoadingRecomendation -> {
-                            LazyRow(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-//                                .padding(horizontal = 1.dp)
-                            ) {
-                                items(3) {
-                                    SkeletonRoomCard()
-                                }
-                            }
-
-                        }
-                        // If data is received and no error, we simply acknowledge the API call was made
-                        // No data is displayed on the UI as per the request.
-                        else -> {
-                            // This block will be reached if data is loaded successfully or if there are no recommendations
-                            // and no loading/error state. No UI elements for recommendations will be shown.
-                            HorizontalRoomList(
-                                items = recommendationsRoomsData ?: emptyList(),
-                                navController = navController
-                            )
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.height(80.dp))
-
             }
         }
 
-        // Show location popup only if needed
-        if (!permissionState.status.isGranted &&
-            showLocationDialog.value
-        ) {
+        // Location permission popup
+        if (!permissionState.status.isGranted && showLocationDialog.value) {
             LocationPermissionPrompt {
-                Log.d("Test", "action on continue!")
                 showLocationDialog.value = false
-                Log.d("dsds", "Permission granted? ${permissionState.status.isGranted}")
-
-                Log.d("dsds", "📍 Requesting location permission via launcher")
                 locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
             }
         }
-
     }
 }
 

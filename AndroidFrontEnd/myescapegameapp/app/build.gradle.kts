@@ -115,4 +115,7 @@ dependencies {
     implementation(libs.mpandroidchart)
 
     implementation(libs.navigation.compose)
+
+    implementation(libs.accompanist.swiperefresh)
+
 }
