@@ -171,7 +171,8 @@ fun Tabbar(navController: NavHostController, isGuest: Boolean = false) {
                     }
                 }
             }
-        }
+        },
+        modifier = Modifier.navigationBarsPadding()
     ) { innerPadding ->
         NavHost(
             navController = navController,
