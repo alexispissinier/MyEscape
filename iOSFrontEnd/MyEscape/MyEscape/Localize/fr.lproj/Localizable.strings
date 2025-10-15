@@ -60,6 +60,7 @@
 
 "mapSegment" = "Carte";
 "listSegment" = "Liste";
+"searchPlaceholder" = "Nom de la salle";
 
 "Research" = "Recherche";
 "Search results" = "Résultats de recherche";

@@ -8,9 +8,11 @@
 import UIKit
 import Auth0
 class LoginBaseVC: UIViewController {
+    @IBOutlet private weak var btnContinue: UIButton!
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.btnContinue.setTitle("Continue"~, for: .normal)
         setupGuestButton()
     }
 

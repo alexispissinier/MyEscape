@@ -83,6 +83,7 @@
 "No" = "No";
 "Find a room" = "Find a room";
 "dd/mm/yyyy" = "dd/mm/yyyy";
+"searchPlaceholder" = "Name of the room";
 
 "DELETE" = "DELETE";
 "Are you sure you want to delete this part?" = "Are you sure you want to delete this part?";

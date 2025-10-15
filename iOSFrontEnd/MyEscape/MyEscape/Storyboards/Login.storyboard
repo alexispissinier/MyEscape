@@ -85,6 +85,9 @@
                             <constraint firstItem="hgz-k7-JIB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="xJj-v2-hqZ"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="btnContinue" destination="Y2F-Px-F4v" id="MDd-at-psu"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

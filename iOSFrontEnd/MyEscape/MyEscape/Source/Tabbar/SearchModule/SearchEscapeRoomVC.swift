@@ -48,7 +48,7 @@ class SearchEscapeRoomVC: UIViewController {
         
        // mpView.rot
         self.isLoadedView = true
-        
+        self.tfSearch.placeholder = "searchPlaceholder"~
         self.setupMapView()
         self.vwBgList.isHidden = true
         self.vwBgTopBar.backgroundColor = .clear
