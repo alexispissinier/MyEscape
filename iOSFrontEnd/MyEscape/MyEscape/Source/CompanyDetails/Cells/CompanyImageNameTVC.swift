@@ -30,8 +30,7 @@ class CompanyImageNameTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? CompanyImageNameTVC.UiModel else { return }
         self.lblCompanyName.text = uiModel.companyName
         self.imgCompany.kf.setImage(with: URL(string: uiModel.imgUrl ?? "" ))
-        
-        
+        self.lblCompanyName.makeSelectable()
     }
     
 }

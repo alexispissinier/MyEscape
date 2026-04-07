@@ -31,6 +31,7 @@ class PhoneNumberTVC: UITableViewCell, CardTableViewCell {
         self.lblPhoneNumber.text = uiModel.address
         self.lblPhoneNumber.addUnderline()
         self.tappedOnPhoneNumber = uiModel.tappedOnPhoneNumber
+        self.lblPhoneNumber.makeSelectable()
     }
     
 }

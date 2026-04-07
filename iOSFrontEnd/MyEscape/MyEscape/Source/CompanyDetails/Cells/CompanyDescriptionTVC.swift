@@ -26,6 +26,8 @@ class CompanyDescriptionTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? CompanyDescriptionTVC.UiModel else { return }
         self.lblTitle.text = uiModel.title ?? ""
         self.lblCaption.text = uiModel.detail ?? ""
+        self.lblTitle.makeSelectable()
+        self.lblCaption.makeSelectable()
     }
     
 }

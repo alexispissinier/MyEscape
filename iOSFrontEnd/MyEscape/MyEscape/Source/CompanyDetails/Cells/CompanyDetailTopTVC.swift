@@ -54,15 +54,16 @@ class CompanyDetailTopTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? CompanyDetailTopTVC.UiModel else { return }
         
-        self.vwInstagram.isHidden = uiModel.instagramUrl == nil
-        self.vwTwitter.isHidden = uiModel.twitterUrl == nil
-        self.vwYoutube.isHidden = uiModel.youtubeUrl == nil
-        self.vwTripAdvisor.isHidden = uiModel.tripAdvisorUrl == nil
-        self.vwFacebook.isHidden = uiModel.facebookUrl == nil
-        self.vwVisitSite.isHidden = uiModel.companyURL == nil
+        self.vwInstagram.isHidden = (uiModel.instagramUrl?.isEmpty ?? true)
+        self.vwTwitter.isHidden = (uiModel.twitterUrl?.isEmpty ?? true)
+        self.vwYoutube.isHidden = (uiModel.youtubeUrl?.isEmpty ?? true)
+        self.vwTripAdvisor.isHidden = (uiModel.tripAdvisorUrl?.isEmpty ?? true)
+        self.vwFacebook.isHidden = (uiModel.facebookUrl?.isEmpty ?? true)
+        self.vwVisitSite.isHidden = (uiModel.companyURL?.isEmpty ?? true)
         
         self.lblVisitSite.text = "Visit Site"~
         self.lblVisitSite.addUnderline()
+        self.lblVisitSite.makeSelectable()
         
         self.mapVw.isUserInteractionEnabled = false
         

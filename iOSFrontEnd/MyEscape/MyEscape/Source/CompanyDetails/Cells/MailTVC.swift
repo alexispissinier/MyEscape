@@ -30,6 +30,7 @@ class MailTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? MailTVC.UiModel else { return }
         self.lblMail.text = uiModel.mailAddress
         self.tappedOnMail = uiModel.tappedOnMail
+        self.lblMail.makeSelectable()
     }
     
 }

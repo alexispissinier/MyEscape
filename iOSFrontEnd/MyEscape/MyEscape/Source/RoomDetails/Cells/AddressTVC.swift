@@ -30,6 +30,7 @@ class AddressTVC: UITableViewCell, CardTableViewCell {
         self.lblAddress.attributedText = NSAttributedString(string: uiModel.address ?? "", attributes:
                                                                         [.underlineStyle: NSUnderlineStyle.single.rawValue, .font: UIFont.SourceSansProRegular(ofSize: 14)])
         self.tappedOnAddress = uiModel.tappedOnAddress
+        self.lblAddress.makeSelectable()
     }
     
 }

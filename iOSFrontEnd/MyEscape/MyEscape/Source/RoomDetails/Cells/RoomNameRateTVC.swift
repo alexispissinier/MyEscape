@@ -40,11 +40,11 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomNameRateTVC.UiModel else { return }
 
-        self.vwInstagram.isHidden = uiModel.instagramUrl == nil
-        self.vwTwitter.isHidden = uiModel.twitterUrl == nil
-        self.vwYoutube.isHidden = uiModel.youtubeUrl == nil
-        self.vwTripAdvisor.isHidden = uiModel.tripAdvisorUrl == nil
-        self.vwFacebook.isHidden = uiModel.facebookUrl == nil
+        self.vwInstagram.isHidden = (uiModel.instagramUrl?.isEmpty ?? true)
+        self.vwTwitter.isHidden = (uiModel.twitterUrl?.isEmpty ?? true)
+        self.vwYoutube.isHidden = (uiModel.youtubeUrl?.isEmpty ?? true)
+        self.vwTripAdvisor.isHidden = (uiModel.tripAdvisorUrl?.isEmpty ?? true)
+        self.vwFacebook.isHidden = (uiModel.facebookUrl?.isEmpty ?? true)
         
         self.lblCompanyName.attributedText = NSAttributedString(string: uiModel.companyName ?? "", attributes:
                                                                     [.underlineStyle: NSUnderlineStyle.single.rawValue, .font: UIFont.SourceSansProBold(ofSize: 16)])
@@ -59,6 +59,8 @@ class RoomNameRateTVC: UITableViewCell, CardTableViewCell {
         
         self.lblVisitSite.text = "Visit Site"~
         self.lblVisitSite.addUnderline()
+        
+        self.lblCompanyName.makeSelectable()
     }
     @IBAction func rowSelected(_ sender: UIButton) {
         self.selectCompanyTapped?()

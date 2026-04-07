@@ -26,6 +26,8 @@ class RoomDescriptionTVC: UITableViewCell, CardTableViewCell {
         guard let uiModel = model as? RoomDescriptionTVC.UiModel else { return }
         self.lblTitle.text = uiModel.title ?? ""
         self.lblCaption.text = uiModel.detail ?? ""
+        self.lblTitle.makeSelectable()
+        self.lblCaption.makeSelectable()
     }
     
 }

@@ -128,4 +128,9 @@ extension UILabel {
 
         return Int(ceil(CGFloat(labelSize.height) / self.font.lineHeight))
     }
+    
+    func makeSelectable() {
+        self.isSelectable = true
+        self.isUserInteractionEnabled = true
+    }
 }

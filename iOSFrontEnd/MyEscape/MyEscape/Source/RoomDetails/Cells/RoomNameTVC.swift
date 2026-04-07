@@ -25,6 +25,7 @@ class RoomNameTVC: UITableViewCell, CardTableViewCell {
     func setup(with model: Any?) {
         guard let uiModel = model as? RoomNameTVC.UiModel else { return }
         self.lblRoomName.text = uiModel.roomName
+        self.lblRoomName.makeSelectable()
     }
     
     
