@@ -123,8 +123,7 @@ class CompanyDetailVCViewModel: CompanyDetailVCViewModelProtocol  {
     }
     
     func getCompanyEmail()->String?{
-        return nil
-//        return companyDetail.value == nil ? (companyFromPreviousScreen?. ?? "") : (companyDetail.value?.phone ?? "")
+        return companyDetail.value == nil ? (companyFromPreviousScreen?.email) : (companyDetail.value?.email)
     }
     
     func getCompanyDescription()->String{

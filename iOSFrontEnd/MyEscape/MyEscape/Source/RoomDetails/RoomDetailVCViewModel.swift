@@ -49,6 +49,7 @@ protocol RoomDetailVCViewModelProtocol {
     func getRoomId()->String?
     func getRoomAsValue() -> Value?
     func isRoomClosed()->Bool?
+    func isRoomPlayed()->Bool
 }
 
 class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
@@ -165,7 +166,31 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
         }) ?? [])
     }
     func getNumberOfPlayers() -> String? {
-        return roomDetail.value?.minPlayers == nil ? nil : "\(roomDetail.value?.minPlayers ?? 0) "+"Players"~
+        if let room = roomDetail.value {
+            if let minPlayers = room.minPlayers {
+                if let maxPlayers = room.maxPlayers {
+                    return "\(minPlayers)-\(maxPlayers) "+"Players"~
+                }
+                return "\(minPlayers) "+"Players"~
+            }
+            if let maxPlayers = room.maxPlayers {
+                return "Up to \(maxPlayers) "+"Players"~
+            }
+            return nil
+        }
+        if let room = roomFromPreviousScreen {
+            if let minPlayers = room.minPlayers {
+                if let maxPlayers = room.maxPlayers {
+                    return "\(minPlayers)-\(maxPlayers) "+"Players"~
+                }
+                return "\(minPlayers) "+"Players"~
+            }
+            if let maxPlayers = room.maxPlayers {
+                return "Up to \(maxPlayers) "+"Players"~
+            }
+            return nil
+        }
+        return nil
     }
     
     func getPrice() -> String? {
@@ -209,6 +234,10 @@ class RoomDetailVCViewModel: RoomDetailVCViewModelProtocol  {
     }
     func isRoomClosed()->Bool? {
         return roomDetail.value?.status == "CLOSED"
+    }
+    
+    func isRoomPlayed()->Bool {
+        return roomFromPreviousScreen?.isPlayed ?? false
     }
     
     func getRoomAsValue() -> Value?  {

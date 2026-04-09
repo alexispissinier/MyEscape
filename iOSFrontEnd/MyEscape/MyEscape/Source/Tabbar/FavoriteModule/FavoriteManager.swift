@@ -13,6 +13,7 @@ class FavoriteManager: NSObject {
     
     static var sharedInstance: FavoriteManager = FavoriteManager()
     var favoriteRoomIds=[String]()
+    var playedRoomIds=[String]()
     var roomsFavorite = [RoomUsersQuery.Data.RoomUsers.Item]()
     var user = UserProfile()
     
@@ -26,6 +27,10 @@ class FavoriteManager: NSObject {
                     self?.roomsFavorite = rooms.items
                     self?.favoriteRoomIds = self?.roomsFavorite.compactMap({ ob in
                         ob.roomID
+                    }) ?? []
+                    // Also extract played room IDs from the same response
+                    self?.playedRoomIds = self?.roomsFavorite.compactMap({ room in
+                        room.isPlayed == true ? room.roomID : nil
                     }) ?? []
                 }
                 
@@ -74,6 +79,10 @@ class FavoriteManager: NSObject {
     
     func isRoomFavorite(roomId: String) -> Bool {
         return favoriteRoomIds.contains(roomId)
+    }
+    
+    func isRoomPlayed(roomId: String) -> Bool {
+        return playedRoomIds.contains(roomId)
     }
     
 }

@@ -32,6 +32,7 @@ struct RoomCustom {
     public var theme: [String]?
     public var roomMainImage: [String]?
     public var roomAddress: String?
+    public var isPlayed: Bool?
     
     init(obj : CompanyByPKQuery.Data.Company_by_pk.Room.Item) {
         self.id = obj.id
@@ -96,6 +97,24 @@ struct RoomCustom {
             ob.uRLmedia
         })
         self.roomAddress = obj.location?.address
+        // isPlayed is not available in this specific room object
+    }
+    
+    init(obj : RoomUsersQuery.Data.RoomUsers.Item) {
+        self.id = obj.room.id
+        self.roomName = obj.room.roomName
+        self.difficulty = obj.room.difficulty
+        
+        self.locationLatitude = obj.room.location?.latitude
+        self.locationLongitude = obj.room.location?.longitude
+        self.theme = obj.room.theme?.items.compactMap({ ob in
+            ob.theme
+        })
+        self.roomMainImage = obj.room.roomMedia?.items.compactMap({ ob in
+            ob.uRLmedia
+        })
+        self.roomAddress = obj.room.location?.address
+        self.isPlayed = obj.isPlayed
     }
     
     init(obj : Value) {

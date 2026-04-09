@@ -12,7 +12,9 @@ class RoomPhotoTVC: UITableViewCell, CardTableViewCell {
     @IBOutlet weak var lblDifficulty: UILabel!
     @IBOutlet weak var imgMain: UIImageView!
     @IBOutlet weak var btnFavourite: UIButton!
+    
     var tappedOnFavourite: (() -> Void)?
+    private var playedBadge: PlayedIndicatorBadge?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -23,6 +25,12 @@ class RoomPhotoTVC: UITableViewCell, CardTableViewCell {
         super.setSelected(selected, animated: animated)
 
         // Configure the view for the selected state
+    }
+    
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        playedBadge?.removeFromSuperview()
+        playedBadge = nil
     }
     
     @IBAction func btnFavouriteClicked(_ sender: UIButton) {
@@ -41,6 +49,26 @@ class RoomPhotoTVC: UITableViewCell, CardTableViewCell {
         } else {
             self.btnFavourite.tintColor = .white
         }
+        
+        // Show played indicator if room has been played
+        showPlayedIndicator(uiModel.isPlayed)
+    }
+    
+    private func showPlayedIndicator(_ isPlayed: Bool) {
+        if isPlayed {
+            if playedBadge == nil {
+                let badge = PlayedIndicatorBadge.createBadge()
+                imgMain.addSubview(badge)
+                NSLayoutConstraint.activate([
+                    badge.topAnchor.constraint(equalTo: imgMain.topAnchor, constant: 8),
+                    badge.trailingAnchor.constraint(equalTo: imgMain.trailingAnchor, constant: -8)
+                ])
+                playedBadge = badge
+            }
+        } else {
+            playedBadge?.removeFromSuperview()
+            playedBadge = nil
+        }
     }
     
 }
@@ -50,6 +78,7 @@ extension RoomPhotoTVC {
         let difficulty: String?
         let imgUrl: String?
         let isFavourite : Bool
+        let isPlayed: Bool
         var tappedOnFavourite: (() -> Void)?
     }
 }

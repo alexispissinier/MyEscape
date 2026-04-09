@@ -14,6 +14,7 @@ struct CompanyCustom {
     public var status: String?
     public var description: String?
     public var phone: String?
+    public var email: String?
     public var websiteURL: String?
     public var instagramURL: String?
     public var facebookURL: String?
@@ -27,6 +28,7 @@ struct CompanyCustom {
         self.status = obj.status
         self.description = obj.description
         self.phone = obj.phone
+        self.email = obj.email
         self.websiteURL = obj.websiteURL
         self.instagramURL = obj.instagramURL
         self.facebookURL = obj.facebookURL

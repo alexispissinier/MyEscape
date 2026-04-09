@@ -122,7 +122,7 @@ extension RoomDetailVC{
         sections.append(CardTableViewSection(
             RoomPhotoTVC.self,
             item: RoomPhotoTVC.UiModel(
-                arrTheme: self.viewModel?.getThemes(), difficulty: self.viewModel?.getRoomDifficulty(), imgUrl: self.viewModel?.getRoomImage(), isFavourite: self.viewModel?.isFavorite() ?? false, tappedOnFavourite: {
+                arrTheme: self.viewModel?.getThemes(), difficulty: self.viewModel?.getRoomDifficulty(), imgUrl: self.viewModel?.getRoomImage(), isFavourite: self.viewModel?.isFavorite() ?? false, isPlayed: self.viewModel?.isRoomPlayed() ?? false, tappedOnFavourite: {
                     if SessionManager.shared.isGuest {
                         SessionManager.shared.requireLogin(from: self)
                         return

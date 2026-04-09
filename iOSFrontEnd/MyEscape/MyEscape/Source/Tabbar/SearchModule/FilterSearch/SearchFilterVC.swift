@@ -163,19 +163,6 @@ extension SearchFilterVC{
             })
         ))
         
-        //Maximum price
-        sections.append(CardTableViewSection(
-            SearchHeadingTVC.self,
-            item: SearchHeadingTVC.UiModel(title: "Maximum price"~)
-        ))
-        sections.append(CardTableViewSection(
-            FilterSliderTVC.self,
-            item: FilterSliderTVC.UiModel(sliderValue: FilterManager.sharedInstance.maxPrice, minValue: "0", maxValue: "150", onSliderValueChanged: { val in
-                FilterManager.sharedInstance.maxPrice = Int(val)
-                self.updateApplyButton()
-            })
-        ))
-        
         //Minimum Age
         sections.append(CardTableViewSection(
             SearchHeadingTVC.self,

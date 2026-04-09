@@ -65,7 +65,10 @@ extension RoomCollectionTVC: UICollectionViewDelegate, UICollectionViewDataSourc
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueCell(withType: RoomDetailCVC.self, for: indexPath)
-        let obj = rooms[indexPath.item]
+        var obj = rooms[indexPath.item]
+        
+        // Set isPlayed status from FavoriteManager
+        obj.isPlayed = FavoriteManager.sharedInstance.isRoomPlayed(roomId: obj.id ?? "")
         
         cell.lbltitle.text = obj.roomName
         cell.lblSubTitle.text = obj.company?.companyName
@@ -84,6 +87,9 @@ extension RoomCollectionTVC: UICollectionViewDelegate, UICollectionViewDataSourc
         
         cell.lblDistance.text = LocationService.sharedInstance.lastLocation?.coordinate.latitude == nil ? "" : String(format: "%.1fkm", distance)
         cell.imgBg.kf.setImage(with: URL(string: obj.roomMainImage?.first ?? "" ))
+        
+        // Show played indicator if room has been played
+        cell.showPlayedIndicator(obj.isPlayed ?? false)
         
         return cell
     }

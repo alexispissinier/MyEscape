@@ -120,7 +120,7 @@ extension CompanyDetailVC{
             items: arrAddressItems
         ))
         
-        if self.viewModel?.getCompanyPhoneNumber() != nil {
+        if let phoneNumber = self.viewModel?.getCompanyPhoneNumber(), !phoneNumber.isEmpty {
             sections.append(CardTableViewSection(
                 PhoneNumberTVC.self,
                 item: PhoneNumberTVC.UiModel(
@@ -137,7 +137,7 @@ extension CompanyDetailVC{
             ))
         }
         
-        if self.viewModel?.getCompanyEmail() != nil {
+        if let email = self.viewModel?.getCompanyEmail(), !email.isEmpty {
             sections.append(CardTableViewSection(
                 MailTVC.self,
                 item: MailTVC.UiModel(

@@ -4,6 +4,7 @@ query CompanyByPK($companyId: UUID!) {
         Status
         Description
         Phone
+        Email
         WebsiteURL
         InstagramURL
         FacebookURL
