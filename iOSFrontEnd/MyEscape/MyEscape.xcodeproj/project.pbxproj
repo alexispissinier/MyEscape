@@ -1358,6 +1358,8 @@
 			packageProductDependencies = (
 				8EAFED622B79FF8C00F10237 /* Apollo */,
 				8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */,
+				8EAFED732B7A2BD200F10237 /* GoogleMaps */,
+				8EAFED742B7A2BD200F10237 /* GoogleMapsUtils */,
 			);
 			productName = MyEscape;
 			productReference = 334AD7082B4E6E3000C45F64 /* MyEscape.app */;
@@ -1439,6 +1441,8 @@
 			packageReferences = (
 				8EAFED612B79FF8C00F10237 /* XCRemoteSwiftPackageReference "apollo-ios" */,
 				8EAFED692B7A2BD200F10237 /* XCLocalSwiftPackageReference "MyEscapeAPI" */,
+				8EAFED712B7A2BD200F10237 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+				8EAFED722B7A2BD200F10237 /* XCRemoteSwiftPackageReference "google-maps-ios-utils" */,
 			);
 			productRefGroup = 334AD7092B4E6E3000C45F64 /* Products */;
 			projectDirPath = "";
@@ -2281,6 +2285,22 @@
 				minimumVersion = 1.14.1;
 			};
 		};
+		8EAFED712B7A2BD200F10237 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.0.0;
+			};
+		};
+		8EAFED722B7A2BD200F10237 /* XCRemoteSwiftPackageReference "google-maps-ios-utils" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/google-maps-ios-utils";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2292,6 +2312,16 @@
 		8EAFED6A2B7A2BD200F10237 /* MyEscapeAPI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MyEscapeAPI;
+		};
+		8EAFED732B7A2BD200F10237 /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8EAFED712B7A2BD200F10237 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+		8EAFED742B7A2BD200F10237 /* GoogleMapsUtils */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8EAFED722B7A2BD200F10237 /* XCRemoteSwiftPackageReference "google-maps-ios-utils" */;
+			productName = GoogleMapsUtils;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

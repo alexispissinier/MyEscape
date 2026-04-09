@@ -12,8 +12,10 @@ target 'MyEscape' do
   pod 'SkeletonView'
   pod 'SwiftLint'
   pod 'Auth0', '~> 2.0'
-  pod 'GoogleMaps'
-  pod 'Google-Maps-iOS-Utils' 
+  # Google Maps SDK and Google Maps Utils are now managed through Swift Package Manager.
+  # Add these packages in Xcode:
+  #   https://github.com/googlemaps/ios-maps-sdk
+  #   https://github.com/googlemaps/google-maps-ios-utils
   pod 'Cosmos'
   pod 'Loaf'
   pod 'ProgressHUD'
